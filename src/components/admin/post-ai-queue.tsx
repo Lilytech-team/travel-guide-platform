@@ -27,7 +27,7 @@ import { exportPostsXlsx } from "./post-xlsx";
 import { askConfirm } from "./confirm-dialog";
 
 const th =
-  "border-r border-[#e0e0e0] px-4 text-left font-semibold last:border-r-0";
+  "border-r border-[#ebebeb] px-4 text-left font-semibold last:border-r-0";
 const td = "px-4 py-3 align-top";
 
 type Category = { id: string; name: string; slug: string };
@@ -119,10 +119,10 @@ function Alert({
   return (
     <p
       role={tone === "error" ? "alert" : "status"}
-      className={`rounded-xl border px-4 py-2.5 font-roboto text-sm leading-5 ${
+      className={`rounded-lg border px-4 py-2.5 font-roboto text-sm leading-5 ${
         tone === "error"
-          ? "border-[#d32f2f]/30 bg-[#d32f2f]/8 text-[#d32f2f]"
-          : "border-[#81c784] bg-[#f4faf5] text-[#2e7d32]"
+          ? "border-[#c70a24]/30 bg-[#c70a24]/8 text-[#c70a24]"
+          : "border-[#81c784] bg-[#ebfaf1] text-[#29845a]"
       }`}
     >
       {children}
@@ -146,7 +146,7 @@ function Segmented<T extends string | number>({
     <div
       role="radiogroup"
       aria-label={label}
-      className="flex rounded-xl border border-black/23 bg-white p-1"
+      className="flex rounded-lg border border-[#8a8a8a] bg-white p-1"
     >
       {options.map((option) => (
         <button
@@ -158,8 +158,8 @@ function Segmented<T extends string | number>({
           onClick={() => onChange(option.value)}
           className={`min-w-0 flex-1 rounded-lg px-2 py-1.5 text-sm leading-5 font-medium whitespace-nowrap transition-colors disabled:cursor-not-allowed disabled:opacity-40 ${
             value === option.value
-              ? "bg-[#2563eb] text-white"
-              : "text-black/73 hover:bg-black/4"
+              ? "bg-[#303030] text-white"
+              : "text-[#4a4a4a] hover:bg-[#f1f1f1]"
           }`}
         >
           {option.label}
@@ -181,8 +181,8 @@ function OptionRow({
   return (
     <div className="flex flex-col gap-2">
       <div>
-        <p className="text-sm leading-5 font-semibold text-black/90">{label}</p>
-        {hint && <p className="text-xs leading-[17px] text-black/60">{hint}</p>}
+        <p className="text-sm leading-5 font-semibold text-[#303030]">{label}</p>
+        {hint && <p className="text-xs leading-[17px] text-[#616161]">{hint}</p>}
       </div>
       {children}
     </div>
@@ -190,11 +190,11 @@ function OptionRow({
 }
 
 const STATUS_CLASS: Record<AiJobStatus, string> = {
-  queued: "border-black/12 bg-[#f5f5f5] text-black/73",
-  running: "border-[#93c5fd] bg-[#eff6ff] text-[#1d4ed8]",
-  done: "border-[#81c784] bg-[#f4faf5] text-[#2e7d32]",
-  failed: "border-[#e57373] bg-[#fdf3f3] text-[#c62828]",
-  cancelled: "border-black/12 bg-white text-black/50",
+  queued: "border-[#e3e3e3] bg-[#f5f5f5] text-[#4a4a4a]",
+  running: "border-[#8a8a8a] bg-[#f1f1f1] text-[#005bd3]",
+  done: "border-[#81c784] bg-[#ebfaf1] text-[#29845a]",
+  failed: "border-[#e57373] bg-[#fee9e8] text-[#8e0b21]",
+  cancelled: "border-[#e3e3e3] bg-white text-black/50",
 };
 
 function JobBadge({ status }: { status: AiJobStatus }) {
@@ -540,13 +540,13 @@ export function PostAiQueue({
                   setDragging(false);
                   openFile(e.dataTransfer.files[0]);
                 }}
-                className={`flex cursor-pointer flex-col items-center gap-3 rounded-2xl border-2 border-dashed px-6 py-10 text-center transition-colors ${
+                className={`flex cursor-pointer flex-col items-center gap-3 rounded-xl border-2 border-dashed px-6 py-10 text-center transition-colors ${
                   dragging
-                    ? "border-[#2563eb] bg-[#eff6ff]"
-                    : "border-black/20 bg-white hover:border-[#2563eb]/60"
+                    ? "border-[#303030] bg-[#f1f1f1]"
+                    : "border-black/20 bg-white hover:border-[#616161]"
                 } ${busy ? "pointer-events-none opacity-60" : ""}`}
               >
-                <span className="flex size-14 items-center justify-center rounded-full bg-[#eff6ff]">
+                <span className="flex size-14 items-center justify-center rounded-full bg-[#f1f1f1]">
                   <Image
                     src="/images/admin/file-plus.svg"
                     alt=""
@@ -555,14 +555,14 @@ export function PostAiQueue({
                     className="opacity-80"
                   />
                 </span>
-                <span className="text-base leading-6 font-semibold text-black/90">
+                <span className="text-base leading-6 font-semibold text-[#303030]">
                   {busy === "read"
                     ? t("Đang đọc file…")
                     : t("Kéo thả file Excel danh sách tiêu đề vào đây")}
                 </span>
-                <span className="max-w-[520px] font-roboto text-sm leading-5 text-black/60">
+                <span className="max-w-[520px] font-roboto text-sm leading-5 text-[#616161]">
                   {pickHint[0]}
-                  <span className="text-[#2563eb] underline">
+                  <span className="text-[#005bd3] underline">
                     {t("chọn file .xlsx")}
                   </span>
                   {pickHint[1]}
@@ -578,10 +578,10 @@ export function PostAiQueue({
                 />
               </label>
             ) : (
-              <div className="overflow-hidden rounded-2xl border border-black/12 bg-white max-sm:-mx-4 max-sm:rounded-none max-sm:border-x-0">
-                <div className="flex flex-wrap items-center justify-between gap-2 border-b border-black/12 px-4 py-3">
-                  <p className="font-roboto text-sm leading-5 text-black/60">
-                    {t("File")} <strong className="text-black/90">{fileName}</strong> ·{" "}
+              <div className="overflow-hidden rounded-xl bg-white shadow-card max-sm:-mx-4 max-sm:rounded-none max-sm:border-x-0">
+                <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#e3e3e3] px-4 py-3">
+                  <p className="font-roboto text-sm leading-5 text-[#616161]">
+                    {t("File")} <strong className="text-[#303030]">{fileName}</strong> ·{" "}
                     {t("{n} dòng · đã chọn {picked}", {
                       n: drafts.length,
                       picked: pickedCount,
@@ -591,15 +591,15 @@ export function PostAiQueue({
                     type="button"
                     onClick={clearFile}
                     disabled={!!busy}
-                    className="font-roboto text-sm text-[#2563eb] hover:underline disabled:opacity-50"
+                    className="font-roboto text-sm text-[#005bd3] hover:underline disabled:opacity-50"
                   >
                     {t("Chọn file khác")}
                   </button>
                 </div>
                 <div className="relative overflow-x-auto">
-                  <table className="w-full min-w-[760px] table-fixed font-roboto text-sm text-black/90">
-                    <thead className="bg-[#f2f2f2] leading-[22px]">
-                      <tr className="h-12 border-b border-[#e0e0e0]">
+                  <table className="w-full min-w-[760px] table-fixed font-roboto text-sm text-[#303030]">
+                    <thead className="bg-[#f7f7f7] leading-[22px]">
+                      <tr className="h-12 border-b border-[#ebebeb]">
                         <th className={`${th} w-[96px]`}>
                           <div className="flex items-center gap-3">
                             <Checkbox
@@ -630,7 +630,7 @@ export function PostAiQueue({
                         return (
                           <tr
                             key={d.line}
-                            className={`border-b border-black/12 last:border-b-0 ${ok ? "" : "bg-[#fdf3f3]/60"}`}
+                            className={`border-b border-[#e3e3e3] last:border-b-0 ${ok ? "" : "bg-[#fee9e8]/60"}`}
                           >
                             <td className={td}>
                               <div className="flex items-center gap-3">
@@ -649,15 +649,15 @@ export function PostAiQueue({
                                 ) : (
                                   <span
                                     aria-hidden
-                                    className="size-6 shrink-0 rounded border-2 border-black/20 bg-black/4"
+                                    className="size-6 shrink-0 rounded border-2 border-black/20 bg-[#f1f1f1]"
                                   />
                                 )}
-                                <span className="text-black/60">{d.line}</span>
+                                <span className="text-[#616161]">{d.line}</span>
                               </div>
                             </td>
                             <td className={td}>
                               <p
-                                className={`font-medium ${d.title ? "" : "text-black/38 italic"}`}
+                                className={`font-medium ${d.title ? "" : "text-[#8a8a8a] italic"}`}
                               >
                                 {d.title || t("(không có tiêu đề)")}
                               </p>
@@ -671,21 +671,21 @@ export function PostAiQueue({
                             </td>
                             <td className={td}>
                               {category ?? (
-                                <span className="text-black/38">{t("Chưa có")}</span>
+                                <span className="text-[#8a8a8a]">{t("Chưa có")}</span>
                               )}
                             </td>
                             <td className={td}>
                               {ok && d.warnings.length === 0 && (
-                                <span className="text-[#2e7d32]">{t("Hợp lệ")}</span>
+                                <span className="text-[#29845a]">{t("Hợp lệ")}</span>
                               )}
                               <ul className="flex flex-col gap-1 text-xs leading-[17px]">
                                 {d.errors.map((m) => (
-                                  <li key={m} className="text-[#c62828]">
+                                  <li key={m} className="text-[#8e0b21]">
                                     ● {m}
                                   </li>
                                 ))}
                                 {d.warnings.map((m) => (
-                                  <li key={m} className="text-[#b45309]">
+                                  <li key={m} className="text-[#8a6116]">
                                     ▲ {m}
                                   </li>
                                 ))}
@@ -701,8 +701,8 @@ export function PostAiQueue({
             )}
           </div>
 
-          <section className="flex flex-col gap-4 rounded-2xl border border-black/12 bg-white p-4">
-            <h2 className="text-base leading-6 font-semibold text-black/90">
+          <section className="flex flex-col gap-4 rounded-xl bg-white shadow-card p-4">
+            <h2 className="text-base leading-6 font-semibold text-[#303030]">
               {t("Tuỳ chọn viết bài")}
             </h2>
             <OptionRow label={t("Độ dài bài")}>
@@ -788,7 +788,7 @@ export function PostAiQueue({
                 onChange={setDefaultCategory}
               />
             </OptionRow>
-            <p className="rounded-xl bg-[#f5f5f5] px-3 py-2 font-roboto text-xs leading-[17px] text-black/60">
+            <p className="rounded-lg bg-[#f5f5f5] px-3 py-2 font-roboto text-xs leading-[17px] text-[#616161]">
               {t(
                 "Mỗi bài mất khoảng {minutes} phút. AI viết 2 bài cùng lúc, chạy trên máy chủ nên đóng trang vẫn tiếp tục.",
                 { minutes: options.length === "long" ? "2–3" : "1–2" },
@@ -799,11 +799,11 @@ export function PostAiQueue({
 
         <section className="flex flex-col gap-3">
           <div className="flex flex-wrap items-center justify-between gap-3">
-            <h2 className="text-xl leading-[30px] font-medium text-black/90">
+            <h2 className="text-xl leading-[30px] font-medium text-[#303030]">
               {t("Hàng đợi")}
             </h2>
             {totalTokens > 0 && (
-              <p className="font-roboto text-xs leading-[17px] text-black/60">
+              <p className="font-roboto text-xs leading-[17px] text-[#616161]">
                 {t("Tổng chi phí AI:")}{" "}
                 {formatCost({ usd: totalUsd, tokens: totalTokens })}
               </p>
@@ -820,8 +820,8 @@ export function PostAiQueue({
                   onClick={() => setFilter(f.value)}
                   className={`flex shrink-0 items-center gap-1.5 rounded-full border px-3 py-1.5 text-sm leading-5 font-medium transition-colors ${
                     filter === f.value
-                      ? "border-[#2563eb] bg-[#2563eb] text-white"
-                      : "border-black/12 bg-white text-black/73 hover:border-black/30"
+                      ? "border-[#303030] bg-[#303030] text-white"
+                      : "border-[#e3e3e3] bg-white text-[#4a4a4a] hover:border-black/30"
                   }`}
                 >
                   {t(f.label)}
@@ -838,13 +838,13 @@ export function PostAiQueue({
           </div>
 
           {chosen.length > 0 && (
-            <div className="flex flex-wrap items-center gap-2 rounded-xl border border-[#93c5fd] bg-[#eff6ff] px-4 py-2 font-roboto text-sm">
-              <span className="mr-auto text-black/73">
+            <div className="flex flex-wrap items-center gap-2 rounded-lg border border-[#8a8a8a] bg-[#f1f1f1] px-4 py-2 font-roboto text-sm">
+              <span className="mr-auto text-[#4a4a4a]">
                 {t("Đã chọn {n}", { n: chosen.length })} ·{" "}
                 <button
                   type="button"
                   onClick={() => setSelected([])}
-                  className="text-[#2563eb] hover:underline"
+                  className="text-[#005bd3] hover:underline"
                 >
                   {t("Bỏ chọn")}
                 </button>
@@ -854,7 +854,7 @@ export function PostAiQueue({
                   type="button"
                   disabled={!!busy}
                   onClick={() => exportDone(chosen)}
-                  className="font-medium text-[#2563eb] hover:underline disabled:opacity-50"
+                  className="font-medium text-[#005bd3] hover:underline disabled:opacity-50"
                 >
                   {busy === "export" ? t("Đang xuất…") : t("Xuất Excel")}
                 </button>
@@ -864,7 +864,7 @@ export function PostAiQueue({
                   type="button"
                   disabled={!!busy}
                   onClick={() => internalLink(chosen)}
-                  className="font-medium text-[#2563eb] hover:underline disabled:opacity-50"
+                  className="font-medium text-[#005bd3] hover:underline disabled:opacity-50"
                 >
                   {busy === "internal-link" ? t("Đang gắn link…") : t("Internal link")}
                 </button>
@@ -876,7 +876,7 @@ export function PostAiQueue({
                   type="button"
                   disabled={!!busy}
                   onClick={() => act("retry", chosen)}
-                  className="font-medium text-[#2563eb] hover:underline disabled:opacity-50"
+                  className="font-medium text-[#005bd3] hover:underline disabled:opacity-50"
                 >
                   {t("Viết lại")}
                 </button>
@@ -888,7 +888,7 @@ export function PostAiQueue({
                   type="button"
                   disabled={!!busy}
                   onClick={() => act("cancel", chosen)}
-                  className="font-medium text-[#b45309] hover:underline disabled:opacity-50"
+                  className="font-medium text-[#8a6116] hover:underline disabled:opacity-50"
                 >
                   {t("Huỷ")}
                 </button>
@@ -898,7 +898,7 @@ export function PostAiQueue({
                   type="button"
                   disabled={!!busy}
                   onClick={() => act("remove", chosen)}
-                  className="font-medium text-[#c62828] hover:underline disabled:opacity-50"
+                  className="font-medium text-[#8e0b21] hover:underline disabled:opacity-50"
                 >
                   {t("Xoá khỏi danh sách")}
                 </button>
@@ -907,17 +907,17 @@ export function PostAiQueue({
           )}
 
           {visible.length === 0 ? (
-            <p className="rounded-2xl border border-black/12 bg-white px-4 py-10 text-center font-roboto text-sm text-black/60">
+            <p className="rounded-xl bg-white shadow-card px-4 py-10 text-center font-roboto text-sm text-[#616161]">
               {jobs.length === 0
                 ? t("Chưa có bài nào trong hàng đợi. Nhập file Excel ở trên để bắt đầu.")
                 : t("Không có bài nào ở mục này.")}
             </p>
           ) : (
-            <div className="overflow-hidden rounded-2xl border border-black/12 bg-white max-sm:-mx-4 max-sm:rounded-none max-sm:border-x-0">
+            <div className="overflow-hidden rounded-xl bg-white shadow-card max-sm:-mx-4 max-sm:rounded-none max-sm:border-x-0">
               <div className="relative overflow-x-auto">
-                <table className="w-full min-w-[900px] table-fixed font-roboto text-sm text-black/90">
-                  <thead className="bg-[#f2f2f2] leading-[22px]">
-                    <tr className="h-12 border-b border-[#e0e0e0]">
+                <table className="w-full min-w-[900px] table-fixed font-roboto text-sm text-[#303030]">
+                  <thead className="bg-[#f7f7f7] leading-[22px]">
+                    <tr className="h-12 border-b border-[#ebebeb]">
                       <th className={`${th} w-[56px]`}>
                         <Checkbox
                           checked={allSelected}
@@ -964,7 +964,7 @@ export function PostAiQueue({
                       return (
                         <tr
                           key={job.id}
-                          className="border-b border-black/12 last:border-b-0 hover:bg-black/2"
+                          className="border-b border-[#e3e3e3] last:border-b-0 hover:bg-black/2"
                         >
                           <td className={td}>
                             <Checkbox
@@ -983,7 +983,7 @@ export function PostAiQueue({
                             {job.postId ? (
                               <Link
                                 href={`/admin/posts/${job.postId}`}
-                                className="font-medium hover:text-[#2563eb] hover:underline"
+                                className="font-medium hover:text-[#005bd3] hover:underline"
                               >
                                 {job.title}
                               </Link>
@@ -998,12 +998,12 @@ export function PostAiQueue({
                               {job.createdBy && ` · ${job.createdBy}`}
                             </p>
                             {job.error && (
-                              <p className="mt-1 text-xs leading-[17px] text-[#c62828]">
+                              <p className="mt-1 text-xs leading-[17px] text-[#8e0b21]">
                                 ● {job.error}
                               </p>
                             )}
                             {job.warning && (
-                              <p className="mt-1 text-xs leading-[17px] text-[#b45309]">
+                              <p className="mt-1 text-xs leading-[17px] text-[#8a6116]">
                                 ▲ {job.warning}
                               </p>
                             )}
@@ -1015,14 +1015,14 @@ export function PostAiQueue({
                           </td>
                           <td className={td}>
                             {job.category || (
-                              <span className="text-black/38">{t("Chưa có")}</span>
+                              <span className="text-[#8a8a8a]">{t("Chưa có")}</span>
                             )}
                           </td>
                           <td className={td}>
                             <div className="flex flex-col items-start gap-1">
                               <JobBadge status={job.status} />
                               {job.status === "running" && (
-                                <span className="text-xs leading-[17px] text-black/60">
+                                <span className="text-xs leading-[17px] text-[#616161]">
                                   {t(job.step || "Bắt đầu")}…{" "}
                                   {started > 0 && clock(now - started)}
                                 </span>
@@ -1035,7 +1035,7 @@ export function PostAiQueue({
                             </div>
                           </td>
                           <td
-                            className={`${td} text-xs leading-[17px] text-black/60`}
+                            className={`${td} text-xs leading-[17px] text-[#616161]`}
                           >
                             {job.tokens > 0
                               ? formatCost({ usd: job.usd, tokens: job.tokens })
@@ -1046,7 +1046,7 @@ export function PostAiQueue({
                               {job.postId && (
                                 <Link
                                   href={`/admin/posts/${job.postId}`}
-                                  className="text-[#2563eb] hover:underline"
+                                  className="text-[#005bd3] hover:underline"
                                 >
                                   {t("Xem bài")}
                                 </Link>
@@ -1057,7 +1057,7 @@ export function PostAiQueue({
                                   type="button"
                                   disabled={!!busy}
                                   onClick={() => act("retry", [job.id])}
-                                  className="text-[#2563eb] hover:underline disabled:opacity-50"
+                                  className="text-[#005bd3] hover:underline disabled:opacity-50"
                                 >
                                   {t("Viết lại")}
                                 </button>
@@ -1068,7 +1068,7 @@ export function PostAiQueue({
                                   type="button"
                                   disabled={!!busy}
                                   onClick={() => act("cancel", [job.id])}
-                                  className="text-[#b45309] hover:underline disabled:opacity-50"
+                                  className="text-[#8a6116] hover:underline disabled:opacity-50"
                                 >
                                   {t("Huỷ")}
                                 </button>
@@ -1087,7 +1087,7 @@ export function PostAiQueue({
 
         <Link
           href="/admin/posts/import"
-          className="self-start font-roboto text-sm text-[#2563eb] hover:underline"
+          className="self-start font-roboto text-sm text-[#005bd3] hover:underline"
         >
           {t("Đã có nội dung viết sẵn? Nhập bài viết hoàn chỉnh từ Excel")}
         </Link>

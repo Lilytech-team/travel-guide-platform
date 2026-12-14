@@ -9,16 +9,16 @@ import { useAdminT } from "./admin-locale";
  */
 
 const BADGE_CLASS: Record<ModerationStatus, string> = {
-  pending: "bg-[#ed6c02]/12 text-[#b45309]",
-  approved: "bg-[#388e3c]/12 text-[#2e7d32]",
-  rejected: "bg-[#d32f2f]/12 text-[#c62828]",
+  pending: "bg-[#ffeb78] text-[#4f4700]",
+  approved: "bg-[#cdfee1] text-[#0c5132]",
+  rejected: "bg-[#fedad9] text-[#8e0b21]",
 };
 
 export function ModerationBadge({ status }: { status: ModerationStatus }) {
   const t = useAdminT();
   return (
     <span
-      className={`inline-block shrink-0 rounded-full px-2 py-0.5 text-xs leading-[17px] font-medium ${BADGE_CLASS[status]}`}
+      className={`inline-block shrink-0 rounded-lg px-2 py-0.5 text-xs leading-4 font-medium whitespace-nowrap ${BADGE_CLASS[status]}`}
     >
       {t(MODERATION_LABEL[status])}
     </span>
@@ -49,7 +49,7 @@ export function StatusTabs({
     })),
   ];
   return (
-    <div role="tablist" aria-label={label} className="flex flex-wrap gap-2 border-b border-black/12 bg-white px-4">
+    <div role="tablist" aria-label={label} className="flex flex-wrap gap-2 border-b border-[#e3e3e3] bg-white px-4">
       {tabs.map((tab) => (
         <button
           key={tab.value}
@@ -59,14 +59,14 @@ export function StatusTabs({
           onClick={() => onChange(tab.value)}
           className={`border-b-2 px-2 py-3 font-roboto text-sm leading-5 transition-colors ${
             value === tab.value
-              ? "border-[#2563eb] font-medium text-black/90"
-              : "border-transparent text-black/60 hover:text-black/90"
+              ? "border-[#303030] font-medium text-[#303030]"
+              : "border-transparent text-[#616161] hover:text-[#303030]"
           }`}
         >
           {tab.label}
           <span
             className={`ml-1.5 rounded-full px-1.5 text-xs leading-[18px] ${
-              tab.value === "pending" && tab.count > 0 ? "bg-[#ed6c02] text-white" : "bg-black/6 text-black/60"
+              tab.value === "pending" && tab.count > 0 ? "bg-[#b28400] text-white" : "bg-black/6 text-[#616161]"
             }`}
           >
             {tab.count}
@@ -100,7 +100,7 @@ export function ApproveButtons({
           title={t("Duyệt")}
           disabled={disabled}
           onClick={() => onChange("approved")}
-          className="rounded-md text-[#2e7d32] transition-opacity hover:opacity-70 disabled:opacity-40"
+          className="rounded-md text-[#29845a] transition-opacity hover:opacity-70 disabled:opacity-40"
         >
           <CheckIcon />
         </button>
@@ -114,7 +114,7 @@ export function ApproveButtons({
           title={t("Từ chối")}
           disabled={disabled}
           onClick={() => onChange("rejected")}
-          className="rounded-md text-[#c62828] transition-opacity hover:opacity-70 disabled:opacity-40"
+          className="rounded-md text-[#8e0b21] transition-opacity hover:opacity-70 disabled:opacity-40"
         >
           <XIcon />
         </button>

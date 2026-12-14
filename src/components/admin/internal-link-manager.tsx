@@ -22,7 +22,7 @@ import { InternalLinkModal } from "./internal-link-modal";
 import { PostStatusBadge } from "./post-table";
 import { PageNav, PageSizeSelect } from "./table-pagination";
 
-const th = "border-r border-[#e0e0e0] px-4 text-left font-semibold last:border-r-0";
+const th = "px-4 text-left text-xs font-medium text-[#616161]";
 const td = "px-4";
 
 type View = "" | "orphan" | "no-out" | "never";
@@ -63,13 +63,13 @@ function Stat({ label, value, note, onClick, active }: { label: string; value: n
     <button
       type="button"
       onClick={onClick}
-      className={`flex min-w-0 flex-col gap-0.5 rounded-xl border bg-white p-3 text-left sm:gap-1 sm:p-4 transition-colors hover:border-[#2563eb]/60 ${
-        active ? "border-[#2563eb]" : "border-black/12"
+      className={`flex min-w-0 flex-col gap-0.5 rounded-lg border bg-white p-3 text-left sm:gap-1 sm:p-4 transition-colors hover:border-[#616161] ${
+        active ? "border-[#303030]" : "border-[#e3e3e3]"
       }`}
     >
-      <span className="text-xs leading-[17px] text-black/60">{label}</span>
-      <span className="text-lg leading-[1.5] font-semibold text-black/90 sm:text-xl sm:leading-[1.6]">{value}</span>
-      <span className="truncate text-xs leading-[17px] text-black/38">{note}</span>
+      <span className="text-xs leading-[17px] text-[#616161]">{label}</span>
+      <span className="text-lg leading-[1.5] font-semibold text-[#303030] sm:text-xl sm:leading-[1.6]">{value}</span>
+      <span className="truncate text-xs leading-[17px] text-[#8a8a8a]">{note}</span>
     </button>
   );
 }
@@ -256,7 +256,7 @@ export function InternalLinkManager({ rows, settings, canRun, canSettings }: Pro
             }
           >
             <div className="h-1.5 overflow-hidden rounded-full bg-black/8">
-              <div className="h-full bg-[#2563eb] transition-[width]" style={{ width: `${(doneCount / queue.length) * 100}%` }} />
+              <div className="h-full bg-[#303030] transition-[width]" style={{ width: `${(doneCount / queue.length) * 100}%` }} />
             </div>
             <ul className="flex max-h-[260px] flex-col divide-y divide-black/8 overflow-y-auto font-roboto text-sm">
               {queue.map((item) => (
@@ -264,19 +264,19 @@ export function InternalLinkManager({ rows, settings, canRun, canSettings }: Pro
                   <span
                     className={`mt-0.5 shrink-0 rounded-full border px-2 py-0.5 text-xs ${
                       item.status === "done"
-                        ? "border-[#81c784] bg-[#f4faf5] text-[#2e7d32]"
+                        ? "border-[#81c784] bg-[#ebfaf1] text-[#29845a]"
                         : item.status === "failed"
-                          ? "border-[#e57373] bg-[#fdf3f3] text-[#c62828]"
+                          ? "border-[#e57373] bg-[#fee9e8] text-[#8e0b21]"
                           : item.status === "running"
-                            ? "border-[#93c5fd] bg-[#eff6ff] text-[#1d4ed8]"
-                            : "border-black/12 bg-[#f5f5f4] text-black/60"
+                            ? "border-[#8a8a8a] bg-[#f1f1f1] text-[#005bd3]"
+                            : "border-[#e3e3e3] bg-[#f5f5f4] text-[#616161]"
                     }`}
                   >
                     {t(QUEUE_STATUS_LABEL[item.status])}
                   </span>
                   <div className="min-w-0 flex-1">
-                    <p className="truncate text-black/90">{item.title}</p>
-                    {item.message && <p className="text-xs leading-[17px] text-black/60">{item.message}</p>}
+                    <p className="truncate text-[#303030]">{item.title}</p>
+                    {item.message && <p className="text-xs leading-[17px] text-[#616161]">{item.message}</p>}
                   </div>
                 </li>
               ))}
@@ -310,9 +310,9 @@ export function InternalLinkManager({ rows, settings, canRun, canSettings }: Pro
           </div>
           <div className="flex items-center gap-3 max-sm:w-full max-sm:flex-wrap max-sm:[&>button]:flex-1 sm:ml-auto">
             {chosen.length > 0 && (
-              <p className="font-roboto text-sm leading-5 text-black/60 max-sm:w-full">
+              <p className="font-roboto text-sm leading-5 text-[#616161] max-sm:w-full">
                 {t("Đã chọn {count}", { count: chosen.length })} ·{" "}
-                <button type="button" onClick={() => setSelected([])} className="text-[#2563eb] hover:underline">
+                <button type="button" onClick={() => setSelected([])} className="text-[#005bd3] hover:underline">
                   {t("Bỏ chọn")}
                 </button>
               </p>
@@ -331,21 +331,21 @@ export function InternalLinkManager({ rows, settings, canRun, canSettings }: Pro
         </div>
 
         {error && (
-          <p role="alert" className="rounded-xl border border-[#d32f2f]/30 bg-[#d32f2f]/8 px-4 py-2.5 text-sm text-[#d32f2f]">
+          <p role="alert" className="rounded-lg border border-[#c70a24]/30 bg-[#c70a24]/8 px-4 py-2.5 text-sm text-[#c70a24]">
             {error}
           </p>
         )}
 
-        <div className="overflow-hidden rounded-2xl border border-black/12 bg-white max-sm:-mx-4 max-sm:rounded-none max-sm:border-x-0">
+        <div className="overflow-hidden rounded-xl bg-white shadow-card max-sm:-mx-4 max-sm:rounded-none max-sm:border-x-0">
           {/* Mobile: mỗi bài một thẻ, khỏi cuộn ngang */}
           <div className="sm:hidden">
             {canRun && visible.length > 0 && (
-              <div className="flex h-12 items-center border-b border-black/12 bg-[#f2f2f2] px-4 font-roboto text-sm text-black/70">
+              <div className="flex h-12 items-center border-b border-[#e3e3e3] bg-[#f7f7f7] px-4 font-roboto text-sm text-black/70">
                 <Checkbox checked={allSelected} indeterminate={someSelected} onChange={toggleAll} label={t("Chọn tất cả")} />
                 <span className="ml-3">{t("Chọn tất cả trang này")}</span>
               </div>
             )}
-            <ul className="divide-y divide-black/12 font-roboto text-sm text-black/90">
+            <ul className="divide-y divide-black/12 font-roboto text-sm text-[#303030]">
               {visible.map((row) => (
                 <li key={row.id} className="flex gap-3 px-4 py-3">
                   {canRun && (
@@ -354,16 +354,16 @@ export function InternalLinkManager({ rows, settings, canRun, canSettings }: Pro
                     </div>
                   )}
                   <div className="flex min-w-0 flex-1 flex-col gap-2">
-                    <Link href={`/admin/posts/${row.id}`} className="line-clamp-2 leading-5 font-medium hover:text-[#2563eb]">
+                    <Link href={`/admin/posts/${row.id}`} className="line-clamp-2 leading-5 font-medium hover:text-[#005bd3]">
                       {row.title}
                     </Link>
-                    <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5 text-xs leading-[17px] text-black/60">
+                    <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5 text-xs leading-[17px] text-[#616161]">
                       <PostStatusBadge status={row.status} />
                       <span>
-                        {t("Ra")} <b className="font-semibold text-black/87">{row.outgoing}</b>
+                        {t("Ra")} <b className="font-semibold text-[#303030]">{row.outgoing}</b>
                         {row.homepage && ` + ${t("trang chủ")}`}
                       </span>
-                      <span className={row.incoming === 0 ? "rounded-full border border-[#ffb74d] bg-[#fff8ec] px-2 py-0.5 text-[#b45309]" : ""}>
+                      <span className={row.incoming === 0 ? "rounded-full border border-[#ffb74d] bg-[#fff8ec] px-2 py-0.5 text-[#8a6116]" : ""}>
                         {t("Vào")} <b className="font-semibold">{row.incoming}</b>
                       </span>
                     </div>
@@ -374,7 +374,7 @@ export function InternalLinkManager({ rows, settings, canRun, canSettings }: Pro
                       <button
                         type="button"
                         onClick={() => setOpen(row)}
-                        className="-my-2 inline-flex h-9 shrink-0 items-center gap-1.5 rounded-lg px-2 text-sm whitespace-nowrap text-[#2563eb] active:bg-[#eff6ff]"
+                        className="-my-2 inline-flex h-9 shrink-0 items-center gap-1.5 rounded-lg px-2 text-sm whitespace-nowrap text-[#005bd3] active:bg-[#f1f1f1]"
                       >
                         <Image src="/images/admin/link-blue.svg" alt="" width={16} height={16} />
                         {canRun ? t("Xem & gắn") : t("Xem link")}
@@ -384,15 +384,15 @@ export function InternalLinkManager({ rows, settings, canRun, canSettings }: Pro
                 </li>
               ))}
               {visible.length === 0 && (
-                <li className="py-10 text-center text-black/60">{rows.length === 0 ? t("Chưa có bài viết nào") : t("Không có bài phù hợp")}</li>
+                <li className="py-10 text-center text-[#616161]">{rows.length === 0 ? t("Chưa có bài viết nào") : t("Không có bài phù hợp")}</li>
               )}
             </ul>
           </div>
 
           <div className="relative overflow-x-auto max-sm:hidden">
-            <table className="w-full min-w-[960px] table-fixed font-roboto text-sm text-black/90">
-              <thead className="bg-[#f2f2f2] leading-[22px]">
-                <tr className="h-14 border-b border-[#e0e0e0]">
+            <table className="w-full min-w-[960px] table-fixed font-roboto text-sm text-[#303030]">
+              <thead className="bg-[#f7f7f7] leading-4">
+                <tr className="h-10 border-b border-[#ebebeb]">
                   {canRun && (
                     <th className={`${th} w-[64px]`}>
                       <Checkbox checked={allSelected} indeterminate={someSelected} onChange={toggleAll} label={t("Chọn tất cả")} />
@@ -410,14 +410,14 @@ export function InternalLinkManager({ rows, settings, canRun, canSettings }: Pro
               </thead>
               <tbody className="leading-5">
                 {visible.map((row) => (
-                  <tr key={row.id} className="h-14 border-b border-black/12 last:border-b-0 hover:bg-black/2">
+                  <tr key={row.id} className="h-14 border-b border-[#e3e3e3] last:border-b-0 hover:bg-black/2">
                     {canRun && (
                       <td className={td}>
                         <Checkbox checked={chosen.includes(row.id)} onChange={() => toggleOne(row.id)} label={t("Chọn {title}", { title: row.title })} />
                       </td>
                     )}
                     <td className={`${td} truncate`}>
-                      <Link href={`/admin/posts/${row.id}`} className="hover:text-[#2563eb] hover:underline">
+                      <Link href={`/admin/posts/${row.id}`} className="hover:text-[#005bd3] hover:underline">
                         {row.title}
                       </Link>
                     </td>
@@ -426,22 +426,22 @@ export function InternalLinkManager({ rows, settings, canRun, canSettings }: Pro
                     </td>
                     <td className={td}>
                       {row.outgoing}
-                      {row.homepage && <span className="ml-1 text-xs text-black/38" title={t("Có link về trang chủ")}>
+                      {row.homepage && <span className="ml-1 text-xs text-[#8a8a8a]" title={t("Có link về trang chủ")}>
                           + {t("trang chủ")}
                         </span>}
                     </td>
                     <td className={td}>
                       {row.incoming === 0 ? (
-                        <span className="rounded-full border border-[#ffb74d] bg-[#fff8ec] px-2 py-0.5 text-xs whitespace-nowrap text-[#b45309]">0</span>
+                        <span className="rounded-full border border-[#ffb74d] bg-[#fff8ec] px-2 py-0.5 text-xs whitespace-nowrap text-[#8a6116]">0</span>
                       ) : (
                         row.incoming
                       )}
                     </td>
                     <td className={`${td} text-black/70`}>
-                      {row.linkedAt ? dateFormat.format(new Date(row.linkedAt)) : <span className="text-black/38">{t("Chưa gắn")}</span>}
+                      {row.linkedAt ? dateFormat.format(new Date(row.linkedAt)) : <span className="text-[#8a8a8a]">{t("Chưa gắn")}</span>}
                     </td>
                     <td className={td}>
-                      <button type="button" onClick={() => setOpen(row)} className="inline-flex items-center gap-1.5 whitespace-nowrap text-[#2563eb] hover:underline">
+                      <button type="button" onClick={() => setOpen(row)} className="inline-flex items-center gap-1.5 whitespace-nowrap text-[#005bd3] hover:underline">
                         <Image src="/images/admin/link-blue.svg" alt="" width={16} height={16} />
                         {canRun ? t("Xem & gắn") : t("Xem link")}
                       </button>
@@ -450,7 +450,7 @@ export function InternalLinkManager({ rows, settings, canRun, canSettings }: Pro
                 ))}
                 {visible.length === 0 && (
                   <tr>
-                    <td colSpan={canRun ? 7 : 6} className="py-10 text-center text-black/60">
+                    <td colSpan={canRun ? 7 : 6} className="py-10 text-center text-[#616161]">
                       {rows.length === 0 ? t("Chưa có bài viết nào") : t("Không có bài phù hợp")}
                     </td>
                   </tr>
@@ -459,7 +459,7 @@ export function InternalLinkManager({ rows, settings, canRun, canSettings }: Pro
             </table>
           </div>
 
-          <div className="flex flex-wrap items-center justify-between gap-3 border-t border-black/12 px-4 py-3">
+          <div className="flex flex-wrap items-center justify-between gap-3 border-t border-[#e3e3e3] px-4 py-3">
             <PageSizeSelect
               value={size}
               onChange={(next) => {
@@ -467,7 +467,7 @@ export function InternalLinkManager({ rows, settings, canRun, canSettings }: Pro
                 setPage(1);
               }}
             />
-            <p className="font-roboto text-sm leading-5 text-black/60">
+            <p className="font-roboto text-sm leading-5 text-[#616161]">
               {t("Hiển thị từ {from} đến {to} trong {total} kết quả", { from, to, total: filtered.length })}
             </p>
             <PageNav label={t("Phân trang bài viết")} page={current} pageCount={pageCount} onChange={setPage} />
@@ -534,10 +534,10 @@ function SettingsCard({ initial, onClose }: { initial: InternalLinkSettings; onC
   );
 
   const toggle = (key: "autoAfterAi" | "homepage" | "self", label: string, hint: string) => (
-    <div className="flex items-start justify-between gap-4 rounded-xl border border-black/12 p-3">
+    <div className="flex items-start justify-between gap-4 rounded-lg border border-[#e3e3e3] p-3">
       <div className="flex flex-col gap-0.5">
-        <span className="text-sm font-medium text-black/90">{label}</span>
-        <span className="text-xs leading-[17px] text-black/60">{hint}</span>
+        <span className="text-sm font-medium text-[#303030]">{label}</span>
+        <span className="text-xs leading-[17px] text-[#616161]">{hint}</span>
       </div>
       <Switch checked={value[key]} onChange={(next) => set(key, next)} label={label} />
     </div>
@@ -571,7 +571,7 @@ function SettingsCard({ initial, onClose }: { initial: InternalLinkSettings; onC
         </div>
         <div className="flex items-center justify-end gap-3">
           {message && (
-            <p role={message.ok ? "status" : "alert"} className={`font-roboto text-sm ${message.ok ? "text-[#2e7d32]" : "text-[#d32f2f]"}`}>
+            <p role={message.ok ? "status" : "alert"} className={`font-roboto text-sm ${message.ok ? "text-[#29845a]" : "text-[#c70a24]"}`}>
               {message.text}
             </p>
           )}

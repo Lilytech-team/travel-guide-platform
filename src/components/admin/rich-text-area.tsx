@@ -27,10 +27,10 @@ type RichTextAreaProps = React.TextareaHTMLAttributes<HTMLTextAreaElement>;
 export function RichTextArea({ className = "", ...props }: RichTextAreaProps) {
   const t = useAdminT();
   return (
-    <div className="overflow-hidden rounded-xl border border-[#3c3c43]/35 focus-within:border-[#2563eb]">
-      <div role="toolbar" aria-label={t("Định dạng văn bản")} className="flex flex-wrap items-center gap-6 bg-[#eff6ff] p-4">
+    <div className="overflow-hidden rounded-lg border border-[#3c3c43]/35 focus-within:border-[#005bd3]">
+      <div role="toolbar" aria-label={t("Định dạng văn bản")} className="flex flex-wrap items-center gap-6 bg-[#f1f1f1] p-4">
         {TOOLBAR.map((group, i) => (
-          <div key={i} className={`flex items-center gap-6 ${i > 0 ? "border-l border-black/12 pl-6" : ""}`}>
+          <div key={i} className={`flex items-center gap-6 ${i > 0 ? "border-l border-[#e3e3e3] pl-6" : ""}`}>
             {group.map((tool) => (
               <button
                 key={tool.icon}
@@ -46,7 +46,7 @@ export function RichTextArea({ className = "", ...props }: RichTextAreaProps) {
         ))}
       </div>
       <textarea
-        className={`field-sizing-content block w-full resize-none border-t border-[#3c3c43]/35 bg-white px-4 py-2 text-base leading-6 text-black/90 outline-none placeholder:text-black/60 ${className}`}
+        className={`field-sizing-content block w-full resize-none border-t border-[#3c3c43]/35 bg-white px-4 py-2 text-base leading-6 text-[#303030] outline-none placeholder:text-[#616161] ${className}`}
         {...props}
       />
     </div>

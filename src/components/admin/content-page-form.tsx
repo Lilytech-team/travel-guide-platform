@@ -19,7 +19,7 @@ const EMPTY_BODY: PostContentBlock[] = [{ type: "text", html: "" }];
 
 /** Trên mobile nút lưu thành chữ xanh ở thanh tiêu đề */
 const SAVE_BUTTON_MOBILE =
-  "max-lg:h-auto max-lg:bg-transparent max-lg:px-1 max-lg:text-[#3b82f6] max-lg:hover:bg-transparent max-lg:[&>img]:hidden";
+  "max-lg:h-auto max-lg:bg-transparent max-lg:px-1 max-lg:text-[#005bd3] max-lg:hover:bg-transparent max-lg:[&>img]:hidden";
 
 /** Đoạn văn có chữ thật, không tính đoạn trống trình soạn để lại */
 const hasText = (blocks: PostContentBlock[]) =>
@@ -121,7 +121,7 @@ export function ContentPageForm({ initial }: { initial: ContentPageEdit }) {
         {error && (
           <p
             role="alert"
-            className="rounded-xl border border-[#d32f2f]/30 bg-[#d32f2f]/8 px-4 py-2.5 text-sm text-[#d32f2f]"
+            className="rounded-lg border border-[#c70a24]/30 bg-[#c70a24]/8 px-4 py-2.5 text-sm text-[#c70a24]"
           >
             {error}
           </p>
@@ -129,14 +129,14 @@ export function ContentPageForm({ initial }: { initial: ContentPageEdit }) {
         {saved && (
           <p
             role="status"
-            className="rounded-xl border border-[#2e7d32]/30 bg-[#2e7d32]/8 px-4 py-2.5 text-sm text-[#2e7d32]"
+            className="rounded-lg border border-[#29845a]/30 bg-[#29845a]/8 px-4 py-2.5 text-sm text-[#29845a]"
           >
             {t("Đã lưu. Nội dung mới đã hiện trên website.")}
           </p>
         )}
 
         <div className="flex flex-wrap items-center justify-between gap-3">
-          <div role="radiogroup" aria-label={t("Ngôn ngữ nội dung")} className="flex rounded-xl bg-black/4 p-1">
+          <div role="radiogroup" aria-label={t("Ngôn ngữ nội dung")} className="flex rounded-lg bg-[#f1f1f1] p-1">
             {LOCALE_OPTIONS.map((option) => (
               <button
                 key={option.value}
@@ -148,7 +148,7 @@ export function ContentPageForm({ initial }: { initial: ContentPageEdit }) {
                   setError("");
                 }}
                 className={`h-8 rounded-lg px-4 text-sm leading-5 font-medium transition-colors ${
-                  locale === option.value ? "bg-white text-[#2563eb] shadow-sm" : "text-black/60 hover:text-black/90"
+                  locale === option.value ? "bg-white text-[#005bd3] shadow-sm" : "text-[#616161] hover:text-[#303030]"
                 }`}
               >
                 {t(option.label)}
@@ -156,7 +156,7 @@ export function ContentPageForm({ initial }: { initial: ContentPageEdit }) {
             ))}
           </div>
           {english && (
-            <p className="text-sm leading-5 text-black/60">
+            <p className="text-sm leading-5 text-[#616161]">
               {t("Nội dung này hiện ở trang tiếng Anh (/en). Phần bỏ trống sẽ hiện bản tiếng Việt.")}
             </p>
           )}
@@ -188,7 +188,7 @@ export function ContentPageForm({ initial }: { initial: ContentPageEdit }) {
             />
           </Field>
           <div className="flex flex-col gap-2">
-            <span className="text-base leading-6 font-bold text-black/90">
+            <span className="text-base leading-6 font-bold text-[#303030]">
               {english ? t("Nội dung tiếng Anh") : t("Nội dung trang")}
             </span>
             {/* key: đổi ngôn ngữ thì dựng lại ô soạn vì đoạn văn tự giữ HTML ban đầu */}

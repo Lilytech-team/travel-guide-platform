@@ -12,10 +12,11 @@ export const POST_STATUS_LABEL: Record<PostStatus, string> = {
 
 /** Màu nhãn trạng thái trong bảng và form bài viết. */
 export const POST_STATUS_CLASS: Record<PostStatus, string> = {
-  published: "border-[#81c784] bg-[#f4faf5] text-[#2e7d32]",
-  draft: "border-black/12 bg-[#f5f5f4] text-black/90",
-  pending: "border-[#ffb74d] bg-[#fff8ec] text-[#b45309]",
-  rejected: "border-[#e57373] bg-[#fdf3f3] text-[#c62828]",
+  // Tông màu nhãn kiểu Shopify Polaris
+  published: "border-transparent bg-[#cdfee1] text-[#0c5132]",
+  draft: "border-transparent bg-[#e3e3e3] text-[#616161]",
+  pending: "border-transparent bg-[#ffeb78] text-[#4f4700]",
+  rejected: "border-transparent bg-[#fedad9] text-[#8e0b21]",
 };
 
 /** Ảnh khi bài chưa có ảnh bìa. */

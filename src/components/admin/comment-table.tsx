@@ -15,8 +15,8 @@ import { EyeIcon } from "./eye-icon";
 import { PageNav, PageSizeSelect } from "./table-pagination";
 import { askConfirm } from "./confirm-dialog";
 
-const th = "border-r border-[#e0e0e0] px-4 text-left font-semibold last:border-r-0";
-const td = "border-r border-black/12 px-4 last:border-r-0";
+const th = "px-4 text-left text-xs font-medium text-[#616161]";
+const td = "border-r border-[#e3e3e3] px-4 last:border-r-0";
 
 const DATE_OPTIONS: Intl.DateTimeFormatOptions = {
   day: "2-digit",
@@ -133,7 +133,7 @@ export function CommentTable({ comments }: { comments: CommentRow[] }) {
                   variant="neutral"
                   disabled={busy}
                   onClick={() => send("PATCH", chosen, { status: "approved" })}
-                  className="text-[#2e7d32]!"
+                  className="text-[#29845a]!"
                 >
                   <CheckIcon size={20} />
                   {t("Duyệt {n}", { n: chosen.length })}
@@ -142,7 +142,7 @@ export function CommentTable({ comments }: { comments: CommentRow[] }) {
                   variant="neutral"
                   disabled={busy}
                   onClick={() => send("PATCH", chosen, { status: "rejected" })}
-                  className="text-[#c62828]!"
+                  className="text-[#8e0b21]!"
                 >
                   <XIcon size={20} />
                   {t("Từ chối {n}", { n: chosen.length })}
@@ -161,29 +161,29 @@ export function CommentTable({ comments }: { comments: CommentRow[] }) {
                 icon="/images/admin/trash-red.svg"
                 disabled={busy}
                 onClick={() => remove(chosen)}
-                className="text-[#d32f2f]!"
+                className="text-[#c70a24]!"
               >
                 {t("Xóa {n} bình luận", { n: chosen.length })}
               </AdminButton>
             )}
-            <p className="text-sm leading-5 text-black/90">{t("Tổng bản ghi: {n}", { n: comments.length })}</p>
+            <p className="text-sm leading-5 text-[#303030]">{t("Tổng bản ghi: {n}", { n: comments.length })}</p>
           </div>
         </div>
 
         {error && (
           <p
             role="alert"
-            className="rounded-xl border border-[#d32f2f]/30 bg-[#d32f2f]/8 px-4 py-2.5 text-sm text-[#d32f2f]"
+            className="rounded-lg border border-[#c70a24]/30 bg-[#c70a24]/8 px-4 py-2.5 text-sm text-[#c70a24]"
           >
             {error}
           </p>
         )}
 
-        <div className="overflow-hidden rounded-2xl border border-black/12 bg-white max-sm:-mx-4 max-sm:rounded-none max-sm:border-x-0">
+        <div className="overflow-hidden rounded-xl bg-white shadow-card max-sm:-mx-4 max-sm:rounded-none max-sm:border-x-0">
           <div className="relative overflow-x-auto">
-            <table className="w-full min-w-[1120px] table-fixed font-roboto text-sm text-black/90">
-              <thead className="bg-[#f2f2f2] leading-[22px]">
-                <tr className="h-14 border-b border-[#e0e0e0]">
+            <table className="w-full min-w-[1120px] table-fixed font-roboto text-sm text-[#303030]">
+              <thead className="bg-[#f7f7f7] leading-4">
+                <tr className="h-10 border-b border-[#ebebeb]">
                   <th className={`${th} w-[36%]`}>
                     <div className="flex items-center gap-4">
                       <Checkbox
@@ -206,7 +206,7 @@ export function CommentTable({ comments }: { comments: CommentRow[] }) {
               </thead>
               <tbody className="leading-5">
                 {visible.map((comment) => (
-                  <tr key={comment.id} className="h-14 border-b border-black/12 last:border-b-0 hover:bg-black/2">
+                  <tr key={comment.id} className="h-14 border-b border-[#e3e3e3] last:border-b-0 hover:bg-black/2">
                     <td className={td}>
                       <div className="flex items-center gap-4">
                         <Checkbox
@@ -214,11 +214,11 @@ export function CommentTable({ comments }: { comments: CommentRow[] }) {
                           onChange={() => toggleOne(comment.id)}
                           label={t("Chọn bình luận của {name}", { name: comment.userName })}
                         />
-                        <span className={`truncate ${comment.hidden ? "text-black/38" : ""}`} title={comment.content}>
+                        <span className={`truncate ${comment.hidden ? "text-[#8a8a8a]" : ""}`} title={comment.content}>
                           {comment.content}
                         </span>
                         {comment.hidden && (
-                          <span className="shrink-0 rounded-full bg-black/6 px-2 py-0.5 text-xs leading-[17px] text-black/60">
+                          <span className="shrink-0 rounded-full bg-black/6 px-2 py-0.5 text-xs leading-[17px] text-[#616161]">
                             {t("Đã ẩn")}
                           </span>
                         )}
@@ -231,7 +231,7 @@ export function CommentTable({ comments }: { comments: CommentRow[] }) {
                         target="_blank"
                         rel="noreferrer"
                         title={comment.postTitle}
-                        className="hover:text-[#2563eb] hover:underline"
+                        className="hover:text-[#005bd3] hover:underline"
                       >
                         {comment.postTitle}
                       </a>
@@ -261,7 +261,7 @@ export function CommentTable({ comments }: { comments: CommentRow[] }) {
                             title={comment.hidden ? t("Hiện bình luận") : t("Ẩn bình luận")}
                             disabled={busy}
                             onClick={() => send("PATCH", [comment.id], { hidden: !comment.hidden })}
-                            className="flex size-6 items-center justify-center text-black/60 transition-opacity hover:opacity-70 disabled:opacity-40"
+                            className="flex size-6 items-center justify-center text-[#616161] transition-opacity hover:opacity-70 disabled:opacity-40"
                           >
                             <EyeIcon slashed={!comment.hidden} />
                           </button>
@@ -283,7 +283,7 @@ export function CommentTable({ comments }: { comments: CommentRow[] }) {
                 ))}
                 {visible.length === 0 && (
                   <tr>
-                    <td colSpan={6} className="py-10 text-center text-black/60">
+                    <td colSpan={6} className="py-10 text-center text-[#616161]">
                       {comments.length === 0 ? t("Chưa có bình luận nào") : t("Không tìm thấy bình luận phù hợp")}
                     </td>
                   </tr>
@@ -292,7 +292,7 @@ export function CommentTable({ comments }: { comments: CommentRow[] }) {
             </table>
           </div>
 
-          <div className="flex flex-wrap items-center justify-between gap-3 border-t border-black/12 px-4 py-3">
+          <div className="flex flex-wrap items-center justify-between gap-3 border-t border-[#e3e3e3] px-4 py-3">
             <PageSizeSelect
               value={size}
               onChange={(next) => {
@@ -300,7 +300,7 @@ export function CommentTable({ comments }: { comments: CommentRow[] }) {
                 setPage(1);
               }}
             />
-            <p className="font-roboto text-sm leading-5 text-black/60">
+            <p className="font-roboto text-sm leading-5 text-[#616161]">
               {t("Hiển thị từ {from} đến {to} trong {total} kết quả", { from, to, total: filtered.length })}
             </p>
             {/* Thiết kế ẩn phân trang khi chỉ có một trang; giữ chỗ để hai khối kia không xê dịch */}

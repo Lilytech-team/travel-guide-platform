@@ -21,63 +21,8 @@ export type NavGroup = { key?: string; title: string; items: NavItem[] };
 
 export const NAV_GROUPS: NavGroup[] = [
   {
-    title: "Cấu hình trang",
-    items: [
-      {
-        label: "Cấu hình chung",
-        icon: "gear",
-        href: "/admin/site/general",
-        access: "site.pages",
-      },
-      {
-        label: "Thương hiệu và footer",
-        icon: "identification-card",
-        href: "/admin/site/footer",
-        access: "site.pages",
-      },
-      {
-        label: "Chỉnh sửa trang chủ",
-        icon: "house",
-        href: "/admin/site/home",
-        access: "site.pages",
-      },
-      {
-        label: "Chỉnh sửa trang bài viết",
-        icon: "file-text",
-        href: "/admin/site/blog",
-        access: "site.pages",
-      },
-      {
-        label: "Chỉnh sửa liên hệ",
-        icon: "phone",
-        href: "/admin/site/contact",
-        access: "site.pages",
-      },
-      {
-        label: "Banner quảng cáo",
-        icon: "fmt-image",
-        href: "/admin/site/ads",
-        access: "site.pages",
-      },
-      {
-        label: "Menu dưới cùng (mobile)",
-        icon: "list-checks",
-        href: "/admin/site/mobileNav",
-        access: "site.pages",
-      },
-      {
-        label: "Trang thông tin",
-        icon: "files",
-        href: "/admin/pages",
-        access: "site.pages",
-      },
-      {
-        label: "Quản lý SEO",
-        icon: "globe",
-        href: "/admin/site/seo",
-        access: "site.seo",
-      },
-    ],
+    title: "Tổng quan",
+    items: [{ label: "Tổng quan", icon: "house", href: "/admin", access: "post.view" }],
   },
   {
     title: "Bài viết",
@@ -165,16 +110,75 @@ export const NAV_GROUPS: NavGroup[] = [
       },
     ],
   },
+  {
+    title: "Cấu hình trang",
+    items: [
+      {
+        label: "Cấu hình chung",
+        icon: "gear",
+        href: "/admin/site/general",
+        access: "site.pages",
+      },
+      {
+        label: "Thương hiệu và footer",
+        icon: "identification-card",
+        href: "/admin/site/footer",
+        access: "site.pages",
+      },
+      {
+        label: "Chỉnh sửa trang chủ",
+        icon: "house",
+        href: "/admin/site/home",
+        access: "site.pages",
+      },
+      {
+        label: "Chỉnh sửa trang bài viết",
+        icon: "file-text",
+        href: "/admin/site/blog",
+        access: "site.pages",
+      },
+      {
+        label: "Chỉnh sửa liên hệ",
+        icon: "phone",
+        href: "/admin/site/contact",
+        access: "site.pages",
+      },
+      {
+        label: "Banner quảng cáo",
+        icon: "fmt-image",
+        href: "/admin/site/ads",
+        access: "site.pages",
+      },
+      {
+        label: "Menu dưới cùng (mobile)",
+        icon: "list-checks",
+        href: "/admin/site/mobileNav",
+        access: "site.pages",
+      },
+      {
+        label: "Trang thông tin",
+        icon: "files",
+        href: "/admin/pages",
+        access: "site.pages",
+      },
+      {
+        label: "Quản lý SEO",
+        icon: "globe",
+        href: "/admin/site/seo",
+        access: "site.seo",
+      },
+    ],
+  },
 ];
 
 /** Thanh điều hướng dưới trên mobile: mỗi tab gom một hoặc vài nhóm của sidebar. */
 export const BOTTOM_TABS: { label: string; icon: string; groups: string[] }[] =
   [
+    { label: "Tổng quan", icon: "house", groups: ["Tổng quan"] },
     { label: "Bài viết", icon: "newspaper", groups: ["Bài viết"] },
     { label: "Khách hàng", icon: "envelope", groups: ["Khách hàng"] },
     { label: "Người dùng", icon: "user", groups: ["Người dùng"] },
-    { label: "Cấu hình", icon: "file-text", groups: ["Cấu hình trang"] },
-    { label: "Khác", icon: "", groups: ["Chat AI"] },
+    { label: "Khác", icon: "", groups: ["Cấu hình trang", "Chat AI"] },
   ];
 
 /** Trang con của một mục menu nhưng vẫn là trang danh sách (không phải trang chi tiết). */
@@ -199,7 +203,7 @@ export function useAdminNav() {
   // Mục khớp dài nhất được chọn, để /admin/chat-ai/huong-dan không bật cả "Hội thoại"
   const activeHref = NAV_GROUPS.flatMap((group) => group.items)
     .map((item) => item.href)
-    .filter((href) => pathname === href || pathname.startsWith(`${href}/`))
+    .filter((href) => pathname === href || (href !== "/admin" && pathname.startsWith(`${href}/`)))
     .sort((a, b) => b.length - a.length)[0];
 
   const activeGroup = groups.find((group) =>

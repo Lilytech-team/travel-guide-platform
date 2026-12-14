@@ -87,10 +87,10 @@ export function PostCategoryModal({ category, takenSlugs, onClose, onSave, onDel
         aria-modal="true"
         aria-labelledby="post-category-modal-title"
         onSubmit={submit}
-        className="w-full max-w-[530px] rounded-t-2xl bg-white max-sm:mt-auto max-sm:animate-sheet-up sm:animate-pop-in sm:rounded-2xl shadow-[0_7px_8px_-4px_rgba(0,0,0,0.2),0_12px_17px_2px_rgba(0,0,0,0.14),0_5px_22px_4px_rgba(0,0,0,0.12)]"
+        className="w-full max-w-[530px] rounded-t-2xl bg-white max-sm:mt-auto max-sm:animate-sheet-up sm:animate-pop-in sm:rounded-xl shadow-[0_7px_8px_-4px_rgba(0,0,0,0.2),0_12px_17px_2px_rgba(0,0,0,0.14),0_5px_22px_4px_rgba(0,0,0,0.12)]"
       >
         <div className="flex items-center justify-end gap-2 px-4 pt-4 pb-1 max-sm:flex-row-reverse sm:items-end sm:justify-between sm:gap-4 sm:px-6 sm:pt-6 sm:pb-4">
-          <h2 id="post-category-modal-title" className="text-xl leading-8 font-semibold text-black/87 sm:text-2xl">
+          <h2 id="post-category-modal-title" className="text-xl leading-8 font-semibold text-[#303030] sm:text-2xl">
             {editing ? t("Chỉnh sửa chuyên mục") : t("Tạo chuyên mục mới")}
           </h2>
           <button
@@ -174,17 +174,17 @@ export function PostCategoryModal({ category, takenSlugs, onClose, onSave, onDel
             />
           </Field>
           {error && (
-            <p role="alert" className="font-roboto text-sm leading-5 text-[#d32f2f]">
+            <p role="alert" className="font-roboto text-sm leading-5 text-[#c70a24]">
               {error}
             </p>
           )}
         </div>
 
-        <div className="flex items-center justify-between gap-4 border-t border-black/12 p-4 pb-[max(1rem,env(safe-area-inset-bottom))] sm:p-6 max-sm:[&>*]:flex-1 max-sm:[&>button]:h-11 max-sm:[&>div]:flex-col-reverse max-sm:[&>div]:items-stretch max-sm:[&>div>*]:h-11">
+        <div className="flex items-center justify-between gap-4 border-t border-[#e3e3e3] p-4 pb-[max(1rem,env(safe-area-inset-bottom))] sm:p-6 max-sm:[&>*]:flex-1 max-sm:[&>button]:h-11 max-sm:[&>div]:flex-col-reverse max-sm:[&>div]:items-stretch max-sm:[&>div>*]:h-11">
           <button
             type="button"
             onClick={onClose}
-            className="h-10 rounded-xl px-3 font-roboto text-sm leading-5 text-black/90 transition-colors hover:bg-black/4 max-sm:hidden"
+            className="h-10 rounded-lg px-3 font-roboto text-sm leading-5 text-[#303030] transition-colors hover:bg-[#f1f1f1] max-sm:hidden"
           >
             {t("Hủy bỏ")}
           </button>
@@ -195,7 +195,7 @@ export function PostCategoryModal({ category, takenSlugs, onClose, onSave, onDel
                 icon="/images/admin/trash-red.svg"
                 disabled={busy}
                 onClick={remove}
-                className="text-[#d32f2f]!"
+                className="text-[#c70a24]!"
               >
                 {t("Xóa")}
               </AdminButton>

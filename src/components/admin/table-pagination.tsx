@@ -18,7 +18,7 @@ export function PageNav({ label, page, pageCount, onChange }: PageNavProps) {
       <PageArrow direction="left" disabled={page === 1} onClick={() => onChange(page - 1)} />
       {pageItems(page, pageCount).map((item, i) =>
         item === "…" ? (
-          <span key={`gap-${i}`} className="flex size-8 items-center justify-center font-roboto text-xs text-black/60">
+          <span key={`gap-${i}`} className="flex size-8 items-center justify-center font-roboto text-xs text-[#616161]">
             …
           </span>
         ) : (
@@ -28,7 +28,7 @@ export function PageNav({ label, page, pageCount, onChange }: PageNavProps) {
             aria-current={item === page ? "page" : undefined}
             onClick={() => onChange(item)}
             className={`flex size-8 items-center justify-center rounded-lg font-roboto text-xs leading-4 font-medium transition-colors ${
-              item === page ? "border border-[#2563eb] text-[#2563eb]" : "text-black/60 hover:bg-black/4"
+              item === page ? "border border-[#303030] text-[#005bd3]" : "text-[#616161] hover:bg-[#f1f1f1]"
             }`}
           >
             {item}
@@ -48,7 +48,7 @@ function PageArrow({ direction, disabled, onClick }: { direction: "left" | "righ
       aria-label={direction === "left" ? t("Trang trước") : t("Trang sau")}
       disabled={disabled}
       onClick={onClick}
-      className="flex size-8 items-center justify-center rounded-lg transition-colors hover:bg-black/4 disabled:cursor-not-allowed disabled:opacity-40"
+      className="flex size-8 items-center justify-center rounded-lg transition-colors hover:bg-[#f1f1f1] disabled:cursor-not-allowed disabled:opacity-40"
     >
       <Image src={`/images/icon-caret-${direction}.svg`} alt="" width={16} height={16} />
     </button>
@@ -58,7 +58,7 @@ function PageArrow({ direction, disabled, onClick }: { direction: "left" | "righ
 export function PageSizeSelect({ value, onChange }: { value: number; onChange: (size: number) => void }) {
   const t = useAdminT();
   return (
-    <label className="relative flex h-8 items-stretch overflow-hidden rounded border border-[#d9d9d9] bg-white font-roboto text-sm text-black/90">
+    <label className="relative flex h-8 items-stretch overflow-hidden rounded border border-[#d9d9d9] bg-white font-roboto text-sm text-[#303030]">
       <span className="sr-only">{t("Số dòng mỗi trang")}</span>
       <select
         value={value}

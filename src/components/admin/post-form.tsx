@@ -30,7 +30,7 @@ import { useAdminIntlLocale, useAdminT } from "./admin-locale";
 
 const textareaClass = `${fieldClass} h-[113px] resize-none py-2`;
 
-const textButtonClass = "h-10 rounded-xl px-4 text-sm leading-5 transition-colors";
+const textButtonClass = "h-10 rounded-lg px-4 text-sm leading-5 transition-colors";
 
 const messageOf = (e: unknown, fallback: string) => (e instanceof Error && e.message ? e.message : fallback);
 
@@ -64,11 +64,11 @@ const EMPTY_BODY: PostContentBlock[] = [{ type: "text", html: "" }];
 function HintLink({ href, children }: { href?: string; children: React.ReactNode }) {
   if (href)
     return (
-      <Link href={href} className="text-[#2563eb] underline">
+      <Link href={href} className="text-[#005bd3] underline">
         {children}
       </Link>
     );
-  return <span className="text-[#2563eb] underline">{children}</span>;
+  return <span className="text-[#005bd3] underline">{children}</span>;
 }
 
 type OptionCardProps = {
@@ -88,14 +88,14 @@ function OptionCard({ title, description, selected, onClick, checkbox }: OptionC
       role={checkbox ? "checkbox" : "radio"}
       aria-checked={selected}
       onClick={onClick}
-      className={`flex w-full items-start gap-3 rounded-xl border p-4 text-left transition-colors ${
-        selected ? "border-[#2563eb] bg-[#eff6ff]" : "border-black/12 bg-white hover:bg-black/4"
+      className={`flex w-full items-start gap-3 rounded-lg border p-4 text-left transition-colors ${
+        selected ? "border-[#303030] bg-[#f1f1f1]" : "border-[#e3e3e3] bg-white hover:bg-[#f1f1f1]"
       }`}
     >
       {checkbox && <CheckboxBox checked={selected} />}
       <span className="flex min-w-0 flex-col gap-1">
-        <span className="text-sm leading-[22px] font-bold text-black/90">{title}</span>
-        <span className="text-sm leading-5 text-black/60">{description}</span>
+        <span className="text-sm leading-[22px] font-bold text-[#303030]">{title}</span>
+        <span className="text-sm leading-5 text-[#616161]">{description}</span>
       </span>
     </button>
   );
@@ -491,7 +491,7 @@ export function PostForm({ mode, initial, categories, people, currentUserId, can
             icon="/images/admin/trash-red.svg"
             disabled={saving !== null}
             onClick={remove}
-            className="text-[#c01a25]!"
+            className="text-[#8e0b21]!"
           >
             {t("Xóa")}
           </AdminButton>
@@ -520,7 +520,7 @@ export function PostForm({ mode, initial, categories, people, currentUserId, can
               variant="neutral"
               disabled={uploading || saving !== null}
               onClick={() => review(false)}
-              className="text-[#c62828]!"
+              className="text-[#8e0b21]!"
             >
               {saving === "rejected" ? t("Đang lưu…") : t("Từ chối")}
             </AdminButton>
@@ -540,13 +540,13 @@ export function PostForm({ mode, initial, categories, people, currentUserId, can
       </AdminHeader>
 
       {status === "rejected" && initial?.reviewNote && (
-        <p className="mx-4 mt-4 rounded-xl border border-[#e57373] bg-[#fdf3f3] px-4 py-2.5 text-sm text-[#c62828]">
+        <p className="mx-4 mt-4 rounded-lg border border-[#e57373] bg-[#fee9e8] px-4 py-2.5 text-sm text-[#8e0b21]">
           <strong className="font-medium">{t("Bài bị từ chối:")}</strong> {initial.reviewNote}
           {!canPublish && ` ${t("Sửa lại rồi bấm “Gửi duyệt”.")}`}
         </p>
       )}
       {status === "pending" && !canApprove && (
-        <p className="mx-4 mt-4 rounded-xl border border-[#ffb74d] bg-[#fff8ec] px-4 py-2.5 text-sm text-[#b45309]">
+        <p className="mx-4 mt-4 rounded-lg border border-[#ffb74d] bg-[#fff8ec] px-4 py-2.5 text-sm text-[#8a6116]">
           {t("Bài đang chờ người có quyền duyệt xem và xuất bản.")}
         </p>
       )}
@@ -554,10 +554,10 @@ export function PostForm({ mode, initial, categories, people, currentUserId, can
       {(error || notice) && (
         <p
           role={error ? "alert" : "status"}
-          className={`mx-4 mt-4 rounded-xl border px-4 py-2.5 text-sm ${
+          className={`mx-4 mt-4 rounded-lg border px-4 py-2.5 text-sm ${
             error
-              ? "border-[#d32f2f]/30 bg-[#d32f2f]/8 text-[#d32f2f]"
-              : "border-[#0071e3]/30 bg-[#e0efff] text-[#0058b0]"
+              ? "border-[#c70a24]/30 bg-[#c70a24]/8 text-[#c70a24]"
+              : "border-[#8a8a8a]/40 bg-[#f1f1f1] text-[#0058b0]"
           }`}
         >
           {error || notice}
@@ -571,8 +571,8 @@ export function PostForm({ mode, initial, categories, people, currentUserId, can
         className="grid grid-cols-1 items-start gap-4 p-4 xl:grid-cols-12"
       >
         <div className="flex min-w-0 flex-col gap-4 xl:col-span-8">
-          <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-black/12 bg-white px-4 py-3">
-            <div role="radiogroup" aria-label={t("Ngôn ngữ nội dung")} className="flex rounded-xl bg-black/4 p-1">
+          <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl bg-white shadow-card px-4 py-3">
+            <div role="radiogroup" aria-label={t("Ngôn ngữ nội dung")} className="flex rounded-lg bg-[#f1f1f1] p-1">
               {LANG_OPTIONS.map((option) => (
                 <button
                   key={option.value}
@@ -581,7 +581,7 @@ export function PostForm({ mode, initial, categories, people, currentUserId, can
                   aria-checked={lang === option.value}
                   onClick={() => setLang(option.value)}
                   className={`h-8 rounded-lg px-4 text-sm leading-5 font-medium transition-colors ${
-                    lang === option.value ? "bg-white text-[#2563eb] shadow-sm" : "text-black/60 hover:text-black/90"
+                    lang === option.value ? "bg-white text-[#005bd3] shadow-sm" : "text-[#616161] hover:text-[#303030]"
                   }`}
                 >
                   {t(option.label)}
@@ -593,7 +593,7 @@ export function PostForm({ mode, initial, categories, people, currentUserId, can
                 {busy === "translate" ? t("Đang dịch… (khoảng 30 giây)") : t("Dịch tự động từ tiếng Việt")}
               </AdminButton>
             ) : (
-              <p className="text-sm leading-5 text-black/60">{t("Bản tiếng Anh: phần bỏ trống sẽ hiện tiếng Việt.")}</p>
+              <p className="text-sm leading-5 text-[#616161]">{t("Bản tiếng Anh: phần bỏ trống sẽ hiện tiếng Việt.")}</p>
             )}
           </div>
 
@@ -603,7 +603,7 @@ export function PostForm({ mode, initial, categories, people, currentUserId, can
               title={t("Viết bằng AI")}
               subtitle={t("Nhập từ khoá, chọn một hướng bài rồi để AI viết bản nháp")}
               action={
-                <span className="shrink-0 rounded-full bg-[#e0efff] px-2 py-0.5 text-xs leading-[17px] font-medium text-[#0071e3] uppercase">
+                <span className="shrink-0 rounded-full bg-[#f1f1f1] px-2 py-0.5 text-xs leading-[17px] font-medium text-[#005bd3] uppercase">
                   GPT 6 - LUNA
                 </span>
               }
@@ -679,7 +679,7 @@ export function PostForm({ mode, initial, categories, people, currentUserId, can
                               ? progress || t("Đang tạo ảnh…")
                               : t("Tạo bài viết")}
                         </AdminButton>
-                        {drafted && <p className="text-right text-xs leading-[17px] text-black/60">{drafted}</p>}
+                        {drafted && <p className="text-right text-xs leading-[17px] text-[#616161]">{drafted}</p>}
                       </div>
                     </>
                   )}
@@ -714,7 +714,7 @@ export function PostForm({ mode, initial, categories, people, currentUserId, can
               </Field>
             )}
             <div className="flex flex-col gap-2">
-              <span className="text-base leading-6 font-bold text-black/90">
+              <span className="text-base leading-6 font-bold text-[#303030]">
                 {english ? t("Nội dung tiếng Anh") : t("Nội dung bài viết")}
               </span>
               {/* key: đổi ngôn ngữ thì dựng lại ô soạn vì đoạn văn tự giữ HTML ban đầu */}
@@ -729,11 +729,11 @@ export function PostForm({ mode, initial, categories, people, currentUserId, can
               />
             </div>
 
-            <div className={`flex flex-col gap-4 rounded-2xl border border-black/12 p-4 ${english ? "hidden" : ""}`}>
+            <div className={`flex flex-col gap-4 rounded-xl shadow-card p-4 ${english ? "hidden" : ""}`}>
               <div className="flex items-start justify-between gap-4">
                 <div className="flex flex-col gap-1">
-                  <h3 className="text-base leading-6 font-bold text-black/90">Internal link</h3>
-                  <p className="text-sm leading-5 text-black/60">
+                  <h3 className="text-base leading-6 font-bold text-[#303030]">Internal link</h3>
+                  <p className="text-sm leading-5 text-[#616161]">
                     {t("AI tìm bài đã đăng liên quan và gắn link vào đúng cụm từ trong bài")}
                   </p>
                 </div>
@@ -767,7 +767,7 @@ export function PostForm({ mode, initial, categories, people, currentUserId, can
                         setChosen([]);
                         setLinkNote("");
                       }}
-                      className={`${textButtonClass} text-black/90 hover:bg-black/4`}
+                      className={`${textButtonClass} text-[#303030] hover:bg-[#f1f1f1]`}
                     >
                       {t("Bỏ qua")}
                     </button>
@@ -777,7 +777,7 @@ export function PostForm({ mode, initial, categories, people, currentUserId, can
                   </div>
                 </>
               )}
-              {linkNote && <p className="text-sm leading-5 text-black/60">{linkNote}</p>}
+              {linkNote && <p className="text-sm leading-5 text-[#616161]">{linkNote}</p>}
             </div>
           </Card>
 
@@ -802,7 +802,7 @@ export function PostForm({ mode, initial, categories, people, currentUserId, can
                   className={textareaClass}
                 />
               )}
-              <p className="text-sm leading-5 text-black/60">{t("Bỏ trống sẽ tự lấy những dòng đầu của bài.")}</p>
+              <p className="text-sm leading-5 text-[#616161]">{t("Bỏ trống sẽ tự lấy những dòng đầu của bài.")}</p>
             </div>
           </Card>
         </div>
@@ -905,7 +905,7 @@ export function PostForm({ mode, initial, categories, people, currentUserId, can
               type="button"
               disabled={busy !== null || (!prompt.trim() && !title.trim())}
               onClick={drawCover}
-              className="flex h-10 w-full items-center justify-center gap-2 rounded-lg border border-black/12 font-roboto text-sm leading-5 font-medium text-black/90 transition-colors hover:bg-black/4 disabled:cursor-not-allowed disabled:bg-black/4 disabled:text-black/38 [&:disabled>img]:opacity-100 [&:not(:disabled)>img]:brightness-0"
+              className="flex h-10 w-full items-center justify-center gap-2 rounded-lg border border-[#e3e3e3] font-roboto text-sm leading-5 font-medium text-[#303030] transition-colors hover:bg-[#f1f1f1] disabled:cursor-not-allowed disabled:bg-[#f1f1f1] disabled:text-[#8a8a8a] [&:disabled>img]:opacity-100 [&:not(:disabled)>img]:brightness-0"
             >
               <Image src="/images/admin/file-plus.svg" alt="" width={20} height={20} />
               {busy === "cover" ? t("Đang tạo ảnh bìa… (khoảng 15 giây)") : cover ? t("Tạo lại ảnh bìa") : t("Tạo ảnh bìa")}

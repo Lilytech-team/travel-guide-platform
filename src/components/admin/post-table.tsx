@@ -14,14 +14,14 @@ import { PageNav, PageSizeSelect } from "./table-pagination";
 import { askConfirm } from "./confirm-dialog";
 import { useAdminT } from "./admin-locale";
 
-const th = "border-r border-[#e0e0e0] px-4 text-left font-semibold last:border-r-0";
+const th = "px-4 text-left text-xs font-medium text-[#616161]";
 const td = "px-4";
 
 export function PostStatusBadge({ status }: { status: PostStatus }) {
   const t = useAdminT();
   return (
     <span
-      className={`inline-flex shrink-0 rounded-full border px-3 py-1 text-xs leading-[17px] font-medium ${POST_STATUS_CLASS[status]}`}
+      className={`inline-flex shrink-0 rounded-lg border px-2 py-0.5 text-xs leading-4 font-medium whitespace-nowrap ${POST_STATUS_CLASS[status]}`}
     >
       {t(POST_STATUS_LABEL[status])}
     </span>
@@ -32,10 +32,10 @@ type StatProps = { label: string; value: string; note: string };
 
 function Stat({ label, value, note }: StatProps) {
   return (
-    <div className="flex min-w-0 flex-col gap-1 rounded-xl border border-black/12 bg-white p-4">
-      <p className="text-xs leading-[17px] text-black/60">{label}</p>
-      <p className="text-xl leading-[1.6] font-semibold text-black/90">{value}</p>
-      <p className="truncate text-xs leading-[17px] text-black/38">{note}</p>
+    <div className="flex min-w-0 flex-col gap-1 rounded-lg border border-[#e3e3e3] bg-white p-4">
+      <p className="text-xs leading-[17px] text-[#616161]">{label}</p>
+      <p className="text-xl leading-[1.6] font-semibold text-[#303030]">{value}</p>
+      <p className="truncate text-xs leading-[17px] text-[#8a8a8a]">{note}</p>
     </div>
   );
 }
@@ -156,9 +156,9 @@ export function PostTable({ posts, categoryCount, canDelete, canImport }: PostTa
           </div>
           <div className="flex items-center gap-3 max-sm:w-full sm:ml-auto">
             {chosen.length > 0 && (
-              <p className="font-roboto text-sm leading-5 text-black/60 max-sm:flex-1">
+              <p className="font-roboto text-sm leading-5 text-[#616161] max-sm:flex-1">
                 {t("Đã chọn {n}", { n: chosen.length })} ·{" "}
-                <button type="button" onClick={() => setSelected([])} className="text-[#2563eb] hover:underline">
+                <button type="button" onClick={() => setSelected([])} className="text-[#005bd3] hover:underline">
                   {t("Bỏ chọn")}
                 </button>
               </p>
@@ -182,16 +182,16 @@ export function PostTable({ posts, categoryCount, canDelete, canImport }: PostTa
         </div>
 
         {error && (
-          <p role="alert" className="rounded-xl border border-[#d32f2f]/30 bg-[#d32f2f]/8 px-4 py-2.5 text-sm text-[#d32f2f]">
+          <p role="alert" className="rounded-lg border border-[#c70a24]/30 bg-[#c70a24]/8 px-4 py-2.5 text-sm text-[#c70a24]">
             {error}
           </p>
         )}
 
-        <div className="overflow-hidden rounded-2xl border border-black/12 bg-white max-sm:-mx-4 max-sm:rounded-none max-sm:border-x-0">
+        <div className="overflow-hidden rounded-xl bg-white shadow-card max-sm:-mx-4 max-sm:rounded-none max-sm:border-x-0">
           <div className="relative overflow-x-auto">
-            <table className="w-full min-w-[1000px] table-fixed font-roboto text-sm text-black/90">
-              <thead className="bg-[#f2f2f2] leading-[22px]">
-                <tr className="h-14 border-b border-[#e0e0e0]">
+            <table className="w-full min-w-[1000px] table-fixed font-roboto text-sm text-[#303030]">
+              <thead className="bg-[#f7f7f7] leading-4">
+                <tr className="h-10 border-b border-[#ebebeb]">
                   <th className={`${th} w-[120px]`}>
                     <div className="flex items-center gap-4">
                       <Checkbox
@@ -214,7 +214,7 @@ export function PostTable({ posts, categoryCount, canDelete, canImport }: PostTa
               </thead>
               <tbody className="leading-5">
                 {visible.map((post) => (
-                  <tr key={post.id} className="h-14 border-b border-black/12 last:border-b-0 hover:bg-black/2">
+                  <tr key={post.id} className="h-14 border-b border-[#e3e3e3] last:border-b-0 hover:bg-black/2">
                     <td className={td}>
                       <div className="flex items-center gap-4">
                         <Checkbox
@@ -232,22 +232,22 @@ export function PostTable({ posts, categoryCount, canDelete, canImport }: PostTa
                             className="size-10 rounded-lg object-cover"
                           />
                         ) : (
-                          <span aria-hidden className="size-10 rounded-lg bg-black/4" />
+                          <span aria-hidden className="size-10 rounded-lg bg-[#f1f1f1]" />
                         )}
                       </div>
                     </td>
                     <td className={`${td} truncate`}>
-                      <Link href={`/admin/posts/${post.id}`} className="hover:text-[#2563eb] hover:underline">
+                      <Link href={`/admin/posts/${post.id}`} className="hover:text-[#005bd3] hover:underline">
                         {post.title}
                       </Link>
                     </td>
                     <td className={td}>
                       {post.category ? (
-                        <span className="inline-flex rounded-full border border-black/12 bg-[#f0f0f0] px-3 py-1 text-sm leading-5">
+                        <span className="inline-block max-w-full truncate rounded-lg bg-[#ebebeb] px-2 py-0.5 align-middle text-xs leading-4 font-medium text-[#4a4a4a]">
                           {post.category}
                         </span>
                       ) : (
-                        <span className="text-black/38">{t("Chưa có")}</span>
+                        <span className="text-[#8a8a8a]">{t("Chưa có")}</span>
                       )}
                     </td>
                     <td className={td}>
@@ -279,7 +279,7 @@ export function PostTable({ posts, categoryCount, canDelete, canImport }: PostTa
                 ))}
                 {visible.length === 0 && (
                   <tr>
-                    <td colSpan={6} className="py-10 text-center text-black/60">
+                    <td colSpan={6} className="py-10 text-center text-[#616161]">
                       {posts.length === 0 ? t("Chưa có bài viết nào") : t("Không tìm thấy bài viết phù hợp")}
                     </td>
                   </tr>
@@ -288,7 +288,7 @@ export function PostTable({ posts, categoryCount, canDelete, canImport }: PostTa
             </table>
           </div>
 
-          <div className="flex flex-wrap items-center justify-between gap-3 border-t border-black/12 px-4 py-3">
+          <div className="flex flex-wrap items-center justify-between gap-3 border-t border-[#e3e3e3] px-4 py-3">
             <PageSizeSelect
               value={size}
               onChange={(next) => {
@@ -296,7 +296,7 @@ export function PostTable({ posts, categoryCount, canDelete, canImport }: PostTa
                 setPage(1);
               }}
             />
-            <p className="font-roboto text-sm leading-5 text-black/60">
+            <p className="font-roboto text-sm leading-5 text-[#616161]">
               {t("Hiển thị từ {from} đến {to} trong {total} kết quả", { from, to, total: filtered.length })}
             </p>
             <PageNav label={t("Phân trang bài viết")} page={current} pageCount={pageCount} onChange={setPage} />

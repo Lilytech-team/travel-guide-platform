@@ -1,4 +1,4 @@
-import { Google_Sans, Roboto } from "next/font/google";
+import { Google_Sans, Inter, Roboto } from "next/font/google";
 
 export const googleSans = Google_Sans({
   variable: "--font-google-sans",
@@ -9,6 +9,12 @@ export const googleSans = Google_Sans({
 // lỗi "next/font/google queries have exactly one entry" khi build. Bản variable vẫn có 400/500.
 export const roboto = Roboto({
   variable: "--font-roboto-src",
+  subsets: ["latin", "vietnamese"],
+});
+
+// Font của trang quản trị (giao diện kiểu Shopify Polaris)
+export const inter = Inter({
+  variable: "--font-inter",
   subsets: ["latin", "vietnamese"],
 });
 

@@ -20,7 +20,7 @@ type MultiSelectProps = {
 };
 
 const CHIP_CLASS =
-  "rounded-lg border border-[#3b82f6] bg-[#eff6ff] px-2 py-0.5 text-sm leading-5 font-medium text-black/87";
+  "rounded-lg border border-[#8a8a8a] bg-[#f1f1f1] px-2 py-0.5 text-sm leading-5 font-medium text-[#303030]";
 
 export function MultiSelect({
   name,
@@ -68,13 +68,13 @@ export function MultiSelect({
         aria-expanded={open}
         aria-controls={`${id}-panel`}
         onClick={() => setOpen((v) => !v)}
-        className={`flex min-h-10 w-full items-center gap-2 rounded-xl border bg-white py-1.5 pr-3.5 pl-2.5 text-left transition-colors ${
-          open ? "border-[#2563eb]" : "border-black/23 hover:border-black/60"
+        className={`flex min-h-10 w-full items-center gap-2 rounded-lg border bg-white py-1.5 pr-3.5 pl-2.5 text-left transition-colors ${
+          open ? "border-[#303030]" : "border-[#8a8a8a] hover:border-black/60"
         }`}
       >
         <span className="flex flex-1 flex-wrap gap-2">
           {value.length === 0 ? (
-            <span className="px-1 text-base leading-6 text-black/60">{placeholder}</span>
+            <span className="px-1 text-base leading-6 text-[#616161]">{placeholder}</span>
           ) : (
             value.map((item) => (
               <span key={item} className={chipClassName}>
@@ -127,7 +127,7 @@ export function MultiSelect({
               );
             })}
             {filtered.length === 0 && (
-              <li className="px-4 py-2.5 font-roboto text-sm leading-5 text-black/60">{emptyText ?? t("Không tìm thấy sản phẩm")}</li>
+              <li className="px-4 py-2.5 font-roboto text-sm leading-5 text-[#616161]">{emptyText ?? t("Không tìm thấy sản phẩm")}</li>
             )}
           </ul>
         </div>

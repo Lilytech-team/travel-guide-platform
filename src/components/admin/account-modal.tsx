@@ -128,10 +128,10 @@ export function AccountModal({ kind, roles, account, isSelf, onClose, onSave, on
         aria-modal="true"
         aria-labelledby="account-modal-title"
         onSubmit={submit}
-        className="w-full max-w-[648px] rounded-t-2xl bg-white max-sm:mt-auto max-sm:animate-sheet-up sm:animate-pop-in sm:rounded-2xl shadow-[0_7px_8px_-4px_rgba(0,0,0,0.2),0_12px_17px_2px_rgba(0,0,0,0.14),0_5px_22px_4px_rgba(0,0,0,0.12)]"
+        className="w-full max-w-[648px] rounded-t-2xl bg-white max-sm:mt-auto max-sm:animate-sheet-up sm:animate-pop-in sm:rounded-xl shadow-[0_7px_8px_-4px_rgba(0,0,0,0.2),0_12px_17px_2px_rgba(0,0,0,0.14),0_5px_22px_4px_rgba(0,0,0,0.12)]"
       >
         <div className="flex items-center justify-end gap-2 px-4 pt-4 pb-1 max-sm:flex-row-reverse sm:items-end sm:justify-between sm:gap-4 sm:px-6 sm:pt-6 sm:pb-4">
-          <h2 id="account-modal-title" className="text-xl leading-8 font-semibold text-black/87 sm:text-2xl">
+          <h2 id="account-modal-title" className="text-xl leading-8 font-semibold text-[#303030] sm:text-2xl">
             {editing
               ? staff
                 ? t("Chỉnh sửa nhân sự")
@@ -166,7 +166,7 @@ export function AccountModal({ kind, roles, account, isSelf, onClose, onSave, on
                 {nameField}
                 <Field label={t("Vai trò")} hint={isSelf ? t("Bạn không thể tự đổi vai trò của mình.") : undefined}>
                   {isSelf ? (
-                    <input value={selectedRole ? t(selectedRole.name) : role} disabled className={`${fieldClass} bg-black/4`} />
+                    <input value={selectedRole ? t(selectedRole.name) : role} disabled className={`${fieldClass} bg-[#f1f1f1]`} />
                   ) : (
                     <Select
                       name="role"
@@ -199,7 +199,7 @@ export function AccountModal({ kind, roles, account, isSelf, onClose, onSave, on
                 </Field>
               </div>
               {selectedRole?.description && (
-                <p className="-mt-2 font-roboto text-sm leading-5 text-black/60">{t(selectedRole.description)}</p>
+                <p className="-mt-2 font-roboto text-sm leading-5 text-[#616161]">{t(selectedRole.description)}</p>
               )}
             </>
           ) : (
@@ -221,17 +221,17 @@ export function AccountModal({ kind, roles, account, isSelf, onClose, onSave, on
             </>
           )}
           {error && (
-            <p role="alert" className="font-roboto text-sm leading-5 text-[#d32f2f]">
+            <p role="alert" className="font-roboto text-sm leading-5 text-[#c70a24]">
               {error}
             </p>
           )}
         </div>
 
-        <div className="flex items-center justify-between gap-4 border-t border-black/12 p-4 pb-[max(1rem,env(safe-area-inset-bottom))] sm:p-6 max-sm:[&>*]:flex-1 max-sm:[&>button]:h-11 max-sm:[&>div]:flex-col-reverse max-sm:[&>div]:items-stretch max-sm:[&>div>*]:h-11">
+        <div className="flex items-center justify-between gap-4 border-t border-[#e3e3e3] p-4 pb-[max(1rem,env(safe-area-inset-bottom))] sm:p-6 max-sm:[&>*]:flex-1 max-sm:[&>button]:h-11 max-sm:[&>div]:flex-col-reverse max-sm:[&>div]:items-stretch max-sm:[&>div>*]:h-11">
           <button
             type="button"
             onClick={onClose}
-            className="h-10 rounded-xl px-3 font-roboto text-sm leading-5 text-black/90 transition-colors hover:bg-black/4 max-sm:hidden"
+            className="h-10 rounded-lg px-3 font-roboto text-sm leading-5 text-[#303030] transition-colors hover:bg-[#f1f1f1] max-sm:hidden"
           >
             {t("Hủy bỏ")}
           </button>
@@ -242,7 +242,7 @@ export function AccountModal({ kind, roles, account, isSelf, onClose, onSave, on
                 icon="/images/admin/trash-red.svg"
                 disabled={busy}
                 onClick={remove}
-                className="text-[#d32f2f]!"
+                className="text-[#c70a24]!"
               >
                 {t("Xóa")}
               </AdminButton>

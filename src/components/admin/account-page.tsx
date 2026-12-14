@@ -24,8 +24,8 @@ import { Checkbox, SearchInput } from "./admin-ui";
 import { PageNav, PageSizeSelect } from "./table-pagination";
 import { askConfirm } from "./confirm-dialog";
 
-const th = "border-r border-[#e0e0e0] px-4 text-left font-semibold last:border-r-0";
-const td = "border-r border-black/12 px-4 last:border-r-0";
+const th = "px-4 text-left text-xs font-medium text-[#616161]";
+const td = "border-r border-[#e3e3e3] px-4 last:border-r-0";
 
 const TABS: { kind: AccountKind; label: string; href: string }[] = [
   { kind: "user", label: "Người dùng", href: "/admin/users" },
@@ -121,7 +121,7 @@ export function AccountPage({ kind, accounts, roles }: { kind: AccountKind; acco
     <>
       <AdminHeader title={t("Quản lý người dùng và nhân sự")} />
 
-      <nav aria-label={t("Loại tài khoản")} className="flex gap-2 border-b border-black/12 bg-white px-4">
+      <nav aria-label={t("Loại tài khoản")} className="flex gap-2 border-b border-[#e3e3e3] bg-white px-4">
         {TABS.map((tab) => (
           <Link
             key={tab.kind}
@@ -129,8 +129,8 @@ export function AccountPage({ kind, accounts, roles }: { kind: AccountKind; acco
             aria-current={tab.kind === kind ? "page" : undefined}
             className={`border-b-2 px-2 py-3 font-roboto text-sm leading-5 transition-colors ${
               tab.kind === kind
-                ? "border-[#2563eb] font-medium text-black/90"
-                : "border-transparent text-black/60 hover:text-black/90"
+                ? "border-[#303030] font-medium text-[#303030]"
+                : "border-transparent text-[#616161] hover:text-[#303030]"
             }`}
           >
             {t(tab.label)}
@@ -159,7 +159,7 @@ export function AccountPage({ kind, accounts, roles }: { kind: AccountKind; acco
             </div>
           </div>
           <div className="flex items-center gap-4">
-            <p className="text-sm leading-5 text-black/90">{t("Tổng bản ghi: {n}", { n: accounts.length })}</p>
+            <p className="text-sm leading-5 text-[#303030]">{t("Tổng bản ghi: {n}", { n: accounts.length })}</p>
             <AdminButton
               icon="/images/admin/plus.svg"
               onClick={() => setEditing({ mode: "create" })}
@@ -173,7 +173,7 @@ export function AccountPage({ kind, accounts, roles }: { kind: AccountKind; acco
         {error && (
           <p
             role="alert"
-            className="rounded-xl border border-[#d32f2f]/30 bg-[#d32f2f]/8 px-4 py-2.5 text-sm text-[#d32f2f]"
+            className="rounded-lg border border-[#c70a24]/30 bg-[#c70a24]/8 px-4 py-2.5 text-sm text-[#c70a24]"
           >
             {error}
           </p>
@@ -237,11 +237,11 @@ function UserTable({ accounts, empty, actions }: ListProps & { empty: string }) 
     setSelected(selected.includes(id) ? selected.filter((item) => item !== id) : [...selected, id]);
 
   return (
-    <div className="overflow-hidden rounded-2xl border border-black/12 bg-white max-sm:-mx-4 max-sm:rounded-none max-sm:border-x-0">
+    <div className="overflow-hidden rounded-xl bg-white shadow-card max-sm:-mx-4 max-sm:rounded-none max-sm:border-x-0">
       <div className="relative overflow-x-auto">
-        <table className="w-full min-w-[900px] table-fixed font-roboto text-sm text-black/90">
-          <thead className="bg-[#f2f2f2] leading-[22px]">
-            <tr className="h-14 border-b border-[#e0e0e0]">
+        <table className="w-full min-w-[900px] table-fixed font-roboto text-sm text-[#303030]">
+          <thead className="bg-[#f7f7f7] leading-4">
+            <tr className="h-10 border-b border-[#ebebeb]">
               <th className={`${th} w-[120px]`}>
                 <div className="flex items-center gap-4">
                   <Checkbox
@@ -264,7 +264,7 @@ function UserTable({ accounts, empty, actions }: ListProps & { empty: string }) 
           </thead>
           <tbody className="leading-5">
             {visible.map((account) => (
-              <tr key={account.id} className="h-14 border-b border-black/12 last:border-b-0 hover:bg-black/2">
+              <tr key={account.id} className="h-14 border-b border-[#e3e3e3] last:border-b-0 hover:bg-black/2">
                 <td className={td}>
                   <div className="flex items-center gap-4">
                     <Checkbox
@@ -284,7 +284,7 @@ function UserTable({ accounts, empty, actions }: ListProps & { empty: string }) 
             ))}
             {visible.length === 0 && (
               <tr>
-                <td colSpan={6} className="py-10 text-center text-black/60">
+                <td colSpan={6} className="py-10 text-center text-[#616161]">
                   {empty}
                 </td>
               </tr>
@@ -293,7 +293,7 @@ function UserTable({ accounts, empty, actions }: ListProps & { empty: string }) 
         </table>
       </div>
 
-      <div className="flex flex-wrap items-center justify-between gap-3 border-t border-black/12 px-4 py-3">
+      <div className="flex flex-wrap items-center justify-between gap-3 border-t border-[#e3e3e3] px-4 py-3">
         <PageSizeSelect
           value={size}
           onChange={(next) => {
@@ -301,7 +301,7 @@ function UserTable({ accounts, empty, actions }: ListProps & { empty: string }) 
             setPage(1);
           }}
         />
-        <p className="font-roboto text-sm leading-5 text-black/60">
+        <p className="font-roboto text-sm leading-5 text-[#616161]">
           {t("Hiển thị từ {from} đến {to} trong {total} kết quả", { from, to, total: accounts.length })}
         </p>
         {/* Thiết kế ẩn phân trang khi chỉ có một trang; giữ chỗ để hai khối kia không xê dịch */}
@@ -324,38 +324,38 @@ function StaffGroups({ roles, accounts, searching, actions }: ListProps & { role
     .filter((group) => !searching || group.members.length);
 
   if (!groups.length) {
-    return <p className="py-10 text-center font-roboto text-sm text-black/60">{t("Không tìm thấy nhân sự phù hợp")}</p>;
+    return <p className="py-10 text-center font-roboto text-sm text-[#616161]">{t("Không tìm thấy nhân sự phù hợp")}</p>;
   }
 
   return groups.map(({ role, members }) => (
     <section
       key={role.id}
       aria-labelledby={`staff-${role.id}`}
-      className="overflow-hidden rounded-2xl border border-black/12 bg-white font-roboto"
+      className="overflow-hidden rounded-xl bg-white shadow-card font-roboto"
     >
-      <header className="border-b border-black/12 p-4">
-        <h2 id={`staff-${role.id}`} className="text-base leading-6 font-semibold text-black/90">
+      <header className="border-b border-[#e3e3e3] p-4">
+        <h2 id={`staff-${role.id}`} className="text-base leading-6 font-semibold text-[#303030]">
           {t(role.name)} ({members.length})
         </h2>
-        {role.description && <p className="mt-1 text-sm leading-5 text-black/60">{t(role.description)}</p>}
+        {role.description && <p className="mt-1 text-sm leading-5 text-[#616161]">{t(role.description)}</p>}
       </header>
       <ul>
         {members.map((account) => (
           <li
             key={account.id}
-            className="flex items-center gap-4 border-b border-black/12 px-4 py-4 last:border-b-0 hover:bg-black/2"
+            className="flex items-center gap-4 border-b border-[#e3e3e3] px-4 py-4 last:border-b-0 hover:bg-black/2"
           >
             <AccountAvatar name={account.name} image={account.image} />
             <div className="min-w-0 flex-1">
-              <p className="truncate text-sm leading-5 font-semibold text-black/90">{account.name}</p>
-              <p className="truncate text-sm leading-5 text-black/60">
+              <p className="truncate text-sm leading-5 font-semibold text-[#303030]">{account.name}</p>
+              <p className="truncate text-sm leading-5 text-[#616161]">
                 {t("{n} bài viết", { n: account.postCount })} · {account.email}
               </p>
             </div>
             {actions(account)}
           </li>
         ))}
-        {members.length === 0 && <li className="px-4 py-4 text-sm leading-5 text-black/60">{t("Chưa có nhân sự")}</li>}
+        {members.length === 0 && <li className="px-4 py-4 text-sm leading-5 text-[#616161]">{t("Chưa có nhân sự")}</li>}
       </ul>
     </section>
   ));

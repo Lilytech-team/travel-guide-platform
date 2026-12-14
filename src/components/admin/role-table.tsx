@@ -14,8 +14,8 @@ import { Checkbox } from "./admin-ui";
 import { PageNav, PageSizeSelect } from "./table-pagination";
 import { askConfirm, showAlert } from "./confirm-dialog";
 
-const th = "border-r border-[#e0e0e0] px-4 text-left font-semibold last:border-r-0";
-const td = "border-r border-[#e0e0e0] px-4 last:border-r-0";
+const th = "px-4 text-left text-xs font-medium text-[#616161]";
+const td = "border-r border-[#ebebeb] px-4 last:border-r-0";
 
 type Tab = "roles" | "permissions";
 
@@ -45,7 +45,7 @@ export function RoleTable({ rows }: { rows: RoleRow[] }) {
       <div
         role="tablist"
         aria-label={t("Vai trò và quyền hạn")}
-        className="flex gap-2 border-b border-black/12 bg-white px-4"
+        className="flex gap-2 border-b border-[#e3e3e3] bg-white px-4"
       >
         {TABS.map((item) => (
           <button
@@ -56,8 +56,8 @@ export function RoleTable({ rows }: { rows: RoleRow[] }) {
             onClick={() => setTab(item.value)}
             className={`border-b-2 px-2 py-3 font-roboto text-sm leading-5 transition-colors ${
               tab === item.value
-                ? "border-[#2563eb] font-medium text-black/90"
-                : "border-transparent text-black/60 hover:text-black/90"
+                ? "border-[#303030] font-medium text-[#303030]"
+                : "border-transparent text-[#616161] hover:text-[#303030]"
             }`}
           >
             {t(item.label)}
@@ -145,24 +145,24 @@ function RolesTab({ rows }: { rows: RoleRow[] }) {
             icon="/images/admin/trash-red.svg"
             disabled={busy}
             onClick={() => remove(selectedRows)}
-            className="text-[#d32f2f]!"
+            className="text-[#c70a24]!"
           >
             {t("Xóa {n} vai trò", { n: selectedRows.length })}
           </AdminButton>
         ) : (
           <span />
         )}
-        <p className="text-sm leading-5 text-black/90">{t("Tổng bản ghi: {n}", { n: rows.length })}</p>
+        <p className="text-sm leading-5 text-[#303030]">{t("Tổng bản ghi: {n}", { n: rows.length })}</p>
       </div>
 
       <div
         aria-busy={pending}
-        className={`overflow-hidden rounded-2xl border border-black/12 bg-white max-sm:-mx-4 max-sm:rounded-none max-sm:border-x-0 transition-opacity ${pending ? "opacity-60" : ""}`}
+        className={`overflow-hidden rounded-xl bg-white shadow-card max-sm:-mx-4 max-sm:rounded-none max-sm:border-x-0 transition-opacity ${pending ? "opacity-60" : ""}`}
       >
         <div className="relative overflow-x-auto">
-          <table className="w-full min-w-[800px] table-fixed font-roboto text-sm text-black/90">
-            <thead className="bg-[#f2f2f2] leading-[22px]">
-              <tr className="h-14 border-b border-[#e0e0e0]">
+          <table className="w-full min-w-[800px] table-fixed font-roboto text-sm text-[#303030]">
+            <thead className="bg-[#f7f7f7] leading-4">
+              <tr className="h-10 border-b border-[#ebebeb]">
                 <th className={`${th} w-[34%]`}>
                   <div className="flex items-center gap-4">
                     <Checkbox
@@ -182,7 +182,7 @@ function RolesTab({ rows }: { rows: RoleRow[] }) {
             </thead>
             <tbody className="leading-5">
               {visible.map((row) => (
-                <tr key={row.id} className="h-14 border-b border-black/12 last:border-b-0 hover:bg-black/2">
+                <tr key={row.id} className="h-14 border-b border-[#e3e3e3] last:border-b-0 hover:bg-black/2">
                   <td className={td}>
                     <div className="flex min-w-0 items-center gap-4">
                       {isSystem(row.id) ? (
@@ -197,12 +197,12 @@ function RolesTab({ rows }: { rows: RoleRow[] }) {
                       )}
                       <span className="truncate">{t(row.name)}</span>
                       {row.memberCount > 0 && (
-                        <span className="shrink-0 text-black/60">· {t("{n} tài khoản", { n: row.memberCount })}</span>
+                        <span className="shrink-0 text-[#616161]">· {t("{n} tài khoản", { n: row.memberCount })}</span>
                       )}
                     </div>
                   </td>
                   <td className={`${td} truncate`} title={row.description ? t(row.description) : undefined}>
-                    {(row.description && t(row.description)) || <span className="text-black/38">—</span>}
+                    {(row.description && t(row.description)) || <span className="text-[#8a8a8a]">—</span>}
                   </td>
                   <td className={td}>
                     <div className="flex items-center gap-4">
@@ -232,7 +232,7 @@ function RolesTab({ rows }: { rows: RoleRow[] }) {
               ))}
               {visible.length === 0 && (
                 <tr>
-                  <td colSpan={3} className="py-10 text-center text-black/60">
+                  <td colSpan={3} className="py-10 text-center text-[#616161]">
                     {t("Chưa có vai trò nào")}
                   </td>
                 </tr>
@@ -241,7 +241,7 @@ function RolesTab({ rows }: { rows: RoleRow[] }) {
           </table>
         </div>
 
-        <div className="flex flex-wrap items-center justify-between gap-3 border-t border-black/12 px-4 py-3">
+        <div className="flex flex-wrap items-center justify-between gap-3 border-t border-[#e3e3e3] px-4 py-3">
           <PageSizeSelect
             value={size}
             onChange={(next) => {
@@ -249,7 +249,7 @@ function RolesTab({ rows }: { rows: RoleRow[] }) {
               setPage(1);
             }}
           />
-          <p className="font-roboto text-sm leading-5 text-black/60">
+          <p className="font-roboto text-sm leading-5 text-[#616161]">
             {t("Hiển thị từ {from} đến {to} trong {total} kết quả", { from, to, total: rows.length })}
           </p>
           {/* Thiết kế ẩn phân trang khi chỉ có một trang; giữ chỗ để hai khối kia không xê dịch */}
@@ -267,24 +267,24 @@ function PermissionsTab() {
   const t = useAdminT();
   return (
     <div className="p-4">
-      <div className="overflow-hidden rounded-2xl border border-black/12 bg-white max-sm:-mx-4 max-sm:rounded-none max-sm:border-x-0">
+      <div className="overflow-hidden rounded-xl bg-white shadow-card max-sm:-mx-4 max-sm:rounded-none max-sm:border-x-0">
         <div className="relative overflow-x-auto">
-          <table className="w-full min-w-[640px] table-fixed font-roboto text-sm text-black/90">
-            <thead className="bg-[#f2f2f2] leading-[22px]">
-              <tr className="h-14 border-b border-[#e0e0e0]">
+          <table className="w-full min-w-[640px] table-fixed font-roboto text-sm text-[#303030]">
+            <thead className="bg-[#f7f7f7] leading-4">
+              <tr className="h-10 border-b border-[#ebebeb]">
                 <th className={`${th} w-[40%]`}>{t("Tên quyền hạn")}</th>
                 <th className={th}>{t("Mô tả vai trò")}</th>
               </tr>
             </thead>
             {PERMISSION_GROUPS.map((group) => (
               <tbody key={group.code} className="leading-5">
-                <tr className="h-11 border-b border-black/12 bg-[#f2f2f2]">
+                <tr className="h-11 border-b border-[#e3e3e3] bg-[#f7f7f7]">
                   <th colSpan={2} scope="colgroup" className="px-4 text-left font-semibold">
                     {group.code}. {t(group.title)}
                   </th>
                 </tr>
                 {group.items.map((item) => (
-                  <tr key={item.key} className="h-14 border-b border-black/12 hover:bg-black/2">
+                  <tr key={item.key} className="h-14 border-b border-[#e3e3e3] hover:bg-black/2">
                     <td className={td}>
                       {t(item.name)}
                       {"planned" in item && <PlannedBadge />}
@@ -307,7 +307,7 @@ export function PlannedBadge() {
   return (
     <span
       title={t("Chức năng này chưa có, quyền được lưu để dùng sau")}
-      className="ml-2 inline-block rounded-md bg-black/6 px-1.5 py-0.5 align-middle text-xs leading-4 font-normal text-black/60"
+      className="ml-2 inline-block rounded-md bg-black/6 px-1.5 py-0.5 align-middle text-xs leading-4 font-normal text-[#616161]"
     >
       {t("Chưa áp dụng")}
     </span>

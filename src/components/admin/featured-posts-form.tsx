@@ -17,13 +17,13 @@ type Row = { key: number; id: string };
 
 /** Trên mobile nút lưu thành chữ xanh ở thanh tiêu đề */
 const SAVE_BUTTON_MOBILE =
-  "max-lg:h-auto max-lg:bg-transparent max-lg:px-1 max-lg:text-[#3b82f6] max-lg:hover:bg-transparent max-lg:[&>img]:hidden";
+  "max-lg:h-auto max-lg:bg-transparent max-lg:px-1 max-lg:text-[#005bd3] max-lg:hover:bg-transparent max-lg:[&>img]:hidden";
 
 const dateFormat = (value: string) => value.split("-").reverse().join("/");
 
 function Thumb({ src }: { src: string | null }) {
   return (
-    <div className="relative h-12 w-[72px] shrink-0 overflow-hidden rounded-lg bg-black/4">
+    <div className="relative h-12 w-[72px] shrink-0 overflow-hidden rounded-lg bg-[#f1f1f1]">
       {src && <Image src={src} alt="" fill sizes="72px" className="object-cover" />}
     </div>
   );
@@ -105,12 +105,12 @@ export function FeaturedPostsForm({ options, initial }: { options: FeaturedPostO
 
       <div className="mx-auto flex w-full max-w-[836px] flex-col gap-6 px-4 py-6 font-roboto">
         {error && (
-          <p role="alert" className="rounded-xl border border-[#d32f2f]/30 bg-[#d32f2f]/8 px-4 py-2.5 text-sm text-[#d32f2f]">
+          <p role="alert" className="rounded-lg border border-[#c70a24]/30 bg-[#c70a24]/8 px-4 py-2.5 text-sm text-[#c70a24]">
             {error}
           </p>
         )}
         {saved && (
-          <p role="status" className="rounded-xl border border-[#2e7d32]/30 bg-[#2e7d32]/8 px-4 py-2.5 text-sm text-[#2e7d32]">
+          <p role="status" className="rounded-lg border border-[#29845a]/30 bg-[#29845a]/8 px-4 py-2.5 text-sm text-[#29845a]">
             {t("Đã lưu. Danh sách mới đã hiện trên website.")}
           </p>
         )}
@@ -120,7 +120,7 @@ export function FeaturedPostsForm({ options, initial }: { options: FeaturedPostO
           subtitle={t("Kéo tay nắm để đổi thứ tự. Bài chưa xuất bản sẽ chỉ hiện khi được xuất bản.")}
         >
           {rows.length === 0 ? (
-            <p className="rounded-xl bg-[#f7f7f7] p-6 text-center text-sm text-black/60">
+            <p className="rounded-lg bg-[#f7f7f7] p-6 text-center text-sm text-[#616161]">
               {t("Chưa chọn bài nào — website đang tự hiện 5 bài mới đăng nhất.")}
             </p>
           ) : (
@@ -133,14 +133,14 @@ export function FeaturedPostsForm({ options, initial }: { options: FeaturedPostO
                   <li
                     key={row.key}
                     {...props}
-                    className={`flex items-center gap-3 rounded-xl border border-black/12 bg-white p-2 pr-3 ${props.className}`}
+                    className={`flex items-center gap-3 rounded-lg border border-[#e3e3e3] bg-white p-2 pr-3 ${props.className}`}
                   >
                     <DragHandle {...handleProps(row.key)} />
-                    <span className="w-5 shrink-0 text-center text-sm text-black/60">{index + 1}</span>
+                    <span className="w-5 shrink-0 text-center text-sm text-[#616161]">{index + 1}</span>
                     <Thumb src={option.image} />
                     <div className="flex min-w-0 flex-1 flex-col gap-1">
-                      <p className="line-clamp-2 text-sm leading-5 text-black/90">{option.title}</p>
-                      <div className="flex items-center gap-2 text-xs text-black/60">
+                      <p className="line-clamp-2 text-sm leading-5 text-[#303030]">{option.title}</p>
+                      <div className="flex items-center gap-2 text-xs text-[#616161]">
                         <StatusBadge option={option} />
                         {dateFormat(option.publishedAt)}
                       </div>
@@ -149,7 +149,7 @@ export function FeaturedPostsForm({ options, initial }: { options: FeaturedPostO
                       type="button"
                       onClick={() => remove(row.key)}
                       aria-label={t("Bỏ {title}", { title: option.title })}
-                      className="shrink-0 rounded-lg p-1 transition-colors hover:bg-black/4"
+                      className="shrink-0 rounded-lg p-1 transition-colors hover:bg-[#f1f1f1]"
                     >
                       <Image src="/images/admin/trash.svg" alt="" width={20} height={20} />
                     </button>
@@ -170,15 +170,15 @@ export function FeaturedPostsForm({ options, initial }: { options: FeaturedPostO
             placeholder={t("Tìm theo tiêu đề bài viết")}
           />
           {candidates.length === 0 ? (
-            <p className="p-4 text-center text-sm text-black/60">{t("Không có bài viết phù hợp.")}</p>
+            <p className="p-4 text-center text-sm text-[#616161]">{t("Không có bài viết phù hợp.")}</p>
           ) : (
             <ul className="flex max-h-[480px] flex-col overflow-y-auto">
               {candidates.map((option) => (
                 <li key={option.id} className="flex items-center gap-3 border-b border-black/8 py-2 last:border-b-0">
                   <Thumb src={option.image} />
                   <div className="flex min-w-0 flex-1 flex-col gap-1">
-                    <p className="line-clamp-2 text-sm leading-5 text-black/90">{option.title}</p>
-                    <div className="flex items-center gap-2 text-xs text-black/60">
+                    <p className="line-clamp-2 text-sm leading-5 text-[#303030]">{option.title}</p>
+                    <div className="flex items-center gap-2 text-xs text-[#616161]">
                       <StatusBadge option={option} />
                       {dateFormat(option.publishedAt)}
                     </div>
