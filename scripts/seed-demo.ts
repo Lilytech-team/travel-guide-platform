@@ -14,14 +14,14 @@ import "./env";
 import { eq, inArray, like } from "drizzle-orm";
 import { db, pool, schema } from "@/lib/db";
 import type { PostContentBlock } from "@/lib/posts/types";
-import { DEMO_POSTS, type DemoCover, type DemoLocaleContent, type DemoSection } from "./demo-data";
+import { DEMO_POSTS, type DemoLocaleContent, type DemoSection } from "./demo-data";
+import { DEMO_PHOTOS, POST_PHOTOS, photoSrc, type DemoPhoto } from "./demo-photos";
 
 const { post, comment, user, inquiry, newsletterSubscriber, chatSession, siteSetting } = schema;
 
 const DAY = 86_400_000;
 const daysAgo = (days: number, hours = 9) => new Date(Date.now() - days * DAY + hours * 3_600_000);
 const isoDate = (date: Date) => date.toISOString().slice(0, 10);
-const cover = (name: DemoCover) => `/images/demo/${name}.svg`;
 
 /** Giá trị cập nhật khi dòng đã có (mọi cột trừ khoá chính). */
 function withoutId<T extends { id: string }>(row: T): Omit<T, "id"> {
@@ -41,11 +41,12 @@ function sectionHtml(section: DemoSection) {
 }
 
 /** Thân bài: các phần chữ, chèn một ảnh minh hoạ sau phần thứ hai. */
-function contentBlocks(content: DemoLocaleContent, image: DemoCover): PostContentBlock[] {
+function contentBlocks(content: DemoLocaleContent, image: DemoPhoto, lang: "vi" | "en"): PostContentBlock[] {
   const [first, second, ...rest] = content.sections;
   const blocks: PostContentBlock[] = [{ type: "text", html: [first, second].filter(Boolean).map(sectionHtml).join("") }];
   if (rest.length) {
-    blocks.push({ type: "image", src: cover(image), alt: content.coverAlt, caption: content.coverAlt, prompt: "" });
+    const alt = DEMO_PHOTOS[image][lang];
+    blocks.push({ type: "image", src: photoSrc(image), alt, caption: alt, prompt: "" });
     blocks.push({ type: "text", html: rest.map(sectionHtml).join("") });
   }
   return blocks;
@@ -129,7 +130,8 @@ async function seed() {
   // Bài viết
   for (const [index, demo] of DEMO_POSTS.entries()) {
     const date = daysAgo(demo.daysAgo);
-    const inlineImage = DEMO_POSTS[(index + 5) % DEMO_POSTS.length].cover;
+    const photos = POST_PHOTOS[demo.slug];
+    if (!photos) throw new Error(`Chưa chọn ảnh cho bài ${demo.slug} trong scripts/demo-photos.ts`);
     const values = {
       id: demo.slug,
       slug: demo.slug,
@@ -137,16 +139,16 @@ async function seed() {
       categoryId: demo.category,
       status: demo.status,
       publishedAt: isoDate(date),
-      cover: cover(demo.cover),
+      cover: photoSrc(photos.cover),
       coverAlt: demo.vi.coverAlt,
       excerpt: demo.vi.excerpt,
-      content: contentBlocks(demo.vi, inlineImage),
+      content: contentBlocks(demo.vi, photos.inline, "vi"),
       en: demo.en
         ? {
             title: demo.en.title,
             excerpt: demo.en.excerpt,
             coverAlt: demo.en.coverAlt,
-            content: contentBlocks(demo.en, inlineImage),
+            content: contentBlocks(demo.en, photos.inline, "en"),
           }
         : null,
       authorId: admin.id,
