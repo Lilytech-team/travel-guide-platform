@@ -48,6 +48,24 @@ npm run dev
 
 Mở http://localhost:3000, admin ở http://localhost:3000/admin.
 
+## Deploy lên Railway
+
+Lúc build, Next.js prerender trang chủ, chuyên mục, bài viết… nên **build cần kết nối được database
+đã có bảng**. `railway.json` đã đặt lệnh build là `npm run db:migrate && npm run build`.
+
+1. Trong project Railway, thêm service **PostgreSQL**.
+2. Ở service web → **Variables**, đặt:
+   - `DATABASE_URL` = `${{Postgres.DATABASE_PUBLIC_URL}}` — dùng URL **public**, vì mạng nội bộ
+     (`*.railway.internal`) của Railway không dùng được trong bước build.
+   - `BETTER_AUTH_SECRET` = chuỗi ngẫu nhiên (`openssl rand -base64 32`) — thiếu biến này build cũng lỗi.
+   - `BETTER_AUTH_URL` = domain của web (vd. `https://<tên>.up.railway.app`).
+   - `ADMIN_EMAIL`, `ADMIN_PASSWORD`, và tuỳ chọn `OPENAI_API_KEY`, `R2_*`.
+3. **Settings → Networking → Generate Domain** để có địa chỉ xem web.
+4. Sau lần deploy đầu, tạo admin và chuyên mục mặc định một lần (máy đã `railway login` và `railway link`):
+   `railway run npm run db:seed`.
+
+Không cấu hình R2 thì ảnh tải lên nằm trong `.data/` của container và **mất sau mỗi lần deploy**.
+
 ## Đưa lên mạng để SEO nhanh
 
 1. Đặt domain thật vào `BETTER_AUTH_URL` (hoặc **Admin → Quản lý SEO → Địa chỉ website**) — sitemap,
