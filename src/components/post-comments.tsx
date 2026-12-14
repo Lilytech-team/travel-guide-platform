@@ -25,7 +25,7 @@ export function PostComments({ postSlug, comments }: { postSlug: string; comment
     <section
       id="binh-luan"
       aria-labelledby="binh-luan-title"
-      className="mx-auto grid max-w-[1536px] scroll-mt-24 grid-cols-1 px-4 pb-16 lg:grid-cols-12 lg:px-[120px]"
+      className="mx-auto grid max-w-[1320px] scroll-mt-24 grid-cols-1 px-4 pb-16 lg:grid-cols-12 lg:px-10"
     >
       <div className="flex min-w-0 flex-col gap-6 border-t border-line pt-8 lg:col-span-9 lg:mr-10 xl:col-span-8 xl:col-start-3">
         <h2 id="binh-luan-title" className="text-2xl leading-[1.4] font-semibold text-ink/87">

@@ -17,9 +17,9 @@ export async function Navbar() {
   ];
 
   return (
-    <header className="fixed inset-x-0 top-0 z-50 border-b border-line bg-surface/80 backdrop-blur-[10px]">
-      <div className="mx-auto flex max-w-[1536px] items-center justify-between px-4 py-4 lg:px-[120px]">
-        <div className="flex items-center gap-6 xl:gap-10">
+    <header className="fixed inset-x-0 top-0 z-50 border-b border-ink/8 bg-white/92 backdrop-blur-md">
+      <div className="mx-auto flex h-[72px] max-w-[1320px] items-center justify-between px-5 lg:px-10">
+        <div className="flex items-center gap-8 xl:gap-12">
           <Link href={href("/")} aria-label={t.nav.home}>
             {headerLogo ? (
               // Logo tải lên có tỉ lệ bất kỳ: giữ chiều cao, chiều rộng theo ảnh
@@ -48,7 +48,7 @@ export async function Navbar() {
               <Link
                 key={link.href}
                 href={link.href}
-                className="px-3 py-2 font-roboto text-base leading-6 whitespace-nowrap text-ink/90 transition-colors hover:text-primary xl:px-4"
+                className="relative px-3 py-2 text-xs font-semibold tracking-[0.14em] whitespace-nowrap text-ink/75 uppercase transition-colors after:absolute after:inset-x-3 after:bottom-0 after:h-px after:origin-left after:scale-x-0 after:bg-ink after:transition-transform hover:text-ink hover:after:scale-x-100 xl:px-4"
               >
                 {link.label}
               </Link>
@@ -56,19 +56,16 @@ export async function Navbar() {
           </nav>
         </div>
 
-        <div className="flex items-stretch self-stretch">
-          <div className="hidden items-center pr-3 xl:flex">
-            <Link
-              href={href("/contact")}
-              className="rounded-lg bg-accent px-4 py-2 text-sm leading-5 font-semibold whitespace-nowrap text-ink transition-[filter] hover:brightness-95"
-            >
-              {t.nav.bookGuide}
-            </Link>
-          </div>
-          <div className="flex items-center gap-3 border-r border-line px-3 sm:px-4">
-            <LoginButton />
-          </div>
+        <div className="flex items-center gap-2 sm:gap-4">
           <LanguageSwitcher />
+          <span aria-hidden="true" className="h-5 w-px bg-ink/12" />
+          <LoginButton />
+          <Link
+            href={href("/contact")}
+            className="ml-2 hidden bg-[#0b1722] px-5 py-3 text-xs font-semibold tracking-[0.12em] whitespace-nowrap text-white uppercase transition-colors hover:bg-primary xl:block"
+          >
+            {t.nav.bookGuide}
+          </Link>
         </div>
       </div>
     </header>

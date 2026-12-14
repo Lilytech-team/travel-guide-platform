@@ -113,7 +113,7 @@ export function LoginModal({ open, onClose }: LoginModalProps) {
       >
         <div className="grid w-full overflow-hidden rounded-xl rounded-tr-none bg-surface md:h-[640px] md:grid-cols-2">
           <div className="relative hidden flex-col px-10 py-[38px] md:flex">
-            <Image src="/images/hero-siberia.svg" alt="" fill unoptimized sizes="480px" className="object-cover" />
+            <Image src="/images/home/hero-baikal.jpg" alt="" fill sizes="480px" className="object-cover" />
             <div className="absolute inset-0 bg-[linear-gradient(180deg,#fff_25%,rgba(255,255,255,0)_45%)]" />
             <h2
               id="login-modal-title"

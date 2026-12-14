@@ -24,7 +24,7 @@ export default async function NotFound() {
       <Navbar />
       <main className="flex flex-1">
         <section className="relative flex flex-1 overflow-hidden bg-[linear-gradient(180deg,var(--color-surface)_27%,var(--color-primary-100)_100%)]">
-          <div className="relative mx-auto flex w-full max-w-[1536px] flex-col items-center justify-center gap-10 px-4 pt-32 pb-20 text-center lg:px-[120px] lg:pt-40 lg:pb-28">
+          <div className="relative mx-auto flex w-full max-w-[1320px] flex-col items-center justify-center gap-10 px-4 pt-32 pb-20 text-center lg:px-10 lg:pt-40 lg:pb-28">
             <div
               aria-hidden
               className="flex items-center gap-2 font-roboto text-[112px] leading-none font-medium text-transparent sm:gap-4 sm:text-[180px]"
@@ -44,7 +44,7 @@ export default async function NotFound() {
             </div>
 
             <div className="flex max-w-[640px] flex-col gap-4">
-              <h1 className="font-roboto text-3xl leading-[1.2] font-medium text-ink/90 md:text-5xl">
+              <h1 className="font-display text-4xl leading-[1.15] font-medium text-ink md:text-6xl">
                 {t.notFound.title}
               </h1>
               <p className="font-roboto text-base leading-[1.5] text-ink/60 md:text-xl">{t.notFound.text}</p>

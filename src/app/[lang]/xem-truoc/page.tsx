@@ -13,7 +13,7 @@ export default function PostPreviewPage() {
   return (
     <>
       <Navbar />
-      <main className="flex-1 bg-surface pt-[69px] sm:pt-[73px]">
+      <main className="flex-1 bg-surface pt-[72px]">
         <PostPreviewView />
       </main>
       <Footer />

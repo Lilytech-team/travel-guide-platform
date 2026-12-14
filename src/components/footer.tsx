@@ -4,7 +4,6 @@ import { getI18n } from "@/lib/i18n/server";
 import { listVisiblePages } from "@/lib/pages/store";
 import { listPublicCategoryDetails } from "@/lib/posts/public";
 import { getSiteContent } from "@/lib/site/store";
-import { DEFAULT_LOGOS } from "@/lib/site/theme";
 import type { FooterContent } from "@/lib/site/types";
 import { NewsletterForm } from "./newsletter-form";
 
@@ -49,10 +48,10 @@ export async function Footer() {
   const socials = SOCIALS.filter((social) => footer[social.field]);
 
   return (
-    <footer className="border-t border-line bg-[linear-gradient(180deg,var(--color-surface)_27%,var(--color-primary-100)_100%)]">
-      <div className="mx-auto flex max-w-[1536px] flex-col gap-10 px-4 py-12 lg:px-[120px]">
-        <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-12">
-          <div className="flex flex-col gap-2 lg:col-span-3 lg:pr-6">
+    <footer className="bg-[#0b1722] text-white">
+      <div className="mx-auto flex max-w-[1320px] flex-col gap-14 px-5 pt-20 pb-28 lg:px-10">
+        <div className="grid grid-cols-1 gap-10 sm:grid-cols-2 lg:grid-cols-12">
+          <div className="flex flex-col gap-2 sm:col-span-2 lg:col-span-3 lg:pr-8">
             {footerLogo ? (
               <Image
                 src={footerLogo}
@@ -63,23 +62,24 @@ export async function Footer() {
                 className="h-8 w-auto max-w-[220px] object-contain object-left"
               />
             ) : (
-              <Image src={DEFAULT_LOGOS.footer} alt={footer.brandName} width={135} height={32} />
+              // Logo mặc định là chữ tối, không hợp nền footer tối: hiện tên thương hiệu
+              <p className="font-display text-[28px] leading-none text-white">{footer.brandName}</p>
             )}
             {footer.tagline && (
-              <p className="pt-[15px] text-sm leading-[1.43] font-bold text-ink/90">{footer.tagline}</p>
+              <p className="pt-5 text-base leading-[1.5] font-semibold text-white/90">{footer.tagline}</p>
             )}
-            {footer.intro && <p className="text-xs leading-[1.43] text-ink/60">{footer.intro}</p>}
+            {footer.intro && <p className="pt-2 text-sm leading-[1.7] text-white/55">{footer.intro}</p>}
           </div>
 
           {linkGroups.map((group) => (
-            <nav key={group.title} aria-label={group.title} className="flex flex-col gap-3 lg:col-span-2 lg:pl-6">
-              <h2 className="text-base leading-6 font-bold text-primary-900">{group.title}</h2>
+            <nav key={group.title} aria-label={group.title} className="flex flex-col gap-4 lg:col-span-2">
+              <h2 className="text-[11px] font-semibold tracking-[0.2em] text-white/45 uppercase">{group.title}</h2>
               <ul className="flex flex-col gap-3">
                 {group.links.map((link) => (
                   <li key={link.href}>
                     <Link
                       href={link.href}
-                      className="text-sm leading-5 text-ink/70 transition-colors hover:text-primary"
+                      className="text-sm leading-5 text-white/75 transition-colors hover:text-white"
                     >
                       {link.label}
                     </Link>
@@ -89,21 +89,21 @@ export async function Footer() {
             </nav>
           ))}
 
-          <div className="flex flex-col gap-3 lg:col-span-3">
-            <h2 className="text-base leading-6 font-bold text-primary-900">{f.newsletter}</h2>
-            <p className="text-xs leading-[1.43] text-ink/60">{f.newsletterText}</p>
+          <div className="flex flex-col gap-4 sm:col-span-2 lg:col-span-3 lg:pl-4">
+            <h2 className="text-[11px] font-semibold tracking-[0.2em] text-white/45 uppercase">{f.newsletter}</h2>
+            <p className="text-sm leading-[1.6] text-white/60">{f.newsletterText}</p>
             <NewsletterForm />
           </div>
         </div>
 
-        <hr className="border-line" />
+        <hr className="border-white/12" />
 
         <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
           <address className="flex flex-col gap-[7px] not-italic">
-            {footer.company && <p className="text-sm leading-[1.43] font-bold text-primary">{footer.company}</p>}
+            {footer.company && <p className="text-sm leading-[1.43] font-semibold text-white">{footer.company}</p>}
             {contacts.map((contact) => (
-              <p key={contact.icon} className="flex items-start gap-2 text-sm leading-[1.43] text-ink/60">
-                <Image src={contact.icon} alt="" width={16} height={16} className="mt-0.5 shrink-0" />
+              <p key={contact.icon} className="flex items-start gap-2 text-sm leading-[1.43] text-white/55">
+                <Image src={contact.icon} alt="" width={16} height={16} className="mt-0.5 shrink-0 opacity-60 brightness-0 invert" />
                 {contact.text}
               </p>
             ))}
@@ -119,16 +119,16 @@ export async function Footer() {
                       target="_blank"
                       rel="noopener noreferrer"
                       aria-label={social.label}
-                      className={`flex size-8 items-center justify-center rounded-full transition-opacity hover:opacity-80 ${social.className}`}
+                      className="flex size-9 items-center justify-center rounded-full border border-white/25 transition-colors hover:border-white hover:bg-white/10"
                     >
-                      <Image src={social.icon} alt="" width={social.size} height={social.size} />
+                      <Image src={social.icon} alt="" width={social.size} height={social.size} className="brightness-0 invert" />
                     </a>
                   </li>
                 ))}
               </ul>
             )}
             {footer.copyright && (
-              <p className="text-[13px] leading-[1.43] text-ink/60 lg:text-right">{footer.copyright}</p>
+              <p className="text-xs leading-[1.43] text-white/45 lg:text-right">{footer.copyright}</p>
             )}
           </div>
         </div>
