@@ -1,0 +1,90 @@
+import type { Metadata } from "next";
+import { notFound } from "next/navigation";
+import { Suspense } from "react";
+import { I18nProvider } from "@/components/i18n-provider";
+import { SiteAnalytics } from "@/components/site-analytics";
+import { MobileBottomNav } from "@/components/mobile-bottom-nav";
+import { SiteBrandProvider } from "@/components/site-brand";
+import { isLocale, LOCALES, OG_LOCALE } from "@/lib/i18n/config";
+import { getLocale } from "@/lib/i18n/server";
+import { siteOrigin } from "@/lib/site/seo";
+import { getSiteContent } from "@/lib/site/store";
+import { siteThemeStyle } from "@/lib/site/theme";
+import { fontClassName } from "../fonts";
+import "../globals.css";
+
+export function generateStaticParams() {
+  return LOCALES.map((lang) => ({ lang }));
+}
+
+// Thẻ SEO mặc định lấy từ trang quản trị "Quản lý SEO"; trang con chỉ đặt phần đầu tiêu đề
+export async function generateMetadata(): Promise<Metadata> {
+  const locale = await getLocale();
+  const [seo, { favicon }] = await Promise.all([getSiteContent("seo", locale), getSiteContent("general")]);
+  const keywords = seo.keywords
+    .split(",")
+    .map((keyword) => keyword.trim())
+    .filter(Boolean);
+  const images = seo.ogImage ? [seo.ogImage] : undefined;
+
+  return {
+    metadataBase: new URL(siteOrigin(seo)),
+    title: { default: seo.title, template: `%s | ${seo.siteName}` },
+    description: seo.description,
+    keywords: keywords.length > 0 ? keywords : undefined,
+    applicationName: seo.siteName,
+    openGraph: {
+      type: "website",
+      locale: OG_LOCALE[locale],
+      alternateLocale: LOCALES.filter((l) => l !== locale).map((l) => OG_LOCALE[l]),
+      siteName: seo.siteName,
+      title: seo.title,
+      description: seo.description,
+      images,
+    },
+    twitter: { card: images ? "summary_large_image" : "summary", images },
+    // Không đặt favicon trong src/app: file ở đó luôn đè lên ảnh chọn trong trang quản trị
+    icons: favicon ? { icon: favicon, apple: favicon } : { icon: "/favicon.ico" },
+    robots: seo.allowIndexing ? { index: true, follow: true } : { index: false, follow: false },
+    verification: {
+      google: seo.googleVerification || undefined,
+      other: seo.bingVerification ? { "msvalidate.01": seo.bingVerification } : undefined,
+    },
+  };
+}
+
+export default async function RootLayout({ children, params }: LayoutProps<"/[lang]">) {
+  const { lang } = await params;
+  if (!isLocale(lang)) notFound();
+  // Màu và logo chọn ở "Cấu hình chung", tên thương hiệu ở "Thương hiệu và footer"
+  // Tên và icon menu dưới cùng (mobile) ở "Menu dưới cùng (mobile)"
+  const [general, { brandName }, mobileNav] = await Promise.all([
+    getSiteContent("general"),
+    getSiteContent("footer", lang),
+    getSiteContent("mobileNav", lang),
+  ]);
+
+  return (
+    <html lang={lang} className={fontClassName} style={siteThemeStyle(general)}>
+      <body className="min-h-full flex flex-col bg-surface font-sans text-ink">
+        <I18nProvider locale={lang}>
+          <SiteBrandProvider brand={{ chatLogo: general.chatLogo, brandName }}>
+            {children}
+          </SiteBrandProvider>
+          {/* Chừa chỗ cho thanh điều hướng nổi, tránh che footer trên mobile */}
+          <div aria-hidden="true" className="h-24 shrink-0 md:hidden" />
+          <MobileBottomNav settings={mobileNav} />
+        </I18nProvider>
+        <Suspense fallback={null}>
+          <Analytics />
+        </Suspense>
+      </body>
+    </html>
+  );
+}
+
+async function Analytics() {
+  const { gaId, gtmId } = await getSiteContent("seo", await getLocale());
+  if (!gaId && !gtmId) return null;
+  return <SiteAnalytics gaId={gaId} gtmId={gtmId} />;
+}

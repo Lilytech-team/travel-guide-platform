@@ -1,0 +1,212 @@
+"use client";
+
+import Image from "next/image";
+import { useEffect, useState } from "react";
+import { createPortal } from "react-dom";
+import { MAX_CATEGORY_DESCRIPTION, type PostCategory, type PostCategoryForm } from "@/lib/posts/types";
+import { toSlug } from "@/lib/slug";
+import { AdminButton } from "./admin-header";
+import { useModalExit } from "./use-modal-exit";
+import { Field, fieldClass } from "./admin-ui";
+
+type PostCategoryModalProps = {
+  /** Không có thì là tạo mới */
+  category?: PostCategory;
+  /** Đường dẫn đã dùng, để báo trùng trước khi gửi */
+  takenSlugs: string[];
+  onClose: () => void;
+  /** Lưu lên máy chủ; trả về lỗi để hiện trong modal, null khi đã lưu */
+  onSave: (category: PostCategoryForm) => Promise<string | null>;
+  /** Chỉ có khi sửa; trả về true khi đã xóa */
+  onDelete?: () => Promise<boolean>;
+};
+
+export function PostCategoryModal({ category, takenSlugs, onClose, onSave, onDelete }: PostCategoryModalProps) {
+  const editing = Boolean(category);
+  const [name, setName] = useState(category?.name ?? "");
+  const [nameEn, setNameEn] = useState(category?.nameEn ?? "");
+  const [slug, setSlug] = useState(category?.slug ?? "");
+  const [description, setDescription] = useState(category?.description ?? "");
+  const [descriptionEn, setDescriptionEn] = useState(category?.descriptionEn ?? "");
+  const [error, setError] = useState<string | null>(null);
+  const [busy, setBusy] = useState(false);
+
+  useEffect(() => {
+    document.body.style.overflow = "hidden";
+    return () => {
+      document.body.style.overflow = "";
+    };
+  }, []);
+
+  const finalSlug = toSlug(slug || name);
+
+  const submit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (busy) return;
+    if (!name.trim()) {
+      setError("Chuyên mục cần có tên.");
+      return;
+    }
+    if (!finalSlug) {
+      setError("Đường dẫn không hợp lệ.");
+      return;
+    }
+    if (finalSlug !== category?.slug && takenSlugs.includes(finalSlug)) {
+      setError(`Đường dẫn /danh-muc/${finalSlug} đã được dùng cho chuyên mục khác.`);
+      return;
+    }
+    setBusy(true);
+    setError(null);
+    const failure = await onSave({
+      name: name.trim(),
+      slug: finalSlug,
+      nameEn: nameEn.trim(),
+      description: description.trim(),
+      descriptionEn: descriptionEn.trim(),
+    });
+    setBusy(false);
+    if (failure) setError(failure);
+  };
+
+  const remove = async () => {
+    if (!onDelete || busy) return;
+    setBusy(true);
+    const removed = await onDelete();
+    setBusy(false);
+    if (removed) onClose();
+  };
+
+  const exitRef = useModalExit<HTMLDivElement>();
+  // Render vào body để lớp phủ che cả sidebar và header dính
+  return createPortal(
+    <div ref={exitRef} className="fixed inset-0 z-[100] flex items-start justify-center overflow-y-auto animate-fade-in bg-black/20 backdrop-blur-[5px] sm:bg-white/50 sm:px-4 sm:py-10 sm:pt-20">
+      <form
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="post-category-modal-title"
+        onSubmit={submit}
+        className="w-full max-w-[530px] rounded-t-2xl bg-white max-sm:mt-auto max-sm:animate-sheet-up sm:animate-pop-in sm:rounded-2xl shadow-[0_7px_8px_-4px_rgba(0,0,0,0.2),0_12px_17px_2px_rgba(0,0,0,0.14),0_5px_22px_4px_rgba(0,0,0,0.12)]"
+      >
+        <div className="flex items-center justify-end gap-2 px-4 pt-4 pb-1 max-sm:flex-row-reverse sm:items-end sm:justify-between sm:gap-4 sm:px-6 sm:pt-6 sm:pb-4">
+          <h2 id="post-category-modal-title" className="text-xl leading-8 font-semibold text-black/87 sm:text-2xl">
+            {editing ? "Chỉnh sửa chuyên mục" : "Tạo chuyên mục mới"}
+          </h2>
+          <button
+            type="button"
+            aria-label="Đóng"
+            onClick={onClose}
+            className="shrink-0 rounded-lg transition-opacity hover:opacity-70"
+          >
+            <Image src="/images/admin/close.svg" alt="" width={24} height={24} />
+          </button>
+        </div>
+
+        <div className="flex flex-col gap-6 px-4 pt-4 pb-6 sm:px-6">
+          <Field label="Tên chuyên mục" htmlFor="post-category-name">
+            <input
+              id="post-category-name"
+              autoFocus
+              value={name}
+              onChange={(e) => setName(e.target.value)}
+              placeholder="Điền thông tin"
+              className={fieldClass}
+            />
+          </Field>
+          <Field
+            label="Tên tiếng Anh"
+            htmlFor="post-category-name-en"
+            hint="Hiện trên trang tiếng Anh; bỏ trống sẽ dùng tên tiếng Việt."
+          >
+            <input
+              id="post-category-name-en"
+              value={nameEn}
+              maxLength={100}
+              onChange={(e) => setNameEn(e.target.value)}
+              placeholder={name.trim() || "Điền thông tin"}
+              className={fieldClass}
+            />
+          </Field>
+          <Field
+            label="Đường dẫn"
+            htmlFor="post-category-slug"
+            hint={`Bỏ trống để lấy theo tên. Địa chỉ chuyên mục: /danh-muc/${finalSlug || "…"}`}
+          >
+            <input
+              id="post-category-slug"
+              value={slug}
+              onChange={(e) => setSlug(e.target.value)}
+              placeholder={toSlug(name) || "Điền thông tin"}
+              className={fieldClass}
+            />
+          </Field>
+          <Field
+            label="Giới thiệu chuyên mục"
+            htmlFor="post-category-description"
+            hint="Hiện đầu trang chuyên mục và làm mô tả SEO (Google lấy khoảng 160 ký tự đầu). Nên 2–4 câu, có từ khoá chính."
+          >
+            <textarea
+              id="post-category-description"
+              value={description}
+              maxLength={MAX_CATEGORY_DESCRIPTION}
+              rows={4}
+              onChange={(e) => setDescription(e.target.value)}
+              placeholder="Điền thông tin"
+              className={`${fieldClass} h-auto resize-y py-3`}
+            />
+          </Field>
+          <Field
+            label="Giới thiệu tiếng Anh"
+            htmlFor="post-category-description-en"
+            hint="Hiện trên trang tiếng Anh; bỏ trống sẽ không hiện đoạn giới thiệu ở bản tiếng Anh."
+          >
+            <textarea
+              id="post-category-description-en"
+              value={descriptionEn}
+              maxLength={MAX_CATEGORY_DESCRIPTION}
+              rows={4}
+              onChange={(e) => setDescriptionEn(e.target.value)}
+              placeholder="Điền thông tin"
+              className={`${fieldClass} h-auto resize-y py-3`}
+            />
+          </Field>
+          {error && (
+            <p role="alert" className="font-roboto text-sm leading-5 text-[#d32f2f]">
+              {error}
+            </p>
+          )}
+        </div>
+
+        <div className="flex items-center justify-between gap-4 border-t border-black/12 p-4 pb-[max(1rem,env(safe-area-inset-bottom))] sm:p-6 max-sm:[&>*]:flex-1 max-sm:[&>button]:h-11 max-sm:[&>div]:flex-col-reverse max-sm:[&>div]:items-stretch max-sm:[&>div>*]:h-11">
+          <button
+            type="button"
+            onClick={onClose}
+            className="h-10 rounded-xl px-3 font-roboto text-sm leading-5 text-black/90 transition-colors hover:bg-black/4 max-sm:hidden"
+          >
+            Hủy bỏ
+          </button>
+          <div className="flex items-center gap-3">
+            {onDelete && (
+              <AdminButton
+                variant="neutral"
+                icon="/images/admin/trash-red.svg"
+                disabled={busy}
+                onClick={remove}
+                className="text-[#d32f2f]!"
+              >
+                Xóa
+              </AdminButton>
+            )}
+            <AdminButton
+              type="submit"
+              disabled={busy}
+              icon={editing ? "/images/admin/floppy.svg" : "/images/admin/plus.svg"}
+            >
+              {editing ? "Lưu lại" : "Tạo"}
+            </AdminButton>
+          </div>
+        </div>
+      </form>
+    </div>,
+    document.body,
+  );
+}

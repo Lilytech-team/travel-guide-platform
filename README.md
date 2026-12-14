@@ -1,1 +1,59 @@
-# travel-guide-platform
+# Siberia Guide — website hướng dẫn viên du lịch Siberia (Việt / Anh)
+
+Next.js 16 (App Router, Cache Components) + PostgreSQL (Drizzle) + Better Auth. Khung lấy từ
+[Lilytech-team/toplist01](https://github.com/Lilytech-team/toplist01): giữ phần CMS viết bài, AI viết bài,
+internal link, song ngữ; bỏ toàn bộ phần ngân hàng / xếp hạng / đánh giá.
+
+## Có gì
+
+**Site công khai** (tiếng Việt không tiền tố, tiếng Anh dưới `/en`)
+
+| Đường dẫn | Nội dung |
+| --- | --- |
+| `/` | Trang chủ: hero, điểm đến (chuyên mục), bài mới, lý do chọn, kêu gọi đặt HDV |
+| `/bai-viet` | Cẩm nang: toàn bộ bài, lọc theo chuyên mục |
+| `/danh-muc/<slug>` | Trang đích điểm đến (Hồ Baikal, Irkutsk, Altai…): giới thiệu + danh sách bài |
+| `/bai-viet/<slug>` | Bài viết: mục lục, bài liên quan, CTA đặt HDV, bình luận |
+| `/contact` | Form đặt hướng dẫn viên → lưu vào **Yêu cầu tư vấn** trong admin |
+| `/about`, `/privacy`, `/terms` | Trang thông tin, sửa trong admin |
+
+**SEO đã làm sẵn**
+
+- Title/description/OG theo từng trang, canonical + `hreflang` vi/en/x-default.
+- JSON-LD: `WebSite` + `TravelAgency` (trang chủ), `BreadcrumbList` + `CollectionPage` (chuyên mục),
+  `BreadcrumbList` + `BlogPosting` (bài viết).
+- `sitemap.xml` có `lastModified` thật; bài **chưa dịch tiếng Anh** chỉ có URL tiếng Việt trong sitemap,
+  còn trang `/en/...` của bài đó gắn `noindex` + canonical về bản tiếng Việt (tránh nội dung trùng).
+- `robots.txt`, mã Google Analytics / GTM / xác minh Search Console: nhập ở **Admin → Quản lý SEO**.
+- Trang render sẵn ở máy chủ, link thật tới mọi chuyên mục và bài (cho bot đi theo).
+
+**Admin** (`/admin`)
+
+- Bài viết: soạn thảo, duyệt bài theo vai trò (Tác giả / Biên tập / Admin), bản tiếng Anh, xem trước.
+- **AI viết bài** (một bài hoặc hàng đợi từ Excel) và **AI dịch sang tiếng Anh** — cần `OPENAI_API_KEY`.
+- **Internal link**: AI gợi ý và gắn link nội bộ giữa các bài, xem số link ra/vào từng bài.
+- Chuyên mục = điểm đến: tên, đường dẫn, **đoạn giới thiệu (cũng là meta description)**, bản tiếng Anh.
+- Yêu cầu tư vấn (form liên hệ), hội thoại Chat AI (thu tên + SĐT khách), bình luận, email nhận tin.
+- Cấu hình trang chủ, thương hiệu, màu, logo, footer, SEO — không cần sửa code.
+
+## Chạy trên máy
+
+```bash
+cp .env.example .env.local   # điền DATABASE_URL, BETTER_AUTH_SECRET, ADMIN_EMAIL, ADMIN_PASSWORD
+npm install
+npm run db:migrate           # tạo bảng
+npm run db:seed              # vai trò, tài khoản admin, 6 chuyên mục điểm đến mặc định
+npm run dev
+```
+
+Mở http://localhost:3000, admin ở http://localhost:3000/admin.
+
+## Đưa lên mạng để SEO nhanh
+
+1. Đặt domain thật vào `BETTER_AUTH_URL` (hoặc **Admin → Quản lý SEO → Địa chỉ website**) — sitemap,
+   canonical và JSON-LD lấy domain từ đây.
+2. Search Console: dán mã xác minh vào Admin → Quản lý SEO, rồi gửi `https://<domain>/sitemap.xml`.
+3. Sửa giới thiệu từng chuyên mục (Admin → Quản lý chuyên mục) — đây là trang đích cho từ khoá
+   "du lịch hồ Baikal", "tour Altai"…
+4. Viết / cho AI viết bài theo cụm từ khoá của từng điểm đến, dịch tiếng Anh, chạy Internal link.
+5. Tải ảnh thật (hero trang chủ, ảnh bìa bài) — ảnh hiện tại chỉ là minh hoạ SVG mặc định.

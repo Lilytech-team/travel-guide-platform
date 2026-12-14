@@ -1,0 +1,148 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import { notFound } from "next/navigation";
+import { BookingBand } from "@/components/booking-band";
+import { Footer } from "@/components/footer";
+import { MascotButton } from "@/components/mascot-button";
+import { Navbar } from "@/components/navbar";
+import { PostArticle } from "@/components/post-article";
+import { PostCard } from "@/components/post-card";
+import { PostComments } from "@/components/post-comments";
+import { listPostComments } from "@/lib/comments/public";
+import { localePath, LOCALES, OG_LOCALE } from "@/lib/i18n/config";
+import { alternates, getI18n, getLocale } from "@/lib/i18n/server";
+import { getPublishedPost, listPublishedPosts } from "@/lib/posts/public";
+import { postHref } from "@/lib/posts/types";
+import { absoluteImage, absoluteUrl, breadcrumbLd, inLanguage, JsonLd } from "@/lib/seo/json-ld";
+import { siteOrigin } from "@/lib/site/seo";
+import { getSiteContent } from "@/lib/site/store";
+import { DEFAULT_LOGOS } from "@/lib/site/theme";
+
+const RELATED_COUNT = 3;
+
+/** Cache Components cần ít nhất một slug; chưa có bài nào thì dựng thử một trang 404. */
+export async function generateStaticParams() {
+  const posts = await listPublishedPosts();
+  return posts.length ? posts.map(({ slug }) => ({ slug })) : [{ slug: "chua-co-bai-viet" }];
+}
+
+export async function generateMetadata({ params }: PageProps<"/[lang]/bai-viet/[slug]">): Promise<Metadata> {
+  const locale = await getLocale();
+  const post = await getPublishedPost((await params).slug, locale);
+  if (!post) return {};
+  const path = postHref(post.slug);
+  // Bài chưa dịch: /en chỉ hiện lại tiếng Việt → không index, canonical về bản tiếng Việt
+  const untranslated = locale !== "vi" && !post.translated;
+  return {
+    title: post.title,
+    description: post.excerpt,
+    alternates: post.translated ? alternates(locale, path) : { canonical: path },
+    robots: untranslated ? { index: false, follow: true } : undefined,
+    openGraph: {
+      type: "article",
+      locale: OG_LOCALE[locale],
+      alternateLocale: post.translated ? LOCALES.filter((l) => l !== locale).map((l) => OG_LOCALE[l]) : undefined,
+      title: post.title,
+      description: post.excerpt,
+      images: [post.image],
+      publishedTime: post.date,
+      modifiedTime: post.updated,
+      section: post.category?.name,
+    },
+  };
+}
+
+export default async function BlogDetailPage({ params }: PageProps<"/[lang]/bai-viet/[slug]">) {
+  const { slug } = await params;
+  const { locale, t, href } = await getI18n();
+  const [post, comments, allPosts, seo, footer, general, home] = await Promise.all([
+    getPublishedPost(slug, locale),
+    listPostComments(slug),
+    listPublishedPosts(locale),
+    getSiteContent("seo", locale),
+    getSiteContent("footer", locale),
+    getSiteContent("general"),
+    getSiteContent("home", locale),
+  ]);
+  if (!post) notFound();
+
+  const origin = siteOrigin(seo);
+  const path = postHref(post.slug);
+  // Cùng chuyên mục trước, thiếu thì lấy bài mới nhất
+  const others = allPosts.filter((p) => p.slug !== post.slug);
+  const related = [
+    ...others.filter((p) => post.category && p.category?.slug === post.category.slug),
+    ...others.filter((p) => !post.category || p.category?.slug !== post.category.slug),
+  ].slice(0, RELATED_COUNT);
+  const crumbs: [string, string][] = [
+    [t.nav.home, "/"],
+    [t.nav.posts, "/bai-viet"],
+    ...(post.category ? [[post.category.name, `/danh-muc/${post.category.slug}`] as [string, string]] : []),
+    [post.title, path],
+  ];
+
+  return (
+    <>
+      <JsonLd
+        data={[
+          breadcrumbLd(origin, locale, crumbs),
+          {
+            "@type": "BlogPosting",
+            "@id": `${absoluteUrl(origin, locale, path)}#article`,
+            headline: post.title,
+            description: post.excerpt,
+            image: absoluteImage(origin, post.image),
+            datePublished: post.date,
+            dateModified: post.updated,
+            inLanguage: inLanguage(post.translated ? locale : "vi"),
+            mainEntityOfPage: absoluteUrl(origin, locale, path),
+            articleSection: post.category?.name,
+            author: { "@type": "Person", name: post.author },
+            publisher: {
+              "@type": "Organization",
+              name: footer.brandName,
+              logo: { "@type": "ImageObject", url: absoluteImage(origin, general.headerLogo || DEFAULT_LOGOS.header) },
+            },
+          },
+        ]}
+      />
+      <Navbar />
+      <main className="flex-1 bg-surface pt-[69px] sm:pt-[73px]">
+        <nav aria-label={t.blog.breadcrumb} className="mx-auto max-w-[1536px] px-4 pt-6 lg:px-[120px]">
+          <ol className="flex flex-wrap items-center gap-2 text-sm text-ink/60 xl:px-[calc(100%/6)]">
+            {crumbs.slice(0, -1).map(([name, crumbPath]) => (
+              <li key={crumbPath} className="flex items-center gap-2">
+                <Link href={localePath(locale, crumbPath)} className="hover:text-primary">
+                  {name}
+                </Link>
+                <span aria-hidden>/</span>
+              </li>
+            ))}
+          </ol>
+        </nav>
+        <PostArticle post={post} locale={locale} reviewedBy={t.blog.reviewedBy} />
+        <BookingBand title={t.blog.bookCtaTitle} text={t.blog.bookCtaText} button={home.ctaButton} href={href("/contact")} />
+        {related.length > 0 && (
+          <section aria-labelledby="related-title" className="mx-auto max-w-[1536px] px-4 py-14 lg:px-[120px]">
+            <h2 id="related-title" className="pb-8 text-2xl font-semibold text-ink/90 md:text-[32px]">
+              {t.blog.related}
+            </h2>
+            <ul className="grid grid-cols-1 gap-10 sm:grid-cols-2 lg:grid-cols-3">
+              {related.map((item) => (
+                <li key={item.slug}>
+                  <PostCard post={item} locale={locale} href={href} />
+                </li>
+              ))}
+            </ul>
+          </section>
+        )}
+        <PostComments postSlug={post.slug} comments={comments} />
+      </main>
+      <Footer />
+      <MascotButton />
+    </>
+  );
+}
+
+/** Slug chưa dựng sẵn phải chờ dữ liệu khi điều hướng; giữ 404 đúng mã */
+export const instant = false;

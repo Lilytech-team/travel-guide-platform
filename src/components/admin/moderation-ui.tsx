@@ -1,0 +1,138 @@
+"use client";
+
+import { MODERATION_LABEL, MODERATION_STATUSES, type ModerationStatus } from "@/lib/moderation";
+
+/*
+ * Phần giao diện kiểm duyệt dùng chung cho đánh giá và bình luận: tab lọc
+ * theo trạng thái, nhãn trạng thái và hai nút Duyệt/Từ chối trên mỗi dòng.
+ */
+
+const BADGE_CLASS: Record<ModerationStatus, string> = {
+  pending: "bg-[#ed6c02]/12 text-[#b45309]",
+  approved: "bg-[#388e3c]/12 text-[#2e7d32]",
+  rejected: "bg-[#d32f2f]/12 text-[#c62828]",
+};
+
+export function ModerationBadge({ status }: { status: ModerationStatus }) {
+  return (
+    <span
+      className={`inline-block shrink-0 rounded-full px-2 py-0.5 text-xs leading-[17px] font-medium ${BADGE_CLASS[status]}`}
+    >
+      {MODERATION_LABEL[status]}
+    </span>
+  );
+}
+
+export type StatusFilter = ModerationStatus | "all";
+
+/** Tab "Tất cả / Chờ duyệt / Đã duyệt / Bị từ chối" kèm số lượng. */
+export function StatusTabs({
+  label,
+  value,
+  onChange,
+  statuses,
+}: {
+  label: string;
+  value: StatusFilter;
+  onChange: (value: StatusFilter) => void;
+  statuses: ModerationStatus[];
+}) {
+  const tabs: { value: StatusFilter; label: string; count: number }[] = [
+    { value: "all", label: "Tất cả", count: statuses.length },
+    ...MODERATION_STATUSES.map((status) => ({
+      value: status,
+      label: MODERATION_LABEL[status],
+      count: statuses.filter((item) => item === status).length,
+    })),
+  ];
+  return (
+    <div role="tablist" aria-label={label} className="flex flex-wrap gap-2 border-b border-black/12 bg-white px-4">
+      {tabs.map((tab) => (
+        <button
+          key={tab.value}
+          type="button"
+          role="tab"
+          aria-selected={value === tab.value}
+          onClick={() => onChange(tab.value)}
+          className={`border-b-2 px-2 py-3 font-roboto text-sm leading-5 transition-colors ${
+            value === tab.value
+              ? "border-[#2563eb] font-medium text-black/90"
+              : "border-transparent text-black/60 hover:text-black/90"
+          }`}
+        >
+          {tab.label}
+          <span
+            className={`ml-1.5 rounded-full px-1.5 text-xs leading-[18px] ${
+              tab.value === "pending" && tab.count > 0 ? "bg-[#ed6c02] text-white" : "bg-black/6 text-black/60"
+            }`}
+          >
+            {tab.count}
+          </span>
+        </button>
+      ))}
+    </div>
+  );
+}
+
+/** Nút Duyệt/Từ chối trên một dòng; ẩn nút ứng với trạng thái hiện tại. */
+export function ApproveButtons({
+  status,
+  name,
+  disabled,
+  onChange,
+}: {
+  status: ModerationStatus;
+  /** Để đọc cho trình đọc màn hình, vd. "đánh giá của An" */
+  name: string;
+  disabled?: boolean;
+  onChange: (status: "approved" | "rejected") => void;
+}) {
+  return (
+    <>
+      {status !== "approved" ? (
+        <button
+          type="button"
+          aria-label={`Duyệt ${name}`}
+          title="Duyệt"
+          disabled={disabled}
+          onClick={() => onChange("approved")}
+          className="rounded-md text-[#2e7d32] transition-opacity hover:opacity-70 disabled:opacity-40"
+        >
+          <CheckIcon />
+        </button>
+      ) : (
+        <span className="size-6" />
+      )}
+      {status !== "rejected" ? (
+        <button
+          type="button"
+          aria-label={`Từ chối ${name}`}
+          title="Từ chối"
+          disabled={disabled}
+          onClick={() => onChange("rejected")}
+          className="rounded-md text-[#c62828] transition-opacity hover:opacity-70 disabled:opacity-40"
+        >
+          <XIcon />
+        </button>
+      ) : (
+        <span className="size-6" />
+      )}
+    </>
+  );
+}
+
+export function CheckIcon({ size = 24 }: { size?: number }) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 24 24" fill="none" aria-hidden="true">
+      <path d="m5 12.5 4.5 4.5L19 7.5" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+    </svg>
+  );
+}
+
+export function XIcon({ size = 24 }: { size?: number }) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 24 24" fill="none" aria-hidden="true">
+      <path d="M6.5 6.5l11 11M17.5 6.5l-11 11" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
+    </svg>
+  );
+}
