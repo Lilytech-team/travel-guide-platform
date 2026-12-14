@@ -26,15 +26,11 @@ import { applyLinks, askAi, coverPrompt, generateAiImage, illustrate, suggestLin
 import { PostStatusBadge } from "./post-table";
 import { PostEditor, withKeys, withoutKeys, type EditorBlock } from "./post-editor";
 import { askConfirm, askText } from "./confirm-dialog";
+import { useAdminIntlLocale, useAdminT } from "./admin-locale";
 
 const textareaClass = `${fieldClass} h-[113px] resize-none py-2`;
 
 const textButtonClass = "h-10 rounded-xl px-4 text-sm leading-5 transition-colors";
-
-const IMAGE_COUNT_OPTIONS = Array.from({ length: MAX_ILLUSTRATIONS + 1 }, (_, n) => ({
-  value: String(n),
-  label: n ? `${n} ảnh` : "Không tạo ảnh",
-}));
 
 const messageOf = (e: unknown, fallback: string) => (e instanceof Error && e.message ? e.message : fallback);
 
@@ -56,6 +52,7 @@ type Busy = "ideas" | "write" | "images" | "cover" | "links" | "translate" | nul
 /** Ngôn ngữ đang soạn; bản tiếng Anh chỉ gồm chữ, còn ảnh bìa, chuyên mục… dùng chung */
 type Lang = "vi" | "en";
 
+/** Nhãn là khoá dịch, gọi `t(label)` khi hiển thị */
 const LANG_OPTIONS: { value: Lang; label: string }[] = [
   { value: "vi", label: "Tiếng Việt" },
   { value: "en", label: "Tiếng Anh" },
@@ -119,6 +116,8 @@ type PostFormProps = ({ mode: "create"; initial?: undefined } | { mode: "edit"; 
  * Xóa gọi API bài viết rồi quay về danh sách; Xem trước mở tab /xem-truoc với nội dung đang soạn.
  */
 export function PostForm({ mode, initial, categories, people, currentUserId, canDelete }: PostFormProps) {
+  const t = useAdminT();
+  const intlLocale = useAdminIntlLocale();
   const router = useRouter();
   const formId = useId();
   const formRef = useRef<HTMLFormElement>(null);
@@ -166,6 +165,10 @@ export function PostForm({ mode, initial, categories, people, currentUserId, can
   const [linkNote, setLinkNote] = useState("");
 
   const today = new Date().toLocaleDateString("en-CA", { timeZone: "Asia/Ho_Chi_Minh" });
+  const imageCountOptions = Array.from({ length: MAX_ILLUSTRATIONS + 1 }, (_, n) => ({
+    value: String(n),
+    label: n ? t("{n} ảnh", { n }) : t("Không tạo ảnh"),
+  }));
   const slugPreview = toSlug(slug || title) || "…";
 
   /** Giá trị hiện tại của form, trừ trạng thái */
@@ -206,7 +209,7 @@ export function PostForm({ mode, initial, categories, people, currentUserId, can
       body: JSON.stringify(input),
     }).catch(() => null);
     if (!response?.ok) {
-      setError(await errorOf(response, "Không lưu được bài viết. Vui lòng thử lại."));
+      setError(await errorOf(response, t("Không lưu được bài viết. Vui lòng thử lại.")));
       setSaving(null);
       return;
     }
@@ -219,16 +222,16 @@ export function PostForm({ mode, initial, categories, people, currentUserId, can
     if (!editing || saving) return;
     let note = "";
     if (approved) {
-      if (!(await askConfirm({ title: "Duyệt và xuất bản bài viết?", message: "Bài sẽ hiển thị công khai trên website theo bản đã lưu.", confirmLabel: "Xuất bản" }))) return;
+      if (!(await askConfirm({ title: t("Duyệt và xuất bản bài viết?"), message: t("Bài sẽ hiển thị công khai trên website theo bản đã lưu."), confirmLabel: t("Xuất bản") }))) return;
     } else {
       note =
         (await askText({
-          title: "Từ chối bài viết?",
-          label: "Lý do từ chối",
-          message: "Tác giả sẽ thấy lý do này.",
-          placeholder: "Ví dụ: Thiếu nguồn số liệu, cần bổ sung phần so sánh lãi suất…",
+          title: t("Từ chối bài viết?"),
+          label: t("Lý do từ chối"),
+          message: t("Tác giả sẽ thấy lý do này."),
+          placeholder: t("Ví dụ: Thiếu nguồn số liệu, cần bổ sung phần so sánh lãi suất…"),
           multiline: true,
-          confirmLabel: "Từ chối",
+          confirmLabel: t("Từ chối"),
           danger: true,
         })) ?? "";
       if (!note) return;
@@ -241,7 +244,7 @@ export function PostForm({ mode, initial, categories, people, currentUserId, can
       body: JSON.stringify({ approved, note: note.slice(0, MAX_REVIEW_NOTE) }),
     }).catch(() => null);
     if (!response?.ok) {
-      setError(await errorOf(response, "Không cập nhật được trạng thái. Vui lòng thử lại."));
+      setError(await errorOf(response, t("Không cập nhật được trạng thái. Vui lòng thử lại.")));
       setSaving(null);
       return;
     }
@@ -250,12 +253,12 @@ export function PostForm({ mode, initial, categories, people, currentUserId, can
   };
 
   const remove = async () => {
-    if (!editing || saving || !(await askConfirm({ title: "Xóa bài viết này?", message: "Thao tác này không thể hoàn tác.", confirmLabel: "Xóa", danger: true }))) return;
+    if (!editing || saving || !(await askConfirm({ title: t("Xóa bài viết này?"), message: t("Thao tác này không thể hoàn tác."), confirmLabel: t("Xóa"), danger: true }))) return;
     setSaving("draft");
     setError("");
     const response = await fetch(`/api/admin/posts/${initial.id}`, { method: "DELETE" }).catch(() => null);
     if (!response?.ok) {
-      setError(await errorOf(response, "Không xóa được bài viết. Vui lòng thử lại."));
+      setError(await errorOf(response, t("Không xóa được bài viết. Vui lòng thử lại.")));
       setSaving(null);
       return;
     }
@@ -283,7 +286,7 @@ export function PostForm({ mode, initial, categories, people, currentUserId, can
     try {
       localStorage.setItem(PREVIEW_STORAGE_KEY, JSON.stringify(post));
     } catch {
-      setError("Trình duyệt chặn lưu tạm nên không mở được bản xem trước.");
+      setError(t("Trình duyệt chặn lưu tạm nên không mở được bản xem trước."));
       return;
     }
     window.open(PREVIEW_PATH, PREVIEW_STORAGE_KEY);
@@ -295,13 +298,13 @@ export function PostForm({ mode, initial, categories, people, currentUserId, can
     setError("");
     setDrafted("");
     try {
-      const data = await askAi<{ ideas: PostIdea[] }>({ action: "ideas", keyword });
+      const data = await askAi<{ ideas: PostIdea[] }>({ action: "ideas", keyword }, t);
       setIdeas(data.ideas);
       setPicked(data.ideas.length ? 0 : null);
       // Slug lấy theo từ khoá (vd "lai-xuat-tha-noi-la-gi"), không theo tiêu đề AI sinh
       setSlug(toSlug(keyword));
     } catch (e) {
-      setError(messageOf(e, "AI đang bận, vui lòng thử lại."));
+      setError(messageOf(e, t("AI đang bận, vui lòng thử lại.")));
     } finally {
       setBusy(null);
     }
@@ -326,7 +329,7 @@ export function PostForm({ mode, initial, categories, people, currentUserId, can
         keyword,
         title: idea.title,
         angle: idea.angle,
-      });
+      }, t);
       let total = data.cost ?? NO_COST;
       setTitle(idea.title);
       // Giữ slug người dùng tự sửa; mặc định lấy theo từ khoá, không theo tiêu đề
@@ -337,12 +340,12 @@ export function PostForm({ mode, initial, categories, people, currentUserId, can
 
       // Chữ đã nằm trong form, ảnh có lỗi cũng không mất bài
       setBusy("images");
-      setProgress("Đang tạo ảnh bìa… (khoảng 15 giây)");
+      setProgress(t("Đang tạo ảnh bìa… (khoảng 15 giây)"));
       const coverText = coverPrompt(idea.title);
       const count = Number(imageCount);
       const [coverResult, body] = await Promise.allSettled([
-        generateAiImage(coverText),
-        count ? illustrate(idea.title, keyword, data.html, count, setProgress) : Promise.resolve(null),
+        generateAiImage(coverText, t),
+        count ? illustrate(idea.title, keyword, data.html, count, setProgress, t) : Promise.resolve(null),
       ]);
       if (coverResult.status === "fulfilled") {
         setCover(coverResult.value.url);
@@ -356,15 +359,21 @@ export function PostForm({ mode, initial, categories, people, currentUserId, can
       }
       const problems = [coverResult, body]
         .filter((r): r is PromiseRejectedResult => r.status === "rejected")
-        .map((r) => messageOf(r.reason, "Không tạo được ảnh."));
+        .map((r) => messageOf(r.reason, t("Không tạo được ảnh.")));
       if (problems.length) setError(problems.join(" "));
       setDrafted(
-        `Đã điền bản nháp${coverResult.status === "fulfilled" ? ", ảnh bìa" : ""}${
-          inserted ? ` và ${inserted} ảnh minh hoạ (có alt, chú thích)` : ""
-        } vào form bên dưới. Kiểm tra lại rồi bấm Lưu bản nháp hoặc Xuất bản. Chi phí AI: ${formatCost(total)}, ${total.tokens.toLocaleString("vi-VN")} token.`,
+        t(
+          "Đã điền bản nháp{cover}{images} vào form bên dưới. Kiểm tra lại rồi bấm Lưu bản nháp hoặc Xuất bản. Chi phí AI: {cost}, {tokens} token.",
+          {
+            cover: coverResult.status === "fulfilled" ? t(", ảnh bìa") : "",
+            images: inserted ? t(" và {n} ảnh minh hoạ (có alt, chú thích)", { n: inserted }) : "",
+            cost: formatCost(total),
+            tokens: total.tokens.toLocaleString(intlLocale),
+          },
+        ),
       );
     } catch (e) {
-      setError(messageOf(e, "AI đang bận, vui lòng thử lại."));
+      setError(messageOf(e, t("AI đang bận, vui lòng thử lại.")));
     } finally {
       setProgress("");
       setBusy(null);
@@ -378,12 +387,12 @@ export function PostForm({ mode, initial, categories, people, currentUserId, can
     setBusy("cover");
     setError("");
     try {
-      const { url, cost } = await generateAiImage(text);
+      const { url, cost } = await generateAiImage(text, t);
       setCover(url);
       setPrompt(text);
-      setNotice(`Đã tạo ảnh bìa mới. Chi phí AI: ${formatCost(cost)}.`);
+      setNotice(t("Đã tạo ảnh bìa mới. Chi phí AI: {cost}.", { cost: formatCost(cost) }));
     } catch (e) {
-      setError(messageOf(e, "Không tạo được ảnh."));
+      setError(messageOf(e, t("Không tạo được ảnh.")));
     } finally {
       setBusy(null);
     }
@@ -394,19 +403,19 @@ export function PostForm({ mode, initial, categories, people, currentUserId, can
     if (busy || !title.trim()) return;
     const hasEnglish =
       enTitle.trim() || enExcerpt.trim() || withoutKeys(enBlocks).some((b) => b.type !== "text" || b.html);
-    if (hasEnglish && !(await askConfirm({ title: "Ghi đè bản tiếng Anh?", message: "Bản tiếng Anh hiện tại sẽ được thay bằng bản dịch mới từ tiếng Việt.", confirmLabel: "Dịch và ghi đè" }))) return;
+    if (hasEnglish && !(await askConfirm({ title: t("Ghi đè bản tiếng Anh?"), message: t("Bản tiếng Anh hiện tại sẽ được thay bằng bản dịch mới từ tiếng Việt."), confirmLabel: t("Dịch và ghi đè") }))) return;
     setBusy("translate");
     setError("");
     setNotice("");
     try {
-      const result = await translatePost({ title, excerpt, coverAlt, content: withoutKeys(blocks) });
+      const result = await translatePost({ title, excerpt, coverAlt, content: withoutKeys(blocks) }, t);
       setEnTitle(result.title);
       setEnExcerpt(result.excerpt);
       setEnCoverAlt(result.coverAlt);
       setEnBlocks(withKeys(result.content.length ? result.content : EMPTY_BODY));
-      setNotice(`Đã dịch sang tiếng Anh. Kiểm tra lại rồi lưu bài. Chi phí AI: ${formatCost(result.cost)}.`);
+      setNotice(t("Đã dịch sang tiếng Anh. Kiểm tra lại rồi lưu bài. Chi phí AI: {cost}.", { cost: formatCost(result.cost) }));
     } catch (e) {
-      setError(messageOf(e, "Không dịch được bài viết."));
+      setError(messageOf(e, t("Không dịch được bài viết.")));
     } finally {
       setBusy(null);
     }
@@ -417,14 +426,14 @@ export function PostForm({ mode, initial, categories, people, currentUserId, can
     setRegenerating(key);
     setError("");
     try {
-      const { url } = await generateAiImage(imagePrompt);
+      const { url } = await generateAiImage(imagePrompt, t);
       // Khoá khối không trùng giữa hai bản nên chỉ trúng đúng khối, kể cả khi đã đổi ngôn ngữ
       const swap = (current: EditorBlock[]) =>
         current.map((block) => (block.key === key ? { ...block, src: url } : block));
       setBlocks(swap);
       setEnBlocks(swap);
     } catch (e) {
-      setError(messageOf(e, "Không tạo được ảnh."));
+      setError(messageOf(e, t("Không tạo được ảnh.")));
     } finally {
       setRegenerating(null);
     }
@@ -437,16 +446,16 @@ export function PostForm({ mode, initial, categories, people, currentUserId, can
     setLinkNote("");
     setSuggestions(null);
     try {
-      const result = await suggestLinks({ slug: toSlug(slug || title), title, excerpt, keyword, blocks });
+      const result = await suggestLinks({ slug: toSlug(slug || title), title, excerpt, keyword, blocks }, t);
       setSuggestions(result.suggestions);
       setChosen(result.suggestions.map(linkKey));
       setLinkNote(
         result.suggestions.length
-          ? `Chi phí AI: ${formatCost(result.cost)}.`
-          : "Chưa tìm thấy cụm từ hoặc bài đã đăng nào để gắn link.",
+          ? t("Chi phí AI: {cost}.", { cost: formatCost(result.cost) })
+          : t("Chưa tìm thấy cụm từ hoặc bài đã đăng nào để gắn link."),
       );
     } catch (e) {
-      setError(messageOf(e, "Không gợi ý được link."));
+      setError(messageOf(e, t("Không gợi ý được link.")));
     } finally {
       setBusy(null);
     }
@@ -462,17 +471,18 @@ export function PostForm({ mode, initial, categories, people, currentUserId, can
     setSuggestions(null);
     setChosen([]);
     setLinkNote(
-      `Đã gắn ${result.applied} internal link vào bài${
-        result.skipped
-          ? ` (${result.skipped} link không gắn được vì cụm từ đã bị sửa hoặc nằm giữa chữ in đậm/nghiêng)`
-          : ""
-      }.`,
+      t("Đã gắn {applied} internal link vào bài{skipped}.", {
+        applied: result.applied,
+        skipped: result.skipped
+          ? t(" ({n} link không gắn được vì cụm từ đã bị sửa hoặc nằm giữa chữ in đậm/nghiêng)", { n: result.skipped })
+          : "",
+      }),
     );
   };
 
   return (
     <>
-      <AdminHeader title={editing ? "Chỉnh sửa bài viết" : "Tạo bài viết mới"} backHref="/admin/posts"
+      <AdminHeader title={editing ? t("Chỉnh sửa bài viết") : t("Tạo bài viết mới")} backHref="/admin/posts"
         badge={<PostStatusBadge status={status} />}
       >
         {editing && canDelete && (
@@ -483,11 +493,11 @@ export function PostForm({ mode, initial, categories, people, currentUserId, can
             onClick={remove}
             className="text-[#c01a25]!"
           >
-            Xóa
+            {t("Xóa")}
           </AdminButton>
         )}
         <AdminButton variant="neutral" disabled={uploading} onClick={preview}>
-          Xem trước
+          {t("Xem trước")}
         </AdminButton>
         <AdminButton
           type="submit"
@@ -497,12 +507,12 @@ export function PostForm({ mode, initial, categories, people, currentUserId, can
           disabled={uploading || saving !== null}
         >
           {saving === "draft"
-            ? "Đang lưu…"
+            ? t("Đang lưu…")
             : published
-              ? "Chuyển về nháp"
+              ? t("Chuyển về nháp")
               : status === "pending"
-                ? "Rút về nháp"
-                : "Lưu bản nháp"}
+                ? t("Rút về nháp")
+                : t("Lưu bản nháp")}
         </AdminButton>
         {canApprove ? (
           <>
@@ -512,32 +522,32 @@ export function PostForm({ mode, initial, categories, people, currentUserId, can
               onClick={() => review(false)}
               className="text-[#c62828]!"
             >
-              {saving === "rejected" ? "Đang lưu…" : "Từ chối"}
+              {saving === "rejected" ? t("Đang lưu…") : t("Từ chối")}
             </AdminButton>
             <AdminButton disabled={uploading || saving !== null} onClick={() => review(true)}>
-              {saving === "published" ? "Đang duyệt…" : "Duyệt và xuất bản"}
+              {saving === "published" ? t("Đang duyệt…") : t("Duyệt và xuất bản")}
             </AdminButton>
           </>
         ) : canPublish || published ? (
           <AdminButton type="submit" form={formId} value="published" disabled={uploading || saving !== null}>
-            {saving === "published" ? "Đang xuất bản…" : published ? "Cập nhật" : "Xuất bản"}
+            {saving === "published" ? t("Đang xuất bản…") : published ? t("Cập nhật") : t("Xuất bản")}
           </AdminButton>
         ) : (
           <AdminButton type="submit" form={formId} value="pending" disabled={uploading || saving !== null}>
-            {saving === "pending" ? "Đang gửi…" : status === "pending" ? "Cập nhật bản chờ duyệt" : "Gửi duyệt"}
+            {saving === "pending" ? t("Đang gửi…") : status === "pending" ? t("Cập nhật bản chờ duyệt") : t("Gửi duyệt")}
           </AdminButton>
         )}
       </AdminHeader>
 
       {status === "rejected" && initial?.reviewNote && (
         <p className="mx-4 mt-4 rounded-xl border border-[#e57373] bg-[#fdf3f3] px-4 py-2.5 text-sm text-[#c62828]">
-          <strong className="font-medium">Bài bị từ chối:</strong> {initial.reviewNote}
-          {!canPublish && " Sửa lại rồi bấm “Gửi duyệt”."}
+          <strong className="font-medium">{t("Bài bị từ chối:")}</strong> {initial.reviewNote}
+          {!canPublish && ` ${t("Sửa lại rồi bấm “Gửi duyệt”.")}`}
         </p>
       )}
       {status === "pending" && !canApprove && (
         <p className="mx-4 mt-4 rounded-xl border border-[#ffb74d] bg-[#fff8ec] px-4 py-2.5 text-sm text-[#b45309]">
-          Bài đang chờ người có quyền duyệt xem và xuất bản.
+          {t("Bài đang chờ người có quyền duyệt xem và xuất bản.")}
         </p>
       )}
 
@@ -562,7 +572,7 @@ export function PostForm({ mode, initial, categories, people, currentUserId, can
       >
         <div className="flex min-w-0 flex-col gap-4 xl:col-span-8">
           <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-black/12 bg-white px-4 py-3">
-            <div role="radiogroup" aria-label="Ngôn ngữ nội dung" className="flex rounded-xl bg-black/4 p-1">
+            <div role="radiogroup" aria-label={t("Ngôn ngữ nội dung")} className="flex rounded-xl bg-black/4 p-1">
               {LANG_OPTIONS.map((option) => (
                 <button
                   key={option.value}
@@ -574,31 +584,31 @@ export function PostForm({ mode, initial, categories, people, currentUserId, can
                     lang === option.value ? "bg-white text-[#2563eb] shadow-sm" : "text-black/60 hover:text-black/90"
                   }`}
                 >
-                  {option.label}
+                  {t(option.label)}
                 </button>
               ))}
             </div>
             {english ? (
               <AdminButton variant="outline" disabled={busy !== null || !title.trim()} onClick={translate}>
-                {busy === "translate" ? "Đang dịch… (khoảng 30 giây)" : "Dịch tự động từ tiếng Việt"}
+                {busy === "translate" ? t("Đang dịch… (khoảng 30 giây)") : t("Dịch tự động từ tiếng Việt")}
               </AdminButton>
             ) : (
-              <p className="text-sm leading-5 text-black/60">Bản tiếng Anh: phần bỏ trống sẽ hiện tiếng Việt.</p>
+              <p className="text-sm leading-5 text-black/60">{t("Bản tiếng Anh: phần bỏ trống sẽ hiện tiếng Việt.")}</p>
             )}
           </div>
 
           {!editing && !english && (
             <Card
               dense
-              title="Viết bằng AI"
-              subtitle="Nhập từ khoá, chọn một hướng bài rồi để AI viết bản nháp"
+              title={t("Viết bằng AI")}
+              subtitle={t("Nhập từ khoá, chọn một hướng bài rồi để AI viết bản nháp")}
               action={
                 <span className="shrink-0 rounded-full bg-[#e0efff] px-2 py-0.5 text-xs leading-[17px] font-medium text-[#0071e3] uppercase">
                   GPT 6 - LUNA
                 </span>
               }
             >
-              <Field label="Tiêu đề" htmlFor="post-ai-keyword">
+              <Field label={t("Tiêu đề")} htmlFor="post-ai-keyword">
                 <div className="flex gap-2">
                   <input
                     id="post-ai-keyword"
@@ -609,18 +619,18 @@ export function PostForm({ mode, initial, categories, people, currentUserId, can
                       e.preventDefault();
                       suggest();
                     }}
-                    placeholder="Nhập từ khoá"
+                    placeholder={t("Nhập từ khoá")}
                     className={`${fieldClass} min-w-0 flex-1`}
                   />
                   <AdminButton variant="outline" disabled={!keyword.trim() || busy !== null} onClick={suggest}>
-                    {busy === "ideas" ? "Đang gợi ý…" : ideas.length ? "Gợi ý lại" : "Gợi ý tiêu đề"}
+                    {busy === "ideas" ? t("Đang gợi ý…") : ideas.length ? t("Gợi ý lại") : t("Gợi ý tiêu đề")}
                   </AdminButton>
                 </div>
               </Field>
 
               {ideas.length > 0 && (
                 <>
-                  <div role="radiogroup" aria-label="Tiêu đề gợi ý" className="flex flex-col gap-2">
+                  <div role="radiogroup" aria-label={t("Tiêu đề gợi ý")} className="flex flex-col gap-2">
                     {ideas.map((item, i) => (
                       <OptionCard
                         key={i}
@@ -635,9 +645,9 @@ export function PostForm({ mode, initial, categories, people, currentUserId, can
                   {picked !== null && (
                     <>
                       <Field
-                        label="Đường dẫn (slug)"
+                        label={t("Đường dẫn (slug)")}
                         htmlFor="post-ai-slug"
-                        hint={`Địa chỉ bài viết: /bai-viet/${slugPreview}`}
+                        hint={t("Địa chỉ bài viết: {path}", { path: `/bai-viet/${slugPreview}` })}
                       >
                         <input
                           id="post-ai-slug"
@@ -650,12 +660,12 @@ export function PostForm({ mode, initial, categories, people, currentUserId, can
                         />
                       </Field>
                       <Field
-                        label="Số ảnh minh hoạ trong bài"
-                        hint="AI vẽ ảnh cho từng mục kèm alt và chú thích chuẩn SEO. Ảnh bìa luôn được tạo cùng lúc với bài."
+                        label={t("Số ảnh minh hoạ trong bài")}
+                        hint={t("AI vẽ ảnh cho từng mục kèm alt và chú thích chuẩn SEO. Ảnh bìa luôn được tạo cùng lúc với bài.")}
                       >
                         <Select
                           name="aiImageCount"
-                          options={IMAGE_COUNT_OPTIONS}
+                          options={imageCountOptions}
                           defaultValue={imageCount}
                           onChange={setImageCount}
                           size="field"
@@ -664,10 +674,10 @@ export function PostForm({ mode, initial, categories, people, currentUserId, can
                       <div className="flex flex-col items-end gap-2">
                         <AdminButton disabled={busy !== null} onClick={draft}>
                           {busy === "write"
-                            ? "AI đang viết bài… (khoảng 30 giây)"
+                            ? t("AI đang viết bài… (khoảng 30 giây)")
                             : busy === "images"
-                              ? progress || "Đang tạo ảnh…"
-                              : "Tạo bài viết"}
+                              ? progress || t("Đang tạo ảnh…")
+                              : t("Tạo bài viết")}
                         </AdminButton>
                         {drafted && <p className="text-right text-xs leading-[17px] text-black/60">{drafted}</p>}
                       </div>
@@ -678,34 +688,34 @@ export function PostForm({ mode, initial, categories, people, currentUserId, can
             </Card>
           )}
 
-          <Card dense title="Nội dung" subtitle="Tiêu đề và phần thân bài">
+          <Card dense title={t("Nội dung")} subtitle={t("Tiêu đề và phần thân bài")}>
             {english ? (
-              <Field label="Tiêu đề tiếng Anh" htmlFor="post-title-en">
+              <Field label={t("Tiêu đề tiếng Anh")} htmlFor="post-title-en">
                 <input
                   id="post-title-en"
                   value={enTitle}
                   maxLength={300}
                   onChange={(e) => setEnTitle(e.target.value)}
-                  placeholder={title || "Điền thông tin"}
+                  placeholder={title || t("Điền thông tin")}
                   className={fieldClass}
                 />
               </Field>
             ) : (
-              <Field label="Tiêu đề" htmlFor="post-title" required>
+              <Field label={t("Tiêu đề")} htmlFor="post-title" required>
                 <input
                   id="post-title"
                   name="title"
                   required
                   value={title}
                   onChange={(e) => setTitle(e.target.value)}
-                  placeholder="Điền thông tin"
+                  placeholder={t("Điền thông tin")}
                   className={fieldClass}
                 />
               </Field>
             )}
             <div className="flex flex-col gap-2">
               <span className="text-base leading-6 font-bold text-black/90">
-                {english ? "Nội dung tiếng Anh" : "Nội dung bài viết"}
+                {english ? t("Nội dung tiếng Anh") : t("Nội dung bài viết")}
               </span>
               {/* key: đổi ngôn ngữ thì dựng lại ô soạn vì đoạn văn tự giữ HTML ban đầu */}
               <PostEditor
@@ -715,7 +725,7 @@ export function PostForm({ mode, initial, categories, people, currentUserId, can
                 onUploading={setUploading}
                 onRegenerate={regenerate}
                 regenerating={regenerating}
-                placeholder={english ? "Bỏ trống để hiện nội dung tiếng Việt" : "Viết nội dung bài"}
+                placeholder={english ? t("Bỏ trống để hiện nội dung tiếng Việt") : t("Viết nội dung bài")}
               />
             </div>
 
@@ -724,16 +734,16 @@ export function PostForm({ mode, initial, categories, people, currentUserId, can
                 <div className="flex flex-col gap-1">
                   <h3 className="text-base leading-6 font-bold text-black/90">Internal link</h3>
                   <p className="text-sm leading-5 text-black/60">
-                    AI tìm bài đã đăng liên quan và gắn link vào đúng cụm từ trong bài
+                    {t("AI tìm bài đã đăng liên quan và gắn link vào đúng cụm từ trong bài")}
                   </p>
                 </div>
                 <AdminButton variant="outline" disabled={busy !== null || !title.trim()} onClick={suggestInternalLinks}>
-                  {busy === "links" ? "Đang tìm bài liên quan…" : "Gợi ý Internal link"}
+                  {busy === "links" ? t("Đang tìm bài liên quan…") : t("Gợi ý Internal link")}
                 </AdminButton>
               </div>
               {suggestions && suggestions.length > 0 && (
                 <>
-                  <div role="group" aria-label="Link gợi ý" className="flex flex-col gap-2">
+                  <div role="group" aria-label={t("Link gợi ý")} className="flex flex-col gap-2">
                     {suggestions.map((link) => {
                       const key = linkKey(link);
                       const selected = chosen.includes(key);
@@ -742,7 +752,7 @@ export function PostForm({ mode, initial, categories, people, currentUserId, can
                           key={key}
                           checkbox
                           title={`“${link.anchor}” → ${link.title}`}
-                          description={`${link.reason} (độ liên quan ${Math.round(link.score * 100)}%)`}
+                          description={`${link.reason} ${t("(độ liên quan {score}%)", { score: Math.round(link.score * 100) })}`}
                           selected={selected}
                           onClick={() => setChosen(selected ? chosen.filter((item) => item !== key) : [...chosen, key])}
                         />
@@ -759,10 +769,10 @@ export function PostForm({ mode, initial, categories, people, currentUserId, can
                       }}
                       className={`${textButtonClass} text-black/90 hover:bg-black/4`}
                     >
-                      Bỏ qua
+                      {t("Bỏ qua")}
                     </button>
                     <AdminButton disabled={chosen.length === 0} onClick={applyInternalLinks}>
-                      Áp dụng {chosen.length} link
+                      {t("Áp dụng {n} link", { n: chosen.length })}
                     </AdminButton>
                   </div>
                 </>
@@ -771,39 +781,40 @@ export function PostForm({ mode, initial, categories, people, currentUserId, can
             </div>
           </Card>
 
-          <Card dense title="Tóm tắt" subtitle="Hiện trên thẻ bài viết và kết quả tìm kiếm">
+          <Card dense title={t("Tóm tắt")} subtitle={t("Hiện trên thẻ bài viết và kết quả tìm kiếm")}>
             <div className="flex flex-col gap-2">
               {english ? (
                 <textarea
-                  aria-label="Tóm tắt tiếng Anh"
+                  aria-label={t("Tóm tắt tiếng Anh")}
                   value={enExcerpt}
                   maxLength={1000}
                   onChange={(e) => setEnExcerpt(e.target.value)}
-                  placeholder={excerpt || "Điền thông tin"}
+                  placeholder={excerpt || t("Điền thông tin")}
                   className={textareaClass}
                 />
               ) : (
                 <textarea
                   name="excerpt"
-                  aria-label="Tóm tắt"
+                  aria-label={t("Tóm tắt")}
                   value={excerpt}
                   onChange={(e) => setExcerpt(e.target.value)}
-                  placeholder="Điền thông tin"
+                  placeholder={t("Điền thông tin")}
                   className={textareaClass}
                 />
               )}
-              <p className="text-sm leading-5 text-black/60">Bỏ trống sẽ tự lấy những dòng đầu của bài.</p>
+              <p className="text-sm leading-5 text-black/60">{t("Bỏ trống sẽ tự lấy những dòng đầu của bài.")}</p>
             </div>
           </Card>
         </div>
 
         <div className="flex min-w-0 flex-col gap-4 xl:col-span-4">
-          <Card dense title="Thông tin xuất bản">
+          <Card dense title={t("Thông tin xuất bản")}>
             <Field
-              label="Chuyên mục"
+              label={t("Chuyên mục")}
               hint={
                 <>
-                  Thêm hoặc đổi tên ở trang <HintLink href="/admin/post-categories">Chuyên mục</HintLink>
+                  {t("Thêm hoặc đổi tên ở trang")}{" "}
+                  <HintLink href="/admin/post-categories">{t("Chuyên mục")}</HintLink>
                 </>
               }
             >
@@ -811,11 +822,11 @@ export function PostForm({ mode, initial, categories, people, currentUserId, can
                 name="category"
                 options={categories}
                 defaultValue={initial?.categoryId ?? undefined}
-                placeholder="Chọn chuyên mục"
+                placeholder={t("Chọn chuyên mục")}
                 size="field"
               />
             </Field>
-            <Field label="Ngày đăng" htmlFor="post-date">
+            <Field label={t("Ngày đăng")} htmlFor="post-date">
               <div className="relative">
                 <input
                   id="post-date"
@@ -834,59 +845,59 @@ export function PostForm({ mode, initial, categories, people, currentUserId, can
               </div>
             </Field>
             <Field
-              label="Đường dẫn"
+              label={t("Đường dẫn")}
               htmlFor="post-slug"
-              hint={`Bỏ trống để lấy theo tiêu đề. Địa chỉ bài viết: /bai-viet/${slugPreview}`}
+              hint={t("Bỏ trống để lấy theo tiêu đề. Địa chỉ bài viết: {path}", { path: `/bai-viet/${slugPreview}` })}
             >
               <input
                 id="post-slug"
                 name="slug"
                 value={slug}
                 onChange={(e) => setSlug(e.target.value)}
-                placeholder={toSlug(title) || "Điền thông tin"}
+                placeholder={toSlug(title) || t("Điền thông tin")}
                 className={fieldClass}
               />
             </Field>
           </Card>
 
-          <Card dense title="Ảnh bìa" subtitle="Dùng cho thẻ bài viết và khi chia sẻ">
+          <Card dense title={t("Ảnh bìa")} subtitle={t("Dùng cho thẻ bài viết và khi chia sẻ")}>
             <ImageUpload
               value={cover}
               onChange={setCover}
               onUploading={setUploading}
               onError={setError}
-              alt={coverAlt || "Ảnh bìa bài viết"}
+              alt={coverAlt || t("Ảnh bìa bài viết")}
               className="h-[212px] p-6"
             />
             {english ? (
-              <Field label="Mô tả ảnh tiếng Anh (alt)" htmlFor="post-cover-alt-en">
+              <Field label={t("Mô tả ảnh tiếng Anh (alt)")} htmlFor="post-cover-alt-en">
                 <input
                   id="post-cover-alt-en"
                   value={enCoverAlt}
                   maxLength={300}
                   onChange={(e) => setEnCoverAlt(e.target.value)}
-                  placeholder={coverAlt || "Điền thông tin"}
+                  placeholder={coverAlt || t("Điền thông tin")}
                   className={fieldClass}
                 />
               </Field>
             ) : (
-              <Field label="Mô tả ảnh (alt, cho SEO)" htmlFor="post-cover-alt">
+              <Field label={t("Mô tả ảnh (alt, cho SEO)")} htmlFor="post-cover-alt">
                 <input
                   id="post-cover-alt"
                   name="coverAlt"
                   value={coverAlt}
                   onChange={(e) => setCoverAlt(e.target.value)}
-                  placeholder="Điền thông tin"
+                  placeholder={t("Điền thông tin")}
                   className={fieldClass}
                 />
               </Field>
             )}
-            <Field label="Prompt tạo ảnh bìa" htmlFor="post-cover-prompt">
+            <Field label={t("Prompt tạo ảnh bìa")} htmlFor="post-cover-prompt">
               <textarea
                 id="post-cover-prompt"
                 value={prompt}
                 onChange={(e) => setPrompt(e.target.value)}
-                placeholder="VD: nhân viên văn phòng dùng phần mềm erp trên laptop trong văn phòng, ánh sáng vàng dịu nhẹ"
+                placeholder={t("VD: nhân viên văn phòng dùng phần mềm erp trên laptop trong văn phòng, ánh sáng vàng dịu nhẹ")}
                 className={textareaClass}
               />
             </Field>
@@ -897,35 +908,35 @@ export function PostForm({ mode, initial, categories, people, currentUserId, can
               className="flex h-10 w-full items-center justify-center gap-2 rounded-lg border border-black/12 font-roboto text-sm leading-5 font-medium text-black/90 transition-colors hover:bg-black/4 disabled:cursor-not-allowed disabled:bg-black/4 disabled:text-black/38 [&:disabled>img]:opacity-100 [&:not(:disabled)>img]:brightness-0"
             >
               <Image src="/images/admin/file-plus.svg" alt="" width={20} height={20} />
-              {busy === "cover" ? "Đang tạo ảnh bìa… (khoảng 15 giây)" : cover ? "Tạo lại ảnh bìa" : "Tạo ảnh bìa"}
+              {busy === "cover" ? t("Đang tạo ảnh bìa… (khoảng 15 giây)") : cover ? t("Tạo lại ảnh bìa") : t("Tạo ảnh bìa")}
             </button>
           </Card>
 
-          <Card dense title="Tác giả & biên tập" subtitle="Hiện dưới tiêu đề bài viết">
-            <Field label="Tác giả">
+          <Card dense title={t("Tác giả & biên tập")} subtitle={t("Hiện dưới tiêu đề bài viết")}>
+            <Field label={t("Tác giả")}>
               <Select
                 name="author"
                 options={people}
                 defaultValue={(editing ? initial.authorId : currentUserId) ?? undefined}
-                placeholder="Chọn tác giả"
+                placeholder={t("Chọn tác giả")}
                 size="field"
               />
             </Field>
-            <Field label="Biên tập viên">
+            <Field label={t("Biên tập viên")}>
               <Select
                 name="editor"
                 options={people}
                 defaultValue={initial?.editorId ?? undefined}
-                placeholder="Chọn biên tập viên"
+                placeholder={t("Chọn biên tập viên")}
                 size="field"
               />
             </Field>
-            <Field label="Quản trị nội dung" hint="Danh sách lấy từ các tài khoản quản trị.">
+            <Field label={t("Quản trị nội dung")} hint={t("Danh sách lấy từ các tài khoản quản trị.")}>
               <Select
                 name="moderator"
                 options={people}
                 defaultValue={initial?.moderatorId ?? undefined}
-                placeholder="Chọn quản trị nội dung"
+                placeholder={t("Chọn quản trị nội dung")}
                 size="field"
               />
             </Field>

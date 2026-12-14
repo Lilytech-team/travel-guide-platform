@@ -1,5 +1,7 @@
 import { headers } from "next/headers";
 import { NextResponse } from "next/server";
+import type { AdminT } from "@/lib/admin/i18n";
+import { getAdminT } from "@/lib/admin/i18n/server";
 import { cache } from "react";
 import { auth, type Session } from "@/lib/auth";
 import { hasPermission, type PermissionKey } from "@/lib/auth/permission-catalog";
@@ -43,8 +45,8 @@ export function toAdminUser(session: AdminSession): AdminUser {
   return { id, name, email, role: session.role.id, roleName: session.role.name, permissions: session.role.permissions };
 }
 
-const denied = () =>
-  NextResponse.json({ error: "Tài khoản của bạn không có quyền thực hiện thao tác này." }, { status: 403 });
+const denied = (t: AdminT) =>
+  NextResponse.json({ error: t("Tài khoản của bạn không có quyền thực hiện thao tác này.") }, { status: 403 });
 
 /**
  * Chặn ở route handler quản trị: trả về session khi người gọi có quyền
@@ -54,10 +56,10 @@ const denied = () =>
 export async function authorize(
   required: PermissionKey | readonly PermissionKey[] | typeof ADMIN_ROLE,
 ): Promise<{ session: AdminSession } | { error: NextResponse }> {
-  const session = await getAdminSession();
+  const [session, t] = await Promise.all([getAdminSession(), getAdminT()]);
   if (!session) {
-    return { error: NextResponse.json({ error: "Chưa đăng nhập." }, { status: 401 }) };
+    return { error: NextResponse.json({ error: t("Chưa đăng nhập.") }, { status: 401 }) };
   }
   const allowed = required === ADMIN_ROLE ? isAdmin(session) : sessionCan(session, required);
-  return allowed ? { session } : { error: denied() };
+  return allowed ? { session } : { error: denied(t) };
 }

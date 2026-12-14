@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { authorize } from "@/lib/admin/auth";
+import { getAdminT } from "@/lib/admin/i18n/server";
 import { addCost, NO_COST, type Cost, type Usage } from "@/lib/ai/pricing";
 import { runPostLinks } from "@/lib/internal-links/engine";
 import { getInternalLinkSettings } from "@/lib/internal-links/settings";
@@ -32,6 +33,7 @@ type Result = {
 export async function POST(request: Request) {
   const guard = await authorize(["post.create", "post.update_own", "post.update_all"]);
   if ("error" in guard) return guard.error;
+  const t = await getAdminT();
   const userId = guard.session.user.id;
 
   const body = (await request.json().catch(() => null)) as Record<string, unknown> | null;
@@ -39,10 +41,10 @@ export async function POST(request: Request) {
     .map((raw) => ({ postId: str(raw?.postId).trim(), keyword: str(raw?.keyword).trim() }))
     .filter((it) => it.postId);
   if (!items.length) {
-    return NextResponse.json({ error: "Chưa chọn bài nào để gắn internal link." }, { status: 400 });
+    return NextResponse.json({ error: t("Chưa chọn bài nào để gắn internal link.") }, { status: 400 });
   }
   if (items.length > MAX_ITEMS) {
-    return NextResponse.json({ error: `Mỗi lần chỉ gắn tối đa ${MAX_ITEMS} bài.` }, { status: 400 });
+    return NextResponse.json({ error: t("Mỗi lần chỉ gắn tối đa {n} bài.", { n: MAX_ITEMS }) }, { status: 400 });
   }
 
   let cost: Cost = NO_COST;
@@ -71,7 +73,7 @@ export async function POST(request: Request) {
         homepage: false,
         self: false,
         related: 0,
-        error: e instanceof Error ? e.message : "Lỗi không rõ.",
+        error: e instanceof Error ? t(e.message) : t("Lỗi không rõ."),
       });
     }
   }

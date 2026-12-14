@@ -9,6 +9,7 @@ import { SYSTEM_ROLES } from "@/lib/auth/permissions";
 import { PAGE_SIZES } from "@/lib/admin/table";
 import type { RoleRow } from "@/lib/roles/types";
 import { AdminButton, AdminHeader, adminButtonClass } from "./admin-header";
+import { useAdminT } from "./admin-locale";
 import { Checkbox } from "./admin-ui";
 import { PageNav, PageSizeSelect } from "./table-pagination";
 import { askConfirm, showAlert } from "./confirm-dialog";
@@ -25,22 +26,25 @@ const TABS: { value: Tab; label: string }[] = [
 
 const isSystem = (id: string) => (SYSTEM_ROLES as readonly string[]).includes(id);
 
+// Tên, mô tả vai trò lấy từ DB: vai trò có sẵn (seed tiếng Việt) có bản dịch, vai trò tự tạo giữ nguyên.
+
 /** Trang "Vai trò và quyền hạn": bảng vai trò và danh mục quyền hạn. */
 export function RoleTable({ rows }: { rows: RoleRow[] }) {
+  const t = useAdminT();
   const [tab, setTab] = useState<Tab>("roles");
 
   return (
     <>
-      <AdminHeader title="Vai trò và quyền hạn" mobileFab>
+      <AdminHeader title={t("Vai trò và quyền hạn")} mobileFab>
         <Link href="/admin/roles/new" className={adminButtonClass()}>
           <Image src="/images/admin/plus.svg" alt="" width={20} height={20} className="shrink-0" />
-          Tạo vai trò mới
+          {t("Tạo vai trò mới")}
         </Link>
       </AdminHeader>
 
       <div
         role="tablist"
-        aria-label="Vai trò và quyền hạn"
+        aria-label={t("Vai trò và quyền hạn")}
         className="flex gap-2 border-b border-black/12 bg-white px-4"
       >
         {TABS.map((item) => (
@@ -56,7 +60,7 @@ export function RoleTable({ rows }: { rows: RoleRow[] }) {
                 : "border-transparent text-black/60 hover:text-black/90"
             }`}
           >
-            {item.label}
+            {t(item.label)}
           </button>
         ))}
       </div>
@@ -67,6 +71,7 @@ export function RoleTable({ rows }: { rows: RoleRow[] }) {
 }
 
 function RolesTab({ rows }: { rows: RoleRow[] }) {
+  const t = useAdminT();
   const router = useRouter();
   const [pending, startTransition] = useTransition();
   const [page, setPage] = useState(1);
@@ -96,12 +101,18 @@ function RolesTab({ rows }: { rows: RoleRow[] }) {
     if (busy || !targets.length) return;
     const inUse = targets.filter((row) => row.memberCount > 0);
     if (inUse.length) {
-      const names = inUse.map((row) => `"${row.name}" (${row.memberCount})`).join(", ");
-      void showAlert({ title: "Chưa xóa được vai trò", message: `Còn tài khoản đang mang vai trò ${names}. Hãy đổi vai trò của họ trước khi xóa.` });
+      const names = inUse.map((row) => `"${t(row.name)}" (${row.memberCount})`).join(", ");
+      void showAlert({
+        title: t("Chưa xóa được vai trò"),
+        message: t("Còn tài khoản đang mang vai trò {names}. Hãy đổi vai trò của họ trước khi xóa.", { names }),
+      });
       return;
     }
-    const label = targets.length === 1 ? `vai trò "${targets[0].name}"` : `${targets.length} vai trò đã chọn`;
-    if (!(await askConfirm({ title: `Xóa ${label}?`, message: "Thao tác này không thể hoàn tác.", confirmLabel: "Xóa", danger: true }))) return;
+    const title =
+      targets.length === 1
+        ? t('Xóa vai trò "{name}"?', { name: t(targets[0].name) })
+        : t("Xóa {n} vai trò đã chọn?", { n: targets.length });
+    if (!(await askConfirm({ title, message: t("Thao tác này không thể hoàn tác."), confirmLabel: t("Xóa"), danger: true }))) return;
 
     setBusy(true);
     const ids = targets.map((row) => row.id);
@@ -116,7 +127,7 @@ function RolesTab({ rows }: { rows: RoleRow[] }) {
     setBusy(false);
     if (!response.ok) {
       const body = await response.json().catch(() => null);
-      void showAlert({ title: "Không xóa được vai trò", message: body?.error ?? "Vui lòng thử lại." });
+      void showAlert({ title: t("Không xóa được vai trò"), message: body?.error ?? t("Vui lòng thử lại.") });
       return;
     }
     setSelected(selected.filter((id) => !ids.includes(id)));
@@ -136,12 +147,12 @@ function RolesTab({ rows }: { rows: RoleRow[] }) {
             onClick={() => remove(selectedRows)}
             className="text-[#d32f2f]!"
           >
-            Xóa {selectedRows.length} vai trò
+            {t("Xóa {n} vai trò", { n: selectedRows.length })}
           </AdminButton>
         ) : (
           <span />
         )}
-        <p className="text-sm leading-5 text-black/90">Tổng bản ghi: {rows.length}</p>
+        <p className="text-sm leading-5 text-black/90">{t("Tổng bản ghi: {n}", { n: rows.length })}</p>
       </div>
 
       <div
@@ -158,14 +169,14 @@ function RolesTab({ rows }: { rows: RoleRow[] }) {
                       checked={allSelected}
                       indeterminate={someSelected}
                       onChange={toggleAll}
-                      label="Chọn tất cả"
+                      label={t("Chọn tất cả")}
                     />
-                    Tên vai trò
+                    {t("Tên vai trò")}
                   </div>
                 </th>
-                <th className={th}>Mô tả vai trò</th>
+                <th className={th}>{t("Mô tả vai trò")}</th>
                 <th className={`${th} w-[100px]`}>
-                  <span className="sr-only">Thao tác</span>
+                  <span className="sr-only">{t("Thao tác")}</span>
                 </th>
               </tr>
             </thead>
@@ -181,17 +192,17 @@ function RolesTab({ rows }: { rows: RoleRow[] }) {
                         <Checkbox
                           checked={selected.includes(row.id)}
                           onChange={() => toggleOne(row.id)}
-                          label={`Chọn ${row.name}`}
+                          label={t("Chọn {name}", { name: t(row.name) })}
                         />
                       )}
-                      <span className="truncate">{row.name}</span>
+                      <span className="truncate">{t(row.name)}</span>
                       {row.memberCount > 0 && (
-                        <span className="shrink-0 text-black/60">· {row.memberCount} tài khoản</span>
+                        <span className="shrink-0 text-black/60">· {t("{n} tài khoản", { n: row.memberCount })}</span>
                       )}
                     </div>
                   </td>
-                  <td className={`${td} truncate`} title={row.description}>
-                    {row.description || <span className="text-black/38">—</span>}
+                  <td className={`${td} truncate`} title={row.description ? t(row.description) : undefined}>
+                    {(row.description && t(row.description)) || <span className="text-black/38">—</span>}
                   </td>
                   <td className={td}>
                     <div className="flex items-center gap-4">
@@ -200,7 +211,7 @@ function RolesTab({ rows }: { rows: RoleRow[] }) {
                       ) : (
                         <button
                           type="button"
-                          aria-label={`Xóa ${row.name}`}
+                          aria-label={t("Xóa {name}", { name: t(row.name) })}
                           disabled={busy}
                           onClick={() => remove([row])}
                           className="transition-opacity hover:opacity-70 disabled:opacity-40"
@@ -210,7 +221,7 @@ function RolesTab({ rows }: { rows: RoleRow[] }) {
                       )}
                       <Link
                         href={`/admin/roles/${row.id}`}
-                        aria-label={`Sửa ${row.name}`}
+                        aria-label={t("Sửa {name}", { name: t(row.name) })}
                         className="transition-opacity hover:opacity-70"
                       >
                         <Image src="/images/admin/pencil.svg" alt="" width={24} height={24} />
@@ -222,7 +233,7 @@ function RolesTab({ rows }: { rows: RoleRow[] }) {
               {visible.length === 0 && (
                 <tr>
                   <td colSpan={3} className="py-10 text-center text-black/60">
-                    Chưa có vai trò nào
+                    {t("Chưa có vai trò nào")}
                   </td>
                 </tr>
               )}
@@ -239,11 +250,11 @@ function RolesTab({ rows }: { rows: RoleRow[] }) {
             }}
           />
           <p className="font-roboto text-sm leading-5 text-black/60">
-            Hiển thị từ {from} đến {to} trong {rows.length} kết quả
+            {t("Hiển thị từ {from} đến {to} trong {total} kết quả", { from, to, total: rows.length })}
           </p>
           {/* Thiết kế ẩn phân trang khi chỉ có một trang; giữ chỗ để hai khối kia không xê dịch */}
           <div className={pageCount > 1 ? "" : "invisible"}>
-            <PageNav label="Phân trang vai trò" page={current} pageCount={pageCount} onChange={setPage} />
+            <PageNav label={t("Phân trang vai trò")} page={current} pageCount={pageCount} onChange={setPage} />
           </div>
         </div>
       </div>
@@ -253,6 +264,7 @@ function RolesTab({ rows }: { rows: RoleRow[] }) {
 
 /** Danh mục quyền hạn, chỉ để xem; gán quyền ở trang sửa vai trò. */
 function PermissionsTab() {
+  const t = useAdminT();
   return (
     <div className="p-4">
       <div className="overflow-hidden rounded-2xl border border-black/12 bg-white max-sm:-mx-4 max-sm:rounded-none max-sm:border-x-0">
@@ -260,24 +272,24 @@ function PermissionsTab() {
           <table className="w-full min-w-[640px] table-fixed font-roboto text-sm text-black/90">
             <thead className="bg-[#f2f2f2] leading-[22px]">
               <tr className="h-14 border-b border-[#e0e0e0]">
-                <th className={`${th} w-[40%]`}>Tên quyền hạn</th>
-                <th className={th}>Mô tả vai trò</th>
+                <th className={`${th} w-[40%]`}>{t("Tên quyền hạn")}</th>
+                <th className={th}>{t("Mô tả vai trò")}</th>
               </tr>
             </thead>
             {PERMISSION_GROUPS.map((group) => (
               <tbody key={group.code} className="leading-5">
                 <tr className="h-11 border-b border-black/12 bg-[#f2f2f2]">
                   <th colSpan={2} scope="colgroup" className="px-4 text-left font-semibold">
-                    {group.code}. {group.title}
+                    {group.code}. {t(group.title)}
                   </th>
                 </tr>
                 {group.items.map((item) => (
                   <tr key={item.key} className="h-14 border-b border-black/12 hover:bg-black/2">
                     <td className={td}>
-                      {item.name}
+                      {t(item.name)}
                       {"planned" in item && <PlannedBadge />}
                     </td>
-                    <td className={td}>{item.description}</td>
+                    <td className={td}>{t(item.description)}</td>
                   </tr>
                 ))}
               </tbody>
@@ -291,12 +303,13 @@ function PermissionsTab() {
 
 /** Quyền của chức năng chưa làm: gán được nhưng chưa chặn gì. */
 export function PlannedBadge() {
+  const t = useAdminT();
   return (
     <span
-      title="Chức năng này chưa có, quyền được lưu để dùng sau"
+      title={t("Chức năng này chưa có, quyền được lưu để dùng sau")}
       className="ml-2 inline-block rounded-md bg-black/6 px-1.5 py-0.5 align-middle text-xs leading-4 font-normal text-black/60"
     >
-      Chưa áp dụng
+      {t("Chưa áp dụng")}
     </span>
   );
 }

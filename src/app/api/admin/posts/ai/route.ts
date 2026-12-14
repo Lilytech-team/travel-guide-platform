@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { authorize } from "@/lib/admin/auth";
+import { getAdminT } from "@/lib/admin/i18n/server";
 import { generateJson } from "@/lib/ai/openai";
 import { addCost, NO_COST, type Cost, type Usage } from "@/lib/ai/pricing";
 import { MAX_ILLUSTRATIONS, type PostIdea } from "@/lib/posts/ai-types";
@@ -42,6 +43,7 @@ const str = (value: unknown, max = 200) => (typeof value === "string" ? value.tr
 export async function POST(request: Request) {
   const guard = await authorize(["post.create", "post.update_own", "post.update_all"]);
   if ("error" in guard) return guard.error;
+  const t = await getAdminT();
 
   const body = (await request.json().catch(() => null)) as Record<string, unknown> | null;
   const keyword = str(body?.keyword);
@@ -56,7 +58,7 @@ export async function POST(request: Request) {
       const html = typeof body.html === "string" ? body.html : "";
       const count = Math.min(MAX_ILLUSTRATIONS, Math.max(1, Number(body.count) || 3));
       if (!title || !htmlToPlainText(html))
-        return NextResponse.json({ error: "Cần có tiêu đề và nội dung bài để lên ý tưởng ảnh." }, { status: 400 });
+        return NextResponse.json({ error: t("Cần có tiêu đề và nội dung bài để lên ý tưởng ảnh.") }, { status: 400 });
       const images = await planIllustrations({ title, keyword, html, count, meter });
       return NextResponse.json({ cost, images });
     }
@@ -67,8 +69,8 @@ export async function POST(request: Request) {
         .map((t) => (typeof t === "string" ? t : ""));
       const title = str(body.title, 300);
       const size = texts.reduce((n, t) => n + t.length, 0);
-      if (!title) return NextResponse.json({ error: "Bài cần có tiêu đề tiếng Việt để dịch." }, { status: 400 });
-      if (size > TRANSLATE_INPUT) return NextResponse.json({ error: "Bài quá dài để dịch một lần." }, { status: 400 });
+      if (!title) return NextResponse.json({ error: t("Bài cần có tiêu đề tiếng Việt để dịch.") }, { status: 400 });
+      if (size > TRANSLATE_INPUT) return NextResponse.json({ error: t("Bài quá dài để dịch một lần.") }, { status: 400 });
 
       const result = await translateFields({
         title,
@@ -80,7 +82,7 @@ export async function POST(request: Request) {
       return NextResponse.json({ cost, ...result });
     }
 
-    if (!keyword) return NextResponse.json({ error: "Hãy nhập từ khoá." }, { status: 400 });
+    if (!keyword) return NextResponse.json({ error: t("Hãy nhập từ khoá.") }, { status: 400 });
 
     if (body?.action === "ideas") {
       const { ideas } = await generateJson<{ ideas: PostIdea[] }>({
@@ -102,7 +104,7 @@ export async function POST(request: Request) {
 
     if (body?.action === "write") {
       const title = str(body.title);
-      if (!title) return NextResponse.json({ error: "Hãy chọn một tiêu đề." }, { status: 400 });
+      if (!title) return NextResponse.json({ error: t("Hãy chọn một tiêu đề.") }, { status: 400 });
       const angle = str(body.angle, 500);
 
       const { brandName } = await getSiteContent("footer");
@@ -110,9 +112,9 @@ export async function POST(request: Request) {
       return NextResponse.json({ cost, ...post });
     }
 
-    return NextResponse.json({ error: "Yêu cầu không hợp lệ." }, { status: 400 });
+    return NextResponse.json({ error: t("Yêu cầu không hợp lệ.") }, { status: 400 });
   } catch (e) {
-    const message = e instanceof Error ? e.message : "AI đang bận, vui lòng thử lại.";
+    const message = e instanceof Error ? t(e.message) : t("AI đang bận, vui lòng thử lại.");
     return NextResponse.json({ error: message }, { status: 502 });
   }
 }

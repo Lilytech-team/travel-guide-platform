@@ -4,11 +4,13 @@ import Link from "next/link";
 import { useState } from "react";
 import { MaskIcon } from "@/components/mask-icon";
 import { authClient } from "@/lib/auth/client";
+import { AdminLangSwitch, useAdminT } from "./admin-locale";
 import { useAdminNav } from "./admin-nav";
 
 export function AdminSidebar() {
   const { user, groups, activeHref } = useAdminNav();
   const { signingOut, signOut } = useSignOut();
+  const t = useAdminT();
 
   return (
     <aside className="sticky top-0 hidden h-screen w-[250px] shrink-0 flex-col gap-4 overflow-y-auto border-r border-black/12 bg-white py-4 pr-4 pl-2 lg:flex">
@@ -52,10 +54,13 @@ export function AdminSidebar() {
             disabled={signingOut}
             className="self-start text-sm leading-5 text-[#2563eb] hover:underline disabled:opacity-50"
           >
-            {signingOut ? "Đang đăng xuất…" : "Đăng xuất"}
+            {signingOut ? t("Đang đăng xuất…") : t("Đăng xuất")}
           </button>
         </div>
       )}
+      <div className="px-4">
+        <AdminLangSwitch />
+      </div>
     </aside>
   );
 }

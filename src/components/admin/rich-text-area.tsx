@@ -1,5 +1,9 @@
-import Image from "next/image";
+"use client";
 
+import Image from "next/image";
+import { useAdminT } from "./admin-locale";
+
+/** Nhãn là khoá dịch, gọi `t(label)` khi hiển thị */
 const TOOLBAR = [
   [
     { icon: "fmt-bold", label: "In đậm" },
@@ -21,17 +25,18 @@ type RichTextAreaProps = React.TextareaHTMLAttributes<HTMLTextAreaElement>;
 
 /** Ô soạn nội dung dài kèm thanh định dạng; `className` đặt chiều cao ô nhập. */
 export function RichTextArea({ className = "", ...props }: RichTextAreaProps) {
+  const t = useAdminT();
   return (
     <div className="overflow-hidden rounded-xl border border-[#3c3c43]/35 focus-within:border-[#2563eb]">
-      <div role="toolbar" aria-label="Định dạng văn bản" className="flex flex-wrap items-center gap-6 bg-[#eff6ff] p-4">
+      <div role="toolbar" aria-label={t("Định dạng văn bản")} className="flex flex-wrap items-center gap-6 bg-[#eff6ff] p-4">
         {TOOLBAR.map((group, i) => (
           <div key={i} className={`flex items-center gap-6 ${i > 0 ? "border-l border-black/12 pl-6" : ""}`}>
             {group.map((tool) => (
               <button
                 key={tool.icon}
                 type="button"
-                aria-label={tool.label}
-                title={tool.label}
+                aria-label={t(tool.label)}
+                title={t(tool.label)}
                 className="rounded transition-opacity hover:opacity-70"
               >
                 <Image src={`/images/admin/${tool.icon}.svg`} alt="" width={24} height={24} />

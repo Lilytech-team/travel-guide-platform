@@ -1,4 +1,7 @@
+"use client";
+
 import Image from "next/image";
+import { useAdminT } from "./admin-locale";
 
 type CheckboxProps = {
   checked: boolean;
@@ -133,6 +136,8 @@ export function Card({ title, subtitle, action, dense, children }: CardProps) {
 }
 
 /** Câu báo trên trang quản trị khi vai trò không được xem hoặc làm việc đó. */
-export function NoAccess({ children = "Bạn không có quyền xem trang này." }: { children?: React.ReactNode }) {
-  return <p className="p-4 font-roboto text-sm text-black/60">{children}</p>;
+// Là client component để câu mặc định theo ngôn ngữ quản trị; trang server truyền `children` đã dịch.
+export function NoAccess({ children }: { children?: React.ReactNode }) {
+  const t = useAdminT();
+  return <p className="p-4 font-roboto text-sm text-black/60">{children ?? t("Bạn không có quyền xem trang này.")}</p>;
 }

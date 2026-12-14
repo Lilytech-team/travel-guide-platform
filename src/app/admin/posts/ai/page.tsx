@@ -1,12 +1,16 @@
 import { NoAccess } from "@/components/admin/admin-ui";
 import { PostAiQueue } from "@/components/admin/post-ai-queue";
 import { getAdminSession, sessionCan } from "@/lib/admin/auth";
+import { getAdminT } from "@/lib/admin/i18n/server";
 import { db } from "@/lib/db";
 import { post } from "@/lib/db/schema";
 import { listAiJobs } from "@/lib/posts/ai-queue";
 import { listPostCategories } from "@/lib/posts/store";
 
-export const metadata = { title: "Viết bài bằng AI" };
+export async function generateMetadata() {
+  const t = await getAdminT();
+  return { title: t("Viết bài bằng AI") };
+}
 
 const normalize = (value: string) =>
   value

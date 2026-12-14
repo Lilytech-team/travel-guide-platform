@@ -5,6 +5,7 @@ import { useRef, useState } from "react";
 import { PostVideo } from "@/components/post-article";
 import type { PostContentBlock } from "@/lib/posts/types";
 import { AdminButton } from "./admin-header";
+import { useAdminT } from "./admin-locale";
 import { LinkModal, MediaModal } from "./editor-modals";
 
 export type EditorBlock = PostContentBlock & { key: number };
@@ -23,6 +24,7 @@ export const withoutKeys = (blocks: EditorBlock[]): PostContentBlock[] =>
     return copy as PostContentBlock;
   });
 
+/** Nhãn là khoá dịch, gọi `t(label)` khi hiển thị */
 const TOOL_GROUPS = [
   [
     { icon: "fmt-bold", label: "In đậm" },
@@ -104,9 +106,10 @@ export function PostEditor({
   onUploading,
   onRegenerate,
   regenerating = null,
-  label = "Nội dung bài viết",
+  label,
   placeholder,
 }: PostEditorProps) {
+  const t = useAdminT();
   const rootRef = useRef<HTMLDivElement>(null);
   const focusedKey = useRef<number | null>(null);
   /** Vùng chọn lúc mở modal; mở modal làm ô soạn mất con trỏ */
@@ -193,7 +196,7 @@ export function PostEditor({
     <div ref={rootRef} className="overflow-hidden rounded-xl border border-[#3c3c43]/35 focus-within:border-[#2563eb]">
       <div
         role="toolbar"
-        aria-label="Định dạng văn bản"
+        aria-label={t("Định dạng văn bản")}
         className="flex flex-wrap items-center gap-6 border-b border-[#3c3c43]/35 bg-[#eff6ff] p-4"
       >
         {TOOL_GROUPS.map((group, i) => (
@@ -202,8 +205,8 @@ export function PostEditor({
               <button
                 key={tool.icon}
                 type="button"
-                aria-label={tool.label}
-                title={tool.label}
+                aria-label={t(tool.label)}
+                title={t(tool.label)}
                 // Giữ vùng chọn trong ô soạn khi bấm nút
                 onMouseDown={(e) => e.preventDefault()}
                 onClick={() => runTool(tool.icon)}
@@ -229,7 +232,7 @@ export function PostEditor({
             <TextBlock
               key={block.key}
               initialHtml={block.html}
-              label={label}
+              label={label ?? t("Nội dung bài viết")}
               placeholder={blocks.length === 1 ? placeholder : undefined}
               onFocus={() => {
                 focusedKey.current = block.key;
@@ -242,10 +245,10 @@ export function PostEditor({
               <PostVideo src={block.src} title={block.caption} />
               <div className="flex items-center gap-2">
                 <input
-                  aria-label="Chú thích video"
+                  aria-label={t("Chú thích video")}
                   value={block.caption}
                   onChange={(e) => update(block.key, { caption: e.target.value })}
-                  placeholder="Thêm chú thích video"
+                  placeholder={t("Thêm chú thích video")}
                   className="min-w-0 flex-1 bg-transparent text-center text-xs leading-[17px] text-black/60 outline-none placeholder:text-black/38"
                 />
                 <button
@@ -253,7 +256,7 @@ export function PostEditor({
                   onClick={() => onChange(blocks.filter((item) => item.key !== block.key))}
                   className="h-8 shrink-0 rounded-lg px-3 text-xs leading-5 text-[#c01a25] transition-colors hover:bg-[#c01a25]/8"
                 >
-                  Xóa video
+                  {t("Xóa video")}
                 </button>
               </div>
             </figure>
@@ -261,7 +264,7 @@ export function PostEditor({
             <figure key={block.key} className="flex flex-col gap-3">
               <button
                 type="button"
-                aria-label={`Ảnh minh hoạ ${i + 1}`}
+                aria-label={t("Ảnh minh hoạ {n}", { n: i + 1 })}
                 aria-pressed={selected === block.key}
                 onClick={() => setSelected(selected === block.key ? null : block.key)}
                 className={`overflow-hidden rounded-2xl transition-shadow ${
@@ -278,32 +281,32 @@ export function PostEditor({
                 />
               </button>
               <input
-                aria-label="Chú thích ảnh"
+                aria-label={t("Chú thích ảnh")}
                 value={block.caption}
                 onChange={(e) => update(block.key, { caption: e.target.value })}
-                placeholder="Thêm chú thích ảnh"
+                placeholder={t("Thêm chú thích ảnh")}
                 className="w-full bg-transparent text-center text-xs leading-[17px] text-black/60 outline-none placeholder:text-black/38"
               />
               {selected === block.key && (
                 <div className="flex flex-col gap-4 rounded-2xl border border-black/12 p-4">
                   {onRegenerate && (
                     <label className="flex flex-col gap-2">
-                      <span className="text-sm leading-[22px] font-bold text-black/90">Prompt tạo ảnh</span>
+                      <span className="text-sm leading-[22px] font-bold text-black/90">{t("Prompt tạo ảnh")}</span>
                       <textarea
                         value={block.prompt}
                         onChange={(e) => update(block.key, { prompt: e.target.value })}
-                        placeholder="Điền mô tả cho ảnh"
+                        placeholder={t("Điền mô tả cho ảnh")}
                         rows={5}
                         className={subFieldClass}
                       />
                     </label>
                   )}
                   <label className="flex flex-col gap-2">
-                    <span className="text-sm leading-[22px] font-bold text-black/90">Mô tả ảnh (Alt, SEO)</span>
+                    <span className="text-sm leading-[22px] font-bold text-black/90">{t("Mô tả ảnh (Alt, SEO)")}</span>
                     <textarea
                       value={block.alt}
                       onChange={(e) => update(block.key, { alt: e.target.value })}
-                      placeholder="Điền mô tả cho ảnh"
+                      placeholder={t("Điền mô tả cho ảnh")}
                       rows={2}
                       className={subFieldClass}
                     />
@@ -317,14 +320,14 @@ export function PostEditor({
                       }}
                       className="h-10 rounded-xl px-4 text-sm leading-5 text-[#c01a25] transition-colors hover:bg-[#c01a25]/8"
                     >
-                      Xóa ảnh
+                      {t("Xóa ảnh")}
                     </button>
                     {onRegenerate && (
                       <AdminButton
                         disabled={!block.prompt.trim() || regenerating !== null}
                         onClick={() => onRegenerate(block.key, block.prompt.trim())}
                       >
-                        {regenerating === block.key ? "Đang tạo ảnh… (khoảng 15 giây)" : "Tạo lại ảnh"}
+                        {regenerating === block.key ? t("Đang tạo ảnh… (khoảng 15 giây)") : t("Tạo lại ảnh")}
                       </AdminButton>
                     )}
                   </div>

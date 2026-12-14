@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { authorize } from "@/lib/admin/auth";
+import { getAdminT } from "@/lib/admin/i18n/server";
 import { addCost, NO_COST, type Cost, type Usage } from "@/lib/ai/pricing";
 import { runPostLinks } from "@/lib/internal-links/engine";
 
@@ -10,10 +11,11 @@ import { runPostLinks } from "@/lib/internal-links/engine";
 export async function POST(request: Request) {
   const guard = await authorize("link.run");
   if ("error" in guard) return guard.error;
+  const t = await getAdminT();
 
   const body = (await request.json().catch(() => null)) as { postId?: unknown } | null;
   const postId = typeof body?.postId === "string" ? body.postId : "";
-  if (!postId) return NextResponse.json({ error: "Chưa chọn bài viết." }, { status: 400 });
+  if (!postId) return NextResponse.json({ error: t("Chưa chọn bài viết.") }, { status: 400 });
 
   let cost: Cost = NO_COST;
   const meter = { add: (u: Usage) => (cost = addCost(cost, u)) };
@@ -21,7 +23,7 @@ export async function POST(request: Request) {
     const result = await runPostLinks({ postId, meter, userId: guard.session.user.id });
     return NextResponse.json({ ...result, cost });
   } catch (e) {
-    const message = e instanceof Error ? e.message : "AI đang bận, vui lòng thử lại.";
+    const message = e instanceof Error ? t(e.message) : t("AI đang bận, vui lòng thử lại.");
     return NextResponse.json({ error: message }, { status: 502 });
   }
 }

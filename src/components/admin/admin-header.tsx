@@ -1,5 +1,5 @@
 import Image from "next/image";
-import Link from "next/link";
+import { AdminBackLink } from "./admin-locale";
 
 type AdminHeaderProps = {
   title: string;
@@ -37,9 +37,7 @@ export function AdminHeader({ title, subtitle, backHref, badge, mobileFab, child
     >
       <div className="flex min-w-0 flex-1 items-center gap-2">
         {backHref && (
-          <Link href={backHref} aria-label="Quay lại" className="shrink-0 rounded-lg p-1 transition-colors hover:bg-black/4">
-            <Image src="/images/admin/arrow-left.svg" alt="" width={24} height={24} />
-          </Link>
+          <AdminBackLink href={backHref} />
         )}
         <div className="min-w-0">
           <h1 className={`truncate text-xl leading-8 text-black/87 lg:text-2xl lg:leading-9 ${backHref ? "font-roboto" : ""}`}>

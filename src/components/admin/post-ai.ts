@@ -1,3 +1,4 @@
+import { adminTranslator, type AdminT } from "@/lib/admin/i18n";
 import { addCost, NO_COST, type Cost } from "@/lib/ai/pricing";
 import { placeIllustrations, textsOf, withTexts } from "@/lib/posts/ai-blocks";
 import type { IllustrationPlan, LinkParagraph, LinkSuggestion } from "@/lib/posts/ai-types";
@@ -13,6 +14,9 @@ export { coverPrompt } from "@/lib/posts/ai-blocks";
 
 type ImageBlock = Extract<PostContentBlock, { type: "image" }>;
 
+/** Người gọi chưa truyền `t` thì báo lỗi bằng tiếng Việt như trước. */
+const VI = adminTranslator("vi");
+
 async function post<T>(url: string, body: unknown, fallback: string): Promise<T> {
   const response = await fetch(url, {
     method: "POST",
@@ -25,12 +29,12 @@ async function post<T>(url: string, body: unknown, fallback: string): Promise<T>
 }
 
 /** Gọi `/api/admin/posts/ai` với một `action`. */
-export const askAi = <T>(body: Record<string, unknown>) =>
-  post<T & { cost?: Cost }>("/api/admin/posts/ai", body, "AI đang bận, vui lòng thử lại.");
+export const askAi = <T>(body: Record<string, unknown>, t: AdminT = VI) =>
+  post<T & { cost?: Cost }>("/api/admin/posts/ai", body, t("AI đang bận, vui lòng thử lại."));
 
 /** Vẽ một ảnh từ prompt; máy chủ lưu như ảnh tải lên và trả về URL. */
-export async function generateAiImage(prompt: string): Promise<{ url: string; cost: Cost }> {
-  const data = await post<{ url: string; cost?: Cost }>("/api/admin/posts/ai/image", { prompt }, "Không tạo được ảnh.");
+export async function generateAiImage(prompt: string, t: AdminT = VI): Promise<{ url: string; cost: Cost }> {
+  const data = await post<{ url: string; cost?: Cost }>("/api/admin/posts/ai/image", { prompt }, t("Không tạo được ảnh."));
   return { url: data.url, cost: data.cost ?? NO_COST };
 }
 
@@ -44,20 +48,21 @@ export async function illustrate(
   html: string,
   count: number,
   onProgress: (message: string) => void,
+  t: AdminT = VI,
 ): Promise<{ blocks: PostContentBlock[]; inserted: number; cost: Cost }> {
-  onProgress("AI đang đọc bài và lên ý tưởng ảnh…");
-  const data = await askAi<{ images: IllustrationPlan[] }>({ action: "illustrate", title, keyword, html, count });
+  onProgress(t("AI đang đọc bài và lên ý tưởng ảnh…"));
+  const data = await askAi<{ images: IllustrationPlan[] }>({ action: "illustrate", title, keyword, html, count }, t);
   let cost = data.cost ?? NO_COST;
-  if (!data.images.length) throw new Error("AI không đề xuất được ảnh nào.");
+  if (!data.images.length) throw new Error(t("AI không đề xuất được ảnh nào."));
 
-  onProgress(`Đang vẽ ${data.images.length} ảnh… (khoảng 20–30 giây)`);
-  const drawn = await Promise.allSettled(data.images.map((plan) => generateAiImage(plan.prompt)));
+  onProgress(t("Đang vẽ {n} ảnh… (khoảng 20–30 giây)", { n: data.images.length }));
+  const drawn = await Promise.allSettled(data.images.map((plan) => generateAiImage(plan.prompt, t)));
   const images: ImageBlock[] = [];
   const plans: IllustrationPlan[] = [];
   let failed = "";
   drawn.forEach((result, i) => {
     if (result.status === "rejected") {
-      failed = result.reason instanceof Error ? result.reason.message : "Không tạo được ảnh.";
+      failed = result.reason instanceof Error ? result.reason.message : t("Không tạo được ảnh.");
       return;
     }
     const { prompt, alt, caption } = data.images[i];
@@ -65,7 +70,7 @@ export async function illustrate(
     plans.push(data.images[i]);
     cost = addCost(cost, result.value.cost);
   });
-  if (!images.length) throw new Error(failed || "Không tạo được ảnh.");
+  if (!images.length) throw new Error(failed || t("Không tạo được ảnh."));
   return { blocks: placeIllustrations(html, images, plans), inserted: images.length, cost };
 }
 
@@ -148,13 +153,16 @@ export function applyLinks(
   return { blocks: next, applied, skipped: links.length - applied };
 }
 
-export async function suggestLinks(input: {
-  slug: string;
-  title: string;
-  excerpt: string;
-  keyword: string;
-  blocks: PostContentBlock[];
-}): Promise<{ suggestions: LinkSuggestion[]; cost: Cost }> {
+export async function suggestLinks(
+  input: {
+    slug: string;
+    title: string;
+    excerpt: string;
+    keyword: string;
+    blocks: PostContentBlock[];
+  },
+  t: AdminT = VI,
+): Promise<{ suggestions: LinkSuggestion[]; cost: Cost }> {
   const html = input.blocks.flatMap((block) => (block.type === "text" ? [block.html] : [])).join("");
   const data = await post<{ suggestions?: LinkSuggestion[]; cost?: Cost }>(
     "/api/admin/posts/links",
@@ -166,7 +174,7 @@ export async function suggestLinks(input: {
       html,
       paragraphs: readParagraphs(input.blocks),
     },
-    "Không gợi ý được link.",
+    t("Không gợi ý được link."),
   );
   return { suggestions: data.suggestions ?? [], cost: data.cost ?? NO_COST };
 }
@@ -189,29 +197,36 @@ export type InternalLinkResult = {
  */
 export async function internalLinkPosts(
   items: { postId: string; keyword: string }[],
+  t: AdminT,
 ): Promise<{ results: InternalLinkResult[]; cost: Cost }> {
   const data = await post<{ results?: InternalLinkResult[]; cost?: Cost }>(
     "/api/admin/posts/internal-link",
     { items },
-    "Không gắn được internal link.",
+    t("Không gắn được internal link."),
   );
   return { results: data.results ?? [], cost: data.cost ?? NO_COST };
 }
 
 /** Dịch bản tiếng Việt sang tiếng Anh; ảnh, video giữ nguyên, chỉ thay chữ. */
-export async function translatePost(input: {
-  title: string;
-  excerpt: string;
-  coverAlt: string;
-  content: PostContentBlock[];
-}): Promise<{ title: string; excerpt: string; coverAlt: string; content: PostContentBlock[]; cost: Cost }> {
-  const data = await askAi<{ title: string; excerpt: string; coverAlt: string; texts: string[] }>({
-    action: "translate",
-    title: input.title,
-    excerpt: input.excerpt,
-    coverAlt: input.coverAlt,
-    texts: textsOf(input.content),
-  });
+export async function translatePost(
+  input: {
+    title: string;
+    excerpt: string;
+    coverAlt: string;
+    content: PostContentBlock[];
+  },
+  t: AdminT = VI,
+): Promise<{ title: string; excerpt: string; coverAlt: string; content: PostContentBlock[]; cost: Cost }> {
+  const data = await askAi<{ title: string; excerpt: string; coverAlt: string; texts: string[] }>(
+    {
+      action: "translate",
+      title: input.title,
+      excerpt: input.excerpt,
+      coverAlt: input.coverAlt,
+      texts: textsOf(input.content),
+    },
+    t,
+  );
   const content = withTexts(input.content, data.texts);
   return { title: data.title, excerpt: data.excerpt, coverAlt: data.coverAlt, content, cost: data.cost ?? NO_COST };
 }

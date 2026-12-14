@@ -1,23 +1,32 @@
-/** Better Auth trả lỗi tiếng Anh; site nói tiếng Việt. */
-export function authErrorMessage(code: string | undefined, fallback = "Đăng nhập thất bại. Vui lòng thử lại.") {
+import type { AdminT } from "@/lib/admin/i18n";
+
+/**
+ * Better Auth trả lỗi tiếng Anh; site nói tiếng Việt.
+ * `t` (tuỳ chọn) dịch câu theo ngôn ngữ quản trị; bỏ trống thì giữ tiếng Việt.
+ */
+export function authErrorMessage(
+  code: string | undefined,
+  fallback = "Đăng nhập thất bại. Vui lòng thử lại.",
+  t: AdminT = (vi) => vi,
+) {
   switch (code) {
     case "INVALID_EMAIL_OR_PASSWORD":
     case "INVALID_PASSWORD":
-      return "Email hoặc mật khẩu không đúng.";
+      return t("Email hoặc mật khẩu không đúng.");
     case "INVALID_EMAIL":
-      return "Email không hợp lệ.";
+      return t("Email không hợp lệ.");
     case "BANNED_USER":
-      return "Tài khoản này đã bị khoá. Liên hệ quản trị viên.";
+      return t("Tài khoản này đã bị khoá. Liên hệ quản trị viên.");
     case "USER_ALREADY_EXISTS":
     case "USER_ALREADY_EXISTS_USE_ANOTHER_EMAIL":
-      return "Email này đã có tài khoản.";
+      return t("Email này đã có tài khoản.");
     case "PASSWORD_TOO_SHORT":
-      return "Mật khẩu cần ít nhất 8 ký tự.";
+      return t("Mật khẩu cần ít nhất 8 ký tự.");
     case "PASSWORD_TOO_LONG":
-      return "Mật khẩu quá dài.";
+      return t("Mật khẩu quá dài.");
     case "TOO_MANY_REQUESTS":
-      return "Bạn thử quá nhiều lần. Vui lòng đợi một lát.";
+      return t("Bạn thử quá nhiều lần. Vui lòng đợi một lát.");
     default:
-      return fallback;
+      return t(fallback);
   }
 }

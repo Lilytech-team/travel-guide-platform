@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import type { AdminT } from "@/lib/admin/i18n";
 import { knownPostRefs, uniquePostSlug } from "@/lib/posts/store";
 import { readContent, str } from "@/lib/posts/content";
 import type { PostEn } from "@/lib/i18n/content";
@@ -26,29 +27,30 @@ function readEn(raw: unknown): PostEn | null | undefined {
  */
 export async function readPost(
   request: Request,
+  t: AdminT,
   currentId?: string,
 ): Promise<{ post: PostInput } | { error: NextResponse }> {
   const body = (await request.json().catch(() => null)) as Record<string, unknown> | null;
   const fail = (message: string) => ({ error: NextResponse.json({ error: message }, { status: 400 }) }) as const;
-  if (!body) return fail("Dữ liệu không hợp lệ.");
+  if (!body) return fail(t("Dữ liệu không hợp lệ."));
 
   const title = str(body.title, 300);
-  if (!title) return fail("Bài viết cần có tiêu đề.");
+  if (!title) return fail(t("Bài viết cần có tiêu đề."));
 
   const publishedAt = str(body.publishedAt, 10);
   if (!/^\d{4}-\d{2}-\d{2}$/.test(publishedAt) || Number.isNaN(Date.parse(publishedAt))) {
-    return fail("Ngày đăng không hợp lệ.");
+    return fail(t("Ngày đăng không hợp lệ."));
   }
 
   const cover = str(body.cover, 1000) || null;
-  if (cover && !isStoredMediaUrl(cover)) return fail("Ảnh bìa cần được tải lên từ trang quản trị.");
+  if (cover && !isStoredMediaUrl(cover)) return fail(t("Ảnh bìa cần được tải lên từ trang quản trị."));
 
   const content = readContent(body.content);
-  if (!content) return fail("Thân bài quá dài, hoặc có ảnh/video không được tải lên từ trang quản trị.");
+  if (!content) return fail(t("Thân bài quá dài, hoặc có ảnh/video không được tải lên từ trang quản trị."));
 
   const en = readEn(body.en);
   if (en === undefined)
-    return fail("Thân bài tiếng Anh quá dài, hoặc có ảnh/video không được tải lên từ trang quản trị.");
+    return fail(t("Thân bài tiếng Anh quá dài, hoặc có ảnh/video không được tải lên từ trang quản trị."));
 
   const known = await knownPostRefs();
   const person = (value: unknown) => {
@@ -79,9 +81,9 @@ export async function readPost(
 }
 
 /** Lưu bài ở trạng thái đã đăng mà vai trò không có quyền "Xuất bản bài viết". */
-export function publishDenied() {
+export function publishDenied(t: AdminT) {
   return NextResponse.json(
-    { error: "Tài khoản của bạn không có quyền xuất bản bài viết. Hãy gửi duyệt để người có quyền đăng." },
+    { error: t("Tài khoản của bạn không có quyền xuất bản bài viết. Hãy gửi duyệt để người có quyền đăng.") },
     { status: 403 },
   );
 }

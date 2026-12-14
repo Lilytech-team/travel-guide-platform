@@ -6,6 +6,7 @@ import { localePath, type Locale } from "@/lib/i18n/config";
 import { MAX_PAGE_TITLE, PAGE_ADMIN, type ContentPageEdit } from "@/lib/pages/types";
 import type { PostContentBlock } from "@/lib/posts/types";
 import { AdminButton, AdminHeader, adminButtonClass } from "./admin-header";
+import { useAdminT } from "./admin-locale";
 import { Card, Field, fieldClass, Switch } from "./admin-ui";
 import { PostEditor, withKeys, withoutKeys } from "./post-editor";
 
@@ -29,6 +30,7 @@ const hasText = (blocks: PostContentBlock[]) =>
  * ngôn ngữ; bản tiếng Anh để trống thì trang /en hiện tiếng Việt.
  */
 export function ContentPageForm({ initial }: { initial: ContentPageEdit }) {
+  const t = useAdminT();
   const router = useRouter();
   const formId = useId();
   const [locale, setLocale] = useState<Locale>("vi");
@@ -60,11 +62,11 @@ export function ContentPageForm({ initial }: { initial: ContentPageEdit }) {
     // Lỗi ở bản tiếng Việt thì chuyển về tab đó để người sửa thấy ngay
     if (!title.trim()) {
       setLocale("vi");
-      return setError("Hãy nhập tiêu đề trang.");
+      return setError(t("Hãy nhập tiêu đề trang."));
     }
     if (!hasText(content)) {
       setLocale("vi");
-      return setError("Hãy nhập nội dung trang.");
+      return setError(t("Hãy nhập nội dung trang."));
     }
 
     setBusy(true);
@@ -77,7 +79,7 @@ export function ContentPageForm({ initial }: { initial: ContentPageEdit }) {
     setBusy(false);
     if (!response?.ok) {
       const body = await response?.json().catch(() => null);
-      setError(typeof body?.error === "string" ? body.error : "Không lưu được thay đổi. Vui lòng thử lại.");
+      setError(typeof body?.error === "string" ? body.error : t("Không lưu được thay đổi. Vui lòng thử lại."));
       return;
     }
     setSaved(true);
@@ -87,8 +89,8 @@ export function ContentPageForm({ initial }: { initial: ContentPageEdit }) {
   return (
     <>
       <AdminHeader
-        title={PAGE_ADMIN[initial.slug].label}
-        subtitle={PAGE_ADMIN[initial.slug].description}
+        title={t(PAGE_ADMIN[initial.slug].label)}
+        subtitle={t(PAGE_ADMIN[initial.slug].description)}
         backHref="/admin/pages"
       >
         <a
@@ -97,7 +99,7 @@ export function ContentPageForm({ initial }: { initial: ContentPageEdit }) {
           rel="noreferrer"
           className={`${adminButtonClass("outline")} max-lg:hidden`}
         >
-          Xem trên website
+          {t("Xem trên website")}
         </a>
         <AdminButton
           type="submit"
@@ -106,7 +108,7 @@ export function ContentPageForm({ initial }: { initial: ContentPageEdit }) {
           icon="/images/admin/floppy.svg"
           className={SAVE_BUTTON_MOBILE}
         >
-          {busy ? "Đang lưu…" : "Lưu lại"}
+          {busy ? t("Đang lưu…") : t("Lưu lại")}
         </AdminButton>
       </AdminHeader>
 
@@ -129,12 +131,12 @@ export function ContentPageForm({ initial }: { initial: ContentPageEdit }) {
             role="status"
             className="rounded-xl border border-[#2e7d32]/30 bg-[#2e7d32]/8 px-4 py-2.5 text-sm text-[#2e7d32]"
           >
-            Đã lưu. Nội dung mới đã hiện trên website.
+            {t("Đã lưu. Nội dung mới đã hiện trên website.")}
           </p>
         )}
 
         <div className="flex flex-wrap items-center justify-between gap-3">
-          <div role="radiogroup" aria-label="Ngôn ngữ nội dung" className="flex rounded-xl bg-black/4 p-1">
+          <div role="radiogroup" aria-label={t("Ngôn ngữ nội dung")} className="flex rounded-xl bg-black/4 p-1">
             {LOCALE_OPTIONS.map((option) => (
               <button
                 key={option.value}
@@ -149,30 +151,30 @@ export function ContentPageForm({ initial }: { initial: ContentPageEdit }) {
                   locale === option.value ? "bg-white text-[#2563eb] shadow-sm" : "text-black/60 hover:text-black/90"
                 }`}
               >
-                {option.label}
+                {t(option.label)}
               </button>
             ))}
           </div>
           {english && (
             <p className="text-sm leading-5 text-black/60">
-              Nội dung này hiện ở trang tiếng Anh (/en). Phần bỏ trống sẽ hiện bản tiếng Việt.
+              {t("Nội dung này hiện ở trang tiếng Anh (/en). Phần bỏ trống sẽ hiện bản tiếng Việt.")}
             </p>
           )}
         </div>
 
         {!english && (
           <Card
-            title="Hiển thị trên website"
-            subtitle="Tắt thì trang báo không tìm thấy và ẩn khỏi footer, sitemap."
-            action={<Switch checked={visible} onChange={edited(setVisible)} label="Hiển thị trên website" />}
+            title={t("Hiển thị trên website")}
+            subtitle={t("Tắt thì trang báo không tìm thấy và ẩn khỏi footer, sitemap.")}
+            action={<Switch checked={visible} onChange={edited(setVisible)} label={t("Hiển thị trên website")} />}
           >
             {null}
           </Card>
         )}
 
-        <Card title={english ? "Bản tiếng Anh" : "Nội dung"}>
+        <Card title={english ? t("Bản tiếng Anh") : t("Nội dung")}>
           <Field
-            label={english ? "Tiêu đề tiếng Anh" : "Tiêu đề trang"}
+            label={english ? t("Tiêu đề tiếng Anh") : t("Tiêu đề trang")}
             htmlFor={`${formId}-title`}
             required={!english}
           >
@@ -180,14 +182,14 @@ export function ContentPageForm({ initial }: { initial: ContentPageEdit }) {
               id={`${formId}-title`}
               value={english ? enTitle : title}
               maxLength={MAX_PAGE_TITLE}
-              placeholder={english ? title || "Bỏ trống để hiện tiêu đề tiếng Việt" : "Điền tiêu đề"}
+              placeholder={english ? title || t("Bỏ trống để hiện tiêu đề tiếng Việt") : t("Điền tiêu đề")}
               onChange={(e) => (english ? edited(setEnTitle) : edited(setTitle))(e.target.value)}
               className={`${fieldClass} h-14`}
             />
           </Field>
           <div className="flex flex-col gap-2">
             <span className="text-base leading-6 font-bold text-black/90">
-              {english ? "Nội dung tiếng Anh" : "Nội dung trang"}
+              {english ? t("Nội dung tiếng Anh") : t("Nội dung trang")}
             </span>
             {/* key: đổi ngôn ngữ thì dựng lại ô soạn vì đoạn văn tự giữ HTML ban đầu */}
             <PostEditor
@@ -195,8 +197,8 @@ export function ContentPageForm({ initial }: { initial: ContentPageEdit }) {
               blocks={english ? enBlocks : blocks}
               onChange={english ? edited(setEnBlocks) : edited(setBlocks)}
               onUploading={setUploading}
-              label={english ? "Nội dung tiếng Anh" : "Nội dung trang"}
-              placeholder={english ? "Bỏ trống để hiện nội dung tiếng Việt" : "Viết nội dung trang"}
+              label={english ? t("Nội dung tiếng Anh") : t("Nội dung trang")}
+              placeholder={english ? t("Bỏ trống để hiện nội dung tiếng Việt") : t("Viết nội dung trang")}
             />
           </div>
         </Card>

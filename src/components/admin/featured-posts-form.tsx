@@ -6,6 +6,7 @@ import { useMemo, useState } from "react";
 import type { FeaturedPostOption } from "@/lib/posts/featured";
 import { POST_STATUS_CLASS, POST_STATUS_LABEL } from "@/lib/posts/types";
 import { AdminButton, AdminHeader } from "./admin-header";
+import { useAdminT } from "./admin-locale";
 import { Card, SearchInput } from "./admin-ui";
 import { DragHandle, useSortable } from "./sortable";
 
@@ -29,16 +30,18 @@ function Thumb({ src }: { src: string | null }) {
 }
 
 function StatusBadge({ option }: { option: FeaturedPostOption }) {
+  const t = useAdminT();
   return (
     <span
       className={`rounded-full border px-2 py-0.5 text-xs leading-[17px] whitespace-nowrap ${POST_STATUS_CLASS[option.status]}`}
     >
-      {POST_STATUS_LABEL[option.status]}
+      {t(POST_STATUS_LABEL[option.status])}
     </span>
   );
 }
 
 export function FeaturedPostsForm({ options, initial }: { options: FeaturedPostOption[]; initial: string[] }) {
+  const t = useAdminT();
   const router = useRouter();
   const [rows, setRows] = useState<Row[]>(() => initial.map((id, key) => ({ key, id })));
   const [nextKey, setNextKey] = useState(initial.length);
@@ -82,7 +85,7 @@ export function FeaturedPostsForm({ options, initial }: { options: FeaturedPostO
     setBusy(false);
     if (!response?.ok) {
       const body = await response?.json().catch(() => null);
-      setError(typeof body?.error === "string" ? body.error : "Không lưu được thay đổi. Vui lòng thử lại.");
+      setError(typeof body?.error === "string" ? body.error : t("Không lưu được thay đổi. Vui lòng thử lại."));
       return;
     }
     setSaved(true);
@@ -92,11 +95,11 @@ export function FeaturedPostsForm({ options, initial }: { options: FeaturedPostO
   return (
     <>
       <AdminHeader
-        title="Bài viết nổi bật"
-        subtitle="Chọn và sắp thứ tự bài hiện ở khung “Bài viết nổi bật” trên trang chủ và trang bài viết."
+        title={t("Bài viết nổi bật")}
+        subtitle={t("Chọn và sắp thứ tự bài hiện ở khung “Bài viết nổi bật” trên trang chủ và trang bài viết.")}
       >
         <AdminButton onClick={save} disabled={busy} icon="/images/admin/floppy.svg" className={SAVE_BUTTON_MOBILE}>
-          {busy ? "Đang lưu…" : "Lưu lại"}
+          {busy ? t("Đang lưu…") : t("Lưu lại")}
         </AdminButton>
       </AdminHeader>
 
@@ -108,17 +111,17 @@ export function FeaturedPostsForm({ options, initial }: { options: FeaturedPostO
         )}
         {saved && (
           <p role="status" className="rounded-xl border border-[#2e7d32]/30 bg-[#2e7d32]/8 px-4 py-2.5 text-sm text-[#2e7d32]">
-            Đã lưu. Danh sách mới đã hiện trên website.
+            {t("Đã lưu. Danh sách mới đã hiện trên website.")}
           </p>
         )}
 
         <Card
-          title={`Bài đã chọn (${rows.length}/${MAX})`}
-          subtitle="Kéo tay nắm để đổi thứ tự. Bài chưa xuất bản sẽ chỉ hiện khi được xuất bản."
+          title={t("Bài đã chọn ({count}/{max})", { count: rows.length, max: MAX })}
+          subtitle={t("Kéo tay nắm để đổi thứ tự. Bài chưa xuất bản sẽ chỉ hiện khi được xuất bản.")}
         >
           {rows.length === 0 ? (
             <p className="rounded-xl bg-[#f7f7f7] p-6 text-center text-sm text-black/60">
-              Chưa chọn bài nào — website đang tự hiện 5 bài mới đăng nhất.
+              {t("Chưa chọn bài nào — website đang tự hiện 5 bài mới đăng nhất.")}
             </p>
           ) : (
             <ul className="flex flex-col gap-2">
@@ -145,7 +148,7 @@ export function FeaturedPostsForm({ options, initial }: { options: FeaturedPostO
                     <button
                       type="button"
                       onClick={() => remove(row.key)}
-                      aria-label={`Bỏ ${option.title}`}
+                      aria-label={t("Bỏ {title}", { title: option.title })}
                       className="shrink-0 rounded-lg p-1 transition-colors hover:bg-black/4"
                     >
                       <Image src="/images/admin/trash.svg" alt="" width={20} height={20} />
@@ -157,10 +160,17 @@ export function FeaturedPostsForm({ options, initial }: { options: FeaturedPostO
           )}
         </Card>
 
-        <Card title="Thêm bài viết" subtitle={full ? `Đã đủ ${MAX} bài. Bỏ bớt bài để thêm bài khác.` : undefined}>
-          <SearchInput value={query} onChange={(e) => setQuery(e.target.value)} placeholder="Tìm theo tiêu đề bài viết" />
+        <Card
+          title={t("Thêm bài viết")}
+          subtitle={full ? t("Đã đủ {max} bài. Bỏ bớt bài để thêm bài khác.", { max: MAX }) : undefined}
+        >
+          <SearchInput
+            value={query}
+            onChange={(e) => setQuery(e.target.value)}
+            placeholder={t("Tìm theo tiêu đề bài viết")}
+          />
           {candidates.length === 0 ? (
-            <p className="p-4 text-center text-sm text-black/60">Không có bài viết phù hợp.</p>
+            <p className="p-4 text-center text-sm text-black/60">{t("Không có bài viết phù hợp.")}</p>
           ) : (
             <ul className="flex max-h-[480px] flex-col overflow-y-auto">
               {candidates.map((option) => (
@@ -174,7 +184,7 @@ export function FeaturedPostsForm({ options, initial }: { options: FeaturedPostO
                     </div>
                   </div>
                   <AdminButton variant="outline" disabled={full} onClick={() => add(option.id)} className="h-8 shrink-0">
-                    Thêm
+                    {t("Thêm")}
                   </AdminButton>
                 </li>
               ))}

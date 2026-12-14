@@ -4,6 +4,7 @@ import Image from "next/image";
 import { useEffect, useState, useSyncExternalStore, type ReactNode } from "react";
 import { createPortal } from "react-dom";
 import { adminButtonClass } from "./admin-header";
+import { useAdminT } from "./admin-locale";
 import { useModalExit } from "./use-modal-exit";
 
 export type ConfirmOptions = {
@@ -87,6 +88,7 @@ function subscribe(listener: () => void) {
 
 /** Gắn một lần trong layout quản trị. */
 export function ConfirmHost() {
+  const t = useAdminT();
   const current = useSyncExternalStore(
     subscribe,
     () => pending,
@@ -110,7 +112,7 @@ export function ConfirmHost() {
   if (current.kind === "alert") {
     const { options, resolve } = current;
     const close = () => finish(resolve);
-    return <Dialog title={options.title} message={options.message} confirmLabel={options.okLabel ?? "Đã hiểu"} hideCancel onCancel={close} onConfirm={close} />;
+    return <Dialog title={options.title} message={options.message} confirmLabel={options.okLabel ?? t("Đã hiểu")} hideCancel onCancel={close} onConfirm={close} />;
   }
   const { options, resolve } = current;
   return (
@@ -126,8 +128,8 @@ export function ConfirmHost() {
 function Dialog({
   title,
   message,
-  confirmLabel = "Xác nhận",
-  cancelLabel = "Hủy bỏ",
+  confirmLabel,
+  cancelLabel,
   danger,
   hideCancel,
   text,
@@ -139,6 +141,7 @@ function Dialog({
   onCancel: () => void;
   onConfirm: (value?: string) => void;
 }) {
+  const t = useAdminT();
   const exitRef = useModalExit<HTMLDivElement>();
   const [value, setValue] = useState(text?.defaultValue ?? "");
   const trimmed = value.trim();
@@ -190,7 +193,7 @@ function Dialog({
           <h2 id="confirm-dialog-title" className="text-lg leading-7 font-semibold text-black/87 sm:text-xl">
             {title}
           </h2>
-          <button type="button" aria-label="Đóng" onClick={onCancel} className="shrink-0 rounded-lg transition-opacity hover:opacity-70">
+          <button type="button" aria-label={t("Đóng")} onClick={onCancel} className="shrink-0 rounded-lg transition-opacity hover:opacity-70">
             <Image src="/images/admin/close.svg" alt="" width={24} height={24} />
           </button>
         </div>
@@ -221,11 +224,11 @@ function Dialog({
         <div className="mt-5 flex items-center justify-end gap-3 border-t border-black/12 p-4 pb-[max(1rem,env(safe-area-inset-bottom))] sm:px-6 max-sm:[&>button]:h-11 max-sm:[&>button]:flex-1">
           {!hideCancel && (
             <button type="button" onClick={onCancel} className={adminButtonClass("neutral")}>
-              {cancelLabel}
+              {cancelLabel ?? t("Hủy bỏ")}
             </button>
           )}
           <button type="submit" autoFocus={!text} disabled={blocked} className={`${confirmClass} disabled:cursor-not-allowed disabled:opacity-50`}>
-            {confirmLabel}
+            {confirmLabel ?? t("Xác nhận")}
           </button>
         </div>
       </form>

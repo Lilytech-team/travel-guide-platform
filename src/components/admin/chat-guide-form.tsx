@@ -4,10 +4,12 @@ import { useRouter } from "next/navigation";
 import { useId, useState } from "react";
 import { MAX_CHAT_FALLBACK, MAX_CHAT_GUIDE, type ChatGuide } from "@/lib/chat/guide-types";
 import { AdminButton, AdminHeader } from "./admin-header";
+import { useAdminT } from "./admin-locale";
 import { Card, Field, fieldClass } from "./admin-ui";
 
 /** Trang "Hướng dẫn" (Figma 9194:13525): nội dung AI dùng để trả lời khách. */
 export function ChatGuideForm({ initial }: { initial: ChatGuide }) {
+  const t = useAdminT();
   const router = useRouter();
   const formId = useId();
   const [values, setValues] = useState(initial);
@@ -23,8 +25,8 @@ export function ChatGuideForm({ initial }: { initial: ChatGuide }) {
   const onSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     if (busy) return;
-    if (!values.guide.trim()) return setError("Hãy nhập nội dung hướng dẫn.");
-    if (!values.fallback.trim()) return setError("Hãy nhập câu trả lời khi ngoài phạm vi.");
+    if (!values.guide.trim()) return setError(t("Hãy nhập nội dung hướng dẫn."));
+    if (!values.fallback.trim()) return setError(t("Hãy nhập câu trả lời khi ngoài phạm vi."));
 
     setBusy(true);
     setError("");
@@ -36,7 +38,7 @@ export function ChatGuideForm({ initial }: { initial: ChatGuide }) {
     setBusy(false);
     if (!response?.ok) {
       const body = await response?.json().catch(() => null);
-      setError(typeof body?.error === "string" ? body.error : "Không lưu được thay đổi. Vui lòng thử lại.");
+      setError(typeof body?.error === "string" ? body.error : t("Không lưu được thay đổi. Vui lòng thử lại."));
       return;
     }
     setSaved(true);
@@ -46,11 +48,13 @@ export function ChatGuideForm({ initial }: { initial: ChatGuide }) {
   return (
     <>
       <AdminHeader
-        title="Hướng dẫn"
-        subtitle="AI trò chuyện tự nhiên, giải đáp về doanh nghiệp, sản phẩm, dịch vụ và kiến thức chuyên ngành. Câu hỏi ngoài phạm vi sẽ được từ chối lịch sự."
+        title={t("Hướng dẫn")}
+        subtitle={t(
+          "AI trò chuyện tự nhiên, giải đáp về doanh nghiệp, sản phẩm, dịch vụ và kiến thức chuyên ngành. Câu hỏi ngoài phạm vi sẽ được từ chối lịch sự.",
+        )}
       >
         <AdminButton type="submit" form={formId} disabled={busy} icon="/images/admin/floppy.svg">
-          {busy ? "Đang lưu…" : "Lưu lại"}
+          {busy ? t("Đang lưu…") : t("Lưu lại")}
         </AdminButton>
       </AdminHeader>
 
@@ -73,38 +77,38 @@ export function ChatGuideForm({ initial }: { initial: ChatGuide }) {
             role="status"
             className="rounded-xl border border-[#2e7d32]/30 bg-[#2e7d32]/8 px-4 py-2.5 text-sm text-[#2e7d32]"
           >
-            Đã lưu. AI dùng hướng dẫn mới từ câu hỏi tiếp theo.
+            {t("Đã lưu. AI dùng hướng dẫn mới từ câu hỏi tiếp theo.")}
           </p>
         )}
 
-        <Card title="Thông tin cho Chat AI">
+        <Card title={t("Thông tin cho Chat AI")}>
           <Field
-            label="Nội dung hướng dẫn"
+            label={t("Nội dung hướng dẫn")}
             htmlFor={`${formId}-guide`}
             required
-            hint="Giới thiệu website, dịch vụ, cách tư vấn… AI chỉ dùng thông tin ở đây và các bài viết đã xuất bản."
+            hint={t("Giới thiệu website, dịch vụ, cách tư vấn… AI chỉ dùng thông tin ở đây và các bài viết đã xuất bản.")}
           >
             <textarea
               id={`${formId}-guide`}
               value={values.guide}
               maxLength={MAX_CHAT_GUIDE}
               onChange={(e) => set("guide", e.target.value)}
-              placeholder="Điền thông tin"
+              placeholder={t("Điền thông tin")}
               className={`${fieldClass} h-[600px] resize-y py-3.5`}
             />
           </Field>
           <Field
-            label="Câu trả lời khi ngoài phạm vi"
+            label={t("Câu trả lời khi ngoài phạm vi")}
             htmlFor={`${formId}-fallback`}
             required
-            hint="AI diễn đạt lại theo ý này khi khách hỏi chuyện không liên quan."
+            hint={t("AI diễn đạt lại theo ý này khi khách hỏi chuyện không liên quan.")}
           >
             <textarea
               id={`${formId}-fallback`}
               value={values.fallback}
               maxLength={MAX_CHAT_FALLBACK}
               onChange={(e) => set("fallback", e.target.value)}
-              placeholder="Điền thông tin"
+              placeholder={t("Điền thông tin")}
               className={`${fieldClass} h-auto min-h-[104px] resize-y py-3.5`}
             />
           </Field>

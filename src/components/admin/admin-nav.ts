@@ -6,6 +6,7 @@ import {
   type PermissionKey,
 } from "@/lib/auth/permission-catalog";
 import { ADMIN_ROLE } from "@/lib/auth/permissions";
+import { useAdminT } from "./admin-locale";
 import { useAdminUser } from "./admin-user";
 
 /** `access`: quyền cần để thấy mục; "admin" chỉ vai trò admin. */
@@ -15,7 +16,8 @@ export type NavItem = {
   href: string;
   access: PermissionKey | typeof ADMIN_ROLE;
 };
-export type NavGroup = { title: string; items: NavItem[] };
+/** `key`: tiêu đề tiếng Việt gốc, dùng để so khớp nhóm khi `title` đã được dịch. */
+export type NavGroup = { key?: string; title: string; items: NavItem[] };
 
 export const NAV_GROUPS: NavGroup[] = [
   {
@@ -40,7 +42,7 @@ export const NAV_GROUPS: NavGroup[] = [
         access: "site.pages",
       },
       {
-        label: "Chỉnh sửa bài viết",
+        label: "Chỉnh sửa trang bài viết",
         icon: "file-text",
         href: "/admin/site/blog",
         access: "site.pages",
@@ -182,14 +184,16 @@ const LIST_SUBPAGES = ["/admin/users/staff"];
 export function useAdminNav() {
   const pathname = usePathname();
   const user = useAdminUser();
+  const t = useAdminT();
 
   const allowed = ({ access }: NavItem) =>
     access === ADMIN_ROLE
       ? user?.role === ADMIN_ROLE
       : hasPermission(user?.permissions ?? [], access);
   const groups = NAV_GROUPS.map((group) => ({
-    ...group,
-    items: group.items.filter(allowed),
+    key: group.title,
+    title: t(group.title),
+    items: group.items.filter(allowed).map((item) => ({ ...item, label: t(item.label) })),
   })).filter((group) => group.items.length > 0);
 
   // Mục khớp dài nhất được chọn, để /admin/chat-ai/huong-dan không bật cả "Hội thoại"

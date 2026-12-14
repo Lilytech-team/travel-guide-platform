@@ -2,11 +2,12 @@
 
 import Image from "next/image";
 import { useRouter } from "next/navigation";
-import { useState } from "react";
+import { useMemo, useState } from "react";
 import { PAGE_SIZES } from "@/lib/admin/table";
 import type { CommentRow } from "@/lib/comments/types";
 import { postHref } from "@/lib/posts/types";
 import { AdminButton, AdminHeader } from "./admin-header";
+import { useAdminIntlLocale, useAdminT } from "./admin-locale";
 import { Checkbox, SearchInput } from "./admin-ui";
 import { useCan } from "./admin-user";
 import { ApproveButtons, CheckIcon, ModerationBadge, StatusTabs, XIcon, type StatusFilter } from "./moderation-ui";
@@ -17,14 +18,14 @@ import { askConfirm } from "./confirm-dialog";
 const th = "border-r border-[#e0e0e0] px-4 text-left font-semibold last:border-r-0";
 const td = "border-r border-black/12 px-4 last:border-r-0";
 
-const dateFormat = new Intl.DateTimeFormat("vi-VN", {
+const DATE_OPTIONS: Intl.DateTimeFormatOptions = {
   day: "2-digit",
   month: "2-digit",
   year: "numeric",
   hour: "2-digit",
   minute: "2-digit",
   timeZone: "Asia/Ho_Chi_Minh",
-});
+};
 
 const errorOf = async (response: Response | null, fallback: string) => {
   const result = await response?.json().catch(() => null);
@@ -38,6 +39,9 @@ type Change = { status: "approved" | "rejected" } | { hidden: boolean };
  * công khai khi đã duyệt và không bị ẩn. Mỗi thao tác cần quyền tương ứng.
  */
 export function CommentTable({ comments }: { comments: CommentRow[] }) {
+  const t = useAdminT();
+  const intlLocale = useAdminIntlLocale();
+  const dateFormat = useMemo(() => new Intl.DateTimeFormat(intlLocale, DATE_OPTIONS), [intlLocale]);
   const router = useRouter();
   const canApprove = useCan("comment.approve");
   const canHide = useCan("comment.hide");
@@ -85,7 +89,7 @@ export function CommentTable({ comments }: { comments: CommentRow[] }) {
     }).catch(() => null);
     setBusy(false);
     if (!response?.ok) {
-      setError(await errorOf(response, "Không cập nhật được bình luận. Vui lòng thử lại."));
+      setError(await errorOf(response, t("Không cập nhật được bình luận. Vui lòng thử lại.")));
       return;
     }
     setSelected(chosen.filter((id) => !ids.includes(id)));
@@ -93,15 +97,15 @@ export function CommentTable({ comments }: { comments: CommentRow[] }) {
   };
 
   const remove = async (ids: string[]) => {
-    const label = ids.length === 1 ? "bình luận này" : `${ids.length} bình luận đã chọn`;
-    if (await askConfirm({ title: `Xóa ${label}?`, message: "Thao tác này không thể hoàn tác.", confirmLabel: "Xóa", danger: true })) send("DELETE", ids);
+    const title = ids.length === 1 ? t("Xóa bình luận này?") : t("Xóa {n} bình luận đã chọn?", { n: ids.length });
+    if (await askConfirm({ title, message: t("Thao tác này không thể hoàn tác."), confirmLabel: t("Xóa"), danger: true })) send("DELETE", ids);
   };
 
   return (
     <>
-      <AdminHeader title="Quản lý bình luận" />
+      <AdminHeader title={t("Quản lý bình luận")} />
       <StatusTabs
-        label="Lọc bình luận theo trạng thái"
+        label={t("Lọc bình luận theo trạng thái")}
         value={status}
         onChange={(next) => {
           setStatus(next);
@@ -113,8 +117,8 @@ export function CommentTable({ comments }: { comments: CommentRow[] }) {
       <div className="flex flex-col gap-4 p-4">
         <div className="flex flex-wrap items-center justify-between gap-4">
           <SearchInput
-            aria-label="Tìm bình luận"
-            placeholder="Tìm kiếm"
+            aria-label={t("Tìm bình luận")}
+            placeholder={t("Tìm kiếm")}
             value={keyword}
             onChange={(e) => {
               setKeyword(e.target.value);
@@ -132,7 +136,7 @@ export function CommentTable({ comments }: { comments: CommentRow[] }) {
                   className="text-[#2e7d32]!"
                 >
                   <CheckIcon size={20} />
-                  Duyệt {chosen.length}
+                  {t("Duyệt {n}", { n: chosen.length })}
                 </AdminButton>
                 <AdminButton
                   variant="neutral"
@@ -141,14 +145,14 @@ export function CommentTable({ comments }: { comments: CommentRow[] }) {
                   className="text-[#c62828]!"
                 >
                   <XIcon size={20} />
-                  Từ chối {chosen.length}
+                  {t("Từ chối {n}", { n: chosen.length })}
                 </AdminButton>
               </>
             )}
             {chosen.length > 0 && canHide && (
               <AdminButton variant="neutral" disabled={busy} onClick={() => send("PATCH", chosen, { hidden: true })}>
                 <EyeIcon slashed />
-                Ẩn {chosen.length}
+                {t("Ẩn {n}", { n: chosen.length })}
               </AdminButton>
             )}
             {chosen.length > 0 && canDelete && (
@@ -159,10 +163,10 @@ export function CommentTable({ comments }: { comments: CommentRow[] }) {
                 onClick={() => remove(chosen)}
                 className="text-[#d32f2f]!"
               >
-                Xóa {chosen.length} bình luận
+                {t("Xóa {n} bình luận", { n: chosen.length })}
               </AdminButton>
             )}
-            <p className="text-sm leading-5 text-black/90">Tổng bản ghi: {comments.length}</p>
+            <p className="text-sm leading-5 text-black/90">{t("Tổng bản ghi: {n}", { n: comments.length })}</p>
           </div>
         </div>
 
@@ -186,17 +190,17 @@ export function CommentTable({ comments }: { comments: CommentRow[] }) {
                         checked={allSelected}
                         indeterminate={someSelected}
                         onChange={toggleAll}
-                        label="Chọn tất cả bình luận trong trang"
+                        label={t("Chọn tất cả bình luận trong trang")}
                       />
-                      Nội dung bình luận
+                      {t("Nội dung bình luận")}
                     </div>
                   </th>
-                  <th className={`${th} w-[14%]`}>Người dùng</th>
-                  <th className={th}>Bài viết</th>
-                  <th className={`${th} w-[150px]`}>Thời gian</th>
-                  <th className={`${th} w-[120px]`}>Trạng thái</th>
+                  <th className={`${th} w-[14%]`}>{t("Người dùng")}</th>
+                  <th className={th}>{t("Bài viết")}</th>
+                  <th className={`${th} w-[150px]`}>{t("Thời gian")}</th>
+                  <th className={`${th} w-[120px]`}>{t("Trạng thái")}</th>
                   <th className={`${th} w-[176px]`}>
-                    <span className="sr-only">Thao tác</span>
+                    <span className="sr-only">{t("Thao tác")}</span>
                   </th>
                 </tr>
               </thead>
@@ -208,14 +212,14 @@ export function CommentTable({ comments }: { comments: CommentRow[] }) {
                         <Checkbox
                           checked={chosen.includes(comment.id)}
                           onChange={() => toggleOne(comment.id)}
-                          label={`Chọn bình luận của ${comment.userName}`}
+                          label={t("Chọn bình luận của {name}", { name: comment.userName })}
                         />
                         <span className={`truncate ${comment.hidden ? "text-black/38" : ""}`} title={comment.content}>
                           {comment.content}
                         </span>
                         {comment.hidden && (
                           <span className="shrink-0 rounded-full bg-black/6 px-2 py-0.5 text-xs leading-[17px] text-black/60">
-                            Đã ẩn
+                            {t("Đã ẩn")}
                           </span>
                         )}
                       </div>
@@ -241,7 +245,7 @@ export function CommentTable({ comments }: { comments: CommentRow[] }) {
                         {canApprove && (
                           <ApproveButtons
                             status={comment.status}
-                            name={`bình luận của ${comment.userName}`}
+                            name={t("bình luận của {name}", { name: comment.userName })}
                             disabled={busy}
                             onChange={(next) => send("PATCH", [comment.id], { status: next })}
                           />
@@ -249,8 +253,12 @@ export function CommentTable({ comments }: { comments: CommentRow[] }) {
                         {canHide && (
                           <button
                             type="button"
-                            aria-label={`${comment.hidden ? "Hiện" : "Ẩn"} bình luận của ${comment.userName}`}
-                            title={comment.hidden ? "Hiện bình luận" : "Ẩn bình luận"}
+                            aria-label={
+                              comment.hidden
+                                ? t("Hiện bình luận của {name}", { name: comment.userName })
+                                : t("Ẩn bình luận của {name}", { name: comment.userName })
+                            }
+                            title={comment.hidden ? t("Hiện bình luận") : t("Ẩn bình luận")}
                             disabled={busy}
                             onClick={() => send("PATCH", [comment.id], { hidden: !comment.hidden })}
                             className="flex size-6 items-center justify-center text-black/60 transition-opacity hover:opacity-70 disabled:opacity-40"
@@ -261,7 +269,7 @@ export function CommentTable({ comments }: { comments: CommentRow[] }) {
                         {canDelete && (
                           <button
                             type="button"
-                            aria-label={`Xóa bình luận của ${comment.userName}`}
+                            aria-label={t("Xóa bình luận của {name}", { name: comment.userName })}
                             disabled={busy}
                             onClick={() => remove([comment.id])}
                             className="transition-opacity hover:opacity-70 disabled:opacity-40"
@@ -276,7 +284,7 @@ export function CommentTable({ comments }: { comments: CommentRow[] }) {
                 {visible.length === 0 && (
                   <tr>
                     <td colSpan={6} className="py-10 text-center text-black/60">
-                      {comments.length === 0 ? "Chưa có bình luận nào" : "Không tìm thấy bình luận phù hợp"}
+                      {comments.length === 0 ? t("Chưa có bình luận nào") : t("Không tìm thấy bình luận phù hợp")}
                     </td>
                   </tr>
                 )}
@@ -293,11 +301,11 @@ export function CommentTable({ comments }: { comments: CommentRow[] }) {
               }}
             />
             <p className="font-roboto text-sm leading-5 text-black/60">
-              Hiển thị từ {from} đến {to} trong {filtered.length} kết quả
+              {t("Hiển thị từ {from} đến {to} trong {total} kết quả", { from, to, total: filtered.length })}
             </p>
             {/* Thiết kế ẩn phân trang khi chỉ có một trang; giữ chỗ để hai khối kia không xê dịch */}
             <div className={pageCount > 1 ? "" : "invisible"}>
-              <PageNav label="Phân trang bình luận" page={current} pageCount={pageCount} onChange={setPage} />
+              <PageNav label={t("Phân trang bình luận")} page={current} pageCount={pageCount} onChange={setPage} />
             </div>
           </div>
         </div>

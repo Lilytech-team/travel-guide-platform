@@ -5,8 +5,10 @@ import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { PostBlock } from "@/components/post-article";
+import type { AdminT } from "@/lib/admin/i18n";
 import { MAX_IMPORT_ROWS, type PostImportCreated, type PostImportPreview, type PostSheetRow } from "@/lib/posts/xlsx";
 import { AdminButton, AdminHeader } from "./admin-header";
+import { useAdminT } from "./admin-locale";
 import { Checkbox } from "./admin-ui";
 import { PostStatusBadge } from "./post-table";
 import { downloadPostTemplate, exportPostsXlsx, readPostSheet } from "./post-xlsx";
@@ -17,7 +19,7 @@ const td = "px-4 py-3 align-top";
 
 type ImportResponse = { previews: PostImportPreview[]; created: PostImportCreated[]; error?: string };
 
-async function sendRows(mode: "check" | "create", rows: PostSheetRow[]) {
+async function sendRows(mode: "check" | "create", rows: PostSheetRow[], t: AdminT) {
   const response = await fetch("/api/admin/posts/import", {
     method: "POST",
     headers: { "Content-Type": "application/json" },
@@ -25,7 +27,7 @@ async function sendRows(mode: "check" | "create", rows: PostSheetRow[]) {
   }).catch(() => null);
   const result = (await response?.json().catch(() => null)) as ImportResponse | null;
   if (!response?.ok || !result?.previews) {
-    throw new Error(result?.error ?? "Không kết nối được máy chủ. Vui lòng thử lại.");
+    throw new Error(result?.error ?? t("Không kết nối được máy chủ. Vui lòng thử lại."));
   }
   return result;
 }
@@ -58,7 +60,10 @@ function Stat({ label, value, tone }: { label: string; value: number; tone?: str
  * Nhập nhiều bài viết từ file Excel: chọn file, xem lại từng bài với lỗi/cảnh báo,
  * chọn bài cần tạo, rồi xuất các bài vừa tạo ra Excel.
  */
+type Busy = "" | "read" | "check" | "create" | "export" | "template";
+
 export function PostImport() {
+  const t = useAdminT();
   const [step, setStep] = useState<"upload" | "review" | "done">("upload");
   const [fileName, setFileName] = useState("");
   const [rows, setRows] = useState<PostSheetRow[]>([]);
@@ -68,7 +73,7 @@ export function PostImport() {
   const [failed, setFailed] = useState<PostImportPreview[]>([]);
   const [exportIds, setExportIds] = useState<string[]>([]);
   const [viewing, setViewing] = useState<PostImportPreview | null>(null);
-  const [busy, setBusy] = useState("");
+  const [busy, setBusy] = useState<Busy>("");
   const [error, setError] = useState("");
   const [dragging, setDragging] = useState(false);
   const input = useRef<HTMLInputElement>(null);
@@ -86,23 +91,28 @@ export function PostImport() {
   const openFile = async (file: File | undefined) => {
     if (!file || busy) return;
     setError("");
-    if (!/\.xlsx$/i.test(file.name)) return setError("Hãy chọn file Excel có đuôi .xlsx.");
-    setBusy("Đang đọc file…");
+    if (!/\.xlsx$/i.test(file.name)) return setError(t("Hãy chọn file Excel có đuôi .xlsx."));
+    setBusy("read");
     try {
-      const sheet = await readPostSheet(file);
-      if (sheet.length === 0) throw new Error("File không có dòng bài viết nào.");
+      const sheet = await readPostSheet(file, t);
+      if (sheet.length === 0) throw new Error(t("File không có dòng bài viết nào."));
       if (sheet.length > MAX_IMPORT_ROWS) {
-        throw new Error(`File có ${sheet.length} dòng, mỗi lần nhập tối đa ${MAX_IMPORT_ROWS} bài. Hãy tách thành nhiều file.`);
+        throw new Error(
+          t("File có {rows} dòng, mỗi lần nhập tối đa {max} bài. Hãy tách thành nhiều file.", {
+            rows: sheet.length,
+            max: MAX_IMPORT_ROWS,
+          }),
+        );
       }
-      setBusy("Đang kiểm tra bài viết…");
-      const result = await sendRows("check", sheet);
+      setBusy("check");
+      const result = await sendRows("check", sheet, t);
       setFileName(file.name);
       setRows(sheet);
       setPreviews(result.previews);
       setSelected(result.previews.filter((p) => p.errors.length === 0).map((p) => p.line));
       setStep("review");
     } catch (failure) {
-      setError(failure instanceof Error ? failure.message : "Không đọc được file.");
+      setError(failure instanceof Error ? failure.message : t("Không đọc được file."));
     } finally {
       setBusy("");
       if (input.current) input.current.value = "";
@@ -112,18 +122,19 @@ export function PostImport() {
   const createSelected = async () => {
     if (busy || selected.length === 0) return;
     setError("");
-    setBusy(`Đang tạo ${selected.length} bài viết…`);
+    setBusy("create");
     try {
       const result = await sendRows(
         "create",
         rows.filter((row) => selected.includes(row.line)),
+        t,
       );
       setCreated(result.created);
       setExportIds(result.created.map((post) => post.id));
       setFailed(result.previews.filter((p) => p.errors.length > 0));
       setStep("done");
     } catch (failure) {
-      setError(failure instanceof Error ? failure.message : "Không tạo được bài viết.");
+      setError(failure instanceof Error ? failure.message : t("Không tạo được bài viết."));
     } finally {
       setBusy("");
     }
@@ -132,15 +143,15 @@ export function PostImport() {
   const exportSelected = async () => {
     if (busy || exportIds.length === 0) return;
     setError("");
-    setBusy("Đang xuất file…");
-    const failure = await exportPostsXlsx(exportIds);
+    setBusy("export");
+    const failure = await exportPostsXlsx(exportIds, t);
     setBusy("");
     if (failure) setError(failure);
   };
 
   const template = async () => {
-    setBusy("Đang tạo file mẫu…");
-    await downloadPostTemplate().catch(() => setError("Không tạo được file mẫu."));
+    setBusy("template");
+    await downloadPostTemplate(t).catch(() => setError(t("Không tạo được file mẫu.")));
     setBusy("");
   };
 
@@ -149,34 +160,49 @@ export function PostImport() {
   const selectable = valid.map((p) => p.line);
   const allSelected = selectable.length > 0 && selectable.every((line) => selected.includes(line));
 
+  const busyLabel = {
+    "": "",
+    read: t("Đang đọc file…"),
+    check: t("Đang kiểm tra bài viết…"),
+    create: t("Đang tạo {n} bài viết…", { n: selected.length }),
+    export: t("Đang xuất file…"),
+    template: t("Đang tạo file mẫu…"),
+  }[busy];
+
+  // Chuỗi có phần in đậm/gạch chân: tách bản dịch tại chỗ giữ chỗ `{link}`, `{button}`.
+  const pickHint = t("hoặc {link} từ máy, tối đa {n} bài mỗi lần", { n: MAX_IMPORT_ROWS }).split("{link}");
+  const stepOne = t('Bấm {button}, điền mỗi bài viết một dòng. Sheet "{sheet}" giải thích từng cột.', {
+    sheet: t("Hướng dẫn"),
+  }).split("{button}");
+
   const createdIds = created.map((post) => post.id);
   const allExport = createdIds.length > 0 && createdIds.every((id) => exportIds.includes(id));
 
   return (
     <>
-      <AdminHeader title="Nhập bài viết từ Excel" backHref="/admin/posts">
+      <AdminHeader title={t("Nhập bài viết từ Excel")} backHref="/admin/posts">
         {step === "upload" && (
           <AdminButton variant="outline" icon="/images/admin/download.svg" disabled={!!busy} onClick={template}>
-            Tải file mẫu
+            {t("Tải file mẫu")}
           </AdminButton>
         )}
         {step === "review" && (
           <>
             <AdminButton variant="neutral" disabled={!!busy} onClick={reset}>
-              Chọn file khác
+              {t("Chọn file khác")}
             </AdminButton>
             <AdminButton icon="/images/admin/plus.svg" disabled={!!busy || selected.length === 0} onClick={createSelected}>
-              {busy.startsWith("Đang tạo") ? busy : `Tạo ${selected.length} bài viết`}
+              {busy === "create" ? busyLabel : t("Tạo {n} bài viết", { n: selected.length })}
             </AdminButton>
           </>
         )}
         {step === "done" && (
           <>
             <AdminButton variant="neutral" disabled={!!busy} onClick={reset}>
-              Nhập file khác
+              {t("Nhập file khác")}
             </AdminButton>
             <AdminButton icon="/images/admin/download.svg" disabled={!!busy || exportIds.length === 0} onClick={exportSelected}>
-              {busy === "Đang xuất file…" ? busy : `Xuất Excel (${exportIds.length})`}
+              {busy === "export" ? busyLabel : t("Xuất Excel ({n})", { n: exportIds.length })}
             </AdminButton>
           </>
         )}
@@ -206,12 +232,13 @@ export function PostImport() {
                 <Image src="/images/admin/file-plus.svg" alt="" width={32} height={32} className="opacity-80" />
               </span>
               <span className="text-base leading-6 font-semibold text-black/90">
-                {busy || "Kéo thả file Excel vào đây"}
+                {busyLabel || t("Kéo thả file Excel vào đây")}
               </span>
               {!busy && (
                 <span className="font-roboto text-sm leading-5 text-black/60">
-                  hoặc <span className="text-[#2563eb] underline">chọn file .xlsx</span> từ máy, tối đa {MAX_IMPORT_ROWS} bài
-                  mỗi lần
+                  {pickHint[0]}
+                  <span className="text-[#2563eb] underline">{t("chọn file .xlsx")}</span>
+                  {pickHint[1]}
                 </span>
               )}
               <input
@@ -224,15 +251,16 @@ export function PostImport() {
             </label>
 
             <div className="rounded-2xl border border-black/12 bg-white p-4 font-roboto text-sm leading-6 text-black/73 sm:p-6">
-              <p className="mb-2 font-sans text-base font-semibold text-black/90">Cách nhập</p>
+              <p className="mb-2 font-sans text-base font-semibold text-black/90">{t("Cách nhập")}</p>
               <ol className="list-decimal space-y-1 pl-5">
                 <li>
-                  Bấm <strong>Tải file mẫu</strong>, điền mỗi bài viết một dòng. Sheet &quot;Hướng dẫn&quot; giải thích từng
-                  cột.
+                  {stepOne[0]}
+                  <strong>{t("Tải file mẫu")}</strong>
+                  {stepOne[1]}
                 </li>
-                <li>Cột Nội dung nhận văn bản thường (dòng trống tách đoạn, &quot;## &quot; là tiêu đề) hoặc HTML.</li>
-                <li>Chọn file để kiểm tra. Bài có lỗi sẽ được đánh dấu, bạn chọn những bài muốn tạo.</li>
-                <li>Sau khi tạo có thể xuất các bài ra Excel. File xuất cũng dùng để nhập lại được.</li>
+                <li>{t('Cột Nội dung nhận văn bản thường (dòng trống tách đoạn, "## " là tiêu đề) hoặc HTML.')}</li>
+                <li>{t("Chọn file để kiểm tra. Bài có lỗi sẽ được đánh dấu, bạn chọn những bài muốn tạo.")}</li>
+                <li>{t("Sau khi tạo có thể xuất các bài ra Excel. File xuất cũng dùng để nhập lại được.")}</li>
               </ol>
             </div>
           </>
@@ -241,14 +269,14 @@ export function PostImport() {
         {step === "review" && (
           <>
             <p className="font-roboto text-sm leading-5 text-black/60">
-              File <strong className="text-black/90">{fileName}</strong>. Chưa có bài nào được tạo: chọn bài rồi bấm
-              &quot;Tạo bài viết&quot;.
+              {t("File")} <strong className="text-black/90">{fileName}</strong>.{" "}
+              {t('Chưa có bài nào được tạo: chọn bài rồi bấm "Tạo bài viết".')}
             </p>
             <div className="grid grid-cols-2 gap-[14px] sm:grid-cols-4">
-              <Stat label="Tổng số dòng" value={previews.length} />
-              <Stat label="Hợp lệ" value={valid.length} tone="text-[#2e7d32]" />
-              <Stat label="Có cảnh báo" value={warned} tone="text-[#b45309]" />
-              <Stat label="Có lỗi (không tạo được)" value={previews.length - valid.length} tone="text-[#c62828]" />
+              <Stat label={t("Tổng số dòng")} value={previews.length} />
+              <Stat label={t("Hợp lệ")} value={valid.length} tone="text-[#2e7d32]" />
+              <Stat label={t("Có cảnh báo")} value={warned} tone="text-[#b45309]" />
+              <Stat label={t("Có lỗi (không tạo được)")} value={previews.length - valid.length} tone="text-[#c62828]" />
             </div>
 
             <div className="overflow-hidden rounded-2xl border border-black/12 bg-white max-sm:-mx-4 max-sm:rounded-none max-sm:border-x-0">
@@ -262,18 +290,18 @@ export function PostImport() {
                             checked={allSelected}
                             indeterminate={!allSelected && selected.length > 0}
                             onChange={() => setSelected(allSelected ? [] : selectable)}
-                            label="Chọn tất cả bài hợp lệ"
+                            label={t("Chọn tất cả bài hợp lệ")}
                           />
-                          Dòng
+                          {t("Dòng")}
                         </div>
                       </th>
-                      <th className={th}>Bài viết</th>
-                      <th className={`${th} w-[150px]`}>Chuyên mục</th>
-                      <th className={`${th} w-[140px]`}>Trạng thái</th>
-                      <th className={`${th} w-[120px]`}>Ngày đăng</th>
-                      <th className={`${th} w-[300px]`}>Kiểm tra</th>
+                      <th className={th}>{t("Bài viết")}</th>
+                      <th className={`${th} w-[150px]`}>{t("Chuyên mục")}</th>
+                      <th className={`${th} w-[140px]`}>{t("Trạng thái")}</th>
+                      <th className={`${th} w-[120px]`}>{t("Ngày đăng")}</th>
+                      <th className={`${th} w-[300px]`}>{t("Kiểm tra")}</th>
                       <th className={`${th} w-[80px]`}>
-                        <span className="sr-only">Xem</span>
+                        <span className="sr-only">{t("Xem")}</span>
                       </th>
                     </tr>
                   </thead>
@@ -294,12 +322,12 @@ export function PostImport() {
                                   onChange={() =>
                                     setSelected(checked ? selected.filter((l) => l !== p.line) : [...selected, p.line])
                                   }
-                                  label={`Chọn dòng ${p.line}`}
+                                  label={t("Chọn dòng {line}", { line: p.line })}
                                 />
                               ) : (
                                 <span
                                   aria-hidden
-                                  title="Dòng có lỗi, không tạo được"
+                                  title={t("Dòng có lỗi, không tạo được")}
                                   className="size-6 shrink-0 rounded border-2 border-black/20 bg-black/4"
                                 />
                               )}
@@ -308,18 +336,18 @@ export function PostImport() {
                           </td>
                           <td className={td}>
                             <p className={`line-clamp-2 font-medium ${p.title ? "" : "text-black/38 italic"}`}>
-                              {p.title || "(không có tiêu đề)"}
+                              {p.title || t("(không có tiêu đề)")}
                             </p>
                             {p.slug && <p className="truncate text-xs leading-[17px] text-black/50">/{p.slug}</p>}
                           </td>
-                          <td className={td}>{p.category || <span className="text-black/38">Chưa có</span>}</td>
+                          <td className={td}>{p.category || <span className="text-black/38">{t("Chưa có")}</span>}</td>
                           <td className={td}>
                             <PostStatusBadge status={p.status} />
                           </td>
                           <td className={td}>{p.publishedAt.split("-").reverse().join("/")}</td>
                           <td className={td}>
                             {p.errors.length === 0 && p.warnings.length === 0 && (
-                              <span className="text-[#2e7d32]">Hợp lệ</span>
+                              <span className="text-[#2e7d32]">{t("Hợp lệ")}</span>
                             )}
                             <ul className="flex flex-col gap-1 text-xs leading-[17px]">
                               {p.errors.map((message) => (
@@ -340,7 +368,7 @@ export function PostImport() {
                               onClick={() => setViewing(p)}
                               className="text-[#2563eb] transition-opacity hover:underline hover:opacity-80"
                             >
-                              Xem
+                              {t("Xem")}
                             </button>
                           </td>
                         </tr>
@@ -356,8 +384,8 @@ export function PostImport() {
         {step === "done" && (
           <>
             <Alert tone="success">
-              Đã tạo {created.length} bài viết từ file {fileName}.
-              {failed.length > 0 && ` ${failed.length} dòng không tạo được (xem bên dưới).`}
+              {t("Đã tạo {n} bài viết từ file {file}.", { n: created.length, file: fileName })}
+              {failed.length > 0 && ` ${t("{n} dòng không tạo được (xem bên dưới).", { n: failed.length })}`}
             </Alert>
 
             {created.length > 0 && (
@@ -372,15 +400,15 @@ export function PostImport() {
                               checked={allExport}
                               indeterminate={!allExport && exportIds.length > 0}
                               onChange={() => setExportIds(allExport ? [] : createdIds)}
-                              label="Chọn tất cả để xuất"
+                              label={t("Chọn tất cả để xuất")}
                             />
-                            Dòng
+                            {t("Dòng")}
                           </div>
                         </th>
-                        <th className={th}>Bài viết đã tạo</th>
+                        <th className={th}>{t("Bài viết đã tạo")}</th>
                         <th className={`${th} w-[260px]`}>Slug</th>
                         <th className={`${th} w-[90px]`}>
-                          <span className="sr-only">Sửa</span>
+                          <span className="sr-only">{t("Sửa")}</span>
                         </th>
                       </tr>
                     </thead>
@@ -396,7 +424,7 @@ export function PostImport() {
                                   onChange={() =>
                                     setExportIds(checked ? exportIds.filter((id) => id !== post.id) : [...exportIds, post.id])
                                   }
-                                  label={`Chọn ${post.title}`}
+                                  label={t("Chọn {title}", { title: post.title })}
                                 />
                                 <span className="text-black/60">{post.line}</span>
                               </div>
@@ -410,7 +438,7 @@ export function PostImport() {
                             <td className={td}>
                               <Link
                                 href={`/admin/posts/${post.id}`}
-                                aria-label={`Sửa ${post.title}`}
+                                aria-label={t("Sửa {title}", { title: post.title })}
                                 className="inline-block transition-opacity hover:opacity-70"
                               >
                                 <Image src="/images/admin/pencil.svg" alt="" width={24} height={24} />
@@ -427,11 +455,11 @@ export function PostImport() {
 
             {failed.length > 0 && (
               <div className="rounded-2xl border border-[#e57373] bg-white p-4 font-roboto text-sm leading-5">
-                <p className="mb-2 font-semibold text-[#c62828]">Dòng không tạo được</p>
+                <p className="mb-2 font-semibold text-[#c62828]">{t("Dòng không tạo được")}</p>
                 <ul className="flex flex-col gap-1">
                   {failed.map((p) => (
                     <li key={p.line}>
-                      Dòng {p.line}: {p.title || "(không có tiêu đề)"} · {p.errors.join(" ")}
+                      {t("Dòng {line}:", { line: p.line })} {p.title || t("(không có tiêu đề)")} · {p.errors.join(" ")}
                     </li>
                   ))}
                 </ul>
@@ -439,7 +467,7 @@ export function PostImport() {
             )}
 
             <Link href="/admin/posts" className="self-start font-roboto text-sm text-[#2563eb] hover:underline">
-              Về danh sách bài viết
+              {t("Về danh sách bài viết")}
             </Link>
           </>
         )}
@@ -452,6 +480,7 @@ export function PostImport() {
 
 /** Xem trước một bài như khi đăng: ảnh bìa, mô tả và thân bài đã lọc. */
 function PreviewModal({ post, onClose }: { post: PostImportPreview; onClose: () => void }) {
+  const t = useAdminT();
   useEffect(() => {
     document.body.style.overflow = "hidden";
     const onKey = (e: KeyboardEvent) => e.key === "Escape" && onClose();
@@ -476,8 +505,8 @@ function PreviewModal({ post, onClose }: { post: PostImportPreview; onClose: () 
         className="w-full max-w-[760px] rounded-t-2xl bg-white max-sm:mt-auto max-sm:max-h-[90dvh] max-sm:overflow-y-auto max-sm:animate-sheet-up sm:animate-pop-in sm:rounded-2xl shadow-[0_7px_8px_-4px_rgba(0,0,0,0.2),0_12px_17px_2px_rgba(0,0,0,0.14),0_5px_22px_4px_rgba(0,0,0,0.12)]"
       >
         <div className="sticky top-0 z-10 flex items-center justify-between gap-4 rounded-t-2xl border-b border-black/12 bg-white px-4 py-3 sm:px-6 sm:py-4">
-          <p className="font-roboto text-sm leading-5 text-black/60">Xem trước · dòng {post.line}</p>
-          <button type="button" aria-label="Đóng" onClick={onClose} className="shrink-0 rounded-lg transition-opacity hover:opacity-70">
+          <p className="font-roboto text-sm leading-5 text-black/60">{t("Xem trước · dòng {line}", { line: post.line })}</p>
+          <button type="button" aria-label={t("Đóng")} onClick={onClose} className="shrink-0 rounded-lg transition-opacity hover:opacity-70">
             <Image src="/images/admin/close.svg" alt="" width={24} height={24} />
           </button>
         </div>
@@ -492,11 +521,11 @@ function PreviewModal({ post, onClose }: { post: PostImportPreview; onClose: () 
             <span className="font-roboto text-xs text-black/60">
               {post.publishedAt.split("-").reverse().join("/")}
               {post.author && ` · ${post.author}`}
-              {post.hasEn && " · có bản tiếng Anh"}
+              {post.hasEn && ` · ${t("có bản tiếng Anh")}`}
             </span>
           </div>
           <h2 id="import-preview-title" className="text-2xl leading-[1.4] font-semibold text-black/90">
-            {post.title || "(không có tiêu đề)"}
+            {post.title || t("(không có tiêu đề)")}
           </h2>
           {post.excerpt && <p className="text-base leading-6 text-black/60">{post.excerpt}</p>}
           {post.cover && (
@@ -509,7 +538,7 @@ function PreviewModal({ post, onClose }: { post: PostImportPreview; onClose: () 
               ))}
             </div>
           ) : (
-            <p className="text-black/38 italic">Bài chưa có nội dung.</p>
+            <p className="text-black/38 italic">{t("Bài chưa có nội dung.")}</p>
           )}
         </article>
       </div>
