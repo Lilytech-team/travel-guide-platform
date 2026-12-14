@@ -93,7 +93,7 @@ export function InquiryTable({ inquiries }: { inquiries: InquiryRow[] }) {
 
       <div className="flex flex-col gap-4 p-4">
         <div className="flex flex-wrap items-center justify-between gap-4">
-          <div role="group" aria-label={t("Lọc theo trạng thái")} className="flex gap-1 rounded-xl bg-black/4 p-1">
+          <div role="group" aria-label={t("Lọc theo trạng thái")} className="flex gap-1 rounded-lg bg-[#f1f1f1] p-1">
             {FILTERS.map((item) => (
               <button
                 key={item.value}
@@ -104,7 +104,7 @@ export function InquiryTable({ inquiries }: { inquiries: InquiryRow[] }) {
                   setPage(1);
                 }}
                 className={`rounded-lg px-3 py-1.5 text-sm transition-colors ${
-                  filter === item.value ? "bg-white font-medium text-black/90 shadow-sm" : "text-black/60 hover:text-black/90"
+                  filter === item.value ? "bg-white font-medium text-[#303030] shadow-sm" : "text-[#616161] hover:text-[#303030]"
                 }`}
               >
                 {t(item.label)}
@@ -124,23 +124,23 @@ export function InquiryTable({ inquiries }: { inquiries: InquiryRow[] }) {
         </div>
 
         {error && (
-          <p role="alert" className="rounded-xl border border-[#d32f2f]/30 bg-[#d32f2f]/8 px-4 py-2.5 text-sm text-[#d32f2f]">
+          <p role="alert" className="rounded-lg border border-[#c70a24]/30 bg-[#c70a24]/8 px-4 py-2.5 text-sm text-[#c70a24]">
             {error}
           </p>
         )}
 
         <ul className="flex flex-col gap-3">
           {visible.map((row) => (
-            <li key={row.id} className="flex flex-col gap-3 rounded-2xl border border-black/12 bg-white p-4 font-roboto">
+            <li key={row.id} className="flex flex-col gap-3 rounded-xl bg-white shadow-card p-4 font-roboto">
               <div className="flex flex-wrap items-start justify-between gap-3">
                 <div className="flex min-w-0 flex-col gap-1">
-                  <p className="text-base font-semibold text-black/90">{row.name}</p>
-                  <p className="flex flex-wrap gap-x-4 gap-y-1 text-sm text-black/60">
-                    <a href={`mailto:${row.email}`} className="hover:text-[#2563eb] hover:underline">
+                  <p className="text-base font-semibold text-[#303030]">{row.name}</p>
+                  <p className="flex flex-wrap gap-x-4 gap-y-1 text-sm text-[#616161]">
+                    <a href={`mailto:${row.email}`} className="hover:text-[#005bd3] hover:underline">
                       {row.email}
                     </a>
                     {row.phone && (
-                      <a href={`tel:${row.phone}`} className="hover:text-[#2563eb] hover:underline">
+                      <a href={`tel:${row.phone}`} className="hover:text-[#005bd3] hover:underline">
                         {row.phone}
                       </a>
                     )}
@@ -150,7 +150,7 @@ export function InquiryTable({ inquiries }: { inquiries: InquiryRow[] }) {
                 </div>
                 <div className="flex items-center gap-4">
                   {canHandle && (
-                    <span className="flex items-center gap-2 text-sm text-black/90">
+                    <span className="flex items-center gap-2 text-sm text-[#303030]">
                       <Switch
                         checked={row.handled}
                         label={t("Đã xử lý")}
@@ -175,26 +175,26 @@ export function InquiryTable({ inquiries }: { inquiries: InquiryRow[] }) {
                 </div>
               </div>
               {(row.travelDate || row.groupSize) && (
-                <p className="flex flex-wrap gap-x-6 gap-y-1 text-sm text-black/90">
+                <p className="flex flex-wrap gap-x-6 gap-y-1 text-sm text-[#303030]">
                   {row.travelDate && (
                     <span>
-                      <span className="text-black/60">{t("Thời gian đi:")} </span>
+                      <span className="text-[#616161]">{t("Thời gian đi:")} </span>
                       {row.travelDate}
                     </span>
                   )}
                   {row.groupSize && (
                     <span>
-                      <span className="text-black/60">{t("Số người:")} </span>
+                      <span className="text-[#616161]">{t("Số người:")} </span>
                       {row.groupSize}
                     </span>
                   )}
                 </p>
               )}
-              <p className="text-sm leading-6 whitespace-pre-line text-black/90">{row.message}</p>
+              <p className="text-sm leading-6 whitespace-pre-line text-[#303030]">{row.message}</p>
             </li>
           ))}
           {visible.length === 0 && (
-            <li className="rounded-2xl border border-black/12 bg-white py-10 text-center font-roboto text-sm text-black/60">
+            <li className="rounded-xl bg-white shadow-card py-10 text-center font-roboto text-sm text-[#616161]">
               {inquiries.length === 0 ? t("Chưa có yêu cầu nào") : t("Không có yêu cầu phù hợp")}
             </li>
           )}

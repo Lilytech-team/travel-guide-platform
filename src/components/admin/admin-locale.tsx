@@ -42,7 +42,7 @@ function saveAdminLocale(locale: AdminLocale) {
 }
 
 /** Nút chuyển VI / EN: lưu cookie một năm rồi tải lại dữ liệu trang từ server. */
-export function AdminLangSwitch({ className = "" }: { className?: string }) {
+export function AdminLangSwitch({ className = "", tone = "light" }: { className?: string; tone?: "light" | "dark" }) {
   const locale = useAdminLocale();
   const router = useRouter();
   const [pending, startTransition] = useTransition();
@@ -57,7 +57,7 @@ export function AdminLangSwitch({ className = "" }: { className?: string }) {
     <div
       role="group"
       aria-label={locale === "en" ? "Interface language" : "Ngôn ngữ giao diện"}
-      className={`inline-flex rounded-lg border border-black/12 bg-white p-0.5 text-xs font-medium ${pending ? "opacity-60" : ""} ${className}`}
+      className={`inline-flex rounded-lg border p-0.5 text-xs font-medium ${tone === "dark" ? "border-[#4a4a4a] bg-[#303030]" : "border-[#e3e3e3] bg-white"} ${pending ? "opacity-60" : ""} ${className}`}
     >
       {(["vi", "en"] as const).map((value) => (
         <button
@@ -67,7 +67,9 @@ export function AdminLangSwitch({ className = "" }: { className?: string }) {
           aria-pressed={locale === value}
           disabled={pending}
           className={`rounded-md px-2 py-1 uppercase transition-colors ${
-            locale === value ? "bg-[#2563eb] text-white" : "text-black/60 hover:bg-black/4"
+            locale === value
+              ? tone === "dark" ? "bg-white text-[#303030]" : "bg-[#303030] text-white"
+              : tone === "dark" ? "text-[#b5b5b5] hover:text-white" : "text-[#616161] hover:bg-[#f1f1f1]"
           }`}
         >
           {value}
@@ -81,7 +83,7 @@ export function AdminLangSwitch({ className = "" }: { className?: string }) {
 export function AdminBackLink({ href }: { href: string }) {
   const t = useAdminT();
   return (
-    <Link href={href} aria-label={t("Quay lại")} className="shrink-0 rounded-lg p-1 transition-colors hover:bg-black/4">
+    <Link href={href} aria-label={t("Quay lại")} className="shrink-0 rounded-lg p-1 transition-colors hover:bg-[#f1f1f1]">
       <Image src="/images/admin/arrow-left.svg" alt="" width={24} height={24} />
     </Link>
   );

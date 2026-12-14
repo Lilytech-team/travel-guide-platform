@@ -13,10 +13,10 @@ import { askConfirm, type ConfirmOptions } from "./confirm-dialog";
 import { useModalExit } from "./use-modal-exit";
 
 const KIND_CLASS: Record<LinkProposal["kind"], string> = {
-  homepage: "border-[#93c5fd] bg-[#eff6ff] text-[#1d4ed8]",
-  self: "border-black/12 bg-[#f5f5f4] text-black/70",
-  related: "border-[#81c784] bg-[#f4faf5] text-[#2e7d32]",
-  reverse: "border-[#ffb74d] bg-[#fff8ec] text-[#b45309]",
+  homepage: "border-[#8a8a8a] bg-[#f1f1f1] text-[#005bd3]",
+  self: "border-[#e3e3e3] bg-[#f5f5f4] text-black/70",
+  related: "border-[#81c784] bg-[#ebfaf1] text-[#29845a]",
+  reverse: "border-[#ffb74d] bg-[#fff8ec] text-[#8a6116]",
 };
 
 async function request<T>(url: string, init: RequestInit, fallback: string): Promise<T> {
@@ -33,12 +33,12 @@ async function request<T>(url: string, init: RequestInit, fallback: string): Pro
 function Highlight({ text, anchor }: { text: string; anchor: string }) {
   const t = useAdminT();
   const idx = text.toLowerCase().indexOf(anchor.toLowerCase());
-  if (!text) return <span className="text-black/38">{t("Không đọc được đoạn văn.")}</span>;
+  if (!text) return <span className="text-[#8a8a8a]">{t("Không đọc được đoạn văn.")}</span>;
   if (idx < 0) return <>{text}</>;
   return (
     <>
       {text.slice(0, idx)}
-      <mark className="rounded bg-[#dbeafe] px-0.5 font-medium text-[#1d4ed8]">{text.slice(idx, idx + anchor.length)}</mark>
+      <mark className="rounded bg-[#f1f1f1] px-0.5 font-medium text-[#005bd3]">{text.slice(idx, idx + anchor.length)}</mark>
       {text.slice(idx + anchor.length)}
     </>
   );
@@ -168,7 +168,7 @@ export function InternalLinkModal({ row, canRun, onClose, onChanged }: Props) {
 
   const tabClass = (active: boolean) =>
     `h-10 border-b-2 px-1 font-roboto text-sm transition-colors ${
-      active ? "border-[#2563eb] font-medium text-[#2563eb]" : "border-transparent text-black/60 hover:text-black/90"
+      active ? "border-[#303030] font-medium text-[#005bd3]" : "border-transparent text-[#616161] hover:text-[#303030]"
     }`;
 
   return createPortal(
@@ -180,15 +180,15 @@ export function InternalLinkModal({ row, canRun, onClose, onChanged }: Props) {
         role="dialog"
         aria-modal="true"
         aria-labelledby="link-modal-title"
-        className="flex w-full max-w-[860px] flex-col rounded-t-2xl bg-white max-sm:mt-auto max-sm:max-h-[92dvh] max-sm:animate-sheet-up sm:animate-pop-in sm:rounded-2xl shadow-[0_7px_8px_-4px_rgba(0,0,0,0.2),0_12px_17px_2px_rgba(0,0,0,0.14),0_5px_22px_4px_rgba(0,0,0,0.12)]"
+        className="flex w-full max-w-[860px] flex-col rounded-t-2xl bg-white max-sm:mt-auto max-sm:max-h-[92dvh] max-sm:animate-sheet-up sm:animate-pop-in sm:rounded-xl shadow-[0_7px_8px_-4px_rgba(0,0,0,0.2),0_12px_17px_2px_rgba(0,0,0,0.14),0_5px_22px_4px_rgba(0,0,0,0.12)]"
       >
         <div className="flex items-start justify-between gap-4 px-4 pt-4 sm:px-6 sm:pt-6">
           <div className="min-w-0">
-            <h2 id="link-modal-title" className="text-xl leading-8 font-semibold text-black/87">
+            <h2 id="link-modal-title" className="text-xl leading-8 font-semibold text-[#303030]">
               Internal link
             </h2>
-            <p className="font-roboto text-sm text-black/60 sm:truncate">
-              <Link href={`/admin/posts/${row.id}`} className="line-clamp-2 hover:text-[#2563eb] hover:underline sm:inline">
+            <p className="font-roboto text-sm text-[#616161] sm:truncate">
+              <Link href={`/admin/posts/${row.id}`} className="line-clamp-2 hover:text-[#005bd3] hover:underline sm:inline">
                 {row.title}
               </Link>
               <span className="max-sm:hidden">{" · "}</span>
@@ -202,7 +202,7 @@ export function InternalLinkModal({ row, canRun, onClose, onChanged }: Props) {
           </button>
         </div>
 
-        <div role="tablist" className="mt-2 flex gap-6 border-b border-black/12 px-4 sm:px-6">
+        <div role="tablist" className="mt-2 flex gap-6 border-b border-[#e3e3e3] px-4 sm:px-6">
           {canRun && (
             <button type="button" role="tab" aria-selected={tab === "suggest"} onClick={() => setTab("suggest")} className={tabClass(tab === "suggest")}>
               {t("Gợi ý mới")}
@@ -216,12 +216,12 @@ export function InternalLinkModal({ row, canRun, onClose, onChanged }: Props) {
 
         <div className="flex min-h-[240px] flex-col gap-4 overflow-y-auto px-4 py-5 sm:px-6">
           {error && (
-            <p role="alert" className="rounded-xl border border-[#d32f2f]/30 bg-[#d32f2f]/8 px-4 py-2.5 text-sm text-[#d32f2f]">
+            <p role="alert" className="rounded-lg border border-[#c70a24]/30 bg-[#c70a24]/8 px-4 py-2.5 text-sm text-[#c70a24]">
               {error}
             </p>
           )}
           {notice && (
-            <p role="status" className="rounded-xl border border-[#81c784] bg-[#f4faf5] px-4 py-2.5 text-sm text-[#2e7d32]">
+            <p role="status" className="rounded-lg border border-[#81c784] bg-[#ebfaf1] px-4 py-2.5 text-sm text-[#29845a]">
               {notice}
             </p>
           )}
@@ -229,7 +229,7 @@ export function InternalLinkModal({ row, canRun, onClose, onChanged }: Props) {
           {tab === "suggest" && (
             <>
               {proposals === null ? (
-                <div className="flex flex-col items-center gap-3 py-8 text-center font-roboto text-sm text-black/60">
+                <div className="flex flex-col items-center gap-3 py-8 text-center font-roboto text-sm text-[#616161]">
                   <p className="max-w-[520px]">
                     {t(
                       "AI tìm bài liên quan để gắn link ra, và tìm bài khác có thể chèn link trỏ về bài này. Bạn xem và bỏ chọn link không hợp trước khi lưu.",
@@ -240,13 +240,13 @@ export function InternalLinkModal({ row, canRun, onClose, onChanged }: Props) {
                   </AdminButton>
                 </div>
               ) : proposals.length === 0 ? (
-                <p className="py-8 text-center font-roboto text-sm text-black/60">
+                <p className="py-8 text-center font-roboto text-sm text-[#616161]">
                   {t("Không tìm thấy link phù hợp. Bài có thể chưa có bài liên quan đủ gần, hoặc đã được link đủ.")}
                 </p>
               ) : (
                 <ul className="flex flex-col gap-3">
                   {proposals.map((p, i) => (
-                    <li key={`${p.sourceId}-${p.href}-${i}`} className="flex gap-3 rounded-xl border border-black/12 p-3">
+                    <li key={`${p.sourceId}-${p.href}-${i}`} className="flex gap-3 rounded-lg border border-[#e3e3e3] p-3">
                       <Checkbox
                         checked={checked[i]}
                         onChange={(value) => setChecked(checked.map((c, j) => (j === i ? value : c)))}
@@ -255,7 +255,7 @@ export function InternalLinkModal({ row, canRun, onClose, onChanged }: Props) {
                       <div className="flex min-w-0 flex-1 flex-col gap-1.5 font-roboto text-sm">
                         <div className="flex flex-wrap items-center gap-2">
                           <span className={`rounded-full border px-2 py-0.5 text-xs ${KIND_CLASS[p.kind]}`}>{t(LINK_KIND_LABEL[p.kind])}</span>
-                          <span className="min-w-0 text-black/90">
+                          <span className="min-w-0 text-[#303030]">
                             {p.kind === "reverse" ? (
                               <>
                                 {t("Trong bài")} <b className="font-medium">{p.sourceTitle}</b>
@@ -266,7 +266,7 @@ export function InternalLinkModal({ row, canRun, onClose, onChanged }: Props) {
                               </>
                             )}
                           </span>
-                          {p.score !== undefined && <span className="text-xs text-black/38">
+                          {p.score !== undefined && <span className="text-xs text-[#8a8a8a]">
                               {t("giống {percent}%", { percent: Math.round(p.score * 100) })}
                             </span>}
                         </div>
@@ -280,20 +280,20 @@ export function InternalLinkModal({ row, canRun, onClose, onChanged }: Props) {
                 </ul>
               )}
               {warnings.length > 0 && (
-                <ul className="list-disc pl-5 font-roboto text-xs leading-5 text-[#b45309]">
+                <ul className="list-disc pl-5 font-roboto text-xs leading-5 text-[#8a6116]">
                   {warnings.map((w) => (
                     <li key={w}>{w}</li>
                   ))}
                 </ul>
               )}
-              {cost && proposals && <p className="font-roboto text-xs text-black/38">{t("Chi phí AI: {cost}", { cost: formatCost(cost) })}</p>}
+              {cost && proposals && <p className="font-roboto text-xs text-[#8a8a8a]">{t("Chi phí AI: {cost}", { cost: formatCost(cost) })}</p>}
             </>
           )}
 
           {tab === "current" && (
             <>
               {!detail ? (
-                <p className="py-8 text-center font-roboto text-sm text-black/60">{t("Đang tải…")}</p>
+                <p className="py-8 text-center font-roboto text-sm text-[#616161]">{t("Đang tải…")}</p>
               ) : (
                 <>
                   <LinkList
@@ -309,7 +309,7 @@ export function InternalLinkModal({ row, canRun, onClose, onChanged }: Props) {
                               title: t("Gỡ link này?"),
                               message: (
                                 <>
-                                  {t("Gỡ link")} <b className="text-black/87">“{ref.anchor}”</b>{" "}
+                                  {t("Gỡ link")} <b className="text-[#303030]">“{ref.anchor}”</b>{" "}
                                   {t("tới bài {title}. Chữ trong bài vẫn được giữ.", { title: ref.title })}
                                 </>
                               ),
@@ -329,7 +329,7 @@ export function InternalLinkModal({ row, canRun, onClose, onChanged }: Props) {
                               }),
                               confirmLabel: t("Gỡ tất cả"),
                             })}
-                          className="font-roboto text-sm text-[#d32f2f] hover:underline disabled:opacity-50"
+                          className="font-roboto text-sm text-[#c70a24] hover:underline disabled:opacity-50"
                         >
                           {t("Gỡ tất cả")}
                         </button>
@@ -350,7 +350,7 @@ export function InternalLinkModal({ row, canRun, onClose, onChanged }: Props) {
                                 title: t("Gỡ link này?"),
                                 message: (
                                   <>
-                                    {t("Gỡ link")} <b className="text-black/87">“{ref.anchor}”</b>{" "}
+                                    {t("Gỡ link")} <b className="text-[#303030]">“{ref.anchor}”</b>{" "}
                                     {t("trong bài {title}. Chữ trong bài vẫn được giữ.", { title: ref.title })}
                                   </>
                                 ),
@@ -365,12 +365,12 @@ export function InternalLinkModal({ row, canRun, onClose, onChanged }: Props) {
         </div>
 
         {tab === "suggest" && proposals && proposals.length > 0 && (
-          <div className="flex items-center justify-between gap-3 border-t border-black/12 p-4 pb-[max(1rem,env(safe-area-inset-bottom))] max-sm:[&>button]:h-11 max-sm:[&>button]:flex-1 sm:px-6">
+          <div className="flex items-center justify-between gap-3 border-t border-[#e3e3e3] p-4 pb-[max(1rem,env(safe-area-inset-bottom))] max-sm:[&>button]:h-11 max-sm:[&>button]:flex-1 sm:px-6">
             <button
               type="button"
               onClick={suggest}
               disabled={busy !== ""}
-              className="h-10 rounded-xl px-3 font-roboto text-sm text-black/90 transition-colors hover:bg-black/4 disabled:opacity-50"
+              className="h-10 rounded-lg px-3 font-roboto text-sm text-[#303030] transition-colors hover:bg-[#f1f1f1] disabled:opacity-50"
             >
               {busy === "suggest" ? t("Đang tìm…") : t("Gợi ý lại")}
             </button>
@@ -392,21 +392,21 @@ function LinkList({ title, empty, items, action }: { title: string; empty: strin
   return (
     <section className="flex flex-col gap-2">
       <div className="flex items-center justify-between gap-3">
-        <h3 className="font-roboto text-sm font-semibold text-black/90">{title}</h3>
+        <h3 className="font-roboto text-sm font-semibold text-[#303030]">{title}</h3>
         {action}
       </div>
       {items.length === 0 ? (
         <p className="font-roboto text-sm text-black/50">{empty}</p>
       ) : (
-        <ul className="divide-y divide-black/8 rounded-xl border border-black/12">
+        <ul className="divide-y divide-black/8 rounded-lg border border-[#e3e3e3]">
           {items.map((item) => (
             <li key={item.key} className="flex items-center gap-3 px-3 py-2 font-roboto text-sm">
               <div className="min-w-0 flex-1">
-                <p className="truncate font-medium text-[#1d4ed8]">“{item.anchor}”</p>
-                <p className="truncate text-xs text-black/60">{item.label}</p>
+                <p className="truncate font-medium text-[#005bd3]">“{item.anchor}”</p>
+                <p className="truncate text-xs text-[#616161]">{item.label}</p>
               </div>
               {item.onRemove && (
-                <button type="button" onClick={item.onRemove} className="-my-1 h-8 shrink-0 rounded-lg px-2 text-xs text-[#d32f2f] hover:underline active:bg-[#fdf3f3]">
+                <button type="button" onClick={item.onRemove} className="-my-1 h-8 shrink-0 rounded-lg px-2 text-xs text-[#c70a24] hover:underline active:bg-[#fee9e8]">
                   {t("Gỡ")}
                 </button>
               )}

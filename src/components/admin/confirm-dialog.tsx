@@ -168,10 +168,10 @@ function Dialog({
   }, [onCancel]);
 
   const confirmClass = danger
-    ? adminButtonClass("primary").replace("bg-[#2563eb]", "bg-[#d32f2f]").replace("hover:bg-[#1d4ed8]", "hover:bg-[#b71c1c]")
+    ? adminButtonClass("primary").replace("bg-[#303030]", "bg-[#c70a24]").replace("hover:bg-[#1a1a1a]", "hover:bg-[#b71c1c]")
     : adminButtonClass("primary");
   const fieldClass =
-    "mt-1.5 w-full rounded-lg border border-black/20 px-3 py-2 text-sm leading-6 text-black/87 outline-none transition-colors placeholder:text-black/40 focus:border-[#2563eb] focus:ring-2 focus:ring-[#2563eb]/20";
+    "mt-1.5 w-full rounded-lg border border-black/20 px-3 py-2 text-sm leading-6 text-[#303030] outline-none transition-colors placeholder:text-black/40 focus:border-[#005bd3] focus:ring-2 focus:ring-[#005bd3]/20";
 
   return createPortal(
     <div
@@ -187,10 +187,10 @@ function Dialog({
           e.preventDefault();
           submit();
         }}
-        className="w-full max-w-[440px] rounded-t-2xl bg-white max-sm:mt-auto max-sm:animate-sheet-up sm:animate-pop-in sm:rounded-2xl shadow-[0_7px_8px_-4px_rgba(0,0,0,0.2),0_12px_17px_2px_rgba(0,0,0,0.14),0_5px_22px_4px_rgba(0,0,0,0.12)]"
+        className="w-full max-w-[440px] rounded-t-2xl bg-white max-sm:mt-auto max-sm:animate-sheet-up sm:animate-pop-in sm:rounded-xl shadow-[0_7px_8px_-4px_rgba(0,0,0,0.2),0_12px_17px_2px_rgba(0,0,0,0.14),0_5px_22px_4px_rgba(0,0,0,0.12)]"
       >
         <div className="flex items-start justify-between gap-4 px-4 pt-5 sm:px-6 sm:pt-6">
-          <h2 id="confirm-dialog-title" className="text-lg leading-7 font-semibold text-black/87 sm:text-xl">
+          <h2 id="confirm-dialog-title" className="text-lg leading-7 font-semibold text-[#303030] sm:text-xl">
             {title}
           </h2>
           <button type="button" aria-label={t("Đóng")} onClick={onCancel} className="shrink-0 rounded-lg transition-opacity hover:opacity-70">
@@ -221,7 +221,7 @@ function Dialog({
             )}
           </label>
         )}
-        <div className="mt-5 flex items-center justify-end gap-3 border-t border-black/12 p-4 pb-[max(1rem,env(safe-area-inset-bottom))] sm:px-6 max-sm:[&>button]:h-11 max-sm:[&>button]:flex-1">
+        <div className="mt-5 flex items-center justify-end gap-3 border-t border-[#e3e3e3] p-4 pb-[max(1rem,env(safe-area-inset-bottom))] sm:px-6 max-sm:[&>button]:h-11 max-sm:[&>button]:flex-1">
           {!hideCancel && (
             <button type="button" onClick={onCancel} className={adminButtonClass("neutral")}>
               {cancelLabel ?? t("Hủy bỏ")}

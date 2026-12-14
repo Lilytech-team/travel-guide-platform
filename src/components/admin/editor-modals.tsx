@@ -46,10 +46,10 @@ function ModalShell({ title, onClose, onSubmit, submitLabel, submitDisabled, err
           e.stopPropagation();
           if (!submitDisabled) onSubmit();
         }}
-        className="w-full max-w-[560px] rounded-t-2xl bg-white max-sm:mt-auto max-sm:animate-sheet-up sm:animate-pop-in sm:rounded-2xl shadow-[0_7px_8px_-4px_rgba(0,0,0,0.2),0_12px_17px_2px_rgba(0,0,0,0.14),0_5px_22px_4px_rgba(0,0,0,0.12)]"
+        className="w-full max-w-[560px] rounded-t-2xl bg-white max-sm:mt-auto max-sm:animate-sheet-up sm:animate-pop-in sm:rounded-xl shadow-[0_7px_8px_-4px_rgba(0,0,0,0.2),0_12px_17px_2px_rgba(0,0,0,0.14),0_5px_22px_4px_rgba(0,0,0,0.12)]"
       >
         <div className="flex items-center justify-end gap-2 px-4 pt-4 pb-1 max-sm:flex-row-reverse sm:items-end sm:justify-between sm:gap-4 sm:px-6 sm:pt-6 sm:pb-4">
-          <h2 className="text-xl leading-8 font-semibold text-black/87 sm:text-2xl">{title}</h2>
+          <h2 className="text-xl leading-8 font-semibold text-[#303030] sm:text-2xl">{title}</h2>
           <button
             type="button"
             aria-label={t("Đóng")}
@@ -62,16 +62,16 @@ function ModalShell({ title, onClose, onSubmit, submitLabel, submitDisabled, err
         <div className="flex flex-col gap-6 px-4 pt-4 pb-6 sm:px-6">
           {children}
           {error && (
-            <p role="alert" className="font-roboto text-sm leading-5 text-[#d32f2f]">
+            <p role="alert" className="font-roboto text-sm leading-5 text-[#c70a24]">
               {error}
             </p>
           )}
         </div>
-        <div className="flex items-center justify-between gap-4 border-t border-black/12 p-4 pb-[max(1rem,env(safe-area-inset-bottom))] sm:p-6 max-sm:[&>*]:flex-1 max-sm:[&>button]:h-11 max-sm:[&>div]:flex-col-reverse max-sm:[&>div]:items-stretch max-sm:[&>div>*]:h-11">
+        <div className="flex items-center justify-between gap-4 border-t border-[#e3e3e3] p-4 pb-[max(1rem,env(safe-area-inset-bottom))] sm:p-6 max-sm:[&>*]:flex-1 max-sm:[&>button]:h-11 max-sm:[&>div]:flex-col-reverse max-sm:[&>div]:items-stretch max-sm:[&>div>*]:h-11">
           <button
             type="button"
             onClick={onClose}
-            className="h-10 rounded-xl px-3 font-roboto text-sm leading-5 text-black/90 transition-colors hover:bg-black/4 max-sm:hidden"
+            className="h-10 rounded-lg px-3 font-roboto text-sm leading-5 text-[#303030] transition-colors hover:bg-[#f1f1f1] max-sm:hidden"
           >
             {t("Hủy bỏ")}
           </button>
@@ -188,8 +188,8 @@ export function DropZone({ kind, value, uploading, onPick, onClear }: DropZonePr
         const file = e.dataTransfer.files[0];
         if (file) onPick(file);
       }}
-      className={`flex flex-col items-center justify-center gap-4 rounded-2xl border border-dashed border-[#2563eb] p-6 text-center transition-colors ${
-        dragging ? "bg-[#eff6ff]" : ""
+      className={`flex flex-col items-center justify-center gap-4 rounded-xl border border-dashed border-[#303030] p-6 text-center transition-colors ${
+        dragging ? "bg-[#f1f1f1]" : ""
       }`}
     >
       {value ? (
@@ -211,20 +211,20 @@ export function DropZone({ kind, value, uploading, onPick, onClear }: DropZonePr
         </div>
       ) : (
         <>
-          <p className="text-sm leading-5 text-black/90">
+          <p className="text-sm leading-5 text-[#303030]">
             {image ? t("Kéo và thả file ảnh vào đây") : t("Kéo và thả file video vào đây")}
           </p>
-          <p className="text-sm leading-5 text-black/60">{t("hoặc")}</p>
+          <p className="text-sm leading-5 text-[#616161]">{t("hoặc")}</p>
           <button
             type="button"
             disabled={uploading}
             onClick={() => inputRef.current?.click()}
-            className="flex items-center gap-2 rounded-lg border border-black/12 bg-white px-2.5 py-1.5 font-roboto text-sm leading-5 font-medium text-black/90 transition-colors hover:bg-black/4 disabled:opacity-50"
+            className="flex items-center gap-2 rounded-lg border border-[#e3e3e3] bg-white px-2.5 py-1.5 font-roboto text-sm leading-5 font-medium text-[#303030] transition-colors hover:bg-[#f1f1f1] disabled:opacity-50"
           >
             <Image src="/images/admin/plus-dark.svg" alt="" width={20} height={20} />
             {uploading ? t("Đang tải lên…") : t("Chọn file từ máy")}
           </button>
-          <p className="text-xs leading-[17px] text-black/60">
+          <p className="text-xs leading-[17px] text-[#616161]">
             {image
               ? t("JPG, PNG, WebP, AVIF, GIF; tối đa 5MB")
               : t("MP4 hoặc WebM; tối đa {mb}MB", { mb: MAX_VIDEO_BYTES / 1024 / 1024 })}
@@ -302,7 +302,7 @@ export function MediaModal({ kind, onClose, onInsert, onUploading }: MediaModalP
 
   const tabClass = (active: boolean) =>
     `h-9 flex-1 rounded-lg text-sm leading-5 font-medium transition-colors ${
-      active ? "bg-white text-black/90 shadow-sm" : "text-black/60 hover:text-black/90"
+      active ? "bg-white text-[#303030] shadow-sm" : "text-[#616161] hover:text-[#303030]"
     }`;
 
   return (
@@ -315,7 +315,7 @@ export function MediaModal({ kind, onClose, onInsert, onUploading }: MediaModalP
       error={error || (source === "link" && link.trim() && !embed ? t("Chưa nhận ra link YouTube hoặc Vimeo.") : "")}
     >
       {!image && (
-        <div role="tablist" className="flex gap-1 rounded-xl bg-black/4 p-1">
+        <div role="tablist" className="flex gap-1 rounded-lg bg-[#f1f1f1] p-1">
           <button
             type="button"
             role="tab"

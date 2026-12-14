@@ -67,7 +67,7 @@ export function ChatGuideForm({ initial }: { initial: ChatGuide }) {
         {error && (
           <p
             role="alert"
-            className="rounded-xl border border-[#d32f2f]/30 bg-[#d32f2f]/8 px-4 py-2.5 text-sm text-[#d32f2f]"
+            className="rounded-lg border border-[#c70a24]/30 bg-[#c70a24]/8 px-4 py-2.5 text-sm text-[#c70a24]"
           >
             {error}
           </p>
@@ -75,7 +75,7 @@ export function ChatGuideForm({ initial }: { initial: ChatGuide }) {
         {saved && (
           <p
             role="status"
-            className="rounded-xl border border-[#2e7d32]/30 bg-[#2e7d32]/8 px-4 py-2.5 text-sm text-[#2e7d32]"
+            className="rounded-lg border border-[#29845a]/30 bg-[#29845a]/8 px-4 py-2.5 text-sm text-[#29845a]"
           >
             {t("Đã lưu. AI dùng hướng dẫn mới từ câu hỏi tiếp theo.")}
           </p>

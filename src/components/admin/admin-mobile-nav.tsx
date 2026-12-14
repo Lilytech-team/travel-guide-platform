@@ -29,12 +29,12 @@ export function AdminMobileTop() {
 
   return (
     <div className="lg:hidden">
-      <div className="flex items-center justify-between gap-3 border-b border-black/12 bg-white px-4 py-3">
+      <div className="flex items-center justify-between gap-3 border-b border-[#e3e3e3] bg-white px-4 py-3">
         <div className="flex min-w-0 items-center gap-2">
           <AccountAvatar name={user.name} image={null} size={40} />
           <div className="min-w-0">
-            <p className="truncate text-sm leading-5 font-semibold text-black/90">{user.name}</p>
-            <p className="truncate text-xs leading-[17px] text-black/90">
+            <p className="truncate text-sm leading-5 font-semibold text-[#303030]">{user.name}</p>
+            <p className="truncate text-xs leading-[17px] text-[#303030]">
               {user.roleName} · {user.email}
             </p>
           </div>
@@ -44,7 +44,7 @@ export function AdminMobileTop() {
           aria-label={t("Mở menu")}
           aria-expanded={menuOpen}
           onClick={() => setMenuOpen(true)}
-          className="shrink-0 rounded-lg p-1.5 transition-[background-color,transform] hover:bg-black/4 active:scale-90"
+          className="shrink-0 rounded-lg p-1.5 transition-[background-color,transform] hover:bg-[#f1f1f1] active:scale-90"
         >
           <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
             <path d="M4 6h16M4 12h16M4 18h16" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
@@ -55,7 +55,7 @@ export function AdminMobileTop() {
       {activeGroup && activeGroup.items.length > 1 && (
         <nav
           aria-label={activeGroup.title}
-          className="flex gap-2 overflow-x-auto border-b border-black/12 bg-white px-3 py-3 [scrollbar-width:none]"
+          className="flex gap-2 overflow-x-auto border-b border-[#e3e3e3] bg-white px-3 py-3 [scrollbar-width:none]"
         >
           {activeGroup.items.map((item) => {
             const active = item.href === activeHref;
@@ -67,11 +67,11 @@ export function AdminMobileTop() {
                 aria-current={active ? "page" : undefined}
                 className={`flex h-8 shrink-0 items-center gap-1.5 rounded-full border px-3 text-sm leading-5 whitespace-nowrap transition-[color,background-color,border-color,transform] duration-200 active:scale-95 ${
                   active
-                    ? "border-[#3b82f6] bg-[#3b82f6] text-white"
-                    : "border-black/12 bg-white text-black/90 hover:bg-black/4"
+                    ? "border-[#8a8a8a] bg-[#303030] text-white"
+                    : "border-[#e3e3e3] bg-white text-[#303030] hover:bg-[#f1f1f1]"
                 }`}
               >
-                <MaskIcon src={`/images/admin/${item.icon}.svg`} size={16} className={active ? "" : "text-black/73"} />
+                <MaskIcon src={`/images/admin/${item.icon}.svg`} size={16} className={active ? "" : "text-[#4a4a4a]"} />
                 {item.label}
               </Link>
             );
@@ -111,7 +111,7 @@ export function AdminMobileBottom() {
         {tabs.map((tab) => {
           const active = activeGroup ? tab.groups.some((group) => group.title === activeGroup.title) : false;
           const className = `flex min-w-0 flex-1 flex-col items-center gap-0.5 rounded-full px-1 py-1.5 text-[11px] leading-4 transition-[color,background-color,transform] duration-200 active:scale-95 ${
-            active ? "bg-[#eff6ff] text-[#2563eb]" : "text-black/60 hover:bg-black/4"
+            active ? "bg-[#f1f1f1] text-[#005bd3]" : "text-[#616161] hover:bg-[#f1f1f1]"
           }`;
           const content = (
             <>
@@ -119,7 +119,7 @@ export function AdminMobileBottom() {
                 <MaskIcon
                   src={`/images/admin/${tab.icon}.svg`}
                   size={22}
-                  className={active ? "text-[#2563eb]" : "text-black/73"}
+                  className={active ? "text-[#005bd3]" : "text-[#4a4a4a]"}
                 />
               ) : (
                 <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor">
@@ -202,7 +202,7 @@ function NavGroups({ groups, activeHref, onNavigate }: { groups: NavGroup[]; act
     <div className="flex flex-col gap-4">
       {groups.map((group) => (
         <div key={group.title} className="flex flex-col gap-1">
-          <p className="px-4 pt-1 text-xs leading-[17px] font-medium text-black/38 uppercase">{group.title}</p>
+          <p className="px-4 pt-1 text-xs leading-[17px] font-medium text-[#8a8a8a] uppercase">{group.title}</p>
           <ul className="flex flex-col">
             {group.items.map((item) => {
               const active = item.href === activeHref;
@@ -212,11 +212,11 @@ function NavGroups({ groups, activeHref, onNavigate }: { groups: NavGroup[]; act
                     href={item.href}
                     onClick={onNavigate}
                     aria-current={active ? "page" : undefined}
-                    className={`flex items-center gap-3 px-4 py-2.5 text-sm leading-5 text-black/90 transition-colors ${
-                      active ? "bg-[#e3e5e8]" : "hover:bg-black/4"
+                    className={`flex items-center gap-3 px-4 py-2.5 text-sm leading-5 text-[#303030] transition-colors ${
+                      active ? "bg-[#e3e5e8]" : "hover:bg-[#f1f1f1]"
                     }`}
                   >
-                    <MaskIcon src={`/images/admin/${item.icon}.svg`} size={20} className="text-black/73" />
+                    <MaskIcon src={`/images/admin/${item.icon}.svg`} size={20} className="text-[#4a4a4a]" />
                     <span className="truncate">{item.label}</span>
                   </Link>
                 </li>
@@ -251,13 +251,13 @@ function MenuDrawer({ groups, activeHref, onClose }: { groups: NavGroup[]; activ
           closing ? "animate-drawer-out" : "animate-drawer-in"
         }`}
       >
-        <div className="flex items-center justify-between gap-3 border-b border-black/12 px-4 py-3">
+        <div className="flex items-center justify-between gap-3 border-b border-[#e3e3e3] px-4 py-3">
           {user && (
             <div className="flex min-w-0 items-center gap-2">
               <AccountAvatar name={user.name} image={null} size={40} />
               <div className="min-w-0">
-                <p className="truncate text-sm leading-5 font-semibold text-black/90">{user.name}</p>
-                <p className="truncate text-xs leading-[17px] text-black/90">
+                <p className="truncate text-sm leading-5 font-semibold text-[#303030]">{user.name}</p>
+                <p className="truncate text-xs leading-[17px] text-[#303030]">
                   {user.roleName} · {user.email}
                 </p>
               </div>
@@ -267,7 +267,7 @@ function MenuDrawer({ groups, activeHref, onClose }: { groups: NavGroup[]; activ
             type="button"
             aria-label={t("Đóng menu")}
             onClick={close}
-            className="shrink-0 rounded-lg p-1.5 transition-colors hover:bg-black/4"
+            className="shrink-0 rounded-lg p-1.5 transition-colors hover:bg-[#f1f1f1]"
           >
             <Image src="/images/admin/close.svg" alt="" width={24} height={24} />
           </button>
@@ -275,12 +275,12 @@ function MenuDrawer({ groups, activeHref, onClose }: { groups: NavGroup[]; activ
         <nav className="flex-1 overflow-y-auto py-4">
           <NavGroups groups={groups} activeHref={activeHref} onNavigate={close} />
         </nav>
-        <div className="flex items-center justify-between gap-3 border-t border-black/12 px-4 py-3 pb-[max(12px,env(safe-area-inset-bottom))]">
+        <div className="flex items-center justify-between gap-3 border-t border-[#e3e3e3] px-4 py-3 pb-[max(12px,env(safe-area-inset-bottom))]">
           <button
             type="button"
             onClick={signOut}
             disabled={signingOut}
-            className="text-sm leading-5 text-[#2563eb] hover:underline disabled:opacity-50"
+            className="text-sm leading-5 text-[#005bd3] hover:underline disabled:opacity-50"
           >
             {signingOut ? t("Đang đăng xuất…") : t("Đăng xuất")}
           </button>
@@ -314,10 +314,10 @@ function MoreSheet({ title, groups, onClose }: { title: string; groups: NavGroup
         }`}
       >
         <div className="flex items-center gap-2 px-4 pt-5 pb-3">
-          <button type="button" aria-label={t("Quay lại")} onClick={close} className="rounded-lg p-1 hover:bg-black/4">
+          <button type="button" aria-label={t("Quay lại")} onClick={close} className="rounded-lg p-1 hover:bg-[#f1f1f1]">
             <Image src="/images/admin/arrow-left.svg" alt="" width={24} height={24} />
           </button>
-          <h2 className="text-xl leading-8 font-semibold text-black/87">{title}</h2>
+          <h2 className="text-xl leading-8 font-semibold text-[#303030]">{title}</h2>
         </div>
         <NavGroups groups={groups} activeHref={activeHref} onNavigate={close} />
       </div>

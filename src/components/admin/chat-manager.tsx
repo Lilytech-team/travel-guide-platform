@@ -121,11 +121,11 @@ export function ChatManager({ sessions }: { sessions: ChatSession[] }) {
         {stats.map((stat) => (
           <div
             key={stat.label}
-            className="flex flex-col gap-1 rounded-xl border border-black/12 bg-white p-4 font-roboto"
+            className="flex flex-col gap-1 rounded-lg border border-[#e3e3e3] bg-white p-4 font-roboto"
           >
-            <span className="text-xs leading-4 text-black/60">{stat.label}</span>
-            <span className="text-xl leading-[30px] font-semibold text-black/90">{stat.value}</span>
-            <span className="text-xs leading-4 text-black/38">{stat.hint}</span>
+            <span className="text-xs leading-4 text-[#616161]">{stat.label}</span>
+            <span className="text-xl leading-[30px] font-semibold text-[#303030]">{stat.value}</span>
+            <span className="text-xs leading-4 text-[#8a8a8a]">{stat.hint}</span>
           </div>
         ))}
       </div>
@@ -142,13 +142,13 @@ export function ChatManager({ sessions }: { sessions: ChatSession[] }) {
         {error && (
           <p
             role="alert"
-            className="rounded-xl border border-[#d32f2f]/30 bg-[#d32f2f]/8 px-4 py-2.5 font-roboto text-sm text-[#d32f2f]"
+            className="rounded-lg border border-[#c70a24]/30 bg-[#c70a24]/8 px-4 py-2.5 font-roboto text-sm text-[#c70a24]"
           >
             {error}
           </p>
         )}
 
-        <div className="overflow-hidden rounded-2xl bg-white font-roboto">
+        <div className="overflow-hidden rounded-xl bg-white font-roboto">
           <div
             role="tablist"
             aria-label={t("Lọc hội thoại theo trạng thái")}
@@ -163,8 +163,8 @@ export function ChatManager({ sessions }: { sessions: ChatSession[] }) {
                 onClick={() => setTab(item.value)}
                 className={`border-b-2 px-2 py-4 text-sm leading-5 font-medium transition-colors ${
                   tab === item.value
-                    ? "border-[#3B82F6] text-black/90"
-                    : "border-transparent text-black/60 hover:text-black/90"
+                    ? "border-[#8a8a8a] text-[#303030]"
+                    : "border-transparent text-[#616161] hover:text-[#303030]"
                 }`}
               >
                 {t(item.label)}
@@ -173,7 +173,7 @@ export function ChatManager({ sessions }: { sessions: ChatSession[] }) {
           </div>
 
           {visible.length === 0 && (
-            <p className="px-4 py-10 text-center text-sm leading-5 text-black/60">
+            <p className="px-4 py-10 text-center text-sm leading-5 text-[#616161]">
               {sessions.length ? t("Không có hội thoại phù hợp.") : t("Chưa có khách nào chat với AI.")}
             </p>
           )}
@@ -212,12 +212,12 @@ function ChatCard({ session, busy, canHandle, canDelete, onHandle, onDelete }: C
   const first = questions[0]?.content ?? "";
 
   return (
-    <article className="flex flex-col gap-4 border-b border-black/12 p-4 last:border-b-0 sm:p-6">
+    <article className="flex flex-col gap-4 border-b border-[#e3e3e3] p-4 last:border-b-0 sm:p-6">
       <div className="flex items-start justify-between gap-4">
         <div className="flex min-w-0 flex-col gap-1">
-          <h2 className="truncate text-sm leading-5 font-bold text-black/90">{session.name}</h2>
-          <p className="flex flex-wrap items-center gap-1.5 text-xs leading-4 text-black/60">
-            <a href={`tel:${session.phone}`} className="text-[#2563EB] hover:underline">
+          <h2 className="truncate text-sm leading-5 font-bold text-[#303030]">{session.name}</h2>
+          <p className="flex flex-wrap items-center gap-1.5 text-xs leading-4 text-[#616161]">
+            <a href={`tel:${session.phone}`} className="text-[#005bd3] hover:underline">
               {session.phone}
             </a>
             <span aria-hidden>•</span>
@@ -241,22 +241,22 @@ function ChatCard({ session, busy, canHandle, canDelete, onHandle, onDelete }: C
         </span>
       </div>
 
-      {first && <p className="line-clamp-3 text-sm leading-5 whitespace-pre-line text-black/90">{first}</p>}
+      {first && <p className="line-clamp-3 text-sm leading-5 whitespace-pre-line text-[#303030]">{first}</p>}
 
       {open && (
-        <div className="flex flex-col gap-2 rounded-2xl border border-black/12 p-4">
+        <div className="flex flex-col gap-2 rounded-xl shadow-card p-4">
           {session.messages.map((turn, i) =>
             turn.role === "user" ? (
               <div key={i} className="flex w-full max-w-[640px] flex-col gap-1 rounded-lg bg-white p-4">
-                <span className="text-xs leading-4 text-black/60">
+                <span className="text-xs leading-4 text-[#616161]">
                   {session.name} • {when(turn.at)}
                 </span>
-                <p className="text-sm leading-5 whitespace-pre-line text-black/90">{turn.content}</p>
+                <p className="text-sm leading-5 whitespace-pre-line text-[#303030]">{turn.content}</p>
               </div>
             ) : (
-              <div key={i} className="flex flex-col gap-1 rounded-lg bg-[#EFF6FF] p-4">
-                <span className="text-xs leading-4 text-black/60">Chat AI • {when(turn.at)}</span>
-                <p className="text-sm leading-5 whitespace-pre-line text-black/90">{plain(turn.content)}</p>
+              <div key={i} className="flex flex-col gap-1 rounded-lg bg-[#f1f1f1] p-4">
+                <span className="text-xs leading-4 text-[#616161]">Chat AI • {when(turn.at)}</span>
+                <p className="text-sm leading-5 whitespace-pre-line text-[#303030]">{plain(turn.content)}</p>
               </div>
             ),
           )}
@@ -268,7 +268,7 @@ function ChatCard({ session, busy, canHandle, canDelete, onHandle, onDelete }: C
           type="button"
           aria-expanded={open}
           onClick={() => setOpen((value) => !value)}
-          className="flex items-center gap-1 rounded text-sm leading-5 font-medium text-[#2563EB] transition-colors hover:text-[#1d4ed8]"
+          className="flex items-center gap-1 rounded text-sm leading-5 font-medium text-[#005bd3] transition-colors hover:text-[#004299]"
         >
           {open ? t("Thu gọn") : t("Xem hội thoại ({count} câu hỏi)", { count: questions.length })}
           <Image
@@ -286,7 +286,7 @@ function ChatCard({ session, busy, canHandle, canDelete, onHandle, onDelete }: C
                 type="button"
                 disabled={busy}
                 onClick={onDelete}
-                className="rounded-xl border border-black/12 px-4 py-2.5 text-sm leading-5 font-medium text-[#D32F2F] transition-colors hover:bg-[#D32F2F]/4 disabled:opacity-50"
+                className="rounded-lg border border-[#e3e3e3] px-4 py-2.5 text-sm leading-5 font-medium text-[#c70a24] transition-colors hover:bg-[#c70a24]/4 disabled:opacity-50"
               >
                 {t("Xóa")}
               </button>
@@ -296,10 +296,10 @@ function ChatCard({ session, busy, canHandle, canDelete, onHandle, onDelete }: C
                 type="button"
                 disabled={busy}
                 onClick={onHandle}
-                className={`rounded-xl px-4 py-2.5 text-sm leading-5 font-medium transition-colors disabled:opacity-50 ${
+                className={`rounded-lg px-4 py-2.5 text-sm leading-5 font-medium transition-colors disabled:opacity-50 ${
                   session.handled
-                    ? "border border-black/12 text-black/90 hover:bg-black/4"
-                    : "bg-[#2563EB] text-white hover:bg-[#1d4ed8]"
+                    ? "border border-[#e3e3e3] text-[#303030] hover:bg-[#f1f1f1]"
+                    : "bg-[#303030] text-white hover:bg-[#1a1a1a]"
                 }`}
               >
                 {session.handled ? t("Bỏ đánh dấu") : t("Xử lý")}

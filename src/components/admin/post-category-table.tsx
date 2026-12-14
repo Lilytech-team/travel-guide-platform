@@ -12,8 +12,8 @@ import { PostCategoryModal } from "./post-category-modal";
 import { PageNav, PageSizeSelect } from "./table-pagination";
 import { askConfirm } from "./confirm-dialog";
 
-const th = "border-r border-[#e0e0e0] px-4 text-left font-semibold last:border-r-0";
-const td = "border-r border-black/12 px-4 last:border-r-0";
+const th = "px-4 text-left text-xs font-medium text-[#616161]";
+const td = "border-r border-[#e3e3e3] px-4 last:border-r-0";
 
 type PostCategoryTableProps = {
   categories: PostCategory[];
@@ -113,17 +113,17 @@ export function PostCategoryTable({ categories, canDelete }: PostCategoryTablePr
         {error && (
           <p
             role="alert"
-            className="rounded-xl border border-[#d32f2f]/30 bg-[#d32f2f]/8 px-4 py-2.5 text-sm text-[#d32f2f]"
+            className="rounded-lg border border-[#c70a24]/30 bg-[#c70a24]/8 px-4 py-2.5 text-sm text-[#c70a24]"
           >
             {error}
           </p>
         )}
 
-        <div className="overflow-hidden rounded-2xl border border-black/12 bg-white max-sm:-mx-4 max-sm:rounded-none max-sm:border-x-0">
+        <div className="overflow-hidden rounded-xl bg-white shadow-card max-sm:-mx-4 max-sm:rounded-none max-sm:border-x-0">
           <div className="relative overflow-x-auto">
-            <table className="w-full min-w-[800px] table-fixed font-roboto text-sm text-black/90">
-              <thead className="bg-[#f2f2f2] leading-[22px]">
-                <tr className="h-14 border-b border-[#e0e0e0]">
+            <table className="w-full min-w-[800px] table-fixed font-roboto text-sm text-[#303030]">
+              <thead className="bg-[#f7f7f7] leading-4">
+                <tr className="h-10 border-b border-[#ebebeb]">
                   <th className={`${th} w-[120px]`}>{t("Thứ tự")}</th>
                   <th className={th}>{t("Tên chuyên mục")}</th>
                   <th className={th}>{t("Số lượng bài viết")}</th>
@@ -135,7 +135,7 @@ export function PostCategoryTable({ categories, canDelete }: PostCategoryTablePr
               </thead>
               <tbody className="leading-5">
                 {visible.map(({ category, order }) => (
-                  <tr key={category.id} className="h-14 border-b border-black/12 last:border-b-0 hover:bg-black/2">
+                  <tr key={category.id} className="h-14 border-b border-[#e3e3e3] last:border-b-0 hover:bg-black/2">
                     <td className={td}>{String(order).padStart(2, "0")}</td>
                     <td className={`${td} truncate`}>{category.name}</td>
                     <td className={td}>{category.postCount}</td>
@@ -166,7 +166,7 @@ export function PostCategoryTable({ categories, canDelete }: PostCategoryTablePr
                 ))}
                 {visible.length === 0 && (
                   <tr>
-                    <td colSpan={5} className="py-10 text-center text-black/60">
+                    <td colSpan={5} className="py-10 text-center text-[#616161]">
                       {categories.length === 0 ? t("Chưa có chuyên mục nào") : t("Không tìm thấy chuyên mục phù hợp")}
                     </td>
                   </tr>
@@ -175,7 +175,7 @@ export function PostCategoryTable({ categories, canDelete }: PostCategoryTablePr
             </table>
           </div>
 
-          <div className="flex flex-wrap items-center justify-between gap-3 border-t border-black/12 px-4 py-3">
+          <div className="flex flex-wrap items-center justify-between gap-3 border-t border-[#e3e3e3] px-4 py-3">
             <PageSizeSelect
               value={size}
               onChange={(next) => {
@@ -183,7 +183,7 @@ export function PostCategoryTable({ categories, canDelete }: PostCategoryTablePr
                 setPage(1);
               }}
             />
-            <p className="font-roboto text-sm leading-5 text-black/60">
+            <p className="font-roboto text-sm leading-5 text-[#616161]">
               {t("Hiển thị từ {from} đến {to} trong {total} kết quả", { from, to, total: filtered.length })}
             </p>
             {/* Thiết kế ẩn phân trang khi chỉ có một trang; giữ chỗ để hai khối kia không xê dịch */}

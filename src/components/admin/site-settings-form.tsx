@@ -30,7 +30,7 @@ const LOGO_MAX_BYTES = 2 * 1024 * 1024;
 
 /** Trên mobile nút lưu thành chữ xanh ở thanh tiêu đề */
 const SAVE_BUTTON_MOBILE =
-  "max-lg:h-auto max-lg:bg-transparent max-lg:px-1 max-lg:text-[#3b82f6] max-lg:hover:bg-transparent max-lg:[&>img]:hidden";
+  "max-lg:h-auto max-lg:bg-transparent max-lg:px-1 max-lg:text-[#005bd3] max-lg:hover:bg-transparent max-lg:[&>img]:hidden";
 
 /**
  * Lỗi của ô theo ngôn ngữ quản trị. `fieldError` (dùng chung với API) trả câu tiếng Việt
@@ -123,7 +123,7 @@ export function SiteSettingsForm({ settingKey, page, initial, translation }: Sit
         {error && (
           <p
             role="alert"
-            className="rounded-xl border border-[#d32f2f]/30 bg-[#d32f2f]/8 px-4 py-2.5 text-sm text-[#d32f2f]"
+            className="rounded-lg border border-[#c70a24]/30 bg-[#c70a24]/8 px-4 py-2.5 text-sm text-[#c70a24]"
           >
             {error}
           </p>
@@ -131,7 +131,7 @@ export function SiteSettingsForm({ settingKey, page, initial, translation }: Sit
         {saved && (
           <p
             role="status"
-            className="rounded-xl border border-[#2e7d32]/30 bg-[#2e7d32]/8 px-4 py-2.5 text-sm text-[#2e7d32]"
+            className="rounded-lg border border-[#29845a]/30 bg-[#29845a]/8 px-4 py-2.5 text-sm text-[#29845a]"
           >
             {t("Đã lưu. Nội dung mới đã hiện trên website.")}
           </p>
@@ -139,7 +139,7 @@ export function SiteSettingsForm({ settingKey, page, initial, translation }: Sit
 
         {hasTranslation && (
           <div className="flex flex-wrap items-center justify-between gap-3">
-            <div role="radiogroup" aria-label={t("Ngôn ngữ nội dung")} className="flex rounded-xl bg-black/4 p-1">
+            <div role="radiogroup" aria-label={t("Ngôn ngữ nội dung")} className="flex rounded-lg bg-[#f1f1f1] p-1">
               {LOCALE_OPTIONS.map((option) => (
                 <button
                   key={option.value}
@@ -152,7 +152,7 @@ export function SiteSettingsForm({ settingKey, page, initial, translation }: Sit
                     setSaved(false);
                   }}
                   className={`h-8 rounded-lg px-4 text-sm leading-5 font-medium transition-colors ${
-                    locale === option.value ? "bg-white text-[#2563eb] shadow-sm" : "text-black/60 hover:text-black/90"
+                    locale === option.value ? "bg-white text-[#005bd3] shadow-sm" : "text-[#616161] hover:text-[#303030]"
                   }`}
                 >
                   {t(option.label)}
@@ -160,7 +160,7 @@ export function SiteSettingsForm({ settingKey, page, initial, translation }: Sit
               ))}
             </div>
             {english && (
-              <p className="text-sm leading-5 text-black/60">
+              <p className="text-sm leading-5 text-[#616161]">
                 {t("Nội dung này hiện ở trang tiếng Anh (/en). Lưu lại chỉ lưu bản tiếng Anh.")}
               </p>
             )}
@@ -196,8 +196,8 @@ export function SiteSettingsForm({ settingKey, page, initial, translation }: Sit
               return (
                 <div key={field.name} className="flex items-start justify-between gap-4">
                   <div className="flex flex-col gap-1">
-                    <span className="text-base leading-6 font-bold text-black/90">{t(field.label)}</span>
-                    {field.hint && <p className="text-xs leading-[17px] text-black/60">{t(field.hint)}</p>}
+                    <span className="text-base leading-6 font-bold text-[#303030]">{t(field.label)}</span>
+                    {field.hint && <p className="text-xs leading-[17px] text-[#616161]">{t(field.hint)}</p>}
                   </div>
                   <Switch checked={value === true} onChange={(on) => set(field.name, on)} label={t(field.label)} />
                 </div>
@@ -230,7 +230,7 @@ export function SiteSettingsForm({ settingKey, page, initial, translation }: Sit
                     <button
                       type="button"
                       onClick={() => set(field.name, field.defaultValue ?? "")}
-                      className="flex items-center gap-1.5 self-start text-sm leading-5 font-medium text-[#2563eb] hover:underline"
+                      className="flex items-center gap-1.5 self-start text-sm leading-5 font-medium text-[#005bd3] hover:underline"
                     >
                       <Image src="/images/icon-arrows-clockwise.svg" alt="" width={16} height={16} />
                       {t("Khôi phục mặc định")}
@@ -298,15 +298,15 @@ function ColorField({ id, field, value, onChange }: ColorFieldProps) {
   return (
     <div className="flex flex-col gap-2">
       <div className="flex flex-col gap-1">
-        <label htmlFor={id} className="text-sm leading-5 font-bold text-black/90">
+        <label htmlFor={id} className="text-sm leading-5 font-bold text-[#303030]">
           {label}
         </label>
-        {field.hint && <p className="text-xs leading-[17px] text-black/60">{t(field.hint)}</p>}
+        {field.hint && <p className="text-xs leading-[17px] text-[#616161]">{t(field.hint)}</p>}
       </div>
       <div className="flex items-center gap-2">
         <span
           aria-hidden="true"
-          className="size-12 shrink-0 rounded-lg border border-black/12"
+          className="size-12 shrink-0 rounded-lg border border-[#e3e3e3]"
           style={valid ? { backgroundColor: value } : undefined}
         />
         <div className="flex h-12 w-[152px] items-center gap-1 rounded-lg bg-[#ecf2fc] p-1">
@@ -318,8 +318,8 @@ function ColorField({ id, field, value, onChange }: ColorFieldProps) {
             autoComplete="off"
             aria-invalid={!valid}
             onChange={(e) => onChange(e.target.value.toUpperCase())}
-            className={`h-10 min-w-0 flex-1 rounded-md border bg-white px-3 font-roboto text-sm leading-5 text-black/90 outline-none transition-colors focus:border-[#2563eb] ${
-              valid ? "border-transparent" : "border-[#d32f2f]"
+            className={`h-10 min-w-0 flex-1 rounded-md border bg-white px-3 font-roboto text-sm leading-5 text-[#303030] outline-none transition-colors focus:border-[#005bd3] ${
+              valid ? "border-transparent" : "border-[#c70a24]"
             }`}
           />
           <label

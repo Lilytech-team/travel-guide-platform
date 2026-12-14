@@ -93,8 +93,8 @@ export function ImageUpload({
         setDragging(false);
         pick(e.dataTransfer.files[0]);
       }}
-      className={`flex flex-col items-center justify-center gap-4 rounded-2xl border border-dashed border-[#2563eb] text-center transition-colors ${
-        dragging ? "bg-[#eff6ff]!" : ""
+      className={`flex flex-col items-center justify-center gap-4 rounded-xl border border-dashed border-[#303030] text-center transition-colors ${
+        dragging ? "bg-[#f1f1f1]!" : ""
       } ${className}`}
     >
       {preview ? (
@@ -119,15 +119,15 @@ export function ImageUpload({
         </div>
       ) : (
         <>
-          <p className="text-sm leading-5 text-black/90">{t("Kéo và thả file ảnh vào đây")}</p>
-          <p className="text-sm leading-5 text-black/60">{t("hoặc")}</p>
+          <p className="text-sm leading-5 text-[#303030]">{t("Kéo và thả file ảnh vào đây")}</p>
+          <p className="text-sm leading-5 text-[#616161]">{t("hoặc")}</p>
         </>
       )}
       <button
         type="button"
         disabled={uploading}
         onClick={() => inputRef.current?.click()}
-        className="flex items-center gap-2 rounded-lg border border-black/12 bg-white px-2.5 py-1.5 font-roboto text-sm leading-5 font-medium text-black/90 transition-colors hover:bg-black/4 disabled:opacity-50"
+        className="flex items-center gap-2 rounded-lg border border-[#e3e3e3] bg-white px-2.5 py-1.5 font-roboto text-sm leading-5 font-medium text-[#303030] transition-colors hover:bg-[#f1f1f1] disabled:opacity-50"
       >
         <Image src="/images/admin/plus-dark.svg" alt="" width={20} height={20} />
         {uploading ? t("Đang tải lên…") : t("Chọn file từ máy")}

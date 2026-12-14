@@ -35,10 +35,10 @@ export function LoginForm() {
           <Image src="/images/logo.svg" alt="Siberia Guide" width={157} height={32} priority />
           <AdminLangSwitch />
         </div>
-        <form onSubmit={submit} className="flex flex-col gap-5 rounded-2xl border border-black/12 bg-white p-6">
+        <form onSubmit={submit} className="flex flex-col gap-5 rounded-xl bg-white shadow-card p-6">
           <div className="flex flex-col gap-1">
-            <h1 className="text-2xl leading-9 font-medium text-black/90">{t("Đăng nhập quản trị")}</h1>
-            <p className="text-sm leading-5 text-black/60">{t("Dùng tài khoản được cấp để quản lý nội dung website.")}</p>
+            <h1 className="text-2xl leading-9 font-medium text-[#303030]">{t("Đăng nhập quản trị")}</h1>
+            <p className="text-sm leading-5 text-[#616161]">{t("Dùng tài khoản được cấp để quản lý nội dung website.")}</p>
           </div>
           <Field label="Email" htmlFor="login-email">
             <input
@@ -64,7 +64,7 @@ export function LoginForm() {
             />
           </Field>
           {error && (
-            <p role="alert" className="rounded-xl border border-[#d32f2f]/30 bg-[#d32f2f]/8 px-3.5 py-2.5 text-sm text-[#d32f2f]">
+            <p role="alert" className="rounded-lg border border-[#c70a24]/30 bg-[#c70a24]/8 px-3.5 py-2.5 text-sm text-[#c70a24]">
               {error}
             </p>
           )}

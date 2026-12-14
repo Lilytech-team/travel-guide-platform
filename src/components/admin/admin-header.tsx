@@ -15,7 +15,7 @@ type AdminHeaderProps = {
 };
 
 const ACTIONS_DETAIL =
-  "max-lg:fixed max-lg:inset-x-0 max-lg:bottom-0 max-lg:z-30 max-lg:flex-wrap-reverse max-lg:gap-3 max-lg:border-t max-lg:border-black/12 max-lg:bg-white max-lg:p-4 max-lg:pb-[max(1rem,env(safe-area-inset-bottom))] max-lg:[&>*]:h-11 max-lg:[&>*]:flex-1 max-lg:[&>*]:basis-[calc(33.333%-8px)] max-lg:[&>*:last-child]:basis-full";
+  "max-lg:fixed max-lg:inset-x-0 max-lg:bottom-0 max-lg:z-30 max-lg:flex-wrap-reverse max-lg:gap-3 max-lg:border-t max-lg:border-[#e3e3e3] max-lg:bg-white max-lg:p-4 max-lg:pb-[max(1rem,env(safe-area-inset-bottom))] max-lg:[&>*]:h-11 max-lg:[&>*]:flex-1 max-lg:[&>*]:basis-[calc(33.333%-8px)] max-lg:[&>*:last-child]:basis-full";
 const FAB_POSITION =
   "max-lg:fixed max-lg:right-4 max-lg:bottom-[calc(max(12px,env(safe-area-inset-bottom))+76px)] max-lg:z-30";
 /** Nút tròn nổi: bỏ khoảng cách giữa icon và nhãn (nhãn chỉ còn cho trình đọc màn hình) để icon nằm chính giữa. */
@@ -31,7 +31,7 @@ export function AdminHeader({ title, subtitle, backHref, badge, mobileFab, child
   const actions = backHref ? ACTIONS_DETAIL : mobileFab ? ACTIONS_FAB : "";
   return (
     <header
-      className={`z-20 flex shrink-0 items-center justify-between gap-4 border-b border-black/12 bg-white px-4 py-3 lg:sticky lg:top-0 lg:min-h-[72px] lg:p-4 ${
+      className={`z-20 flex shrink-0 items-center justify-between gap-4 border-b border-[#e3e3e3] bg-[#f1f1f1]/95 px-4 py-3 backdrop-blur lg:sticky lg:top-14 lg:min-h-16 lg:border-b-0 lg:px-4 lg:pt-6 lg:pb-3 ${
         backHref ? "max-lg:sticky max-lg:top-0" : ""
       }`}
     >
@@ -40,14 +40,14 @@ export function AdminHeader({ title, subtitle, backHref, badge, mobileFab, child
           <AdminBackLink href={backHref} />
         )}
         <div className="min-w-0">
-          <h1 className={`truncate text-xl leading-8 text-black/87 lg:text-2xl lg:leading-9 ${backHref ? "font-roboto" : ""}`}>
+          <h1 className="truncate text-lg leading-7 font-bold tracking-[-0.01em] text-[#303030] lg:text-xl">
             {title}
           </h1>
-          {subtitle && <p className="truncate font-roboto text-sm leading-5 text-black/60 max-lg:hidden">{subtitle}</p>}
+          {subtitle && <p className="truncate text-[13px] leading-5 text-[#616161] max-lg:hidden">{subtitle}</p>}
         </div>
         {badge && <div className="ml-auto shrink-0 lg:ml-2">{badge}</div>}
       </div>
-      {children && <div className={`flex shrink-0 items-center gap-4 ${actions}`}>{children}</div>}
+      {children && <div className={`flex shrink-0 items-center gap-2 ${actions}`}>{children}</div>}
     </header>
   );
 }
@@ -61,10 +61,10 @@ type AdminButtonVariant = "primary" | "outline" | "neutral";
 
 export function adminButtonClass(variant: AdminButtonVariant = "primary") {
   const base =
-    "inline-flex h-10 items-center justify-center gap-2 rounded-xl px-4 text-sm leading-5 transition-[color,background-color,border-color,transform] enabled:active:scale-[0.97] disabled:cursor-not-allowed disabled:opacity-50";
-  if (variant === "primary") return `${base} bg-[#2563eb] text-white hover:bg-[#1d4ed8]`;
-  if (variant === "neutral") return `${base} border border-black/12 bg-white text-black/90 hover:bg-black/4`;
-  return `${base} border border-[#2563eb] bg-white text-[#2563eb] hover:bg-[#eff6ff]`;
+    "inline-flex h-9 items-center justify-center gap-1.5 rounded-lg px-3 text-[13px] leading-5 font-semibold transition-[color,background-color,transform] enabled:active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50 lg:h-8 [&_img]:size-4";
+  // Nút chính đen, nút phụ trắng viền nổi như Shopify Polaris
+  if (variant === "primary") return `${base} bg-[#303030] text-white shadow-btn-primary hover:bg-[#1a1a1a] [&_img]:brightness-0 [&_img]:invert`;
+  return `${base} bg-white text-[#303030] shadow-btn hover:bg-[#f7f7f7] [&_img]:brightness-0 [&_img]:opacity-75`;
 }
 
 export function AdminButton({ variant = "primary", icon, children, className = "", type = "button", ...props }: AdminButtonProps) {

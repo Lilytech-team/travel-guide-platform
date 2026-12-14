@@ -8,8 +8,8 @@ import { getAdminLocale } from "@/lib/admin/i18n/server";
 import { listPagesForAdmin } from "@/lib/pages/store";
 import { PAGE_ADMIN } from "@/lib/pages/types";
 
-const th = "border-r border-[#e0e0e0] px-4 text-left font-semibold last:border-r-0";
-const td = "border-r border-black/12 px-4 last:border-r-0";
+const th = "px-4 text-left text-xs font-medium text-[#616161]";
+const td = "border-r border-[#e3e3e3] px-4 last:border-r-0";
 
 const DATE_OPTIONS: Intl.DateTimeFormatOptions = {
   day: "2-digit",
@@ -37,11 +37,11 @@ export default async function AdminPagesPage() {
     <>
       <AdminHeader title={t("Trang thông tin")} subtitle={t("Các trang ở cột “Thông tin” của footer.")} />
       <div className="flex flex-col gap-4 p-4">
-        <div className="overflow-hidden rounded-2xl border border-black/12 bg-white max-sm:-mx-4 max-sm:rounded-none max-sm:border-x-0">
+        <div className="overflow-hidden rounded-xl bg-white shadow-card max-sm:-mx-4 max-sm:rounded-none max-sm:border-x-0">
           <div className="relative overflow-x-auto">
-            <table className="w-full min-w-[760px] table-fixed font-roboto text-sm text-black/90">
-              <thead className="bg-[#f2f2f2] leading-[22px]">
-                <tr className="h-14 border-b border-[#e0e0e0]">
+            <table className="w-full min-w-[760px] table-fixed font-roboto text-sm text-[#303030]">
+              <thead className="bg-[#f7f7f7] leading-4">
+                <tr className="h-10 border-b border-[#ebebeb]">
                   <th className={th}>{t("Trang")}</th>
                   <th className={`${th} w-[140px]`}>{t("Đường dẫn")}</th>
                   <th className={`${th} w-[130px]`}>{t("Hiển thị")}</th>
@@ -54,12 +54,12 @@ export default async function AdminPagesPage() {
               </thead>
               <tbody className="leading-5">
                 {pages.map((page) => (
-                  <tr key={page.slug} className="h-16 border-b border-black/12 last:border-b-0 hover:bg-black/2">
+                  <tr key={page.slug} className="h-16 border-b border-[#e3e3e3] last:border-b-0 hover:bg-black/2">
                     <td className={td}>
-                      <Link href={`/admin/pages/${page.slug}`} className="font-medium hover:text-[#2563eb]">
+                      <Link href={`/admin/pages/${page.slug}`} className="font-medium hover:text-[#005bd3]">
                         {page.title}
                       </Link>
-                      <p className="truncate text-xs leading-[17px] text-black/60">
+                      <p className="truncate text-xs leading-[17px] text-[#616161]">
                         {t(PAGE_ADMIN[page.slug].description)}
                       </p>
                     </td>
@@ -68,16 +68,16 @@ export default async function AdminPagesPage() {
                         href={`/${page.slug}`}
                         target="_blank"
                         rel="noreferrer"
-                        className="hover:text-[#2563eb] hover:underline"
+                        className="hover:text-[#005bd3] hover:underline"
                       >
                         /{page.slug}
                       </a>
                     </td>
                     <td className={td}>
                       {page.visible ? (
-                        <span className={`${badge} border-[#81c784] bg-[#f4faf5] text-[#2e7d32]`}>{t("Đang hiện")}</span>
+                        <span className={`${badge} border-[#81c784] bg-[#ebfaf1] text-[#29845a]`}>{t("Đang hiện")}</span>
                       ) : (
-                        <span className={`${badge} border-black/12 bg-[#f5f5f4] text-black/60`}>{t("Đã ẩn")}</span>
+                        <span className={`${badge} border-[#e3e3e3] bg-[#f5f5f4] text-[#616161]`}>{t("Đã ẩn")}</span>
                       )}
                     </td>
                     <td className={td}>{page.translated ? t("Đã dịch") : t("Dùng tiếng Việt")}</td>

@@ -42,11 +42,11 @@ const TOOL_GROUPS = [
 ];
 
 const subFieldClass =
-  "w-full resize-none rounded-xl border border-black/23 bg-white px-3.5 py-2 text-base leading-6 text-black/90 outline-none transition-colors placeholder:text-black/60 hover:border-black/60 focus:border-[#2563eb]";
+  "w-full resize-none rounded-lg border border-[#8a8a8a] bg-white px-3.5 py-2 text-base leading-6 text-[#303030] outline-none transition-colors placeholder:text-[#616161] hover:border-black/60 focus:border-[#005bd3]";
 
 /** Định dạng hiển thị của HTML trong ô soạn, gần với trang bài viết */
 const contentClass =
-  "min-h-6 text-base leading-6 text-black/90 outline-none [&_a]:text-[#2563eb] [&_a]:underline [&_blockquote]:border-l-4 [&_blockquote]:border-black/12 [&_blockquote]:pl-4 [&_blockquote]:italic [&_h2]:mt-6 [&_h2]:font-bold [&_h3]:mt-6 [&_h3]:font-bold [&_ol]:mt-3 [&_ol]:list-decimal [&_p]:mt-3 [&_ul]:mt-3 [&_blockquote]:mt-3 [&_ol]:pl-6 [&_ul]:list-disc [&_ul]:pl-6 [&>:first-child]:mt-0 empty:before:text-black/60 empty:before:content-[attr(data-placeholder)]";
+  "min-h-6 text-base leading-6 text-[#303030] outline-none [&_a]:text-[#005bd3] [&_a]:underline [&_blockquote]:border-l-4 [&_blockquote]:border-[#e3e3e3] [&_blockquote]:pl-4 [&_blockquote]:italic [&_h2]:mt-6 [&_h2]:font-bold [&_h3]:mt-6 [&_h3]:font-bold [&_ol]:mt-3 [&_ol]:list-decimal [&_p]:mt-3 [&_ul]:mt-3 [&_blockquote]:mt-3 [&_ol]:pl-6 [&_ul]:list-disc [&_ul]:pl-6 [&>:first-child]:mt-0 empty:before:text-[#616161] empty:before:content-[attr(data-placeholder)]";
 
 type TextBlockProps = {
   initialHtml: string;
@@ -193,14 +193,14 @@ export function PostEditor({
   };
 
   return (
-    <div ref={rootRef} className="overflow-hidden rounded-xl border border-[#3c3c43]/35 focus-within:border-[#2563eb]">
+    <div ref={rootRef} className="overflow-hidden rounded-lg border border-[#3c3c43]/35 focus-within:border-[#005bd3]">
       <div
         role="toolbar"
         aria-label={t("Định dạng văn bản")}
-        className="flex flex-wrap items-center gap-6 border-b border-[#3c3c43]/35 bg-[#eff6ff] p-4"
+        className="flex flex-wrap items-center gap-6 border-b border-[#3c3c43]/35 bg-[#f1f1f1] p-4"
       >
         {TOOL_GROUPS.map((group, i) => (
-          <div key={i} className={`flex items-center gap-6 ${i > 0 ? "border-l border-black/12 pl-6" : ""}`}>
+          <div key={i} className={`flex items-center gap-6 ${i > 0 ? "border-l border-[#e3e3e3] pl-6" : ""}`}>
             {group.map((tool) => (
               <button
                 key={tool.icon}
@@ -249,12 +249,12 @@ export function PostEditor({
                   value={block.caption}
                   onChange={(e) => update(block.key, { caption: e.target.value })}
                   placeholder={t("Thêm chú thích video")}
-                  className="min-w-0 flex-1 bg-transparent text-center text-xs leading-[17px] text-black/60 outline-none placeholder:text-black/38"
+                  className="min-w-0 flex-1 bg-transparent text-center text-xs leading-[17px] text-[#616161] outline-none placeholder:text-[#8a8a8a]"
                 />
                 <button
                   type="button"
                   onClick={() => onChange(blocks.filter((item) => item.key !== block.key))}
-                  className="h-8 shrink-0 rounded-lg px-3 text-xs leading-5 text-[#c01a25] transition-colors hover:bg-[#c01a25]/8"
+                  className="h-8 shrink-0 rounded-lg px-3 text-xs leading-5 text-[#8e0b21] transition-colors hover:bg-[#8e0b21]/8"
                 >
                   {t("Xóa video")}
                 </button>
@@ -267,8 +267,8 @@ export function PostEditor({
                 aria-label={t("Ảnh minh hoạ {n}", { n: i + 1 })}
                 aria-pressed={selected === block.key}
                 onClick={() => setSelected(selected === block.key ? null : block.key)}
-                className={`overflow-hidden rounded-2xl transition-shadow ${
-                  selected === block.key ? "border border-[#2563eb] shadow-[0_0_0_5px_rgba(37,99,235,0.2)]" : ""
+                className={`overflow-hidden rounded-xl transition-shadow ${
+                  selected === block.key ? "border border-[#303030] shadow-[0_0_0_5px_rgba(37,99,235,0.2)]" : ""
                 }`}
               >
                 <Image
@@ -285,13 +285,13 @@ export function PostEditor({
                 value={block.caption}
                 onChange={(e) => update(block.key, { caption: e.target.value })}
                 placeholder={t("Thêm chú thích ảnh")}
-                className="w-full bg-transparent text-center text-xs leading-[17px] text-black/60 outline-none placeholder:text-black/38"
+                className="w-full bg-transparent text-center text-xs leading-[17px] text-[#616161] outline-none placeholder:text-[#8a8a8a]"
               />
               {selected === block.key && (
-                <div className="flex flex-col gap-4 rounded-2xl border border-black/12 p-4">
+                <div className="flex flex-col gap-4 rounded-xl shadow-card p-4">
                   {onRegenerate && (
                     <label className="flex flex-col gap-2">
-                      <span className="text-sm leading-[22px] font-bold text-black/90">{t("Prompt tạo ảnh")}</span>
+                      <span className="text-sm leading-[22px] font-bold text-[#303030]">{t("Prompt tạo ảnh")}</span>
                       <textarea
                         value={block.prompt}
                         onChange={(e) => update(block.key, { prompt: e.target.value })}
@@ -302,7 +302,7 @@ export function PostEditor({
                     </label>
                   )}
                   <label className="flex flex-col gap-2">
-                    <span className="text-sm leading-[22px] font-bold text-black/90">{t("Mô tả ảnh (Alt, SEO)")}</span>
+                    <span className="text-sm leading-[22px] font-bold text-[#303030]">{t("Mô tả ảnh (Alt, SEO)")}</span>
                     <textarea
                       value={block.alt}
                       onChange={(e) => update(block.key, { alt: e.target.value })}
@@ -318,7 +318,7 @@ export function PostEditor({
                         onChange(blocks.filter((item) => item.key !== block.key));
                         setSelected(null);
                       }}
-                      className="h-10 rounded-xl px-4 text-sm leading-5 text-[#c01a25] transition-colors hover:bg-[#c01a25]/8"
+                      className="h-10 rounded-lg px-4 text-sm leading-5 text-[#8e0b21] transition-colors hover:bg-[#8e0b21]/8"
                     >
                       {t("Xóa ảnh")}
                     </button>

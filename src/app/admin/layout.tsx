@@ -3,6 +3,7 @@ import { Suspense } from "react";
 import { AdminMobileBottom, AdminMobileTop } from "@/components/admin/admin-mobile-nav";
 import { AdminLocaleProvider } from "@/components/admin/admin-locale";
 import { AdminSidebar } from "@/components/admin/admin-sidebar";
+import { AdminTopBar } from "@/components/admin/admin-topbar";
 import { AdminUserProvider } from "@/components/admin/admin-user";
 import { ConfirmHost } from "@/components/admin/confirm-dialog";
 import { LoginForm } from "@/components/admin/auth/login-form";
@@ -11,7 +12,7 @@ import { getAdminSession, toAdminUser } from "@/lib/admin/auth";
 import { getAdminLocale } from "@/lib/admin/i18n/server";
 import { getSiteContent } from "@/lib/site/store";
 import { isStoredMediaUrl } from "@/lib/storage";
-import { fontClassName } from "../fonts";
+import { fontClassName, inter } from "../fonts";
 import "../globals.css";
 
 // Icon tab và icon màn hình chính (iOS) lấy ảnh quản trị tải lên ở "Cấu hình chung";
@@ -48,10 +49,10 @@ export const viewport: Viewport = {
 // Phiên đăng nhập đọc từ cookie nên phải nằm trong Suspense (cacheComponents)
 export default function AdminLayout({ children }: LayoutProps<"/admin">) {
   return (
-    <html lang="vi" className={fontClassName}>
-      <body className="min-h-full flex flex-col font-sans">
+    <html lang="vi" className={`${fontClassName} ${inter.variable}`}>
+      <body className="admin-ui min-h-full flex flex-col bg-[#f1f1f1] font-sans">
         <PwaRegister />
-        <Suspense fallback={<div className="min-h-screen flex-1 bg-[#f7f7f7]" />}>
+        <Suspense fallback={<div className="min-h-screen flex-1 bg-[#f1f1f1]" />}>
           <AdminGate>{children}</AdminGate>
         </Suspense>
       </body>
@@ -77,13 +78,17 @@ function AdminShell({
 }) {
   return (
     <AdminUserProvider user={toAdminUser(session)}>
-      <div className="flex min-h-screen flex-1 bg-[#f7f7f7] lg:pr-4">
-        <AdminSidebar />
-        <div className="flex min-w-0 flex-1 flex-col">
-          <AdminMobileTop />
-          {children}
-          <AdminMobileBottom />
-          <ConfirmHost />
+      {/* Khung kiểu Shopify: thanh trên tối, menu xám, vùng nội dung bo góc trên trái */}
+      <div className="flex min-h-screen flex-1 flex-col bg-[#ebebeb]">
+        <AdminTopBar />
+        <div className="flex flex-1">
+          <AdminSidebar />
+          <div className="flex min-w-0 flex-1 flex-col bg-[#f1f1f1] lg:rounded-tl-xl lg:shadow-[inset_1px_1px_0_rgba(0,0,0,0.06)]">
+            <AdminMobileTop />
+            <div className="mx-auto flex w-full max-w-[1360px] flex-1 flex-col lg:px-4 lg:pb-10">{children}</div>
+            <AdminMobileBottom />
+            <ConfirmHost />
+          </div>
         </div>
       </div>
     </AdminUserProvider>

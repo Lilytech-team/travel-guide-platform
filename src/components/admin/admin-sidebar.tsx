@@ -4,63 +4,49 @@ import Link from "next/link";
 import { useState } from "react";
 import { MaskIcon } from "@/components/mask-icon";
 import { authClient } from "@/lib/auth/client";
-import { AdminLangSwitch, useAdminT } from "./admin-locale";
 import { useAdminNav } from "./admin-nav";
 
 export function AdminSidebar() {
-  const { user, groups, activeHref } = useAdminNav();
-  const { signingOut, signOut } = useSignOut();
-  const t = useAdminT();
+  const { groups, activeHref } = useAdminNav();
 
   return (
-    <aside className="sticky top-0 hidden h-screen w-[250px] shrink-0 flex-col gap-4 overflow-y-auto border-r border-black/12 bg-white py-4 pr-4 pl-2 lg:flex">
-      <nav className="flex flex-1 flex-col gap-6">
-        {groups.map((group) => (
-          <div key={group.title} className="flex flex-col gap-2">
-            <p className="px-4 text-xs leading-[17px] font-medium text-black/38 uppercase">{group.title}</p>
-            <ul className="flex flex-col gap-2">
-              {group.items.map((item) => {
-                const active = item.href === activeHref;
-                return (
-                  <li key={item.label}>
-                    <Link
-                      href={item.href}
-                      aria-current={active ? "page" : undefined}
-                      className={`flex items-center gap-2 rounded-xl py-2 pr-2 pl-4 text-sm leading-5 text-black/90 transition-colors ${
-                        active ? "bg-[#e3e5e8]" : "hover:bg-black/4"
-                      }`}
-                    >
-                      <MaskIcon src={`/images/admin/${item.icon}.svg`} size={20} className="text-black/73" />
-                      <span className="truncate">{item.label}</span>
-                    </Link>
-                  </li>
-                );
-              })}
-            </ul>
-          </div>
-        ))}
+    <aside className="sticky top-14 hidden h-[calc(100vh-3.5rem)] w-[240px] shrink-0 flex-col overflow-y-auto bg-[#ebebeb] px-3 pt-3 pb-6 lg:flex">
+      <nav className="flex flex-col gap-4">
+        {groups.map((group) => {
+          // Nhóm một mục trùng tên (Tổng quan) không cần tiêu đề nhóm
+          const showTitle = !(group.items.length === 1 && group.items[0].label === group.title);
+          return (
+            <div key={group.key ?? group.title} className="flex flex-col gap-0.5">
+              {showTitle && <p className="px-2 pb-1 text-xs leading-4 font-semibold text-[#616161]">{group.title}</p>}
+              <ul className="flex flex-col gap-0.5">
+                {group.items.map((item) => {
+                  const active = item.href === activeHref;
+                  return (
+                    <li key={item.href}>
+                      <Link
+                        href={item.href}
+                        aria-current={active ? "page" : undefined}
+                        className={`flex h-8 items-center gap-2 rounded-lg px-2 text-[13px] leading-5 transition-colors ${
+                          active
+                            ? "bg-white font-semibold text-[#303030] shadow-[0_1px_0_rgba(0,0,0,0.06)]"
+                            : "font-medium text-[#303030] hover:bg-black/5"
+                        }`}
+                      >
+                        <MaskIcon
+                          src={`/images/admin/${item.icon}.svg`}
+                          size={18}
+                          className={active ? "text-[#303030]" : "text-[#4a4a4a]"}
+                        />
+                        <span className="truncate">{item.label}</span>
+                      </Link>
+                    </li>
+                  );
+                })}
+              </ul>
+            </div>
+          );
+        })}
       </nav>
-      {user && (
-        <div className="flex flex-col gap-2 border-t border-black/12 px-4 pt-4">
-          <div className="min-w-0">
-            <p className="truncate text-sm leading-5 font-medium text-black/90">{user.name}</p>
-            <p className="truncate text-xs leading-[17px] text-black/60">
-              {user.roleName} · {user.email}
-            </p>
-          </div>
-          <button
-            type="button"
-            onClick={signOut}
-            disabled={signingOut}
-            className="self-start text-sm leading-5 text-[#2563eb] hover:underline disabled:opacity-50"
-          >
-            {signingOut ? t("Đang đăng xuất…") : t("Đăng xuất")}
-          </button>
-        </div>
-      )}
-      <div className="px-4">
-        <AdminLangSwitch />
-      </div>
     </aside>
   );
 }

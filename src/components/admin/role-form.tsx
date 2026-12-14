@@ -86,7 +86,7 @@ export function RoleForm({ role }: { role?: RoleRow }) {
             icon="/images/admin/trash-red.svg"
             disabled={busy}
             onClick={onDelete}
-            className="border-[#d32f2f]! text-[#d32f2f]!"
+            className="border-[#c70a24]! text-[#c70a24]!"
           >
             {t("Xóa")}
           </AdminButton>
@@ -105,7 +105,7 @@ export function RoleForm({ role }: { role?: RoleRow }) {
         {error && (
           <p
             role="alert"
-            className="rounded-xl border border-[#d32f2f]/30 bg-[#d32f2f]/8 px-4 py-2.5 text-sm text-[#d32f2f]"
+            className="rounded-lg border border-[#c70a24]/30 bg-[#c70a24]/8 px-4 py-2.5 text-sm text-[#c70a24]"
           >
             {error}
           </p>
@@ -135,11 +135,11 @@ export function RoleForm({ role }: { role?: RoleRow }) {
           </Field>
         </Card>
 
-        <section className="overflow-hidden rounded-2xl border border-black/12 bg-white font-roboto">
+        <section className="overflow-hidden rounded-xl bg-white shadow-card font-roboto">
           <div className="flex flex-col gap-1 p-6">
-            <h2 className="text-xl leading-[30px] font-medium text-black/90">{t("Quyền hạn")}</h2>
+            <h2 className="text-xl leading-[30px] font-medium text-[#303030]">{t("Quyền hạn")}</h2>
             {locked && (
-              <p className="text-sm leading-5 text-black/60">
+              <p className="text-sm leading-5 text-[#616161]">
                 {t("Admin luôn có mọi quyền, kể cả quản lý tài khoản và vai trò.")}
               </p>
             )}
@@ -149,8 +149,8 @@ export function RoleForm({ role }: { role?: RoleRow }) {
             const count = keys.filter((key) => granted.includes(key)).length;
             return (
               <div key={group.code} role="group" aria-labelledby={`${formId}-${group.code}`}>
-                <div className="flex items-center justify-between gap-4 bg-[#f2f2f2] px-4 py-3">
-                  <h3 id={`${formId}-${group.code}`} className="text-sm leading-5 font-semibold text-black/90">
+                <div className="flex items-center justify-between gap-4 bg-[#f7f7f7] px-4 py-3">
+                  <h3 id={`${formId}-${group.code}`} className="text-sm leading-5 font-semibold text-[#303030]">
                     {group.code}. {t(group.title)}
                   </h3>
                   {!locked && (
@@ -172,14 +172,14 @@ export function RoleForm({ role }: { role?: RoleRow }) {
                       aria-checked={checked}
                       disabled={locked}
                       onClick={() => toggle([item.key], !checked)}
-                      className="flex w-full items-center justify-between gap-4 border-b border-black/12 px-4 py-3 text-left transition-colors last:border-b-0 hover:bg-black/2 disabled:cursor-default disabled:hover:bg-transparent"
+                      className="flex w-full items-center justify-between gap-4 border-b border-[#e3e3e3] px-4 py-3 text-left transition-colors last:border-b-0 hover:bg-black/2 disabled:cursor-default disabled:hover:bg-transparent"
                     >
                       <span className="flex min-w-0 flex-col gap-1">
-                        <span className="text-sm leading-5 font-semibold text-black/90">
+                        <span className="text-sm leading-5 font-semibold text-[#303030]">
                           {t(item.name)}
                           {"planned" in item && <PlannedBadge />}
                         </span>
-                        <span className="text-sm leading-5 text-black/60">{t(item.description)}</span>
+                        <span className="text-sm leading-5 text-[#616161]">{t(item.description)}</span>
                       </span>
                       <span className={locked ? "opacity-50" : ""}>
                         <CheckboxBox checked={checked} />

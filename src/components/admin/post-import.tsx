@@ -14,7 +14,7 @@ import { PostStatusBadge } from "./post-table";
 import { downloadPostTemplate, exportPostsXlsx, readPostSheet } from "./post-xlsx";
 import { useModalExit } from "./use-modal-exit";
 
-const th = "border-r border-[#e0e0e0] px-4 text-left font-semibold last:border-r-0";
+const th = "px-4 text-left text-xs font-medium text-[#616161]";
 const td = "px-4 py-3 align-top";
 
 type ImportResponse = { previews: PostImportPreview[]; created: PostImportCreated[]; error?: string };
@@ -36,10 +36,10 @@ function Alert({ children, tone = "error" }: { children: React.ReactNode; tone?:
   return (
     <p
       role={tone === "error" ? "alert" : "status"}
-      className={`rounded-xl border px-4 py-2.5 font-roboto text-sm leading-5 ${
+      className={`rounded-lg border px-4 py-2.5 font-roboto text-sm leading-5 ${
         tone === "error"
-          ? "border-[#d32f2f]/30 bg-[#d32f2f]/8 text-[#d32f2f]"
-          : "border-[#81c784] bg-[#f4faf5] text-[#2e7d32]"
+          ? "border-[#c70a24]/30 bg-[#c70a24]/8 text-[#c70a24]"
+          : "border-[#81c784] bg-[#ebfaf1] text-[#29845a]"
       }`}
     >
       {children}
@@ -49,9 +49,9 @@ function Alert({ children, tone = "error" }: { children: React.ReactNode; tone?:
 
 function Stat({ label, value, tone }: { label: string; value: number; tone?: string }) {
   return (
-    <div className="flex min-w-0 flex-col gap-1 rounded-xl border border-black/12 bg-white p-4">
-      <p className="text-xs leading-[17px] text-black/60">{label}</p>
-      <p className={`text-xl leading-[1.6] font-semibold ${tone ?? "text-black/90"}`}>{value}</p>
+    <div className="flex min-w-0 flex-col gap-1 rounded-lg border border-[#e3e3e3] bg-white p-4">
+      <p className="text-xs leading-[17px] text-[#616161]">{label}</p>
+      <p className={`text-xl leading-[1.6] font-semibold ${tone ?? "text-[#303030]"}`}>{value}</p>
     </div>
   );
 }
@@ -224,20 +224,20 @@ export function PostImport() {
                 setDragging(false);
                 openFile(e.dataTransfer.files[0]);
               }}
-              className={`flex cursor-pointer flex-col items-center gap-3 rounded-2xl border-2 border-dashed px-6 py-12 text-center transition-colors ${
-                dragging ? "border-[#2563eb] bg-[#eff6ff]" : "border-black/20 bg-white hover:border-[#2563eb]/60"
+              className={`flex cursor-pointer flex-col items-center gap-3 rounded-xl border-2 border-dashed px-6 py-12 text-center transition-colors ${
+                dragging ? "border-[#303030] bg-[#f1f1f1]" : "border-black/20 bg-white hover:border-[#616161]"
               } ${busy ? "pointer-events-none opacity-60" : ""}`}
             >
-              <span className="flex size-14 items-center justify-center rounded-full bg-[#eff6ff]">
+              <span className="flex size-14 items-center justify-center rounded-full bg-[#f1f1f1]">
                 <Image src="/images/admin/file-plus.svg" alt="" width={32} height={32} className="opacity-80" />
               </span>
-              <span className="text-base leading-6 font-semibold text-black/90">
+              <span className="text-base leading-6 font-semibold text-[#303030]">
                 {busyLabel || t("Kéo thả file Excel vào đây")}
               </span>
               {!busy && (
-                <span className="font-roboto text-sm leading-5 text-black/60">
+                <span className="font-roboto text-sm leading-5 text-[#616161]">
                   {pickHint[0]}
-                  <span className="text-[#2563eb] underline">{t("chọn file .xlsx")}</span>
+                  <span className="text-[#005bd3] underline">{t("chọn file .xlsx")}</span>
                   {pickHint[1]}
                 </span>
               )}
@@ -250,8 +250,8 @@ export function PostImport() {
               />
             </label>
 
-            <div className="rounded-2xl border border-black/12 bg-white p-4 font-roboto text-sm leading-6 text-black/73 sm:p-6">
-              <p className="mb-2 font-sans text-base font-semibold text-black/90">{t("Cách nhập")}</p>
+            <div className="rounded-xl bg-white shadow-card p-4 font-roboto text-sm leading-6 text-[#4a4a4a] sm:p-6">
+              <p className="mb-2 font-sans text-base font-semibold text-[#303030]">{t("Cách nhập")}</p>
               <ol className="list-decimal space-y-1 pl-5">
                 <li>
                   {stepOne[0]}
@@ -268,22 +268,22 @@ export function PostImport() {
 
         {step === "review" && (
           <>
-            <p className="font-roboto text-sm leading-5 text-black/60">
-              {t("File")} <strong className="text-black/90">{fileName}</strong>.{" "}
+            <p className="font-roboto text-sm leading-5 text-[#616161]">
+              {t("File")} <strong className="text-[#303030]">{fileName}</strong>.{" "}
               {t('Chưa có bài nào được tạo: chọn bài rồi bấm "Tạo bài viết".')}
             </p>
             <div className="grid grid-cols-2 gap-[14px] sm:grid-cols-4">
               <Stat label={t("Tổng số dòng")} value={previews.length} />
-              <Stat label={t("Hợp lệ")} value={valid.length} tone="text-[#2e7d32]" />
-              <Stat label={t("Có cảnh báo")} value={warned} tone="text-[#b45309]" />
-              <Stat label={t("Có lỗi (không tạo được)")} value={previews.length - valid.length} tone="text-[#c62828]" />
+              <Stat label={t("Hợp lệ")} value={valid.length} tone="text-[#29845a]" />
+              <Stat label={t("Có cảnh báo")} value={warned} tone="text-[#8a6116]" />
+              <Stat label={t("Có lỗi (không tạo được)")} value={previews.length - valid.length} tone="text-[#8e0b21]" />
             </div>
 
-            <div className="overflow-hidden rounded-2xl border border-black/12 bg-white max-sm:-mx-4 max-sm:rounded-none max-sm:border-x-0">
+            <div className="overflow-hidden rounded-xl bg-white shadow-card max-sm:-mx-4 max-sm:rounded-none max-sm:border-x-0">
               <div className="relative overflow-x-auto">
-                <table className="w-full min-w-[1040px] table-fixed font-roboto text-sm text-black/90">
-                  <thead className="bg-[#f2f2f2] leading-[22px]">
-                    <tr className="h-14 border-b border-[#e0e0e0]">
+                <table className="w-full min-w-[1040px] table-fixed font-roboto text-sm text-[#303030]">
+                  <thead className="bg-[#f7f7f7] leading-4">
+                    <tr className="h-10 border-b border-[#ebebeb]">
                       <th className={`${th} w-[110px]`}>
                         <div className="flex items-center gap-4">
                           <Checkbox
@@ -312,7 +312,7 @@ export function PostImport() {
                       return (
                         <tr
                           key={p.line}
-                          className={`border-b border-black/12 last:border-b-0 ${ok ? "hover:bg-black/2" : "bg-[#fdf3f3]/60"}`}
+                          className={`border-b border-[#e3e3e3] last:border-b-0 ${ok ? "hover:bg-black/2" : "bg-[#fee9e8]/60"}`}
                         >
                           <td className={td}>
                             <div className="flex items-center gap-4">
@@ -328,35 +328,35 @@ export function PostImport() {
                                 <span
                                   aria-hidden
                                   title={t("Dòng có lỗi, không tạo được")}
-                                  className="size-6 shrink-0 rounded border-2 border-black/20 bg-black/4"
+                                  className="size-6 shrink-0 rounded border-2 border-black/20 bg-[#f1f1f1]"
                                 />
                               )}
-                              <span className="text-black/60">{p.line}</span>
+                              <span className="text-[#616161]">{p.line}</span>
                             </div>
                           </td>
                           <td className={td}>
-                            <p className={`line-clamp-2 font-medium ${p.title ? "" : "text-black/38 italic"}`}>
+                            <p className={`line-clamp-2 font-medium ${p.title ? "" : "text-[#8a8a8a] italic"}`}>
                               {p.title || t("(không có tiêu đề)")}
                             </p>
                             {p.slug && <p className="truncate text-xs leading-[17px] text-black/50">/{p.slug}</p>}
                           </td>
-                          <td className={td}>{p.category || <span className="text-black/38">{t("Chưa có")}</span>}</td>
+                          <td className={td}>{p.category || <span className="text-[#8a8a8a]">{t("Chưa có")}</span>}</td>
                           <td className={td}>
                             <PostStatusBadge status={p.status} />
                           </td>
                           <td className={td}>{p.publishedAt.split("-").reverse().join("/")}</td>
                           <td className={td}>
                             {p.errors.length === 0 && p.warnings.length === 0 && (
-                              <span className="text-[#2e7d32]">{t("Hợp lệ")}</span>
+                              <span className="text-[#29845a]">{t("Hợp lệ")}</span>
                             )}
                             <ul className="flex flex-col gap-1 text-xs leading-[17px]">
                               {p.errors.map((message) => (
-                                <li key={message} className="text-[#c62828]">
+                                <li key={message} className="text-[#8e0b21]">
                                   ● {message}
                                 </li>
                               ))}
                               {p.warnings.map((message) => (
-                                <li key={message} className="text-[#b45309]">
+                                <li key={message} className="text-[#8a6116]">
                                   ▲ {message}
                                 </li>
                               ))}
@@ -366,7 +366,7 @@ export function PostImport() {
                             <button
                               type="button"
                               onClick={() => setViewing(p)}
-                              className="text-[#2563eb] transition-opacity hover:underline hover:opacity-80"
+                              className="text-[#005bd3] transition-opacity hover:underline hover:opacity-80"
                             >
                               {t("Xem")}
                             </button>
@@ -389,11 +389,11 @@ export function PostImport() {
             </Alert>
 
             {created.length > 0 && (
-              <div className="overflow-hidden rounded-2xl border border-black/12 bg-white max-sm:-mx-4 max-sm:rounded-none max-sm:border-x-0">
+              <div className="overflow-hidden rounded-xl bg-white shadow-card max-sm:-mx-4 max-sm:rounded-none max-sm:border-x-0">
                 <div className="relative overflow-x-auto">
-                  <table className="w-full min-w-[720px] table-fixed font-roboto text-sm text-black/90">
-                    <thead className="bg-[#f2f2f2] leading-[22px]">
-                      <tr className="h-14 border-b border-[#e0e0e0]">
+                  <table className="w-full min-w-[720px] table-fixed font-roboto text-sm text-[#303030]">
+                    <thead className="bg-[#f7f7f7] leading-4">
+                      <tr className="h-10 border-b border-[#ebebeb]">
                         <th className={`${th} w-[110px]`}>
                           <div className="flex items-center gap-4">
                             <Checkbox
@@ -416,7 +416,7 @@ export function PostImport() {
                       {created.map((post) => {
                         const checked = exportIds.includes(post.id);
                         return (
-                          <tr key={post.id} className="h-14 border-b border-black/12 last:border-b-0 hover:bg-black/2">
+                          <tr key={post.id} className="h-14 border-b border-[#e3e3e3] last:border-b-0 hover:bg-black/2">
                             <td className={td}>
                               <div className="flex items-center gap-4">
                                 <Checkbox
@@ -426,15 +426,15 @@ export function PostImport() {
                                   }
                                   label={t("Chọn {title}", { title: post.title })}
                                 />
-                                <span className="text-black/60">{post.line}</span>
+                                <span className="text-[#616161]">{post.line}</span>
                               </div>
                             </td>
                             <td className={`${td} truncate`}>
-                              <Link href={`/admin/posts/${post.id}`} className="hover:text-[#2563eb] hover:underline">
+                              <Link href={`/admin/posts/${post.id}`} className="hover:text-[#005bd3] hover:underline">
                                 {post.title}
                               </Link>
                             </td>
-                            <td className={`${td} truncate text-black/60`}>/{post.slug}</td>
+                            <td className={`${td} truncate text-[#616161]`}>/{post.slug}</td>
                             <td className={td}>
                               <Link
                                 href={`/admin/posts/${post.id}`}
@@ -454,8 +454,8 @@ export function PostImport() {
             )}
 
             {failed.length > 0 && (
-              <div className="rounded-2xl border border-[#e57373] bg-white p-4 font-roboto text-sm leading-5">
-                <p className="mb-2 font-semibold text-[#c62828]">{t("Dòng không tạo được")}</p>
+              <div className="rounded-xl border border-[#e57373] bg-white p-4 font-roboto text-sm leading-5">
+                <p className="mb-2 font-semibold text-[#8e0b21]">{t("Dòng không tạo được")}</p>
                 <ul className="flex flex-col gap-1">
                   {failed.map((p) => (
                     <li key={p.line}>
@@ -466,7 +466,7 @@ export function PostImport() {
               </div>
             )}
 
-            <Link href="/admin/posts" className="self-start font-roboto text-sm text-[#2563eb] hover:underline">
+            <Link href="/admin/posts" className="self-start font-roboto text-sm text-[#005bd3] hover:underline">
               {t("Về danh sách bài viết")}
             </Link>
           </>
@@ -502,10 +502,10 @@ function PreviewModal({ post, onClose }: { post: PostImportPreview; onClose: () 
         role="dialog"
         aria-modal="true"
         aria-labelledby="import-preview-title"
-        className="w-full max-w-[760px] rounded-t-2xl bg-white max-sm:mt-auto max-sm:max-h-[90dvh] max-sm:overflow-y-auto max-sm:animate-sheet-up sm:animate-pop-in sm:rounded-2xl shadow-[0_7px_8px_-4px_rgba(0,0,0,0.2),0_12px_17px_2px_rgba(0,0,0,0.14),0_5px_22px_4px_rgba(0,0,0,0.12)]"
+        className="w-full max-w-[760px] rounded-t-2xl bg-white max-sm:mt-auto max-sm:max-h-[90dvh] max-sm:overflow-y-auto max-sm:animate-sheet-up sm:animate-pop-in sm:rounded-xl shadow-[0_7px_8px_-4px_rgba(0,0,0,0.2),0_12px_17px_2px_rgba(0,0,0,0.14),0_5px_22px_4px_rgba(0,0,0,0.12)]"
       >
-        <div className="sticky top-0 z-10 flex items-center justify-between gap-4 rounded-t-2xl border-b border-black/12 bg-white px-4 py-3 sm:px-6 sm:py-4">
-          <p className="font-roboto text-sm leading-5 text-black/60">{t("Xem trước · dòng {line}", { line: post.line })}</p>
+        <div className="sticky top-0 z-10 flex items-center justify-between gap-4 rounded-t-2xl border-b border-[#e3e3e3] bg-white px-4 py-3 sm:px-6 sm:py-4">
+          <p className="font-roboto text-sm leading-5 text-[#616161]">{t("Xem trước · dòng {line}", { line: post.line })}</p>
           <button type="button" aria-label={t("Đóng")} onClick={onClose} className="shrink-0 rounded-lg transition-opacity hover:opacity-70">
             <Image src="/images/admin/close.svg" alt="" width={24} height={24} />
           </button>
@@ -514,31 +514,31 @@ function PreviewModal({ post, onClose }: { post: PostImportPreview; onClose: () 
           <div className="flex flex-wrap items-center gap-2">
             <PostStatusBadge status={post.status} />
             {post.category && (
-              <span className="inline-flex rounded-full border border-black/12 bg-[#f0f0f0] px-3 py-1 text-xs leading-[17px]">
+              <span className="inline-flex rounded-full border border-[#e3e3e3] bg-[#f0f0f0] px-3 py-1 text-xs leading-[17px]">
                 {post.category}
               </span>
             )}
-            <span className="font-roboto text-xs text-black/60">
+            <span className="font-roboto text-xs text-[#616161]">
               {post.publishedAt.split("-").reverse().join("/")}
               {post.author && ` · ${post.author}`}
               {post.hasEn && ` · ${t("có bản tiếng Anh")}`}
             </span>
           </div>
-          <h2 id="import-preview-title" className="text-2xl leading-[1.4] font-semibold text-black/90">
+          <h2 id="import-preview-title" className="text-2xl leading-[1.4] font-semibold text-[#303030]">
             {post.title || t("(không có tiêu đề)")}
           </h2>
-          {post.excerpt && <p className="text-base leading-6 text-black/60">{post.excerpt}</p>}
+          {post.excerpt && <p className="text-base leading-6 text-[#616161]">{post.excerpt}</p>}
           {post.cover && (
-            <Image src={post.cover} alt="" width={760} height={400} unoptimized className="w-full rounded-xl object-cover" />
+            <Image src={post.cover} alt="" width={760} height={400} unoptimized className="w-full rounded-lg object-cover" />
           )}
           {post.content.length > 0 ? (
-            <div className="flex flex-col gap-4 text-black/90">
+            <div className="flex flex-col gap-4 text-[#303030]">
               {post.content.map((block, index) => (
                 <PostBlock key={index} block={block} />
               ))}
             </div>
           ) : (
-            <p className="text-black/38 italic">{t("Bài chưa có nội dung.")}</p>
+            <p className="text-[#8a8a8a] italic">{t("Bài chưa có nội dung.")}</p>
           )}
         </article>
       </div>

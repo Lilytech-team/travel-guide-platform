@@ -13,8 +13,8 @@ import { useCan } from "./admin-user";
 import { PageNav, PageSizeSelect } from "./table-pagination";
 import { askConfirm } from "./confirm-dialog";
 
-const th = "border-r border-[#e0e0e0] px-4 text-left font-semibold last:border-r-0";
-const td = "border-r border-black/12 px-4 last:border-r-0";
+const th = "px-4 text-left text-xs font-medium text-[#616161]";
+const td = "border-r border-[#e3e3e3] px-4 last:border-r-0";
 
 const DATE_OPTIONS: Intl.DateTimeFormatOptions = {
   day: "2-digit",
@@ -135,29 +135,29 @@ export function NewsletterTable({ subscribers }: { subscribers: SubscriberRow[] 
                 icon="/images/admin/trash-red.svg"
                 disabled={busy}
                 onClick={() => remove(chosen)}
-                className="text-[#d32f2f]!"
+                className="text-[#c70a24]!"
               >
                 {t("Xóa {n} email", { n: chosen.length })}
               </AdminButton>
             )}
-            <p className="text-sm leading-5 text-black/90">{t("Tổng bản ghi: {n}", { n: subscribers.length })}</p>
+            <p className="text-sm leading-5 text-[#303030]">{t("Tổng bản ghi: {n}", { n: subscribers.length })}</p>
           </div>
         </div>
 
         {error && (
           <p
             role="alert"
-            className="rounded-xl border border-[#d32f2f]/30 bg-[#d32f2f]/8 px-4 py-2.5 text-sm text-[#d32f2f]"
+            className="rounded-lg border border-[#c70a24]/30 bg-[#c70a24]/8 px-4 py-2.5 text-sm text-[#c70a24]"
           >
             {error}
           </p>
         )}
 
-        <div className="overflow-hidden rounded-2xl border border-black/12 bg-white max-sm:-mx-4 max-sm:rounded-none max-sm:border-x-0">
+        <div className="overflow-hidden rounded-xl bg-white shadow-card max-sm:-mx-4 max-sm:rounded-none max-sm:border-x-0">
           <div className="relative overflow-x-auto">
-            <table className="w-full min-w-[640px] table-fixed font-roboto text-sm text-black/90">
-              <thead className="bg-[#f2f2f2] leading-[22px]">
-                <tr className="h-14 border-b border-[#e0e0e0]">
+            <table className="w-full min-w-[640px] table-fixed font-roboto text-sm text-[#303030]">
+              <thead className="bg-[#f7f7f7] leading-4">
+                <tr className="h-10 border-b border-[#ebebeb]">
                   <th className={th}>
                     <div className="flex items-center gap-4">
                       {canDelete && (
@@ -182,7 +182,7 @@ export function NewsletterTable({ subscribers }: { subscribers: SubscriberRow[] 
               </thead>
               <tbody className="leading-5">
                 {visible.map((row) => (
-                  <tr key={row.id} className="h-14 border-b border-black/12 last:border-b-0 hover:bg-black/2">
+                  <tr key={row.id} className="h-14 border-b border-[#e3e3e3] last:border-b-0 hover:bg-black/2">
                     <td className={td}>
                       <div className="flex items-center gap-4">
                         {canDelete && (
@@ -192,7 +192,7 @@ export function NewsletterTable({ subscribers }: { subscribers: SubscriberRow[] 
                             label={t("Chọn {name}", { name: row.email })}
                           />
                         )}
-                        <a href={`mailto:${row.email}`} className="truncate hover:text-[#2563eb] hover:underline">
+                        <a href={`mailto:${row.email}`} className="truncate hover:text-[#005bd3] hover:underline">
                           {row.email}
                         </a>
                       </div>
@@ -216,7 +216,7 @@ export function NewsletterTable({ subscribers }: { subscribers: SubscriberRow[] 
                 ))}
                 {visible.length === 0 && (
                   <tr>
-                    <td colSpan={canDelete ? 4 : 3} className="py-10 text-center text-black/60">
+                    <td colSpan={canDelete ? 4 : 3} className="py-10 text-center text-[#616161]">
                       {subscribers.length === 0 ? t("Chưa có email đăng ký nào") : t("Không tìm thấy email phù hợp")}
                     </td>
                   </tr>
@@ -225,7 +225,7 @@ export function NewsletterTable({ subscribers }: { subscribers: SubscriberRow[] 
             </table>
           </div>
 
-          <div className="flex flex-wrap items-center justify-between gap-3 border-t border-black/12 px-4 py-3">
+          <div className="flex flex-wrap items-center justify-between gap-3 border-t border-[#e3e3e3] px-4 py-3">
             <PageSizeSelect
               value={size}
               onChange={(next) => {
@@ -233,7 +233,7 @@ export function NewsletterTable({ subscribers }: { subscribers: SubscriberRow[] 
                 setPage(1);
               }}
             />
-            <p className="font-roboto text-sm leading-5 text-black/60">
+            <p className="font-roboto text-sm leading-5 text-[#616161]">
               {t("Hiển thị từ {from} đến {to} trong {total} kết quả", { from, to, total: filtered.length })}
             </p>
             {/* Thiết kế ẩn phân trang khi chỉ có một trang; giữ chỗ để hai khối kia không xê dịch */}
