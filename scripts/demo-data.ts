@@ -7,15 +7,11 @@
  */
 
 export type DemoCategory = "ho-baikal" | "irkutsk" | "altai" | "tau-xuyen-siberia" | "kinh-nghiem" | "lich-trinh";
-export type DemoCover =
-  | "baikal-ice" | "baikal-summer" | "olkhon" | "irkutsk" | "altai-mountains" | "altai-lake"
-  | "train" | "train-winter" | "aurora" | "taiga" | "village" | "market";
 export type DemoSection = { heading: string; paragraphs: string[]; bullets?: string[] };
 export type DemoLocaleContent = { title: string; excerpt: string; coverAlt: string; sections: DemoSection[] };
 export type DemoPost = {
   slug: string;
   category: DemoCategory;
-  cover: DemoCover;
   daysAgo: number;
   status: "published" | "draft" | "pending";
   views: number;
@@ -33,7 +29,6 @@ export const DEMO_POSTS: DemoPost[] = [
   {
     slug: "kinh-nghiem-ngam-bang-xanh-ho-baikal",
     category: "ho-baikal",
-    cover: "baikal-ice",
     daysAgo: 12,
     status: "published",
     views: 8420,
@@ -113,7 +108,6 @@ export const DEMO_POSTS: DemoPost[] = [
   {
     slug: "dao-olkhon-va-mom-da-shaman-ho-baikal",
     category: "ho-baikal",
-    cover: "olkhon",
     daysAgo: 35,
     status: "published",
     views: 6150,
@@ -183,7 +177,6 @@ export const DEMO_POSTS: DemoPost[] = [
   {
     slug: "listvyanka-thi-tran-ben-ho-baikal",
     category: "ho-baikal",
-    cover: "baikal-summer",
     daysAgo: 58,
     status: "published",
     views: 3980,
@@ -255,7 +248,6 @@ export const DEMO_POSTS: DemoPost[] = [
   {
     slug: "duong-sat-circum-baikal-ven-ho-baikal",
     category: "ho-baikal",
-    cover: "train",
     daysAgo: 81,
     status: "published",
     views: 2740,
@@ -325,7 +317,6 @@ export const DEMO_POSTS: DemoPost[] = [
   {
     slug: "ho-baikal-mua-he-nen-lam-gi",
     category: "ho-baikal",
-    cover: "baikal-summer",
     daysAgo: 140,
     status: "published",
     views: 1870,
@@ -401,7 +392,6 @@ export const DEMO_POSTS: DemoPost[] = [
   {
     slug: "meo-chup-anh-dep-tren-bang-ho-baikal",
     category: "ho-baikal",
-    cover: "baikal-ice",
     daysAgo: 3,
     status: "draft",
     views: 60,
@@ -443,7 +433,6 @@ export const DEMO_POSTS: DemoPost[] = [
   {
     slug: "khu-130-irkutsk-pho-nha-go",
     category: "irkutsk",
-    cover: "irkutsk",
     daysAgo: 20,
     status: "published",
     views: 5230,
@@ -515,7 +504,6 @@ export const DEMO_POSTS: DemoPost[] = [
   {
     slug: "nha-go-co-irkutsk-cung-duong-di-bo",
     category: "irkutsk",
-    cover: "irkutsk",
     daysAgo: 64,
     status: "published",
     views: 2210,
@@ -587,7 +575,6 @@ export const DEMO_POSTS: DemoPost[] = [
   {
     slug: "bao-tang-kien-truc-go-taltsy-irkutsk",
     category: "irkutsk",
-    cover: "village",
     daysAgo: 97,
     status: "published",
     views: 3120,
@@ -659,7 +646,6 @@ export const DEMO_POSTS: DemoPost[] = [
   {
     slug: "cho-trung-tam-irkutsk-am-thuc-dia-phuong",
     category: "irkutsk",
-    cover: "market",
     daysAgo: 123,
     status: "published",
     views: 1640,
@@ -731,7 +717,6 @@ export const DEMO_POSTS: DemoPost[] = [
   {
     slug: "mot-ngay-dao-bo-trung-tam-irkutsk",
     category: "irkutsk",
-    cover: "irkutsk",
     daysAgo: 170,
     status: "published",
     views: 980,
@@ -771,7 +756,6 @@ export const DEMO_POSTS: DemoPost[] = [
   {
     slug: "irkutsk-mua-dong-co-gi-choi",
     category: "irkutsk",
-    cover: "irkutsk",
     daysAgo: 5,
     status: "pending",
     views: 120,
@@ -844,7 +828,6 @@ export const DEMO_POSTS: DemoPost[] = [
   {
     slug: "cung-duong-chuysky-trakt-altai",
     category: "altai",
-    cover: "altai-mountains",
     daysAgo: 27,
     status: "published",
     views: 4870,
@@ -920,7 +903,6 @@ export const DEMO_POSTS: DemoPost[] = [
   {
     slug: "ho-teletskoye-vien-ngoc-xanh-altai",
     category: "altai",
-    cover: "altai-lake",
     daysAgo: 49,
     status: "published",
     views: 3360,
@@ -992,7 +974,6 @@ export const DEMO_POSTS: DemoPost[] = [
   {
     slug: "song-katun-va-chemal-altai",
     category: "altai",
-    cover: "altai-lake",
     daysAgo: 88,
     status: "published",
     views: 2580,
@@ -1064,7 +1045,6 @@ export const DEMO_POSTS: DemoPost[] = [
   {
     slug: "altai-mua-thu-sac-vang-rung-thong",
     category: "altai",
-    cover: "altai-mountains",
     daysAgo: 110,
     status: "published",
     views: 1920,
@@ -1138,7 +1118,6 @@ export const DEMO_POSTS: DemoPost[] = [
   {
     slug: "cach-di-chuyen-den-altai",
     category: "altai",
-    cover: "altai-mountains",
     daysAgo: 195,
     status: "published",
     views: 760,
@@ -1178,7 +1157,6 @@ export const DEMO_POSTS: DemoPost[] = [
   {
     slug: "trekking-altai-cho-nguoi-moi-bat-dau",
     category: "altai",
-    cover: "altai-mountains",
     daysAgo: 8,
     status: "draft",
     views: 95,
@@ -1220,7 +1198,6 @@ export const DEMO_POSTS: DemoPost[] = [
   {
     slug: "tau-xuyen-siberia-chang-moscow-irkutsk",
     category: "tau-xuyen-siberia",
-    cover: "train",
     daysAgo: 16,
     status: "published",
     views: 7340,
@@ -1292,7 +1269,6 @@ export const DEMO_POSTS: DemoPost[] = [
   {
     slug: "chon-hang-giuong-tau-xuyen-siberia",
     category: "tau-xuyen-siberia",
-    cover: "train",
     daysAgo: 42,
     status: "published",
     views: 5610,
@@ -1362,7 +1338,6 @@ export const DEMO_POSTS: DemoPost[] = [
   {
     slug: "cuoc-song-tren-tau-xuyen-siberia",
     category: "tau-xuyen-siberia",
-    cover: "train-winter",
     daysAgo: 73,
     status: "published",
     views: 4090,
@@ -1434,7 +1409,6 @@ export const DEMO_POSTS: DemoPost[] = [
   {
     slug: "chang-irkutsk-ulan-ude-tau-xuyen-siberia",
     category: "tau-xuyen-siberia",
-    cover: "train",
     daysAgo: 102,
     status: "published",
     views: 2330,
@@ -1506,7 +1480,6 @@ export const DEMO_POSTS: DemoPost[] = [
   {
     slug: "tau-xuyen-siberia-mua-dong-trai-nghiem",
     category: "tau-xuyen-siberia",
-    cover: "train-winter",
     daysAgo: 156,
     status: "published",
     views: 1450,
@@ -1578,7 +1551,6 @@ export const DEMO_POSTS: DemoPost[] = [
   {
     slug: "chuan-bi-hanh-ly-di-tau-xuyen-siberia",
     category: "tau-xuyen-siberia",
-    cover: "train-winter",
     daysAgo: 2,
     status: "pending",
     views: 75,
@@ -1653,7 +1625,6 @@ export const DEMO_POSTS: DemoPost[] = [
   {
     slug: "chuan-bi-quan-ao-du-lich-siberia-am-30-do",
     category: "kinh-nghiem",
-    cover: "taiga",
     daysAgo: 9,
     status: "published",
     views: 8950,
@@ -1727,7 +1698,6 @@ export const DEMO_POSTS: DemoPost[] = [
   {
     slug: "sim-dien-thoai-thanh-toan-tien-mat-khi-du-lich-nga",
     category: "kinh-nghiem",
-    cover: "market",
     daysAgo: 31,
     status: "published",
     views: 6720,
@@ -1799,7 +1769,6 @@ export const DEMO_POSTS: DemoPost[] = [
   {
     slug: "am-thuc-buryat-mon-ngon-quanh-ho-baikal",
     category: "kinh-nghiem",
-    cover: "market",
     daysAgo: 55,
     status: "published",
     views: 3740,
@@ -1873,7 +1842,6 @@ export const DEMO_POSTS: DemoPost[] = [
   {
     slug: "trai-nghiem-tam-banya-kieu-nga-o-siberia",
     category: "kinh-nghiem",
-    cover: "village",
     daysAgo: 76,
     status: "published",
     views: 2870,
@@ -1916,7 +1884,6 @@ export const DEMO_POSTS: DemoPost[] = [
   {
     slug: "dat-huong-dan-vien-noi-tieng-viet-tai-siberia",
     category: "kinh-nghiem",
-    cover: "taiga",
     daysAgo: 132,
     status: "published",
     views: 2050,
@@ -1990,7 +1957,6 @@ export const DEMO_POSTS: DemoPost[] = [
   {
     slug: "nen-du-lich-siberia-mua-nao-dep-nhat",
     category: "kinh-nghiem",
-    cover: "aurora",
     daysAgo: 6,
     status: "draft",
     views: 140,
@@ -2031,7 +1997,6 @@ export const DEMO_POSTS: DemoPost[] = [
   {
     slug: "lich-trinh-5-ngay-irkutsk-ho-baikal",
     category: "lich-trinh",
-    cover: "baikal-summer",
     daysAgo: 14,
     status: "published",
     views: 7980,
@@ -2103,7 +2068,6 @@ export const DEMO_POSTS: DemoPost[] = [
   {
     slug: "lich-trinh-7-ngay-ho-baikal-mua-dong",
     category: "lich-trinh",
-    cover: "baikal-ice",
     daysAgo: 38,
     status: "published",
     views: 6040,
@@ -2175,7 +2139,6 @@ export const DEMO_POSTS: DemoPost[] = [
   {
     slug: "lich-trinh-10-ngay-ho-baikal-va-altai",
     category: "lich-trinh",
-    cover: "altai-mountains",
     daysAgo: 67,
     status: "published",
     views: 3530,
@@ -2247,7 +2210,6 @@ export const DEMO_POSTS: DemoPost[] = [
   {
     slug: "lich-trinh-14-ngay-tau-xuyen-siberia",
     category: "lich-trinh",
-    cover: "train",
     daysAgo: 92,
     status: "published",
     views: 2960,
@@ -2317,7 +2279,6 @@ export const DEMO_POSTS: DemoPost[] = [
   {
     slug: "du-lich-siberia-cung-tre-em-va-nguoi-lon-tuoi",
     category: "lich-trinh",
-    cover: "village",
     daysAgo: 238,
     status: "published",
     views: 410,
@@ -2359,7 +2320,6 @@ export const DEMO_POSTS: DemoPost[] = [
   {
     slug: "lich-trinh-6-ngay-dao-olkhon-ho-baikal-mua-he",
     category: "lich-trinh",
-    cover: "olkhon",
     daysAgo: 1,
     status: "pending",
     views: 50,
