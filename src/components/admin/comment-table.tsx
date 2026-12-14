@@ -1,0 +1,307 @@
+"use client";
+
+import Image from "next/image";
+import { useRouter } from "next/navigation";
+import { useState } from "react";
+import { PAGE_SIZES } from "@/lib/admin/table";
+import type { CommentRow } from "@/lib/comments/types";
+import { postHref } from "@/lib/posts/types";
+import { AdminButton, AdminHeader } from "./admin-header";
+import { Checkbox, SearchInput } from "./admin-ui";
+import { useCan } from "./admin-user";
+import { ApproveButtons, CheckIcon, ModerationBadge, StatusTabs, XIcon, type StatusFilter } from "./moderation-ui";
+import { EyeIcon } from "./eye-icon";
+import { PageNav, PageSizeSelect } from "./table-pagination";
+import { askConfirm } from "./confirm-dialog";
+
+const th = "border-r border-[#e0e0e0] px-4 text-left font-semibold last:border-r-0";
+const td = "border-r border-black/12 px-4 last:border-r-0";
+
+const dateFormat = new Intl.DateTimeFormat("vi-VN", {
+  day: "2-digit",
+  month: "2-digit",
+  year: "numeric",
+  hour: "2-digit",
+  minute: "2-digit",
+  timeZone: "Asia/Ho_Chi_Minh",
+});
+
+const errorOf = async (response: Response | null, fallback: string) => {
+  const result = await response?.json().catch(() => null);
+  return typeof result?.error === "string" ? result.error : fallback;
+};
+
+type Change = { status: "approved" | "rejected" } | { hidden: boolean };
+
+/**
+ * Trang kiểm duyệt bình luận dưới bài viết. Bình luận mới chờ duyệt, chỉ hiện
+ * công khai khi đã duyệt và không bị ẩn. Mỗi thao tác cần quyền tương ứng.
+ */
+export function CommentTable({ comments }: { comments: CommentRow[] }) {
+  const router = useRouter();
+  const canApprove = useCan("comment.approve");
+  const canHide = useCan("comment.hide");
+  const canDelete = useCan("comment.delete");
+  const [status, setStatus] = useState<StatusFilter>("all");
+  const [keyword, setKeyword] = useState("");
+  const [page, setPage] = useState(1);
+  const [size, setSize] = useState<number>(PAGE_SIZES[0]);
+  const [selected, setSelected] = useState<string[]>([]);
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState("");
+
+  const query = keyword.trim().toLowerCase();
+  const filtered = comments.filter(
+    (comment) =>
+      (status === "all" || comment.status === status) &&
+      (!query ||
+        [comment.content, comment.userName, comment.postTitle].some((text) => text.toLowerCase().includes(query))),
+  );
+  const pageCount = Math.max(1, Math.ceil(filtered.length / size));
+  const current = Math.min(page, pageCount);
+  const visible = filtered.slice((current - 1) * size, current * size);
+  const from = filtered.length === 0 ? 0 : (current - 1) * size + 1;
+  const to = Math.min(current * size, filtered.length);
+
+  // Bỏ chọn những dòng đã bị xóa ở nơi khác
+  const chosen = selected.filter((id) => comments.some((comment) => comment.id === id));
+  const allSelected = visible.length > 0 && visible.every((comment) => chosen.includes(comment.id));
+  const someSelected = !allSelected && visible.some((comment) => chosen.includes(comment.id));
+  const toggleAll = () => {
+    const ids = visible.map((comment) => comment.id);
+    setSelected(allSelected ? chosen.filter((id) => !ids.includes(id)) : [...new Set([...chosen, ...ids])]);
+  };
+  const toggleOne = (id: string) =>
+    setSelected(chosen.includes(id) ? chosen.filter((item) => item !== id) : [...chosen, id]);
+
+  const send = async (method: "PATCH" | "DELETE", ids: string[], change?: Change) => {
+    if (busy || !ids.length) return;
+    setBusy(true);
+    setError("");
+    const response = await fetch("/api/admin/comments", {
+      method,
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ ids, ...change }),
+    }).catch(() => null);
+    setBusy(false);
+    if (!response?.ok) {
+      setError(await errorOf(response, "Không cập nhật được bình luận. Vui lòng thử lại."));
+      return;
+    }
+    setSelected(chosen.filter((id) => !ids.includes(id)));
+    router.refresh();
+  };
+
+  const remove = async (ids: string[]) => {
+    const label = ids.length === 1 ? "bình luận này" : `${ids.length} bình luận đã chọn`;
+    if (await askConfirm({ title: `Xóa ${label}?`, message: "Thao tác này không thể hoàn tác.", confirmLabel: "Xóa", danger: true })) send("DELETE", ids);
+  };
+
+  return (
+    <>
+      <AdminHeader title="Quản lý bình luận" />
+      <StatusTabs
+        label="Lọc bình luận theo trạng thái"
+        value={status}
+        onChange={(next) => {
+          setStatus(next);
+          setPage(1);
+        }}
+        statuses={comments.map((comment) => comment.status)}
+      />
+
+      <div className="flex flex-col gap-4 p-4">
+        <div className="flex flex-wrap items-center justify-between gap-4">
+          <SearchInput
+            aria-label="Tìm bình luận"
+            placeholder="Tìm kiếm"
+            value={keyword}
+            onChange={(e) => {
+              setKeyword(e.target.value);
+              setPage(1);
+            }}
+            wrapperClassName="w-full sm:w-[360px]"
+          />
+          <div className="flex flex-wrap items-center gap-4">
+            {chosen.length > 0 && canApprove && (
+              <>
+                <AdminButton
+                  variant="neutral"
+                  disabled={busy}
+                  onClick={() => send("PATCH", chosen, { status: "approved" })}
+                  className="text-[#2e7d32]!"
+                >
+                  <CheckIcon size={20} />
+                  Duyệt {chosen.length}
+                </AdminButton>
+                <AdminButton
+                  variant="neutral"
+                  disabled={busy}
+                  onClick={() => send("PATCH", chosen, { status: "rejected" })}
+                  className="text-[#c62828]!"
+                >
+                  <XIcon size={20} />
+                  Từ chối {chosen.length}
+                </AdminButton>
+              </>
+            )}
+            {chosen.length > 0 && canHide && (
+              <AdminButton variant="neutral" disabled={busy} onClick={() => send("PATCH", chosen, { hidden: true })}>
+                <EyeIcon slashed />
+                Ẩn {chosen.length}
+              </AdminButton>
+            )}
+            {chosen.length > 0 && canDelete && (
+              <AdminButton
+                variant="neutral"
+                icon="/images/admin/trash-red.svg"
+                disabled={busy}
+                onClick={() => remove(chosen)}
+                className="text-[#d32f2f]!"
+              >
+                Xóa {chosen.length} bình luận
+              </AdminButton>
+            )}
+            <p className="text-sm leading-5 text-black/90">Tổng bản ghi: {comments.length}</p>
+          </div>
+        </div>
+
+        {error && (
+          <p
+            role="alert"
+            className="rounded-xl border border-[#d32f2f]/30 bg-[#d32f2f]/8 px-4 py-2.5 text-sm text-[#d32f2f]"
+          >
+            {error}
+          </p>
+        )}
+
+        <div className="overflow-hidden rounded-2xl border border-black/12 bg-white max-sm:-mx-4 max-sm:rounded-none max-sm:border-x-0">
+          <div className="relative overflow-x-auto">
+            <table className="w-full min-w-[1120px] table-fixed font-roboto text-sm text-black/90">
+              <thead className="bg-[#f2f2f2] leading-[22px]">
+                <tr className="h-14 border-b border-[#e0e0e0]">
+                  <th className={`${th} w-[36%]`}>
+                    <div className="flex items-center gap-4">
+                      <Checkbox
+                        checked={allSelected}
+                        indeterminate={someSelected}
+                        onChange={toggleAll}
+                        label="Chọn tất cả bình luận trong trang"
+                      />
+                      Nội dung bình luận
+                    </div>
+                  </th>
+                  <th className={`${th} w-[14%]`}>Người dùng</th>
+                  <th className={th}>Bài viết</th>
+                  <th className={`${th} w-[150px]`}>Thời gian</th>
+                  <th className={`${th} w-[120px]`}>Trạng thái</th>
+                  <th className={`${th} w-[176px]`}>
+                    <span className="sr-only">Thao tác</span>
+                  </th>
+                </tr>
+              </thead>
+              <tbody className="leading-5">
+                {visible.map((comment) => (
+                  <tr key={comment.id} className="h-14 border-b border-black/12 last:border-b-0 hover:bg-black/2">
+                    <td className={td}>
+                      <div className="flex items-center gap-4">
+                        <Checkbox
+                          checked={chosen.includes(comment.id)}
+                          onChange={() => toggleOne(comment.id)}
+                          label={`Chọn bình luận của ${comment.userName}`}
+                        />
+                        <span className={`truncate ${comment.hidden ? "text-black/38" : ""}`} title={comment.content}>
+                          {comment.content}
+                        </span>
+                        {comment.hidden && (
+                          <span className="shrink-0 rounded-full bg-black/6 px-2 py-0.5 text-xs leading-[17px] text-black/60">
+                            Đã ẩn
+                          </span>
+                        )}
+                      </div>
+                    </td>
+                    <td className={`${td} truncate`}>{comment.userName}</td>
+                    <td className={`${td} truncate`}>
+                      <a
+                        href={postHref(comment.postSlug)}
+                        target="_blank"
+                        rel="noreferrer"
+                        title={comment.postTitle}
+                        className="hover:text-[#2563eb] hover:underline"
+                      >
+                        {comment.postTitle}
+                      </a>
+                    </td>
+                    <td className={td}>{dateFormat.format(new Date(comment.createdAt))}</td>
+                    <td className={td}>
+                      <ModerationBadge status={comment.status} />
+                    </td>
+                    <td className={td}>
+                      <div className="flex items-center gap-4">
+                        {canApprove && (
+                          <ApproveButtons
+                            status={comment.status}
+                            name={`bình luận của ${comment.userName}`}
+                            disabled={busy}
+                            onChange={(next) => send("PATCH", [comment.id], { status: next })}
+                          />
+                        )}
+                        {canHide && (
+                          <button
+                            type="button"
+                            aria-label={`${comment.hidden ? "Hiện" : "Ẩn"} bình luận của ${comment.userName}`}
+                            title={comment.hidden ? "Hiện bình luận" : "Ẩn bình luận"}
+                            disabled={busy}
+                            onClick={() => send("PATCH", [comment.id], { hidden: !comment.hidden })}
+                            className="flex size-6 items-center justify-center text-black/60 transition-opacity hover:opacity-70 disabled:opacity-40"
+                          >
+                            <EyeIcon slashed={!comment.hidden} />
+                          </button>
+                        )}
+                        {canDelete && (
+                          <button
+                            type="button"
+                            aria-label={`Xóa bình luận của ${comment.userName}`}
+                            disabled={busy}
+                            onClick={() => remove([comment.id])}
+                            className="transition-opacity hover:opacity-70 disabled:opacity-40"
+                          >
+                            <Image src="/images/admin/trash.svg" alt="" width={24} height={24} />
+                          </button>
+                        )}
+                      </div>
+                    </td>
+                  </tr>
+                ))}
+                {visible.length === 0 && (
+                  <tr>
+                    <td colSpan={6} className="py-10 text-center text-black/60">
+                      {comments.length === 0 ? "Chưa có bình luận nào" : "Không tìm thấy bình luận phù hợp"}
+                    </td>
+                  </tr>
+                )}
+              </tbody>
+            </table>
+          </div>
+
+          <div className="flex flex-wrap items-center justify-between gap-3 border-t border-black/12 px-4 py-3">
+            <PageSizeSelect
+              value={size}
+              onChange={(next) => {
+                setSize(next);
+                setPage(1);
+              }}
+            />
+            <p className="font-roboto text-sm leading-5 text-black/60">
+              Hiển thị từ {from} đến {to} trong {filtered.length} kết quả
+            </p>
+            {/* Thiết kế ẩn phân trang khi chỉ có một trang; giữ chỗ để hai khối kia không xê dịch */}
+            <div className={pageCount > 1 ? "" : "invisible"}>
+              <PageNav label="Phân trang bình luận" page={current} pageCount={pageCount} onChange={setPage} />
+            </div>
+          </div>
+        </div>
+      </div>
+    </>
+  );
+}

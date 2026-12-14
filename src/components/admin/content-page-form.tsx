@@ -1,0 +1,206 @@
+"use client";
+
+import { useRouter } from "next/navigation";
+import { useId, useState } from "react";
+import { localePath, type Locale } from "@/lib/i18n/config";
+import { MAX_PAGE_TITLE, PAGE_ADMIN, type ContentPageEdit } from "@/lib/pages/types";
+import type { PostContentBlock } from "@/lib/posts/types";
+import { AdminButton, AdminHeader, adminButtonClass } from "./admin-header";
+import { Card, Field, fieldClass, Switch } from "./admin-ui";
+import { PostEditor, withKeys, withoutKeys } from "./post-editor";
+
+const LOCALE_OPTIONS: { value: Locale; label: string }[] = [
+  { value: "vi", label: "Tiếng Việt" },
+  { value: "en", label: "Tiếng Anh" },
+];
+
+const EMPTY_BODY: PostContentBlock[] = [{ type: "text", html: "" }];
+
+/** Trên mobile nút lưu thành chữ xanh ở thanh tiêu đề */
+const SAVE_BUTTON_MOBILE =
+  "max-lg:h-auto max-lg:bg-transparent max-lg:px-1 max-lg:text-[#3b82f6] max-lg:hover:bg-transparent max-lg:[&>img]:hidden";
+
+/** Đoạn văn có chữ thật, không tính đoạn trống trình soạn để lại */
+const hasText = (blocks: PostContentBlock[]) =>
+  blocks.some((block) => block.type !== "text" || block.html.replace(/<[^>]*>|&nbsp;/g, "").trim());
+
+/**
+ * Soạn một trang thông tin bằng trình soạn bài viết. Một lần lưu gửi cả hai bản
+ * ngôn ngữ; bản tiếng Anh để trống thì trang /en hiện tiếng Việt.
+ */
+export function ContentPageForm({ initial }: { initial: ContentPageEdit }) {
+  const router = useRouter();
+  const formId = useId();
+  const [locale, setLocale] = useState<Locale>("vi");
+  const english = locale === "en";
+  const [title, setTitle] = useState(initial.title);
+  const [blocks, setBlocks] = useState(() => withKeys(initial.content.length ? initial.content : EMPTY_BODY));
+  const [enTitle, setEnTitle] = useState(initial.en.title);
+  const [enBlocks, setEnBlocks] = useState(() =>
+    withKeys(initial.en.content.length ? initial.en.content : EMPTY_BODY),
+  );
+  const [visible, setVisible] = useState(initial.visible);
+  const [busy, setBusy] = useState(false);
+  const [uploading, setUploading] = useState(false);
+  const [error, setError] = useState("");
+  const [saved, setSaved] = useState(false);
+
+  /** Mọi thay đổi đều ẩn thông báo "Đã lưu" */
+  const edited =
+    <T,>(setter: (value: T) => void) =>
+    (value: T) => {
+      setter(value);
+      setSaved(false);
+    };
+
+  const onSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    if (busy || uploading) return;
+    const content = withoutKeys(blocks);
+    // Lỗi ở bản tiếng Việt thì chuyển về tab đó để người sửa thấy ngay
+    if (!title.trim()) {
+      setLocale("vi");
+      return setError("Hãy nhập tiêu đề trang.");
+    }
+    if (!hasText(content)) {
+      setLocale("vi");
+      return setError("Hãy nhập nội dung trang.");
+    }
+
+    setBusy(true);
+    setError("");
+    const response = await fetch(`/api/admin/pages/${initial.slug}`, {
+      method: "PUT",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ title, content, visible, en: { title: enTitle, content: withoutKeys(enBlocks) } }),
+    }).catch(() => null);
+    setBusy(false);
+    if (!response?.ok) {
+      const body = await response?.json().catch(() => null);
+      setError(typeof body?.error === "string" ? body.error : "Không lưu được thay đổi. Vui lòng thử lại.");
+      return;
+    }
+    setSaved(true);
+    router.refresh();
+  };
+
+  return (
+    <>
+      <AdminHeader
+        title={PAGE_ADMIN[initial.slug].label}
+        subtitle={PAGE_ADMIN[initial.slug].description}
+        backHref="/admin/pages"
+      >
+        <a
+          href={localePath(locale, `/${initial.slug}`)}
+          target="_blank"
+          rel="noreferrer"
+          className={`${adminButtonClass("outline")} max-lg:hidden`}
+        >
+          Xem trên website
+        </a>
+        <AdminButton
+          type="submit"
+          form={formId}
+          disabled={busy || uploading}
+          icon="/images/admin/floppy.svg"
+          className={SAVE_BUTTON_MOBILE}
+        >
+          {busy ? "Đang lưu…" : "Lưu lại"}
+        </AdminButton>
+      </AdminHeader>
+
+      <form
+        id={formId}
+        onSubmit={onSubmit}
+        noValidate
+        className="mx-auto flex w-full max-w-[836px] flex-col gap-6 px-4 py-6"
+      >
+        {error && (
+          <p
+            role="alert"
+            className="rounded-xl border border-[#d32f2f]/30 bg-[#d32f2f]/8 px-4 py-2.5 text-sm text-[#d32f2f]"
+          >
+            {error}
+          </p>
+        )}
+        {saved && (
+          <p
+            role="status"
+            className="rounded-xl border border-[#2e7d32]/30 bg-[#2e7d32]/8 px-4 py-2.5 text-sm text-[#2e7d32]"
+          >
+            Đã lưu. Nội dung mới đã hiện trên website.
+          </p>
+        )}
+
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <div role="radiogroup" aria-label="Ngôn ngữ nội dung" className="flex rounded-xl bg-black/4 p-1">
+            {LOCALE_OPTIONS.map((option) => (
+              <button
+                key={option.value}
+                type="button"
+                role="radio"
+                aria-checked={locale === option.value}
+                onClick={() => {
+                  setLocale(option.value);
+                  setError("");
+                }}
+                className={`h-8 rounded-lg px-4 text-sm leading-5 font-medium transition-colors ${
+                  locale === option.value ? "bg-white text-[#2563eb] shadow-sm" : "text-black/60 hover:text-black/90"
+                }`}
+              >
+                {option.label}
+              </button>
+            ))}
+          </div>
+          {english && (
+            <p className="text-sm leading-5 text-black/60">
+              Nội dung này hiện ở trang tiếng Anh (/en). Phần bỏ trống sẽ hiện bản tiếng Việt.
+            </p>
+          )}
+        </div>
+
+        {!english && (
+          <Card
+            title="Hiển thị trên website"
+            subtitle="Tắt thì trang báo không tìm thấy và ẩn khỏi footer, sitemap."
+            action={<Switch checked={visible} onChange={edited(setVisible)} label="Hiển thị trên website" />}
+          >
+            {null}
+          </Card>
+        )}
+
+        <Card title={english ? "Bản tiếng Anh" : "Nội dung"}>
+          <Field
+            label={english ? "Tiêu đề tiếng Anh" : "Tiêu đề trang"}
+            htmlFor={`${formId}-title`}
+            required={!english}
+          >
+            <input
+              id={`${formId}-title`}
+              value={english ? enTitle : title}
+              maxLength={MAX_PAGE_TITLE}
+              placeholder={english ? title || "Bỏ trống để hiện tiêu đề tiếng Việt" : "Điền tiêu đề"}
+              onChange={(e) => (english ? edited(setEnTitle) : edited(setTitle))(e.target.value)}
+              className={`${fieldClass} h-14`}
+            />
+          </Field>
+          <div className="flex flex-col gap-2">
+            <span className="text-base leading-6 font-bold text-black/90">
+              {english ? "Nội dung tiếng Anh" : "Nội dung trang"}
+            </span>
+            {/* key: đổi ngôn ngữ thì dựng lại ô soạn vì đoạn văn tự giữ HTML ban đầu */}
+            <PostEditor
+              key={locale}
+              blocks={english ? enBlocks : blocks}
+              onChange={english ? edited(setEnBlocks) : edited(setBlocks)}
+              onUploading={setUploading}
+              label={english ? "Nội dung tiếng Anh" : "Nội dung trang"}
+              placeholder={english ? "Bỏ trống để hiện nội dung tiếng Việt" : "Viết nội dung trang"}
+            />
+          </div>
+        </Card>
+      </form>
+    </>
+  );
+}

@@ -1,0 +1,318 @@
+"use client";
+
+import Image from "next/image";
+import { useRouter } from "next/navigation";
+import { useId, useState } from "react";
+import type { Locale } from "@/lib/i18n/config";
+import { isTranslatable, type SiteField, type SiteKey, type SitePage, type SiteValues } from "@/lib/site/types";
+import { fieldError, HEX_COLOR_RE, siteFields } from "@/lib/site/validate";
+import { AdminButton, AdminHeader } from "./admin-header";
+import { Card, Field, fieldClass, Switch } from "./admin-ui";
+import { ImageUpload } from "./image-upload";
+
+type SiteSettingsFormProps = {
+  settingKey: SiteKey;
+  page: SitePage;
+  initial: SiteValues;
+  /** Bản tiếng Anh đã lưu, chỉ gồm ô đã dịch */
+  translation: SiteValues;
+};
+
+const LOCALE_OPTIONS: { value: Locale; label: string }[] = [
+  { value: "vi", label: "Tiếng Việt" },
+  { value: "en", label: "Tiếng Anh" },
+];
+
+/** Logo, favicon: giới hạn ghi trong gợi ý của ô tải lên */
+const LOGO_MAX_BYTES = 2 * 1024 * 1024;
+
+/** Trên mobile nút lưu thành chữ xanh ở thanh tiêu đề */
+const SAVE_BUTTON_MOBILE =
+  "max-lg:h-auto max-lg:bg-transparent max-lg:px-1 max-lg:text-[#3b82f6] max-lg:hover:bg-transparent max-lg:[&>img]:hidden";
+
+/**
+ * Form của một trang "Cấu hình trang"; các ô nhập sinh từ `page.sections`.
+ * Tab Tiếng Anh chỉ hiện ô chữ, ô bỏ trống thì trang /en hiện bản tiếng Việt.
+ */
+export function SiteSettingsForm({ settingKey, page, initial, translation }: SiteSettingsFormProps) {
+  const router = useRouter();
+  const formId = useId();
+  const [locale, setLocale] = useState<Locale>("vi");
+  const [viValues, setViValues] = useState(initial);
+  const [enValues, setEnValues] = useState(translation);
+  const english = locale === "en";
+  // Trang chỉ có màu, ảnh (vd. "Cấu hình chung") không có bản tiếng Anh
+  const hasTranslation = page.sections.some((section) => section.fields.some(isTranslatable));
+  const values = english ? enValues : viValues;
+  const setValues = english ? setEnValues : setViValues;
+  const sections = english
+    ? page.sections
+        .map((section) => ({ ...section, fields: section.fields.filter(isTranslatable) }))
+        .filter((section) => section.fields.length)
+    : page.sections;
+  const [busy, setBusy] = useState(false);
+  const [uploading, setUploading] = useState(false);
+  const [error, setError] = useState("");
+  const [saved, setSaved] = useState(false);
+
+  const set = (name: string, value: string | boolean) => {
+    setValues((prev) => ({ ...prev, [name]: value }));
+    setSaved(false);
+  };
+
+  const onSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    if (busy || uploading) return;
+    for (const field of siteFields(settingKey, locale)) {
+      const message = fieldError(field, values[field.name]);
+      if (message) return setError(message);
+    }
+
+    setBusy(true);
+    setError("");
+    const response = await fetch(`/api/admin/site/${settingKey}${english ? "?locale=en" : ""}`, {
+      method: "PUT",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(values),
+    }).catch(() => null);
+    setBusy(false);
+    if (!response?.ok) {
+      const body = await response?.json().catch(() => null);
+      setError(typeof body?.error === "string" ? body.error : "Không lưu được thay đổi. Vui lòng thử lại.");
+      return;
+    }
+    setSaved(true);
+    router.refresh();
+  };
+
+  return (
+    <>
+      <AdminHeader title={page.title}>
+        <AdminButton
+          type="submit"
+          form={formId}
+          disabled={busy || uploading}
+          icon="/images/admin/floppy.svg"
+          className={SAVE_BUTTON_MOBILE}
+        >
+          {busy ? "Đang lưu…" : "Lưu lại"}
+        </AdminButton>
+      </AdminHeader>
+
+      <form
+        id={formId}
+        onSubmit={onSubmit}
+        noValidate
+        className="mx-auto flex w-full max-w-[836px] flex-col gap-6 px-4 py-6"
+      >
+        {error && (
+          <p
+            role="alert"
+            className="rounded-xl border border-[#d32f2f]/30 bg-[#d32f2f]/8 px-4 py-2.5 text-sm text-[#d32f2f]"
+          >
+            {error}
+          </p>
+        )}
+        {saved && (
+          <p
+            role="status"
+            className="rounded-xl border border-[#2e7d32]/30 bg-[#2e7d32]/8 px-4 py-2.5 text-sm text-[#2e7d32]"
+          >
+            Đã lưu. Nội dung mới đã hiện trên website.
+          </p>
+        )}
+
+        {hasTranslation && (
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <div role="radiogroup" aria-label="Ngôn ngữ nội dung" className="flex rounded-xl bg-black/4 p-1">
+              {LOCALE_OPTIONS.map((option) => (
+                <button
+                  key={option.value}
+                  type="button"
+                  role="radio"
+                  aria-checked={locale === option.value}
+                  onClick={() => {
+                    setLocale(option.value);
+                    setError("");
+                    setSaved(false);
+                  }}
+                  className={`h-8 rounded-lg px-4 text-sm leading-5 font-medium transition-colors ${
+                    locale === option.value ? "bg-white text-[#2563eb] shadow-sm" : "text-black/60 hover:text-black/90"
+                  }`}
+                >
+                  {option.label}
+                </button>
+              ))}
+            </div>
+            {english && (
+              <p className="text-sm leading-5 text-black/60">
+                Nội dung này hiện ở trang tiếng Anh (/en). Lưu lại chỉ lưu bản tiếng Anh.
+              </p>
+            )}
+          </div>
+        )}
+
+        {sections.map((section) => {
+          if (section.upload) {
+            return (
+              <Card key={section.title} title={section.title} subtitle={section.subtitle}>
+                {section.fields.map((field) => (
+                  <ImageUpload
+                    key={field.name}
+                    value={String(values[field.name] ?? "") || null}
+                    onChange={(url) => set(field.name, url ?? "")}
+                    onUploading={setUploading}
+                    onError={setError}
+                    alt={field.label}
+                    svg={field.svg}
+                    maxBytes={field.svg ? LOGO_MAX_BYTES : undefined}
+                    className="min-h-[212px] bg-[#f7f7f7] px-4 py-6"
+                  />
+                ))}
+              </Card>
+            );
+          }
+
+          const fields = section.fields.map((field) => {
+            const id = `${formId}-${field.name}`;
+            const value = values[field.name];
+
+            if (field.type === "switch") {
+              return (
+                <div key={field.name} className="flex items-start justify-between gap-4">
+                  <div className="flex flex-col gap-1">
+                    <span className="text-base leading-6 font-bold text-black/90">{field.label}</span>
+                    {field.hint && <p className="text-xs leading-[17px] text-black/60">{field.hint}</p>}
+                  </div>
+                  <Switch checked={value === true} onChange={(on) => set(field.name, on)} label={field.label} />
+                </div>
+              );
+            }
+
+            const text = typeof value === "string" ? value : "";
+            if (field.type === "color") {
+              return (
+                <ColorField key={field.name} id={id} field={field} value={text} onChange={(v) => set(field.name, v)} />
+              );
+            }
+            if (field.type === "image") {
+              return (
+                <Field key={field.name} label={field.label} required={field.required} hint={field.hint}>
+                  <ImageUpload
+                    value={text || null}
+                    onChange={(url) => set(field.name, url ?? "")}
+                    onUploading={setUploading}
+                    onError={setError}
+                    alt={field.label}
+                    svg={field.svg}
+                  />
+                  {field.defaultValue && text !== field.defaultValue && (
+                    <button
+                      type="button"
+                      onClick={() => set(field.name, field.defaultValue ?? "")}
+                      className="flex items-center gap-1.5 self-start text-sm leading-5 font-medium text-[#2563eb] hover:underline"
+                    >
+                      <Image src="/images/icon-arrows-clockwise.svg" alt="" width={16} height={16} />
+                      Khôi phục mặc định
+                    </button>
+                  )}
+                </Field>
+              );
+            }
+
+            const common = {
+              id,
+              value: text,
+              maxLength: field.max,
+              placeholder: english
+                ? String(viValues[field.name] || field.placeholder || "Điền thông tin")
+                : (field.placeholder ?? "Điền thông tin"),
+              onChange: (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) =>
+                set(field.name, e.target.value),
+            };
+            return (
+              <Field
+                key={field.name}
+                label={field.label}
+                htmlFor={id}
+                required={field.required && !english}
+                hint={field.hint}
+              >
+                {field.type === "textarea" ? (
+                  <textarea {...common} rows={3} className={`${fieldClass} h-auto min-h-[104px] resize-y py-3.5`} />
+                ) : (
+                  <input
+                    {...common}
+                    type={field.type === "email" ? "email" : field.type === "url" ? "url" : "text"}
+                    className={`${fieldClass} h-14`}
+                  />
+                )}
+              </Field>
+            );
+          });
+
+          return (
+            <Card key={section.title} title={section.title} subtitle={section.subtitle}>
+              {section.fields.every((field) => field.type === "color") ? (
+                <div className="grid gap-x-6 gap-y-5 sm:grid-cols-2">{fields}</div>
+              ) : (
+                fields
+              )}
+            </Card>
+          );
+        })}
+      </form>
+    </>
+  );
+}
+
+type ColorFieldProps = { id: string; field: SiteField; value: string; onChange: (value: string) => void };
+
+/** Ô màu: ô xem trước, ô nhập mã #RRGGBB và nút mở bảng chọn màu của trình duyệt. */
+function ColorField({ id, field, value, onChange }: ColorFieldProps) {
+  const valid = HEX_COLOR_RE.test(value);
+  return (
+    <div className="flex flex-col gap-2">
+      <div className="flex flex-col gap-1">
+        <label htmlFor={id} className="text-sm leading-5 font-bold text-black/90">
+          {field.label}
+        </label>
+        {field.hint && <p className="text-xs leading-[17px] text-black/60">{field.hint}</p>}
+      </div>
+      <div className="flex items-center gap-2">
+        <span
+          aria-hidden="true"
+          className="size-12 shrink-0 rounded-lg border border-black/12"
+          style={valid ? { backgroundColor: value } : undefined}
+        />
+        <div className="flex h-12 w-[152px] items-center gap-1 rounded-lg bg-[#ecf2fc] p-1">
+          <input
+            id={id}
+            value={value}
+            maxLength={7}
+            spellCheck={false}
+            autoComplete="off"
+            aria-invalid={!valid}
+            onChange={(e) => onChange(e.target.value.toUpperCase())}
+            className={`h-10 min-w-0 flex-1 rounded-md border bg-white px-3 font-roboto text-sm leading-5 text-black/90 outline-none transition-colors focus:border-[#2563eb] ${
+              valid ? "border-transparent" : "border-[#d32f2f]"
+            }`}
+          />
+          <label
+            title="Chọn màu"
+            className="relative flex size-10 shrink-0 cursor-pointer items-center justify-center rounded-md transition-colors hover:bg-white/70"
+          >
+            <Image src="/images/admin/palette.svg" alt="" width={20} height={20} />
+            <input
+              type="color"
+              value={valid ? value.toLowerCase() : "#000000"}
+              onChange={(e) => onChange(e.target.value.toUpperCase())}
+              aria-label={`Chọn ${field.label.toLowerCase()}`}
+              className="absolute inset-0 size-full cursor-pointer opacity-0"
+            />
+          </label>
+        </div>
+      </div>
+    </div>
+  );
+}
