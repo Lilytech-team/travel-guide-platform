@@ -3,7 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useRef, useState } from "react";
+import { useMemo, useRef, useState } from "react";
 import { Select } from "@/components/ui/select";
 import { addCost, formatCost, NO_COST, type Cost } from "@/lib/ai/pricing";
 import { PAGE_SIZES } from "@/lib/admin/table";
@@ -15,6 +15,7 @@ import {
   type RunResult,
 } from "@/lib/internal-links/types";
 import { AdminButton } from "./admin-header";
+import { useAdminIntlLocale, useAdminT } from "./admin-locale";
 import { Card, Checkbox, Field, fieldClass, SearchInput, Switch } from "./admin-ui";
 import { askConfirm } from "./confirm-dialog";
 import { InternalLinkModal } from "./internal-link-modal";
@@ -33,14 +34,22 @@ const VIEW_OPTIONS: { value: View; label: string }[] = [
   { value: "never", label: "Chưa gắn link lần nào" },
 ];
 
-const dateFormat = new Intl.DateTimeFormat("vi-VN", {
+const DATE_OPTIONS: Intl.DateTimeFormatOptions = {
   day: "2-digit",
   month: "2-digit",
   year: "numeric",
   hour: "2-digit",
   minute: "2-digit",
   timeZone: "Asia/Ho_Chi_Minh",
-});
+};
+
+const QUEUE_STATUS_LABEL: Record<QueueItem["status"], string> = {
+  waiting: "Chờ",
+  running: "Đang chạy",
+  done: "Xong",
+  failed: "Lỗi",
+  skipped: "Đã bỏ qua",
+};
 
 type QueueItem = {
   id: string;
@@ -73,6 +82,9 @@ type Props = {
 };
 
 export function InternalLinkManager({ rows, settings, canRun, canSettings }: Props) {
+  const t = useAdminT();
+  const intlLocale = useAdminIntlLocale();
+  const dateFormat = useMemo(() => new Intl.DateTimeFormat(intlLocale, DATE_OPTIONS), [intlLocale]);
   const router = useRouter();
   const [keyword, setKeyword] = useState("");
   const [view, setView] = useState<View>("");
@@ -120,7 +132,7 @@ export function InternalLinkManager({ rows, settings, canRun, canSettings }: Pro
   const runQueue = async () => {
     if (running || chosen.length === 0) return;
     if (chosen.length > MAX_BATCH) {
-      setError(`Mỗi lần chỉ gắn tối đa ${MAX_BATCH} bài. Đang chọn ${chosen.length} bài.`);
+      setError(t("Mỗi lần chỉ gắn tối đa {max} bài. Đang chọn {count} bài.", { max: MAX_BATCH, count: chosen.length }));
       return;
     }
     const items: QueueItem[] = chosen.map((id) => ({
@@ -129,9 +141,11 @@ export function InternalLinkManager({ rows, settings, canRun, canSettings }: Pro
       status: "waiting",
     }));
     const ok = await askConfirm({
-      title: `Gắn internal link cho ${items.length} bài?`,
-      message: "AI sẽ chọn anchor và lưu link thẳng vào bài, không qua bước duyệt. Giữ tab này mở cho tới khi chạy xong.",
-      confirmLabel: "Bắt đầu gắn link",
+      title: t("Gắn internal link cho {count} bài?", { count: items.length }),
+      message: t(
+        "AI sẽ chọn anchor và lưu link thẳng vào bài, không qua bước duyệt. Giữ tab này mở cho tới khi chạy xong.",
+      ),
+      confirmLabel: t("Bắt đầu gắn link"),
     });
     if (!ok) return;
 
@@ -145,7 +159,7 @@ export function InternalLinkManager({ rows, settings, canRun, canSettings }: Pro
 
     for (const [i, item] of items.entries()) {
       if (cancelled.current) {
-        for (const rest of items.slice(i)) update(rest.id, { status: "skipped", message: "Đã dừng" });
+        for (const rest of items.slice(i)) update(rest.id, { status: "skipped", message: t("Đã dừng") });
         break;
       }
       update(item.id, { status: "running" });
@@ -156,20 +170,20 @@ export function InternalLinkManager({ rows, settings, canRun, canSettings }: Pro
       }).catch(() => null);
       const data = (await response?.json().catch(() => null)) as (RunResult & { cost?: Cost; error?: string }) | null;
       if (!response?.ok || !data) {
-        update(item.id, { status: "failed", message: data?.error ?? "Lỗi kết nối." });
+        update(item.id, { status: "failed", message: data?.error ?? t("Lỗi kết nối.") });
         continue;
       }
       if (data.cost) setQueueCost((c) => addCost(c, data.cost!));
       const { byKind } = data;
       const parts = [
-        byKind.related && `${byKind.related} link ra`,
-        byKind.reverse && `${byKind.reverse} link vào`,
-        byKind.homepage && "trang chủ",
+        byKind.related && t("{count} link ra", { count: byKind.related }),
+        byKind.reverse && t("{count} link vào", { count: byKind.reverse }),
+        byKind.homepage && t("trang chủ"),
         byKind.self && "self-link",
       ].filter(Boolean);
       update(item.id, {
         status: "done",
-        message: [data.applied ? `+${data.applied}: ${parts.join(", ")}` : "Không có link phù hợp", ...data.warnings].join(" · "),
+        message: [data.applied ? `+${data.applied}: ${parts.join(", ")}` : t("Không có link phù hợp"), ...data.warnings].join(" · "),
       });
       // Cập nhật số liệu trong bảng vài bài một lần
       if (i % 5 === 4) router.refresh();
@@ -184,10 +198,34 @@ export function InternalLinkManager({ rows, settings, canRun, canSettings }: Pro
   return (
     <>
       <div className="grid grid-cols-2 gap-2.5 px-4 pt-4 sm:gap-[14px] lg:grid-cols-4">
-        <Stat label="Tổng bài viết" value={rows.length} note={`${totalLinks} link giữa các bài`} onClick={() => pickView("")} active={view === ""} />
-        <Stat label="Chưa có link vào" value={orphans} note="Chưa bài nào link tới" onClick={() => pickView("orphan")} active={view === "orphan"} />
-        <Stat label="Chưa có link ra" value={noOut} note="Không link tới bài nào" onClick={() => pickView("no-out")} active={view === "no-out"} />
-        <Stat label="Chưa gắn lần nào" value={never} note="Chưa chạy gắn link" onClick={() => pickView("never")} active={view === "never"} />
+        <Stat
+          label={t("Tổng bài viết")}
+          value={rows.length}
+          note={t("{count} link giữa các bài", { count: totalLinks })}
+          onClick={() => pickView("")}
+          active={view === ""}
+        />
+        <Stat
+          label={t("Chưa có link vào")}
+          value={orphans}
+          note={t("Chưa bài nào link tới")}
+          onClick={() => pickView("orphan")}
+          active={view === "orphan"}
+        />
+        <Stat
+          label={t("Chưa có link ra")}
+          value={noOut}
+          note={t("Không link tới bài nào")}
+          onClick={() => pickView("no-out")}
+          active={view === "no-out"}
+        />
+        <Stat
+          label={t("Chưa gắn lần nào")}
+          value={never}
+          note={t("Chưa chạy gắn link")}
+          onClick={() => pickView("never")}
+          active={view === "never"}
+        />
       </div>
 
       <div className="flex flex-col gap-4 p-4">
@@ -195,17 +233,24 @@ export function InternalLinkManager({ rows, settings, canRun, canSettings }: Pro
 
         {queue.length > 0 && (
           <Card
-            title={running ? `Đang gắn link… ${doneCount}/${queue.length}` : `Đã xong ${queue.length} bài`}
-            subtitle={`Chi phí AI: ${formatCost(queueCost)}${running ? " · Giữ trang này mở cho tới khi xong." : ""}`}
+            title={
+              running
+                ? t("Đang gắn link… {done}/{total}", { done: doneCount, total: queue.length })
+                : t("Đã xong {count} bài", { count: queue.length })
+            }
+            subtitle={
+              t("Chi phí AI: {cost}", { cost: formatCost(queueCost) }) +
+              (running ? ` · ${t("Giữ trang này mở cho tới khi xong.")}` : "")
+            }
             dense
             action={
               running ? (
                 <AdminButton variant="neutral" onClick={() => (cancelled.current = true)}>
-                  Dừng
+                  {t("Dừng")}
                 </AdminButton>
               ) : (
                 <AdminButton variant="neutral" onClick={() => setQueue([])}>
-                  Đóng
+                  {t("Đóng")}
                 </AdminButton>
               )
             }
@@ -227,7 +272,7 @@ export function InternalLinkManager({ rows, settings, canRun, canSettings }: Pro
                             : "border-black/12 bg-[#f5f5f4] text-black/60"
                     }`}
                   >
-                    {{ waiting: "Chờ", running: "Đang chạy", done: "Xong", failed: "Lỗi", skipped: "Bỏ qua" }[item.status]}
+                    {t(QUEUE_STATUS_LABEL[item.status])}
                   </span>
                   <div className="min-w-0 flex-1">
                     <p className="truncate text-black/90">{item.title}</p>
@@ -242,8 +287,8 @@ export function InternalLinkManager({ rows, settings, canRun, canSettings }: Pro
         <div className="flex flex-wrap items-center gap-4">
           <div className="flex min-w-0 flex-1 items-center gap-4 sm:flex-none">
             <SearchInput
-              aria-label="Tìm bài viết"
-              placeholder="Tìm kiếm"
+              aria-label={t("Tìm bài viết")}
+              placeholder={t("Tìm kiếm")}
               value={keyword}
               onChange={(e) => {
                 setKeyword(e.target.value);
@@ -253,26 +298,33 @@ export function InternalLinkManager({ rows, settings, canRun, canSettings }: Pro
             />
             <div className="w-[170px] shrink-0 sm:w-[220px]">
               {/* Select không điều khiển: dựng lại khi bấm thẻ thống kê để hiện đúng lựa chọn */}
-              <Select key={view} name="view" options={VIEW_OPTIONS} defaultValue={view} size="filter" onChange={(value) => pickView(value as View)} />
+              <Select
+                key={view}
+                name="view"
+                options={VIEW_OPTIONS.map((option) => ({ ...option, label: t(option.label) }))}
+                defaultValue={view}
+                size="filter"
+                onChange={(value) => pickView(value as View)}
+              />
             </div>
           </div>
           <div className="flex items-center gap-3 max-sm:w-full max-sm:flex-wrap max-sm:[&>button]:flex-1 sm:ml-auto">
             {chosen.length > 0 && (
               <p className="font-roboto text-sm leading-5 text-black/60 max-sm:w-full">
-                Đã chọn {chosen.length} ·{" "}
+                {t("Đã chọn {count}", { count: chosen.length })} ·{" "}
                 <button type="button" onClick={() => setSelected([])} className="text-[#2563eb] hover:underline">
-                  Bỏ chọn
+                  {t("Bỏ chọn")}
                 </button>
               </p>
             )}
             {canSettings && (
               <AdminButton variant="neutral" icon="/images/admin/gear.svg" onClick={() => setShowSettings((v) => !v)}>
-                Cài đặt
+                {t("Cài đặt")}
               </AdminButton>
             )}
             {canRun && (
               <AdminButton icon="/images/admin/link-white.svg" onClick={runQueue} disabled={running || chosen.length === 0}>
-                {chosen.length ? `Gắn link (${chosen.length})` : "Gắn link"}
+                {chosen.length ? t("Gắn link ({count})", { count: chosen.length }) : t("Gắn link")}
               </AdminButton>
             )}
           </div>
@@ -289,8 +341,8 @@ export function InternalLinkManager({ rows, settings, canRun, canSettings }: Pro
           <div className="sm:hidden">
             {canRun && visible.length > 0 && (
               <div className="flex h-12 items-center border-b border-black/12 bg-[#f2f2f2] px-4 font-roboto text-sm text-black/70">
-                <Checkbox checked={allSelected} indeterminate={someSelected} onChange={toggleAll} label="Chọn tất cả" />
-                <span className="ml-3">Chọn tất cả trang này</span>
+                <Checkbox checked={allSelected} indeterminate={someSelected} onChange={toggleAll} label={t("Chọn tất cả")} />
+                <span className="ml-3">{t("Chọn tất cả trang này")}</span>
               </div>
             )}
             <ul className="divide-y divide-black/12 font-roboto text-sm text-black/90">
@@ -298,7 +350,7 @@ export function InternalLinkManager({ rows, settings, canRun, canSettings }: Pro
                 <li key={row.id} className="flex gap-3 px-4 py-3">
                   {canRun && (
                     <div className="pt-0.5">
-                      <Checkbox checked={chosen.includes(row.id)} onChange={() => toggleOne(row.id)} label={`Chọn ${row.title}`} />
+                      <Checkbox checked={chosen.includes(row.id)} onChange={() => toggleOne(row.id)} label={t("Chọn {title}", { title: row.title })} />
                     </div>
                   )}
                   <div className="flex min-w-0 flex-1 flex-col gap-2">
@@ -308,29 +360,31 @@ export function InternalLinkManager({ rows, settings, canRun, canSettings }: Pro
                     <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5 text-xs leading-[17px] text-black/60">
                       <PostStatusBadge status={row.status} />
                       <span>
-                        Ra <b className="font-semibold text-black/87">{row.outgoing}</b>
-                        {row.homepage && " + trang chủ"}
+                        {t("Ra")} <b className="font-semibold text-black/87">{row.outgoing}</b>
+                        {row.homepage && ` + ${t("trang chủ")}`}
                       </span>
                       <span className={row.incoming === 0 ? "rounded-full border border-[#ffb74d] bg-[#fff8ec] px-2 py-0.5 text-[#b45309]" : ""}>
-                        Vào <b className="font-semibold">{row.incoming}</b>
+                        {t("Vào")} <b className="font-semibold">{row.incoming}</b>
                       </span>
                     </div>
                     <div className="flex items-center justify-between gap-3 text-xs leading-[17px]">
-                      <span className="text-black/50">{row.linkedAt ? `Gắn lúc ${dateFormat.format(new Date(row.linkedAt))}` : "Chưa gắn link"}</span>
+                      <span className="text-black/50">{row.linkedAt
+                          ? t("Gắn lúc {time}", { time: dateFormat.format(new Date(row.linkedAt)) })
+                          : t("Chưa gắn link")}</span>
                       <button
                         type="button"
                         onClick={() => setOpen(row)}
                         className="-my-2 inline-flex h-9 shrink-0 items-center gap-1.5 rounded-lg px-2 text-sm whitespace-nowrap text-[#2563eb] active:bg-[#eff6ff]"
                       >
                         <Image src="/images/admin/link-blue.svg" alt="" width={16} height={16} />
-                        {canRun ? "Xem & gắn" : "Xem link"}
+                        {canRun ? t("Xem & gắn") : t("Xem link")}
                       </button>
                     </div>
                   </div>
                 </li>
               ))}
               {visible.length === 0 && (
-                <li className="py-10 text-center text-black/60">{rows.length === 0 ? "Chưa có bài viết nào" : "Không có bài phù hợp"}</li>
+                <li className="py-10 text-center text-black/60">{rows.length === 0 ? t("Chưa có bài viết nào") : t("Không có bài phù hợp")}</li>
               )}
             </ul>
           </div>
@@ -341,16 +395,16 @@ export function InternalLinkManager({ rows, settings, canRun, canSettings }: Pro
                 <tr className="h-14 border-b border-[#e0e0e0]">
                   {canRun && (
                     <th className={`${th} w-[64px]`}>
-                      <Checkbox checked={allSelected} indeterminate={someSelected} onChange={toggleAll} label="Chọn tất cả" />
+                      <Checkbox checked={allSelected} indeterminate={someSelected} onChange={toggleAll} label={t("Chọn tất cả")} />
                     </th>
                   )}
-                  <th className={th}>Tên bài viết</th>
-                  <th className={`${th} w-[150px]`}>Trạng thái</th>
-                  <th className={`${th} w-[100px]`}>Link ra</th>
-                  <th className={`${th} w-[100px]`}>Link vào</th>
-                  <th className={`${th} w-[170px]`}>Gắn link lần cuối</th>
+                  <th className={th}>{t("Tên bài viết")}</th>
+                  <th className={`${th} w-[150px]`}>{t("Trạng thái")}</th>
+                  <th className={`${th} w-[100px]`}>{t("Link ra")}</th>
+                  <th className={`${th} w-[100px]`}>{t("Link vào")}</th>
+                  <th className={`${th} w-[170px]`}>{t("Gắn link lần cuối")}</th>
                   <th className={`${th} w-[120px]`}>
-                    <span className="sr-only">Thao tác</span>
+                    <span className="sr-only">{t("Thao tác")}</span>
                   </th>
                 </tr>
               </thead>
@@ -359,7 +413,7 @@ export function InternalLinkManager({ rows, settings, canRun, canSettings }: Pro
                   <tr key={row.id} className="h-14 border-b border-black/12 last:border-b-0 hover:bg-black/2">
                     {canRun && (
                       <td className={td}>
-                        <Checkbox checked={chosen.includes(row.id)} onChange={() => toggleOne(row.id)} label={`Chọn ${row.title}`} />
+                        <Checkbox checked={chosen.includes(row.id)} onChange={() => toggleOne(row.id)} label={t("Chọn {title}", { title: row.title })} />
                       </td>
                     )}
                     <td className={`${td} truncate`}>
@@ -372,7 +426,9 @@ export function InternalLinkManager({ rows, settings, canRun, canSettings }: Pro
                     </td>
                     <td className={td}>
                       {row.outgoing}
-                      {row.homepage && <span className="ml-1 text-xs text-black/38" title="Có link về trang chủ">+ trang chủ</span>}
+                      {row.homepage && <span className="ml-1 text-xs text-black/38" title={t("Có link về trang chủ")}>
+                          + {t("trang chủ")}
+                        </span>}
                     </td>
                     <td className={td}>
                       {row.incoming === 0 ? (
@@ -382,12 +438,12 @@ export function InternalLinkManager({ rows, settings, canRun, canSettings }: Pro
                       )}
                     </td>
                     <td className={`${td} text-black/70`}>
-                      {row.linkedAt ? dateFormat.format(new Date(row.linkedAt)) : <span className="text-black/38">Chưa gắn</span>}
+                      {row.linkedAt ? dateFormat.format(new Date(row.linkedAt)) : <span className="text-black/38">{t("Chưa gắn")}</span>}
                     </td>
                     <td className={td}>
                       <button type="button" onClick={() => setOpen(row)} className="inline-flex items-center gap-1.5 whitespace-nowrap text-[#2563eb] hover:underline">
                         <Image src="/images/admin/link-blue.svg" alt="" width={16} height={16} />
-                        {canRun ? "Xem & gắn" : "Xem link"}
+                        {canRun ? t("Xem & gắn") : t("Xem link")}
                       </button>
                     </td>
                   </tr>
@@ -395,7 +451,7 @@ export function InternalLinkManager({ rows, settings, canRun, canSettings }: Pro
                 {visible.length === 0 && (
                   <tr>
                     <td colSpan={canRun ? 7 : 6} className="py-10 text-center text-black/60">
-                      {rows.length === 0 ? "Chưa có bài viết nào" : "Không có bài phù hợp"}
+                      {rows.length === 0 ? t("Chưa có bài viết nào") : t("Không có bài phù hợp")}
                     </td>
                   </tr>
                 )}
@@ -412,9 +468,9 @@ export function InternalLinkManager({ rows, settings, canRun, canSettings }: Pro
               }}
             />
             <p className="font-roboto text-sm leading-5 text-black/60">
-              Hiển thị từ {from} đến {to} trong {filtered.length} kết quả
+              {t("Hiển thị từ {from} đến {to} trong {total} kết quả", { from, to, total: filtered.length })}
             </p>
-            <PageNav label="Phân trang bài viết" page={current} pageCount={pageCount} onChange={setPage} />
+            <PageNav label={t("Phân trang bài viết")} page={current} pageCount={pageCount} onChange={setPage} />
           </div>
         </div>
       </div>
@@ -433,6 +489,7 @@ export function InternalLinkManager({ rows, settings, canRun, canSettings }: Pro
 }
 
 function SettingsCard({ initial, onClose }: { initial: InternalLinkSettings; onClose: () => void }) {
+  const t = useAdminT();
   const router = useRouter();
   const [value, setValue] = useState(initial);
   const [busy, setBusy] = useState(false);
@@ -452,11 +509,11 @@ function SettingsCard({ initial, onClose }: { initial: InternalLinkSettings; onC
     const data = await response?.json().catch(() => null);
     setBusy(false);
     if (!response?.ok) {
-      setMessage({ ok: false, text: typeof data?.error === "string" ? data.error : "Không lưu được cài đặt." });
+      setMessage({ ok: false, text: typeof data?.error === "string" ? data.error : t("Không lưu được cài đặt.") });
       return;
     }
     setValue(data.settings);
-    setMessage({ ok: true, text: "Đã lưu cài đặt." });
+    setMessage({ ok: true, text: t("Đã lưu cài đặt.") });
     router.refresh();
   };
 
@@ -489,24 +546,28 @@ function SettingsCard({ initial, onClose }: { initial: InternalLinkSettings; onC
   return (
     <form onSubmit={save}>
       <Card
-        title="Cài đặt internal link"
-        subtitle="Áp dụng cho nút Gắn link, gợi ý ở đây và hàng đợi viết bài AI."
+        title={t("Cài đặt internal link")}
+        subtitle={t("Áp dụng cho nút Gắn link, gợi ý ở đây và hàng đợi viết bài AI.")}
         action={
-          <button type="button" aria-label="Đóng cài đặt" onClick={onClose} className="shrink-0 rounded-lg transition-opacity hover:opacity-70">
+          <button type="button" aria-label={t("Đóng cài đặt")} onClick={onClose} className="shrink-0 rounded-lg transition-opacity hover:opacity-70">
             <Image src="/images/admin/close.svg" alt="" width={24} height={24} />
           </button>
         }
       >
         <div className="grid gap-3 font-roboto lg:grid-cols-3">
-          {toggle("autoAfterAi", "Tự gắn khi AI viết xong", "Hàng đợi AI gắn link ra và link vào ngay sau khi lưu bài.")}
-          {toggle("homepage", "Link về trang chủ", "Tên thương hiệu trong bài thành link về trang chủ.")}
-          {toggle("self", "Self-link", "Từ khoá trỏ về chính bài. Ít giá trị SEO, nên để tắt.")}
+          {toggle(
+            "autoAfterAi",
+            t("Tự gắn khi AI viết xong"),
+            t("Hàng đợi AI gắn link ra và link vào ngay sau khi lưu bài."),
+          )}
+          {toggle("homepage", t("Link về trang chủ"), t("Tên thương hiệu trong bài thành link về trang chủ."))}
+          {toggle("self", t("Self-link"), t("Từ khoá trỏ về chính bài. Ít giá trị SEO, nên để tắt."))}
         </div>
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          {number("related", "Số link ra mỗi lần", "Tới bài liên quan, 0–5.")}
-          {number("reverse", "Số link vào mỗi lần", "Bài khác chèn link về bài này, 0–5.")}
-          {number("maxIncoming", "Tối đa link vào mỗi bài", "Đủ số này thì bài không nhận thêm.")}
-          {number("minScore", "Độ giống tối thiểu", "0.1–0.9. Cao hơn: ít link nhưng sát chủ đề hơn.", 0.05)}
+          {number("related", t("Số link ra mỗi lần"), t("Tới bài liên quan, 0–5."))}
+          {number("reverse", t("Số link vào mỗi lần"), t("Bài khác chèn link về bài này, 0–5."))}
+          {number("maxIncoming", t("Tối đa link vào mỗi bài"), t("Đủ số này thì bài không nhận thêm."))}
+          {number("minScore", t("Độ giống tối thiểu"), t("0.1–0.9. Cao hơn: ít link nhưng sát chủ đề hơn."), 0.05)}
         </div>
         <div className="flex items-center justify-end gap-3">
           {message && (
@@ -515,7 +576,7 @@ function SettingsCard({ initial, onClose }: { initial: InternalLinkSettings; onC
             </p>
           )}
           <AdminButton type="submit" icon="/images/admin/floppy.svg" disabled={busy}>
-            {busy ? "Đang lưu…" : "Lưu cài đặt"}
+            {busy ? t("Đang lưu…") : t("Lưu cài đặt")}
           </AdminButton>
         </div>
       </Card>

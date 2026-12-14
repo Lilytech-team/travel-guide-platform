@@ -2,8 +2,9 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { Select } from "@/components/ui/select";
+import type { AdminT } from "@/lib/admin/i18n";
 import { formatCost } from "@/lib/ai/pricing";
 import {
   AI_JOB_STATUS_LABEL,
@@ -18,6 +19,7 @@ import {
 } from "@/lib/posts/ai-queue-types";
 import { MAX_ILLUSTRATIONS } from "@/lib/posts/ai-types";
 import { AdminButton, AdminHeader } from "./admin-header";
+import { useAdminIntlLocale, useAdminT } from "./admin-locale";
 import { Checkbox, Switch } from "./admin-ui";
 import { downloadAiTemplate, readAiSheet } from "./post-ai-xlsx";
 import { internalLinkPosts } from "./post-ai";
@@ -58,17 +60,18 @@ function check(
   rows: AiSheetRow[],
   categories: Category[],
   taken: Set<string>,
+  t: AdminT,
 ): Draft[] {
   const seen = new Set<string>();
   return rows.map((row) => {
     const errors: string[] = [];
     const warnings: string[] = [];
-    if (!row.title) errors.push("Thiếu tiêu đề.");
-    else if (row.title.length > 300) errors.push("Tiêu đề dài quá 300 ký tự.");
+    if (!row.title) errors.push(t("Thiếu tiêu đề."));
+    else if (row.title.length > 300) errors.push(t("Tiêu đề dài quá 300 ký tự."));
     const key = normalize(row.title);
-    if (key && taken.has(key)) warnings.push("Đã có bài cùng tiêu đề.");
+    if (key && taken.has(key)) warnings.push(t("Đã có bài cùng tiêu đề."));
     else if (key && seen.has(key))
-      warnings.push("Trùng tiêu đề với dòng khác trong file.");
+      warnings.push(t("Trùng tiêu đề với dòng khác trong file."));
     seen.add(key);
 
     let categoryId: string | null = null;
@@ -80,7 +83,9 @@ function check(
       if (found) categoryId = found.id;
       else
         warnings.push(
-          `Không có chuyên mục "${row.category}", dùng chuyên mục mặc định.`,
+          t('Không có chuyên mục "{category}", dùng chuyên mục mặc định.', {
+            category: row.category,
+          }),
         );
     }
     return { ...row, categoryId, errors, warnings };
@@ -89,6 +94,7 @@ function check(
 
 async function send(
   body: unknown,
+  t: AdminT,
 ): Promise<{ jobs: AiJobRow[]; added?: number }> {
   const response = await fetch("/api/admin/posts/ai-queue", {
     method: "POST",
@@ -98,7 +104,7 @@ async function send(
   const result = await response?.json().catch(() => null);
   if (!response?.ok || !result?.jobs)
     throw new Error(
-      result?.error ?? "Không kết nối được máy chủ. Vui lòng thử lại.",
+      result?.error ?? t("Không kết nối được máy chủ. Vui lòng thử lại."),
     );
   return result;
 }
@@ -192,6 +198,7 @@ const STATUS_CLASS: Record<AiJobStatus, string> = {
 };
 
 function JobBadge({ status }: { status: AiJobStatus }) {
+  const t = useAdminT();
   return (
     <span
       className={`inline-flex shrink-0 items-center gap-1.5 rounded-full border px-3 py-1 text-xs leading-[17px] font-medium ${STATUS_CLASS[status]}`}
@@ -202,7 +209,7 @@ function JobBadge({ status }: { status: AiJobStatus }) {
           className="size-3 animate-spin rounded-full border-2 border-current border-t-transparent"
         />
       )}
-      {AI_JOB_STATUS_LABEL[status]}
+      {t(AI_JOB_STATUS_LABEL[status])}
     </span>
   );
 }
@@ -212,19 +219,23 @@ const clock = (ms: number) => {
   return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`;
 };
 
-const timeFormat = new Intl.DateTimeFormat("vi-VN", {
+const TIME_FORMAT: Intl.DateTimeFormatOptions = {
   timeZone: "Asia/Ho_Chi_Minh",
   hour: "2-digit",
   minute: "2-digit",
   day: "2-digit",
   month: "2-digit",
-});
+};
 
-function optionSummary(o: AiJobOptions) {
+/** Chữ đầu của nhãn độ dài: "Ngắn", "Vừa", "Dài" (tiếng Anh: "Short", "Medium", "Long"). */
+const lengthWord = (length: AiPostLength, t: AdminT) =>
+  t(AI_LENGTH_LABEL[length]).split(" ")[0];
+
+function optionSummary(o: AiJobOptions, t: AdminT) {
   return [
-    AI_LENGTH_LABEL[o.length].split(" ")[0],
-    o.cover ? "ảnh bìa" : "",
-    o.images ? `${o.images} ảnh` : "",
+    lengthWord(o.length, t),
+    o.cover ? t("ảnh bìa") : "",
+    o.images ? t("{n} ảnh", { n: o.images }) : "",
     o.translate ? "EN" : "",
   ]
     .filter(Boolean)
@@ -250,6 +261,12 @@ export function PostAiQueue({
   canPublish,
   initialJobs,
 }: Props) {
+  const t = useAdminT();
+  const intlLocale = useAdminIntlLocale();
+  const timeFormat = useMemo(
+    () => new Intl.DateTimeFormat(intlLocale, TIME_FORMAT),
+    [intlLocale],
+  );
   const [jobs, setJobs] = useState(initialJobs);
   const [options, setOptions] = useState<AiJobOptions>(DEFAULT_AI_OPTIONS);
   const [defaultCategory, setDefaultCategory] = useState("");
@@ -294,16 +311,19 @@ export function PostAiQueue({
     setError("");
     setNotice("");
     if (!/\.xlsx$/i.test(file.name))
-      return setError("Hãy chọn file Excel có đuôi .xlsx.");
-    setBusy("Đang đọc file…");
+      return setError(t("Hãy chọn file Excel có đuôi .xlsx."));
+    setBusy("read");
     try {
-      const rows = await readAiSheet(file);
-      if (rows.length === 0) throw new Error("File không có dòng nào.");
+      const rows = await readAiSheet(file, t);
+      if (rows.length === 0) throw new Error(t("File không có dòng nào."));
       if (rows.length > MAX_AI_ROWS)
         throw new Error(
-          `File có ${rows.length} dòng, mỗi lần tối đa ${MAX_AI_ROWS} bài. Hãy tách thành nhiều file.`,
+          t(
+            "File có {rows} dòng, mỗi lần tối đa {max} bài. Hãy tách thành nhiều file.",
+            { rows: rows.length, max: MAX_AI_ROWS },
+          ),
         );
-      const checked = check(rows, categories, new Set(takenTitles));
+      const checked = check(rows, categories, new Set(takenTitles), t);
       setFileName(file.name);
       setDrafts(checked);
       setPicked(
@@ -311,7 +331,7 @@ export function PostAiQueue({
       );
     } catch (failure) {
       setError(
-        failure instanceof Error ? failure.message : "Không đọc được file.",
+        failure instanceof Error ? failure.message : t("Không đọc được file."),
       );
     } finally {
       setBusy("");
@@ -331,7 +351,7 @@ export function PostAiQueue({
     );
     if (busy || rows.length === 0) return;
     setError("");
-    setBusy("Đang đưa vào hàng đợi…");
+    setBusy("enqueue");
     try {
       const result = await send({
         action: "enqueue",
@@ -342,10 +362,13 @@ export function PostAiQueue({
           note: d.note,
           categoryId: d.categoryId ?? defaultCategory,
         })),
-      });
+      }, t);
       setJobs(result.jobs);
       setNotice(
-        `Đã đưa ${result.added} bài vào hàng đợi. AI sẽ viết lần lượt, bạn có thể đóng trang này.`,
+        t(
+          "Đã đưa {n} bài vào hàng đợi. AI sẽ viết lần lượt, bạn có thể đóng trang này.",
+          { n: result.added ?? rows.length },
+        ),
       );
       setFilter("");
       clearFile();
@@ -353,7 +376,7 @@ export function PostAiQueue({
       setError(
         failure instanceof Error
           ? failure.message
-          : "Không đưa được vào hàng đợi.",
+          : t("Không đưa được vào hàng đợi."),
       );
     } finally {
       setBusy("");
@@ -364,18 +387,23 @@ export function PostAiQueue({
     if (busy || ids.length === 0) return;
     if (
       action === "remove" &&
-      !(await askConfirm({ title: `Xóa ${ids.length} dòng khỏi hàng đợi?`, message: "Bài đã viết vẫn được giữ.", confirmLabel: "Xóa", danger: true }))
+      !(await askConfirm({
+        title: t("Xóa {n} dòng khỏi hàng đợi?", { n: ids.length }),
+        message: t("Bài đã viết vẫn được giữ."),
+        confirmLabel: t("Xóa"),
+        danger: true,
+      }))
     )
       return;
     setError("");
     setBusy(action);
     try {
-      const result = await send({ action, ids });
+      const result = await send({ action, ids }, t);
       setJobs(result.jobs);
       setSelected(selected.filter((id) => !ids.includes(id)));
     } catch (failure) {
       setError(
-        failure instanceof Error ? failure.message : "Không thực hiện được.",
+        failure instanceof Error ? failure.message : t("Không thực hiện được."),
       );
     } finally {
       setBusy("");
@@ -389,7 +417,7 @@ export function PostAiQueue({
     if (busy || postIds.length === 0) return;
     setError("");
     setBusy("export");
-    const failure = await exportPostsXlsx(postIds);
+    const failure = await exportPostsXlsx(postIds, t);
     setBusy("");
     if (failure) setError(failure);
   };
@@ -405,23 +433,35 @@ export function PostAiQueue({
     setNotice("");
     setBusy("internal-link");
     try {
-      const { results } = await internalLinkPosts(items);
+      const { results } = await internalLinkPosts(items, t);
       const ok = results.filter((r) => r.ok);
       const links = ok.reduce((sum, r) => sum + r.applied, 0);
       const failed = results.filter((r) => !r.ok);
-      const parts = [`Đã gắn ${links} link cho ${ok.length}/${results.length} bài.`];
-      if (failed.length) parts.push(`${failed.length} bài lỗi: ${failed.map((r) => r.title || r.postId).join(", ")}.`);
+      const parts = [
+        t("Đã gắn {links} link cho {ok}/{total} bài.", {
+          links,
+          ok: ok.length,
+          total: results.length,
+        }),
+      ];
+      if (failed.length)
+        parts.push(
+          t("{n} bài lỗi: {titles}.", {
+            n: failed.length,
+            titles: failed.map((r) => r.title || r.postId).join(", "),
+          }),
+        );
       setNotice(parts.join(" "));
     } catch (e) {
-      setError(e instanceof Error ? e.message : "Không gắn được internal link.");
+      setError(e instanceof Error ? e.message : t("Không gắn được internal link."));
     }
     setBusy("");
   };
 
   const template = async () => {
-    setBusy("Đang tạo file mẫu…");
-    await downloadAiTemplate().catch(() =>
-      setError("Không tạo được file mẫu."),
+    setBusy("template");
+    await downloadAiTemplate(t).catch(() =>
+      setError(t("Không tạo được file mẫu.")),
     );
     setBusy("");
   };
@@ -442,17 +482,23 @@ export function PostAiQueue({
   const totalTokens = jobs.reduce((sum, job) => sum + job.tokens, 0);
 
   const categoryOptions = [
-    { value: "", label: "Không có chuyên mục" },
+    { value: "", label: t("Không có chuyên mục") },
     ...categories.map((c) => ({ value: c.id, label: c.name })),
   ];
+  // Gợi ý dưới ô thả file: tách bản dịch tại `{link}` và `{column}` để chèn phần gạch chân, in đậm.
+  const pickHint = t(
+    "hoặc {link}. Cột bắt buộc: {column}. Không bắt buộc: Chuyên mục, Từ khoá, Ghi chú cho AI. Tối đa {n} bài mỗi lần.",
+    { n: MAX_AI_ROWS },
+  ).split(/\{link\}|\{column\}/);
+
   const categoryName = (id: string | null) =>
     categories.find((c) => c.id === id)?.name;
 
   return (
     <>
       <AdminHeader
-        title="Viết bài bằng AI"
-        subtitle="Nhập tiêu đề từ Excel, AI tự viết từng bài"
+        title={t("Viết bài bằng AI")}
+        subtitle={t("Nhập tiêu đề từ Excel, AI tự viết từng bài")}
         backHref="/admin/posts"
       >
         <AdminButton
@@ -461,7 +507,7 @@ export function PostAiQueue({
           disabled={!!busy}
           onClick={template}
         >
-          Tải file mẫu
+          {t("Tải file mẫu")}
         </AdminButton>
         {drafts.length > 0 && (
           <AdminButton
@@ -469,9 +515,9 @@ export function PostAiQueue({
             disabled={!!busy || pickedCount === 0}
             onClick={enqueue}
           >
-            {busy === "Đang đưa vào hàng đợi…"
-              ? busy
-              : `Viết ${pickedCount} bài`}
+            {busy === "enqueue"
+              ? t("Đang đưa vào hàng đợi…")
+              : t("Viết {n} bài", { n: pickedCount })}
           </AdminButton>
         )}
       </AdminHeader>
@@ -510,18 +556,18 @@ export function PostAiQueue({
                   />
                 </span>
                 <span className="text-base leading-6 font-semibold text-black/90">
-                  {busy.startsWith("Đang đọc")
-                    ? busy
-                    : "Kéo thả file Excel danh sách tiêu đề vào đây"}
+                  {busy === "read"
+                    ? t("Đang đọc file…")
+                    : t("Kéo thả file Excel danh sách tiêu đề vào đây")}
                 </span>
                 <span className="max-w-[520px] font-roboto text-sm leading-5 text-black/60">
-                  hoặc{" "}
+                  {pickHint[0]}
                   <span className="text-[#2563eb] underline">
-                    chọn file .xlsx
+                    {t("chọn file .xlsx")}
                   </span>
-                  . Cột bắt buộc: <strong>Tiêu đề</strong>. Không bắt buộc:
-                  Chuyên mục, Từ khoá, Ghi chú cho AI. Tối đa {MAX_AI_ROWS} bài
-                  mỗi lần.
+                  {pickHint[1]}
+                  <strong>{t("Tiêu đề")}</strong>
+                  {pickHint[2]}
                 </span>
                 <input
                   ref={input}
@@ -535,8 +581,11 @@ export function PostAiQueue({
               <div className="overflow-hidden rounded-2xl border border-black/12 bg-white max-sm:-mx-4 max-sm:rounded-none max-sm:border-x-0">
                 <div className="flex flex-wrap items-center justify-between gap-2 border-b border-black/12 px-4 py-3">
                   <p className="font-roboto text-sm leading-5 text-black/60">
-                    File <strong className="text-black/90">{fileName}</strong> ·{" "}
-                    {drafts.length} dòng · đã chọn {pickedCount}
+                    {t("File")} <strong className="text-black/90">{fileName}</strong> ·{" "}
+                    {t("{n} dòng · đã chọn {picked}", {
+                      n: drafts.length,
+                      picked: pickedCount,
+                    })}
                   </p>
                   <button
                     type="button"
@@ -544,7 +593,7 @@ export function PostAiQueue({
                     disabled={!!busy}
                     className="font-roboto text-sm text-[#2563eb] hover:underline disabled:opacity-50"
                   >
-                    Chọn file khác
+                    {t("Chọn file khác")}
                   </button>
                 </div>
                 <div className="relative overflow-x-auto">
@@ -561,14 +610,14 @@ export function PostAiQueue({
                                   allPicked ? [] : valid.map((d) => d.line),
                                 )
                               }
-                              label="Chọn tất cả"
+                              label={t("Chọn tất cả")}
                             />
-                            Dòng
+                            {t("Dòng")}
                           </div>
                         </th>
-                        <th className={th}>Tiêu đề</th>
-                        <th className={`${th} w-[160px]`}>Chuyên mục</th>
-                        <th className={`${th} w-[240px]`}>Kiểm tra</th>
+                        <th className={th}>{t("Tiêu đề")}</th>
+                        <th className={`${th} w-[160px]`}>{t("Chuyên mục")}</th>
+                        <th className={`${th} w-[240px]`}>{t("Kiểm tra")}</th>
                       </tr>
                     </thead>
                     <tbody className="leading-5">
@@ -595,7 +644,7 @@ export function PostAiQueue({
                                           : [...picked, d.line],
                                       )
                                     }
-                                    label={`Chọn dòng ${d.line}`}
+                                    label={t("Chọn dòng {line}", { line: d.line })}
                                   />
                                 ) : (
                                   <span
@@ -610,24 +659,24 @@ export function PostAiQueue({
                               <p
                                 className={`font-medium ${d.title ? "" : "text-black/38 italic"}`}
                               >
-                                {d.title || "(không có tiêu đề)"}
+                                {d.title || t("(không có tiêu đề)")}
                               </p>
                               {(d.keyword || d.note) && (
                                 <p className="mt-0.5 text-xs leading-[17px] text-black/50">
-                                  {d.keyword && <>Từ khoá: {d.keyword}</>}
+                                  {d.keyword && t("Từ khoá: {keyword}", { keyword: d.keyword })}
                                   {d.keyword && d.note && " · "}
-                                  {d.note && <>Ghi chú: {d.note}</>}
+                                  {d.note && t("Ghi chú: {note}", { note: d.note })}
                                 </p>
                               )}
                             </td>
                             <td className={td}>
                               {category ?? (
-                                <span className="text-black/38">Chưa có</span>
+                                <span className="text-black/38">{t("Chưa có")}</span>
                               )}
                             </td>
                             <td className={td}>
                               {ok && d.warnings.length === 0 && (
-                                <span className="text-[#2e7d32]">Hợp lệ</span>
+                                <span className="text-[#2e7d32]">{t("Hợp lệ")}</span>
                               )}
                               <ul className="flex flex-col gap-1 text-xs leading-[17px]">
                                 {d.errors.map((m) => (
@@ -654,82 +703,82 @@ export function PostAiQueue({
 
           <section className="flex flex-col gap-4 rounded-2xl border border-black/12 bg-white p-4">
             <h2 className="text-base leading-6 font-semibold text-black/90">
-              Tuỳ chọn viết bài
+              {t("Tuỳ chọn viết bài")}
             </h2>
-            <OptionRow label="Độ dài bài">
+            <OptionRow label={t("Độ dài bài")}>
               <Segmented<AiPostLength>
-                label="Độ dài bài"
+                label={t("Độ dài bài")}
                 value={options.length}
                 onChange={(v) => set("length", v)}
                 options={(Object.keys(AI_LENGTH_LABEL) as AiPostLength[]).map(
                   (value) => ({
                     value,
-                    label: AI_LENGTH_LABEL[value].split(" ")[0],
+                    label: lengthWord(value, t),
                   }),
                 )}
               />
             </OptionRow>
             <OptionRow
-              label="Ảnh minh hoạ trong bài"
-              hint="AI vẽ và chèn vào các mục chính, kèm alt và chú thích"
+              label={t("Ảnh minh hoạ trong bài")}
+              hint={t("AI vẽ và chèn vào các mục chính, kèm alt và chú thích")}
             >
               <Segmented<number>
-                label="Số ảnh minh hoạ"
+                label={t("Số ảnh minh hoạ")}
                 value={options.images}
                 onChange={(v) => set("images", v)}
                 options={Array.from(
                   { length: MAX_ILLUSTRATIONS + 1 },
-                  (_, n) => ({ value: n, label: n ? String(n) : "Không" }),
+                  (_, n) => ({ value: n, label: n ? String(n) : t("Không") }),
                 )}
               />
             </OptionRow>
             <div className="flex items-center justify-between gap-4">
-              <OptionRow label="Ảnh bìa" hint="Vẽ ảnh bìa theo tiêu đề">
+              <OptionRow label={t("Ảnh bìa")} hint={t("Vẽ ảnh bìa theo tiêu đề")}>
                 {null}
               </OptionRow>
               <Switch
                 checked={options.cover}
                 onChange={(v) => set("cover", v)}
-                label="Vẽ ảnh bìa"
+                label={t("Vẽ ảnh bìa")}
               />
             </div>
             <div className="flex items-center justify-between gap-4">
               <OptionRow
-                label="Bản tiếng Anh"
-                hint="Dịch thêm sang tiếng Anh cho trang /en"
+                label={t("Bản tiếng Anh")}
+                hint={t("Dịch thêm sang tiếng Anh cho trang /en")}
               >
                 {null}
               </OptionRow>
               <Switch
                 checked={options.translate}
                 onChange={(v) => set("translate", v)}
-                label="Dịch tiếng Anh"
+                label={t("Dịch tiếng Anh")}
               />
             </div>
             <OptionRow
-              label="Sau khi viết xong"
+              label={t("Sau khi viết xong")}
               hint={
-                canPublish ? undefined : "Bạn không có quyền xuất bản trực tiếp"
+                canPublish ? undefined : t("Bạn không có quyền xuất bản trực tiếp")
               }
             >
               <Segmented<AiJobOptions["status"]>
-                label="Trạng thái bài sau khi viết"
+                label={t("Trạng thái bài sau khi viết")}
                 value={options.status}
                 onChange={(v) => set("status", v)}
                 options={[
-                  { value: "draft", label: "Bản nháp" },
-                  { value: "pending", label: "Chờ duyệt" },
+                  { value: "draft", label: t("Bản nháp") },
+                  { value: "pending", label: t("Chờ duyệt") },
                   {
                     value: "published",
-                    label: "Xuất bản",
+                    label: t("Xuất bản"),
                     disabled: !canPublish,
                   },
                 ]}
               />
             </OptionRow>
             <OptionRow
-              label="Chuyên mục mặc định"
-              hint="Cho dòng để trống hoặc không khớp chuyên mục"
+              label={t("Chuyên mục mặc định")}
+              hint={t("Cho dòng để trống hoặc không khớp chuyên mục")}
             >
               <Select
                 name="defaultCategory"
@@ -740,9 +789,10 @@ export function PostAiQueue({
               />
             </OptionRow>
             <p className="rounded-xl bg-[#f5f5f5] px-3 py-2 font-roboto text-xs leading-[17px] text-black/60">
-              Mỗi bài mất khoảng {options.length === "long" ? "2–3" : "1–2"}{" "}
-              phút. AI viết 2 bài cùng lúc, chạy trên máy chủ nên đóng trang vẫn
-              tiếp tục.
+              {t(
+                "Mỗi bài mất khoảng {minutes} phút. AI viết 2 bài cùng lúc, chạy trên máy chủ nên đóng trang vẫn tiếp tục.",
+                { minutes: options.length === "long" ? "2–3" : "1–2" },
+              )}
             </p>
           </section>
         </div>
@@ -750,11 +800,11 @@ export function PostAiQueue({
         <section className="flex flex-col gap-3">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <h2 className="text-xl leading-[30px] font-medium text-black/90">
-              Hàng đợi
+              {t("Hàng đợi")}
             </h2>
             {totalTokens > 0 && (
               <p className="font-roboto text-xs leading-[17px] text-black/60">
-                Tổng chi phí AI:{" "}
+                {t("Tổng chi phí AI:")}{" "}
                 {formatCost({ usd: totalUsd, tokens: totalTokens })}
               </p>
             )}
@@ -774,7 +824,7 @@ export function PostAiQueue({
                       : "border-black/12 bg-white text-black/73 hover:border-black/30"
                   }`}
                 >
-                  {f.label}
+                  {t(f.label)}
                   <span
                     className={
                       filter === f.value ? "text-white/80" : "text-black/40"
@@ -790,13 +840,13 @@ export function PostAiQueue({
           {chosen.length > 0 && (
             <div className="flex flex-wrap items-center gap-2 rounded-xl border border-[#93c5fd] bg-[#eff6ff] px-4 py-2 font-roboto text-sm">
               <span className="mr-auto text-black/73">
-                Đã chọn {chosen.length} ·{" "}
+                {t("Đã chọn {n}", { n: chosen.length })} ·{" "}
                 <button
                   type="button"
                   onClick={() => setSelected([])}
                   className="text-[#2563eb] hover:underline"
                 >
-                  Bỏ chọn
+                  {t("Bỏ chọn")}
                 </button>
               </span>
               {chosenJobs.some((j) => j.status === "done" && j.postId) && (
@@ -806,7 +856,7 @@ export function PostAiQueue({
                   onClick={() => exportDone(chosen)}
                   className="font-medium text-[#2563eb] hover:underline disabled:opacity-50"
                 >
-                  {busy === "export" ? "Đang xuất…" : "Xuất Excel"}
+                  {busy === "export" ? t("Đang xuất…") : t("Xuất Excel")}
                 </button>
               )}
               {chosenJobs.some((j) => j.status === "done" && j.postId) && (
@@ -816,7 +866,7 @@ export function PostAiQueue({
                   onClick={() => internalLink(chosen)}
                   className="font-medium text-[#2563eb] hover:underline disabled:opacity-50"
                 >
-                  {busy === "internal-link" ? "Đang gắn link…" : "Internal link"}
+                  {busy === "internal-link" ? t("Đang gắn link…") : t("Internal link")}
                 </button>
               )}
               {chosenJobs.some(
@@ -828,7 +878,7 @@ export function PostAiQueue({
                   onClick={() => act("retry", chosen)}
                   className="font-medium text-[#2563eb] hover:underline disabled:opacity-50"
                 >
-                  Viết lại
+                  {t("Viết lại")}
                 </button>
               )}
               {chosenJobs.some(
@@ -840,7 +890,7 @@ export function PostAiQueue({
                   onClick={() => act("cancel", chosen)}
                   className="font-medium text-[#b45309] hover:underline disabled:opacity-50"
                 >
-                  Huỷ
+                  {t("Huỷ")}
                 </button>
               )}
               {chosenJobs.some((j) => j.status !== "running") && (
@@ -850,7 +900,7 @@ export function PostAiQueue({
                   onClick={() => act("remove", chosen)}
                   className="font-medium text-[#c62828] hover:underline disabled:opacity-50"
                 >
-                  Xoá khỏi danh sách
+                  {t("Xoá khỏi danh sách")}
                 </button>
               )}
             </div>
@@ -859,8 +909,8 @@ export function PostAiQueue({
           {visible.length === 0 ? (
             <p className="rounded-2xl border border-black/12 bg-white px-4 py-10 text-center font-roboto text-sm text-black/60">
               {jobs.length === 0
-                ? "Chưa có bài nào trong hàng đợi. Nhập file Excel ở trên để bắt đầu."
-                : "Không có bài nào ở mục này."}
+                ? t("Chưa có bài nào trong hàng đợi. Nhập file Excel ở trên để bắt đầu.")
+                : t("Không có bài nào ở mục này.")}
             </p>
           ) : (
             <div className="overflow-hidden rounded-2xl border border-black/12 bg-white max-sm:-mx-4 max-sm:rounded-none max-sm:border-x-0">
@@ -889,15 +939,15 @@ export function PostAiQueue({
                                   ],
                             )
                           }
-                          label="Chọn tất cả"
+                          label={t("Chọn tất cả")}
                         />
                       </th>
-                      <th className={th}>Bài viết</th>
-                      <th className={`${th} w-[150px]`}>Chuyên mục</th>
-                      <th className={`${th} w-[230px]`}>Trạng thái</th>
-                      <th className={`${th} w-[130px]`}>Chi phí</th>
+                      <th className={th}>{t("Bài viết")}</th>
+                      <th className={`${th} w-[150px]`}>{t("Chuyên mục")}</th>
+                      <th className={`${th} w-[230px]`}>{t("Trạng thái")}</th>
+                      <th className={`${th} w-[130px]`}>{t("Chi phí")}</th>
                       <th className={`${th} w-[120px]`}>
-                        <span className="sr-only">Thao tác</span>
+                        <span className="sr-only">{t("Thao tác")}</span>
                       </th>
                     </tr>
                   </thead>
@@ -926,7 +976,7 @@ export function PostAiQueue({
                                     : [...chosen, job.id],
                                 )
                               }
-                              label={`Chọn ${job.title}`}
+                              label={t("Chọn {title}", { title: job.title })}
                             />
                           </td>
                           <td className={td}>
@@ -941,8 +991,9 @@ export function PostAiQueue({
                               <p className="font-medium">{job.title}</p>
                             )}
                             <p className="mt-0.5 text-xs leading-[17px] text-black/50">
-                              {optionSummary(job.options)}
-                              {job.keyword && ` · Từ khoá: ${job.keyword}`}
+                              {optionSummary(job.options, t)}
+                              {job.keyword &&
+                                ` · ${t("Từ khoá: {keyword}", { keyword: job.keyword })}`}
                               {` · ${timeFormat.format(new Date(job.createdAt))}`}
                               {job.createdBy && ` · ${job.createdBy}`}
                             </p>
@@ -958,13 +1009,13 @@ export function PostAiQueue({
                             )}
                             {job.status === "done" && !job.postId && (
                               <p className="mt-1 text-xs leading-[17px] text-black/50">
-                                Bài đã bị xoá.
+                                {t("Bài đã bị xoá.")}
                               </p>
                             )}
                           </td>
                           <td className={td}>
                             {job.category || (
-                              <span className="text-black/38">Chưa có</span>
+                              <span className="text-black/38">{t("Chưa có")}</span>
                             )}
                           </td>
                           <td className={td}>
@@ -972,13 +1023,13 @@ export function PostAiQueue({
                               <JobBadge status={job.status} />
                               {job.status === "running" && (
                                 <span className="text-xs leading-[17px] text-black/60">
-                                  {job.step || "Bắt đầu"}…{" "}
+                                  {t(job.step || "Bắt đầu")}…{" "}
                                   {started > 0 && clock(now - started)}
                                 </span>
                               )}
                               {took > 0 && job.status === "done" && (
                                 <span className="text-xs leading-[17px] text-black/50">
-                                  Viết trong {clock(took)}
+                                  {t("Viết trong {time}", { time: clock(took) })}
                                 </span>
                               )}
                             </div>
@@ -997,7 +1048,7 @@ export function PostAiQueue({
                                   href={`/admin/posts/${job.postId}`}
                                   className="text-[#2563eb] hover:underline"
                                 >
-                                  Xem bài
+                                  {t("Xem bài")}
                                 </Link>
                               )}
                               {(job.status === "failed" ||
@@ -1008,7 +1059,7 @@ export function PostAiQueue({
                                   onClick={() => act("retry", [job.id])}
                                   className="text-[#2563eb] hover:underline disabled:opacity-50"
                                 >
-                                  Viết lại
+                                  {t("Viết lại")}
                                 </button>
                               )}
                               {(job.status === "queued" ||
@@ -1019,7 +1070,7 @@ export function PostAiQueue({
                                   onClick={() => act("cancel", [job.id])}
                                   className="text-[#b45309] hover:underline disabled:opacity-50"
                                 >
-                                  Huỷ
+                                  {t("Huỷ")}
                                 </button>
                               )}
                             </div>
@@ -1038,7 +1089,7 @@ export function PostAiQueue({
           href="/admin/posts/import"
           className="self-start font-roboto text-sm text-[#2563eb] hover:underline"
         >
-          Đã có nội dung viết sẵn? Nhập bài viết hoàn chỉnh từ Excel
+          {t("Đã có nội dung viết sẵn? Nhập bài viết hoàn chỉnh từ Excel")}
         </Link>
       </div>
     </>

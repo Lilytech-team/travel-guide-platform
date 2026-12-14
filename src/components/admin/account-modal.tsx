@@ -8,6 +8,7 @@ import { COUNTRIES } from "@/data/countries";
 import type { Role } from "@/lib/roles/types";
 import type { AccountInput, AccountKind, AccountRow } from "@/lib/users/types";
 import { AdminButton } from "./admin-header";
+import { useAdminT } from "./admin-locale";
 import { useModalExit } from "./use-modal-exit";
 import { Field, fieldClass } from "./admin-ui";
 import { DropZone, uploadMedia } from "./editor-modals";
@@ -30,9 +31,9 @@ type AccountModalProps = {
 const COUNTRY_OPTIONS = COUNTRIES.map((country) => ({ value: country, label: country }));
 
 export function AccountModal({ kind, roles, account, isSelf, onClose, onSave, onDelete }: AccountModalProps) {
+  const t = useAdminT();
   const editing = Boolean(account);
   const staff = kind === "staff";
-  const noun = staff ? "nhân sự" : "người dùng";
   const [name, setName] = useState(account?.name ?? "");
   const [email, setEmail] = useState(account?.email ?? "");
   const [country, setCountry] = useState(account?.country ?? "");
@@ -55,9 +56,9 @@ export function AccountModal({ kind, roles, account, isSelf, onClose, onSave, on
     setUploading(true);
     setError(null);
     try {
-      setImage(await uploadMedia(file));
+      setImage(await uploadMedia(file, t));
     } catch (e) {
-      setError(e instanceof Error ? e.message : "Không tải được ảnh lên.");
+      setError(e instanceof Error ? e.message : t("Không tải được ảnh lên."));
     } finally {
       setUploading(false);
     }
@@ -66,11 +67,11 @@ export function AccountModal({ kind, roles, account, isSelf, onClose, onSave, on
   const submit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (busy || uploading) return;
-    if (!name.trim()) return setError("Hãy nhập họ và tên.");
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())) return setError("Email không hợp lệ.");
-    if (staff && !role) return setError("Hãy chọn vai trò.");
-    if (staff && !editing && !password) return setError("Nhân sự cần có mật khẩu để đăng nhập.");
-    if (password && password.length < 8) return setError("Mật khẩu cần ít nhất 8 ký tự.");
+    if (!name.trim()) return setError(t("Hãy nhập họ và tên."));
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())) return setError(t("Email không hợp lệ."));
+    if (staff && !role) return setError(t("Hãy chọn vai trò."));
+    if (staff && !editing && !password) return setError(t("Nhân sự cần có mật khẩu để đăng nhập."));
+    if (password && password.length < 8) return setError(t("Mật khẩu cần ít nhất 8 ký tự."));
     setBusy(true);
     setError(null);
     const failure = await onSave({
@@ -94,25 +95,25 @@ export function AccountModal({ kind, roles, account, isSelf, onClose, onSave, on
   };
 
   const nameField = (
-    <Field label="Họ và tên" htmlFor="account-name">
+    <Field label={t("Họ và tên")} htmlFor="account-name">
       <input
         id="account-name"
         value={name}
         onChange={(e) => setName(e.target.value)}
-        placeholder="Điền thông tin"
+        placeholder={t("Điền thông tin")}
         className={fieldClass}
       />
     </Field>
   );
   const emailField = (
-    <Field label="Email" htmlFor="account-email">
+    <Field label={t("Email")} htmlFor="account-email">
       <input
         id="account-email"
         type="email"
         autoComplete="off"
         value={email}
         onChange={(e) => setEmail(e.target.value)}
-        placeholder="Điền thông tin"
+        placeholder={t("Điền thông tin")}
         className={fieldClass}
       />
     </Field>
@@ -131,11 +132,17 @@ export function AccountModal({ kind, roles, account, isSelf, onClose, onSave, on
       >
         <div className="flex items-center justify-end gap-2 px-4 pt-4 pb-1 max-sm:flex-row-reverse sm:items-end sm:justify-between sm:gap-4 sm:px-6 sm:pt-6 sm:pb-4">
           <h2 id="account-modal-title" className="text-xl leading-8 font-semibold text-black/87 sm:text-2xl">
-            {editing ? `Chỉnh sửa ${noun}` : `Tạo ${noun} mới`}
+            {editing
+              ? staff
+                ? t("Chỉnh sửa nhân sự")
+                : t("Chỉnh sửa người dùng")
+              : staff
+                ? t("Tạo nhân sự mới")
+                : t("Tạo người dùng mới")}
           </h2>
           <button
             type="button"
-            aria-label="Đóng"
+            aria-label={t("Đóng")}
             onClick={onClose}
             className="shrink-0 rounded-lg transition-opacity hover:opacity-70"
           >
@@ -144,7 +151,7 @@ export function AccountModal({ kind, roles, account, isSelf, onClose, onSave, on
         </div>
 
         <div className="flex flex-col gap-6 px-4 pt-4 pb-6 sm:px-6">
-          <Field label="Ảnh hồ sơ">
+          <Field label={t("Ảnh hồ sơ")}>
             <DropZone
               kind="image"
               value={image}
@@ -157,16 +164,16 @@ export function AccountModal({ kind, roles, account, isSelf, onClose, onSave, on
             <>
               <div className="grid gap-6 sm:grid-cols-[1fr_246px]">
                 {nameField}
-                <Field label="Vai trò" hint={isSelf ? "Bạn không thể tự đổi vai trò của mình." : undefined}>
+                <Field label={t("Vai trò")} hint={isSelf ? t("Bạn không thể tự đổi vai trò của mình.") : undefined}>
                   {isSelf ? (
-                    <input value={selectedRole?.name ?? role} disabled className={`${fieldClass} bg-black/4`} />
+                    <input value={selectedRole ? t(selectedRole.name) : role} disabled className={`${fieldClass} bg-black/4`} />
                   ) : (
                     <Select
                       name="role"
                       size="field"
-                      placeholder="Chọn một vai trò"
+                      placeholder={t("Chọn một vai trò")}
                       defaultValue={role}
-                      options={roles.map((item) => ({ value: item.id, label: item.name }))}
+                      options={roles.map((item) => ({ value: item.id, label: t(item.name) }))}
                       onChange={setRole}
                     />
                   )}
@@ -176,9 +183,9 @@ export function AccountModal({ kind, roles, account, isSelf, onClose, onSave, on
               <div className="grid gap-6 sm:grid-cols-2">
                 {emailField}
                 <Field
-                  label={editing ? "Mật khẩu mới" : "Mật khẩu"}
+                  label={editing ? t("Mật khẩu mới") : t("Mật khẩu")}
                   htmlFor="account-password"
-                  hint={editing ? "Bỏ trống để giữ mật khẩu hiện tại." : "Ít nhất 8 ký tự."}
+                  hint={editing ? t("Bỏ trống để giữ mật khẩu hiện tại.") : t("Ít nhất 8 ký tự.")}
                 >
                   <input
                     id="account-password"
@@ -186,13 +193,13 @@ export function AccountModal({ kind, roles, account, isSelf, onClose, onSave, on
                     autoComplete="new-password"
                     value={password}
                     onChange={(e) => setPassword(e.target.value)}
-                    placeholder={editing ? "••••••••" : "Điền thông tin"}
+                    placeholder={editing ? "••••••••" : t("Điền thông tin")}
                     className={fieldClass}
                   />
                 </Field>
               </div>
               {selectedRole?.description && (
-                <p className="-mt-2 font-roboto text-sm leading-5 text-black/60">{selectedRole.description}</p>
+                <p className="-mt-2 font-roboto text-sm leading-5 text-black/60">{t(selectedRole.description)}</p>
               )}
             </>
           ) : (
@@ -200,11 +207,11 @@ export function AccountModal({ kind, roles, account, isSelf, onClose, onSave, on
               {nameField}
               <div className="grid gap-6 sm:grid-cols-2">
                 {emailField}
-                <Field label="Quốc gia">
+                <Field label={t("Quốc gia")}>
                   <Select
                     name="country"
                     size="field"
-                    placeholder="Chọn quốc gia"
+                    placeholder={t("Chọn quốc gia")}
                     defaultValue={country}
                     options={COUNTRY_OPTIONS}
                     onChange={setCountry}
@@ -226,7 +233,7 @@ export function AccountModal({ kind, roles, account, isSelf, onClose, onSave, on
             onClick={onClose}
             className="h-10 rounded-xl px-3 font-roboto text-sm leading-5 text-black/90 transition-colors hover:bg-black/4 max-sm:hidden"
           >
-            Hủy bỏ
+            {t("Hủy bỏ")}
           </button>
           <div className="flex items-center gap-3">
             {onDelete && (
@@ -237,7 +244,7 @@ export function AccountModal({ kind, roles, account, isSelf, onClose, onSave, on
                 onClick={remove}
                 className="text-[#d32f2f]!"
               >
-                Xóa
+                {t("Xóa")}
               </AdminButton>
             )}
             <AdminButton
@@ -245,7 +252,7 @@ export function AccountModal({ kind, roles, account, isSelf, onClose, onSave, on
               disabled={busy || uploading}
               icon={editing ? "/images/admin/floppy.svg" : "/images/admin/plus.svg"}
             >
-              {editing ? "Lưu lại" : "Tạo"}
+              {editing ? t("Lưu lại") : t("Tạo")}
             </AdminButton>
           </div>
         </div>

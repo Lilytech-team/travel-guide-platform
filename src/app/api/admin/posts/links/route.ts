@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { authorize } from "@/lib/admin/auth";
+import { getAdminT } from "@/lib/admin/i18n/server";
 import { addCost, NO_COST, type Cost, type Usage } from "@/lib/ai/pricing";
 import { type LinkParagraph, type LinkSuggestion } from "@/lib/posts/ai-types";
 import { suggestRelatedLinks } from "@/lib/posts/internal-link";
@@ -33,6 +34,7 @@ function findAnchor(paragraphs: LinkParagraph[], needle: string): { paragraph: n
 export async function POST(request: Request) {
   const guard = await authorize(["post.create", "post.update_own", "post.update_all"]);
   if ("error" in guard) return guard.error;
+  const t = await getAdminT();
 
   const body = (await request.json().catch(() => null)) as Record<string, unknown> | null;
   const title = str(body?.title).trim();
@@ -44,7 +46,7 @@ export async function POST(request: Request) {
     )
     .map((p) => ({ index: p.index, text: p.text.normalize("NFC") }));
   if (!title || !paragraphs.length) {
-    return NextResponse.json({ error: "Bài cần có tiêu đề và nội dung trước khi gợi ý link." }, { status: 400 });
+    return NextResponse.json({ error: t("Bài cần có tiêu đề và nội dung trước khi gợi ý link.") }, { status: 400 });
   }
 
   let cost: Cost = NO_COST;
@@ -62,9 +64,9 @@ export async function POST(request: Request) {
         anchor: brandHit.anchor,
         slug: "",
         href: "/",
-        title: "Trang chủ",
+        title: t("Trang chủ"),
         score: 1,
-        reason: "Gắn tên thương hiệu về trang chủ của website.",
+        reason: t("Gắn tên thương hiệu về trang chủ của website."),
       });
     }
 
@@ -78,7 +80,7 @@ export async function POST(request: Request) {
         href: postHref(slug),
         title: title,
         score: 1,
-        reason: "Liên kết từ khoá chính về chính bài viết (self-link).",
+        reason: t("Liên kết từ khoá chính về chính bài viết (self-link)."),
       });
     }
 
@@ -95,7 +97,7 @@ export async function POST(request: Request) {
     const suggestions = [...fixed, ...related];
     return NextResponse.json({ cost, suggestions });
   } catch (e) {
-    const message = e instanceof Error ? e.message : "AI đang bận, vui lòng thử lại.";
+    const message = e instanceof Error ? t(e.message) : t("AI đang bận, vui lòng thử lại.");
     return NextResponse.json({ error: message }, { status: 502 });
   }
 }

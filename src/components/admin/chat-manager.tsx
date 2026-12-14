@@ -2,10 +2,11 @@
 
 import Image from "next/image";
 import { useRouter } from "next/navigation";
-import { useState } from "react";
+import { useMemo, useState } from "react";
 import type { ChatSession } from "@/lib/chat/types";
 import { toSlug } from "@/lib/slug";
 import { AdminHeader } from "./admin-header";
+import { useAdminIntlLocale, useAdminT } from "./admin-locale";
 import { SearchInput } from "./admin-ui";
 import { useCan } from "./admin-user";
 import { askConfirm } from "./confirm-dialog";
@@ -18,17 +19,23 @@ const TABS: { value: Tab; label: string }[] = [
   { value: "handled", label: "Đã xử lý" },
 ];
 
-const dateFormat = new Intl.DateTimeFormat("vi-VN", {
+const DATE_OPTIONS: Intl.DateTimeFormatOptions = {
   hour: "2-digit",
   minute: "2-digit",
   day: "2-digit",
   month: "2-digit",
   year: "numeric",
   timeZone: "Asia/Ho_Chi_Minh",
-});
+};
 
 /** "08:31 19/10/2026" như Figma; bỏ dấu phẩy Intl có thể chèn giữa giờ và ngày. */
-const when = (iso: string) => dateFormat.format(new Date(iso)).replace(",", "");
+function useWhen() {
+  const intlLocale = useAdminIntlLocale();
+  return useMemo(() => {
+    const format = new Intl.DateTimeFormat(intlLocale, DATE_OPTIONS);
+    return (iso: string) => format.format(new Date(iso)).replace(",", "");
+  }, [intlLocale]);
+}
 
 const errorOf = async (response: Response | null, fallback: string) => {
   const result = await response?.json().catch(() => null);
@@ -44,6 +51,7 @@ const plain = (text: string) => text.replace(/\*\*(.+?)\*\*/g, "$1");
  * dấu đã xử lý. Khách hỏi thêm thì hội thoại quay về chưa xử lý.
  */
 export function ChatManager({ sessions }: { sessions: ChatSession[] }) {
+  const t = useAdminT();
   const router = useRouter();
   const canHandle = useCan("chat.handle");
   const canDelete = useCan("chat.delete");
@@ -54,9 +62,9 @@ export function ChatManager({ sessions }: { sessions: ChatSession[] }) {
 
   const pendingCount = sessions.filter((s) => !s.handled).length;
   const stats = [
-    { label: "Chưa xử lý", value: pendingCount, hint: "Khách đang chờ gọi lại" },
-    { label: "Đã xử lý", value: sessions.length - pendingCount, hint: "Đã liên hệ với khách" },
-    { label: "Tổng cộng", value: sessions.length, hint: "Tất cả hội thoại" },
+    { label: t("Chưa xử lý"), value: pendingCount, hint: t("Khách đang chờ gọi lại") },
+    { label: t("Đã xử lý"), value: sessions.length - pendingCount, hint: t("Đã liên hệ với khách") },
+    { label: t("Tổng cộng"), value: sessions.length, hint: t("Tất cả hội thoại") },
   ];
 
   // So khớp không dấu trên tên, số điện thoại và nội dung
@@ -82,14 +90,20 @@ export function ChatManager({ sessions }: { sessions: ChatSession[] }) {
     }).catch(() => null);
     setBusy("");
     if (!response?.ok) {
-      setError(await errorOf(response, "Không cập nhật được hội thoại. Vui lòng thử lại."));
+      setError(await errorOf(response, t("Không cập nhật được hội thoại. Vui lòng thử lại.")));
       return;
     }
     router.refresh();
   };
 
   const remove = async (session: ChatSession) => {
-    if (await askConfirm({ title: `Xóa hội thoại với ${session.name}?`, message: "Thao tác này không thể hoàn tác.", confirmLabel: "Xóa", danger: true })) {
+    const ok = await askConfirm({
+      title: t("Xóa hội thoại với {name}?", { name: session.name }),
+      message: t("Thao tác này không thể hoàn tác."),
+      confirmLabel: t("Xóa"),
+      danger: true,
+    });
+    if (ok) {
       send(session.id, "DELETE");
     }
   };
@@ -97,8 +111,10 @@ export function ChatManager({ sessions }: { sessions: ChatSession[] }) {
   return (
     <>
       <AdminHeader
-        title="Hội thoại"
-        subtitle="Khách để lại họ tên và số điện thoại trước khi chat với AI ở góc phải website. Bấm vào từng khách để xem toàn bộ hội thoại."
+        title={t("Hội thoại")}
+        subtitle={t(
+          "Khách để lại họ tên và số điện thoại trước khi chat với AI ở góc phải website. Bấm vào từng khách để xem toàn bộ hội thoại.",
+        )}
       />
 
       <div className="grid grid-cols-1 gap-3.5 px-4 pt-4 sm:grid-cols-3">
@@ -116,8 +132,8 @@ export function ChatManager({ sessions }: { sessions: ChatSession[] }) {
 
       <div className="flex flex-col gap-4 p-4">
         <SearchInput
-          aria-label="Tìm hội thoại"
-          placeholder="Tìm theo tên, số điện thoại, nội dung"
+          aria-label={t("Tìm hội thoại")}
+          placeholder={t("Tìm theo tên, số điện thoại, nội dung")}
           value={keyword}
           onChange={(e) => setKeyword(e.target.value)}
           wrapperClassName="w-full sm:w-[360px]"
@@ -135,7 +151,7 @@ export function ChatManager({ sessions }: { sessions: ChatSession[] }) {
         <div className="overflow-hidden rounded-2xl bg-white font-roboto">
           <div
             role="tablist"
-            aria-label="Lọc hội thoại theo trạng thái"
+            aria-label={t("Lọc hội thoại theo trạng thái")}
             className="flex gap-2 px-4 shadow-[0_1px_2px_rgba(0,0,0,0.05)]"
           >
             {TABS.map((item) => (
@@ -151,14 +167,14 @@ export function ChatManager({ sessions }: { sessions: ChatSession[] }) {
                     : "border-transparent text-black/60 hover:text-black/90"
                 }`}
               >
-                {item.label}
+                {t(item.label)}
               </button>
             ))}
           </div>
 
           {visible.length === 0 && (
             <p className="px-4 py-10 text-center text-sm leading-5 text-black/60">
-              {sessions.length ? "Không có hội thoại phù hợp." : "Chưa có khách nào chat với AI."}
+              {sessions.length ? t("Không có hội thoại phù hợp.") : t("Chưa có khách nào chat với AI.")}
             </p>
           )}
 
@@ -189,6 +205,8 @@ type ChatCardProps = {
 };
 
 function ChatCard({ session, busy, canHandle, canDelete, onHandle, onDelete }: ChatCardProps) {
+  const t = useAdminT();
+  const when = useWhen();
   const [open, setOpen] = useState(false);
   const questions = session.messages.filter((m) => m.role === "user");
   const first = questions[0]?.content ?? "";
@@ -207,7 +225,7 @@ function ChatCard({ session, busy, canHandle, canDelete, onHandle, onDelete }: C
             {session.locale === "en" && (
               <>
                 <span aria-hidden>•</span>
-                <span>Tiếng Anh</span>
+                <span>{t("Tiếng Anh")}</span>
               </>
             )}
           </p>
@@ -219,7 +237,7 @@ function ChatCard({ session, busy, canHandle, canDelete, onHandle, onDelete }: C
               : "border-[#FFB74D] bg-[#FFF3E0] text-[#F57C00]"
           }`}
         >
-          {session.handled ? "Đã xử lý" : "Chưa xử lý"}
+          {session.handled ? t("Đã xử lý") : t("Chưa xử lý")}
         </span>
       </div>
 
@@ -252,7 +270,7 @@ function ChatCard({ session, busy, canHandle, canDelete, onHandle, onDelete }: C
           onClick={() => setOpen((value) => !value)}
           className="flex items-center gap-1 rounded text-sm leading-5 font-medium text-[#2563EB] transition-colors hover:text-[#1d4ed8]"
         >
-          {open ? "Thu gọn" : `Xem hội thoại (${questions.length} câu hỏi)`}
+          {open ? t("Thu gọn") : t("Xem hội thoại ({count} câu hỏi)", { count: questions.length })}
           <Image
             src="/images/admin/caret-right-blue.svg"
             alt=""
@@ -270,7 +288,7 @@ function ChatCard({ session, busy, canHandle, canDelete, onHandle, onDelete }: C
                 onClick={onDelete}
                 className="rounded-xl border border-black/12 px-4 py-2.5 text-sm leading-5 font-medium text-[#D32F2F] transition-colors hover:bg-[#D32F2F]/4 disabled:opacity-50"
               >
-                Xóa
+                {t("Xóa")}
               </button>
             )}
             {canHandle && (
@@ -284,7 +302,7 @@ function ChatCard({ session, busy, canHandle, canDelete, onHandle, onDelete }: C
                     : "bg-[#2563EB] text-white hover:bg-[#1d4ed8]"
                 }`}
               >
-                {session.handled ? "Bỏ đánh dấu" : "Xử lý"}
+                {session.handled ? t("Bỏ đánh dấu") : t("Xử lý")}
               </button>
             )}
           </div>

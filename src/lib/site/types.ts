@@ -550,7 +550,7 @@ export const SITE_PAGES: Record<SiteKey, SitePage> = {
     ],
   },
   blog: {
-    title: "Chỉnh sửa bài viết",
+    title: "Chỉnh sửa trang bài viết",
     sections: [
       {
         title: "Chỉnh sửa nội dung trang",
@@ -718,7 +718,7 @@ export const SITE_PAGES: Record<SiteKey, SitePage> = {
             label: "Địa chỉ website",
             type: "url",
             max: 200,
-            placeholder: "https://toplist1.lilytechhp1.space",
+            placeholder: "https://siberiaguide.vn",
             hint: "Dùng để tạo sitemap.xml và đường dẫn ảnh chia sẻ. Để trống thì dùng địa chỉ đang cấu hình trên server.",
           },
           {
@@ -742,7 +742,7 @@ export const SITE_PAGES: Record<SiteKey, SitePage> = {
             label: "Từ khóa",
             type: "text",
             max: 300,
-            placeholder: "ngân hàng, so sánh ngân hàng, lãi suất tiết kiệm",
+            placeholder: "du lịch Siberia, hồ Baikal, tour Altai",
             hint: "Phân cách bằng dấu phẩy.",
           },
           {

@@ -6,6 +6,7 @@ import { useState } from "react";
 import { PAGE_SIZES } from "@/lib/admin/table";
 import type { PostCategory, PostCategoryForm } from "@/lib/posts/types";
 import { AdminButton, AdminHeader } from "./admin-header";
+import { useAdminT } from "./admin-locale";
 import { SearchInput } from "./admin-ui";
 import { PostCategoryModal } from "./post-category-modal";
 import { PageNav, PageSizeSelect } from "./table-pagination";
@@ -30,6 +31,7 @@ const errorOf = async (response: Response | null, fallback: string) => {
 
 /** Trang chuyên mục bài viết. Tạo, sửa, xoá gọi API rồi tải lại danh sách. */
 export function PostCategoryTable({ categories, canDelete }: PostCategoryTableProps) {
+  const t = useAdminT();
   const router = useRouter();
   const [error, setError] = useState("");
   const [keyword, setKeyword] = useState("");
@@ -52,12 +54,20 @@ export function PostCategoryTable({ categories, canDelete }: PostCategoryTablePr
   /** True khi đã xóa xong. */
   const remove = async (category: PostCategory) => {
     const count = category.postCount;
-    const warning = count ? ` ${count} bài viết đang thuộc chuyên mục này sẽ không còn chuyên mục.` : "";
-    if (!(await askConfirm({ title: `Xóa chuyên mục "${category.name}"?`, message: warning.trim() || undefined, confirmLabel: "Xóa", danger: true }))) return false;
+    const warning = count
+      ? t("{count} bài viết đang thuộc chuyên mục này sẽ không còn chuyên mục.", { count })
+      : undefined;
+    const ok = await askConfirm({
+      title: t("Xóa chuyên mục \"{name}\"?", { name: category.name }),
+      message: warning,
+      confirmLabel: t("Xóa"),
+      danger: true,
+    });
+    if (!ok) return false;
     setError("");
     const response = await fetch(`/api/admin/post-categories/${category.id}`, { method: "DELETE" }).catch(() => null);
     if (!response?.ok) {
-      setError(await errorOf(response, "Không xóa được chuyên mục. Vui lòng thử lại."));
+      setError(await errorOf(response, t("Không xóa được chuyên mục. Vui lòng thử lại.")));
       return false;
     }
     router.refresh();
@@ -74,7 +84,7 @@ export function PostCategoryTable({ categories, canDelete }: PostCategoryTablePr
         body: JSON.stringify(next),
       },
     ).catch(() => null);
-    if (!response?.ok) return errorOf(response, "Không lưu được chuyên mục. Vui lòng thử lại.");
+    if (!response?.ok) return errorOf(response, t("Không lưu được chuyên mục. Vui lòng thử lại."));
     setEditing(null);
     router.refresh();
     return null;
@@ -82,16 +92,16 @@ export function PostCategoryTable({ categories, canDelete }: PostCategoryTablePr
 
   return (
     <>
-      <AdminHeader title="Quản lý chuyên mục" mobileFab>
+      <AdminHeader title={t("Quản lý chuyên mục")} mobileFab>
         <AdminButton icon="/images/admin/plus.svg" onClick={() => setEditing({ mode: "create" })}>
-          Tạo chuyên mục mới
+          {t("Tạo chuyên mục mới")}
         </AdminButton>
       </AdminHeader>
 
       <div className="flex flex-col gap-4 p-4">
         <SearchInput
-          aria-label="Tìm chuyên mục"
-          placeholder="Tìm kiếm"
+          aria-label={t("Tìm chuyên mục")}
+          placeholder={t("Tìm kiếm")}
           value={keyword}
           onChange={(e) => {
             setKeyword(e.target.value);
@@ -114,12 +124,12 @@ export function PostCategoryTable({ categories, canDelete }: PostCategoryTablePr
             <table className="w-full min-w-[800px] table-fixed font-roboto text-sm text-black/90">
               <thead className="bg-[#f2f2f2] leading-[22px]">
                 <tr className="h-14 border-b border-[#e0e0e0]">
-                  <th className={`${th} w-[120px]`}>Thứ tự</th>
-                  <th className={th}>Tên chuyên mục</th>
-                  <th className={th}>Số lượng bài viết</th>
-                  <th className={th}>Đường dẫn</th>
+                  <th className={`${th} w-[120px]`}>{t("Thứ tự")}</th>
+                  <th className={th}>{t("Tên chuyên mục")}</th>
+                  <th className={th}>{t("Số lượng bài viết")}</th>
+                  <th className={th}>{t("Đường dẫn")}</th>
                   <th className={`${th} w-[100px]`}>
-                    <span className="sr-only">Thao tác</span>
+                    <span className="sr-only">{t("Thao tác")}</span>
                   </th>
                 </tr>
               </thead>
@@ -135,7 +145,7 @@ export function PostCategoryTable({ categories, canDelete }: PostCategoryTablePr
                         {canDelete && (
                           <button
                             type="button"
-                            aria-label={`Xóa ${category.name}`}
+                            aria-label={t("Xóa {name}", { name: category.name })}
                             onClick={() => remove(category)}
                             className="transition-opacity hover:opacity-70"
                           >
@@ -144,7 +154,7 @@ export function PostCategoryTable({ categories, canDelete }: PostCategoryTablePr
                         )}
                         <button
                           type="button"
-                          aria-label={`Sửa ${category.name}`}
+                          aria-label={t("Sửa {name}", { name: category.name })}
                           onClick={() => setEditing({ mode: "edit", category })}
                           className="transition-opacity hover:opacity-70"
                         >
@@ -157,7 +167,7 @@ export function PostCategoryTable({ categories, canDelete }: PostCategoryTablePr
                 {visible.length === 0 && (
                   <tr>
                     <td colSpan={5} className="py-10 text-center text-black/60">
-                      {categories.length === 0 ? "Chưa có chuyên mục nào" : "Không tìm thấy chuyên mục phù hợp"}
+                      {categories.length === 0 ? t("Chưa có chuyên mục nào") : t("Không tìm thấy chuyên mục phù hợp")}
                     </td>
                   </tr>
                 )}
@@ -174,11 +184,11 @@ export function PostCategoryTable({ categories, canDelete }: PostCategoryTablePr
               }}
             />
             <p className="font-roboto text-sm leading-5 text-black/60">
-              Hiển thị từ {from} đến {to} trong {filtered.length} kết quả
+              {t("Hiển thị từ {from} đến {to} trong {total} kết quả", { from, to, total: filtered.length })}
             </p>
             {/* Thiết kế ẩn phân trang khi chỉ có một trang; giữ chỗ để hai khối kia không xê dịch */}
             <div className={pageCount > 1 ? "" : "invisible"}>
-              <PageNav label="Phân trang chuyên mục" page={current} pageCount={pageCount} onChange={setPage} />
+              <PageNav label={t("Phân trang chuyên mục")} page={current} pageCount={pageCount} onChange={setPage} />
             </div>
           </div>
         </div>

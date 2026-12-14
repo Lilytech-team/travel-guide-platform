@@ -1,6 +1,7 @@
 import { revalidatePath, revalidateTag } from "next/cache";
 import { NextResponse } from "next/server";
 import { authorize } from "@/lib/admin/auth";
+import { getAdminT } from "@/lib/admin/i18n/server";
 import { COMMENTS_TAG } from "@/lib/comments/public";
 import { deleteComments, updateComments } from "@/lib/comments/store";
 import { readStatusChange } from "@/lib/moderation";
@@ -27,18 +28,19 @@ export async function PATCH(request: Request) {
 
   const guard = await authorize(hiding ? "comment.hide" : "comment.approve");
   if ("error" in guard) return guard.error;
+  const t = await getAdminT();
 
   let updated: number;
   if (hiding) {
     const ids = readIds(body);
-    if (!ids.length) return fail("Chưa chọn mục nào.");
+    if (!ids.length) return fail(t("Chưa chọn mục nào."));
     updated = await updateComments(ids, { hidden: body!.hidden as boolean });
   } else {
     const change = readStatusChange(body);
-    if (typeof change === "string") return fail(change);
+    if (typeof change === "string") return fail(t(change));
     updated = await updateComments(change.ids, { status: change.status });
   }
-  if (!updated) return fail("Bình luận không còn tồn tại.", 404);
+  if (!updated) return fail(t("Bình luận không còn tồn tại."), 404);
   revalidate();
   return NextResponse.json({ updated });
 }
@@ -47,11 +49,12 @@ export async function PATCH(request: Request) {
 export async function DELETE(request: Request) {
   const guard = await authorize("comment.delete");
   if ("error" in guard) return guard.error;
+  const t = await getAdminT();
 
   const ids = readIds(await request.json().catch(() => null));
-  if (!ids.length) return fail("Chưa chọn bình luận nào.");
+  if (!ids.length) return fail(t("Chưa chọn bình luận nào."));
   const deleted = await deleteComments(ids);
-  if (!deleted) return fail("Bình luận không còn tồn tại.", 404);
+  if (!deleted) return fail(t("Bình luận không còn tồn tại."), 404);
   revalidate();
   return NextResponse.json({ deleted });
 }

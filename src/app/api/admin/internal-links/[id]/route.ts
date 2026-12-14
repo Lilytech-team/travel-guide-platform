@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { authorize } from "@/lib/admin/auth";
+import { getAdminT } from "@/lib/admin/i18n/server";
 import { removeLinks } from "@/lib/internal-links/engine";
 import { getLinkDetail, internalPath } from "@/lib/internal-links/graph";
 
@@ -7,8 +8,9 @@ import { getLinkDetail, internalPath } from "@/lib/internal-links/graph";
 export async function GET(_request: Request, { params }: RouteContext<"/api/admin/internal-links/[id]">) {
   const guard = await authorize("link.view");
   if ("error" in guard) return guard.error;
+  const t = await getAdminT();
   const detail = await getLinkDetail((await params).id);
-  if (!detail) return NextResponse.json({ error: "Không tìm thấy bài viết." }, { status: 404 });
+  if (!detail) return NextResponse.json({ error: t("Không tìm thấy bài viết.") }, { status: 404 });
   return NextResponse.json(detail);
 }
 
@@ -19,10 +21,11 @@ export async function GET(_request: Request, { params }: RouteContext<"/api/admi
 export async function DELETE(request: Request, { params }: RouteContext<"/api/admin/internal-links/[id]">) {
   const guard = await authorize("link.run");
   if ("error" in guard) return guard.error;
+  const t = await getAdminT();
 
   const body = (await request.json().catch(() => null)) as { href?: unknown; all?: unknown } | null;
   const path = typeof body?.href === "string" ? internalPath(body.href) : null;
-  if (!path && body?.all !== true) return NextResponse.json({ error: "Chưa chọn link cần gỡ." }, { status: 400 });
+  if (!path && body?.all !== true) return NextResponse.json({ error: t("Chưa chọn link cần gỡ.") }, { status: 400 });
 
   const removed = await removeLinks((await params).id, body?.all === true ? null : path, guard.session.user.id);
   return NextResponse.json({ removed });

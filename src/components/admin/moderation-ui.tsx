@@ -1,6 +1,7 @@
 "use client";
 
 import { MODERATION_LABEL, MODERATION_STATUSES, type ModerationStatus } from "@/lib/moderation";
+import { useAdminT } from "./admin-locale";
 
 /*
  * Phần giao diện kiểm duyệt dùng chung cho đánh giá và bình luận: tab lọc
@@ -14,11 +15,12 @@ const BADGE_CLASS: Record<ModerationStatus, string> = {
 };
 
 export function ModerationBadge({ status }: { status: ModerationStatus }) {
+  const t = useAdminT();
   return (
     <span
       className={`inline-block shrink-0 rounded-full px-2 py-0.5 text-xs leading-[17px] font-medium ${BADGE_CLASS[status]}`}
     >
-      {MODERATION_LABEL[status]}
+      {t(MODERATION_LABEL[status])}
     </span>
   );
 }
@@ -37,11 +39,12 @@ export function StatusTabs({
   onChange: (value: StatusFilter) => void;
   statuses: ModerationStatus[];
 }) {
+  const t = useAdminT();
   const tabs: { value: StatusFilter; label: string; count: number }[] = [
-    { value: "all", label: "Tất cả", count: statuses.length },
+    { value: "all", label: t("Tất cả"), count: statuses.length },
     ...MODERATION_STATUSES.map((status) => ({
       value: status,
-      label: MODERATION_LABEL[status],
+      label: t(MODERATION_LABEL[status]),
       count: statuses.filter((item) => item === status).length,
     })),
   ];
@@ -82,18 +85,19 @@ export function ApproveButtons({
   onChange,
 }: {
   status: ModerationStatus;
-  /** Để đọc cho trình đọc màn hình, vd. "đánh giá của An" */
+  /** Để đọc cho trình đọc màn hình, đã dịch, vd. "bình luận của An" */
   name: string;
   disabled?: boolean;
   onChange: (status: "approved" | "rejected") => void;
 }) {
+  const t = useAdminT();
   return (
     <>
       {status !== "approved" ? (
         <button
           type="button"
-          aria-label={`Duyệt ${name}`}
-          title="Duyệt"
+          aria-label={t("Duyệt {name}", { name })}
+          title={t("Duyệt")}
           disabled={disabled}
           onClick={() => onChange("approved")}
           className="rounded-md text-[#2e7d32] transition-opacity hover:opacity-70 disabled:opacity-40"
@@ -106,8 +110,8 @@ export function ApproveButtons({
       {status !== "rejected" ? (
         <button
           type="button"
-          aria-label={`Từ chối ${name}`}
-          title="Từ chối"
+          aria-label={t("Từ chối {name}", { name })}
+          title={t("Từ chối")}
           disabled={disabled}
           onClick={() => onChange("rejected")}
           className="rounded-md text-[#c62828] transition-opacity hover:opacity-70 disabled:opacity-40"

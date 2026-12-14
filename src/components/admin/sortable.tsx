@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import { useState, type Dispatch, type SetStateAction } from "react";
+import { useAdminT } from "./admin-locale";
 
 type Keyed = { key: number };
 
@@ -69,11 +70,12 @@ export function useSortable<T extends Keyed>(rows: T[], setRows: Dispatch<SetSta
 type DragHandleProps = ReturnType<ReturnType<typeof useSortable>["handleProps"]>;
 
 export function DragHandle(props: DragHandleProps) {
+  const t = useAdminT();
   return (
     <button
       type="button"
-      aria-label="Kéo để đổi thứ tự, hoặc dùng phím mũi tên lên/xuống"
-      title="Kéo để đổi thứ tự"
+      aria-label={t("Kéo để đổi thứ tự, hoặc dùng phím mũi tên lên/xuống")}
+      title={t("Kéo để đổi thứ tự")}
       className="shrink-0 cursor-grab rounded transition-opacity hover:opacity-70 active:cursor-grabbing"
       {...props}
     >

@@ -1,12 +1,14 @@
 import type { Metadata, Viewport } from "next";
 import { Suspense } from "react";
 import { AdminMobileBottom, AdminMobileTop } from "@/components/admin/admin-mobile-nav";
+import { AdminLocaleProvider } from "@/components/admin/admin-locale";
 import { AdminSidebar } from "@/components/admin/admin-sidebar";
 import { AdminUserProvider } from "@/components/admin/admin-user";
 import { ConfirmHost } from "@/components/admin/confirm-dialog";
 import { LoginForm } from "@/components/admin/auth/login-form";
 import { PwaRegister } from "@/components/admin/pwa-register";
 import { getAdminSession, toAdminUser } from "@/lib/admin/auth";
+import { getAdminLocale } from "@/lib/admin/i18n/server";
 import { getSiteContent } from "@/lib/site/store";
 import { isStoredMediaUrl } from "@/lib/storage";
 import { fontClassName } from "../fonts";
@@ -42,7 +44,7 @@ export const viewport: Viewport = {
   viewportFit: "cover",
 };
 
-// Root layout riêng: trang quản trị chỉ có tiếng Việt, không nằm dưới `[lang]`.
+// Root layout riêng, không nằm dưới `[lang]`: ngôn ngữ giao diện quản trị (vi/en) lấy từ cookie `admin_lang`.
 // Phiên đăng nhập đọc từ cookie nên phải nằm trong Suspense (cacheComponents)
 export default function AdminLayout({ children }: LayoutProps<"/admin">) {
   return (
@@ -58,9 +60,21 @@ export default function AdminLayout({ children }: LayoutProps<"/admin">) {
 }
 
 async function AdminGate({ children }: { children: React.ReactNode }) {
-  const session = await getAdminSession();
-  if (!session) return <LoginForm />;
+  const [session, locale] = await Promise.all([getAdminSession(), getAdminLocale()]);
+  return (
+    <AdminLocaleProvider locale={locale}>
+      {session ? <AdminShell session={session}>{children}</AdminShell> : <LoginForm />}
+    </AdminLocaleProvider>
+  );
+}
 
+function AdminShell({
+  session,
+  children,
+}: {
+  session: NonNullable<Awaited<ReturnType<typeof getAdminSession>>>;
+  children: React.ReactNode;
+}) {
   return (
     <AdminUserProvider user={toAdminUser(session)}>
       <div className="flex min-h-screen flex-1 bg-[#f7f7f7] lg:pr-4">

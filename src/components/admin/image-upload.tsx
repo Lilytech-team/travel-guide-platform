@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
+import { useAdminT } from "./admin-locale";
 
 type ImageUploadProps = {
   value: string | null;
@@ -26,11 +27,12 @@ export function ImageUpload({
   onChange,
   onUploading,
   onError,
-  alt = "Ảnh",
+  alt,
   className = "px-6 py-10",
   svg = false,
   maxBytes,
 }: ImageUploadProps) {
+  const t = useAdminT();
   const inputRef = useRef<HTMLInputElement>(null);
   const [localPreview, setLocalPreview] = useState<string | null>(null);
   const [uploading, setUploading] = useState(false);
@@ -48,11 +50,11 @@ export function ImageUpload({
     if (!file) return;
     // Kéo thả không bị giới hạn bởi `accept` của ô chọn file
     if (!types.includes(file.type)) {
-      onError("Định dạng ảnh không được hỗ trợ.");
+      onError(t("Định dạng ảnh không được hỗ trợ."));
       return;
     }
     if (maxBytes && file.size > maxBytes) {
-      onError(`Ảnh quá lớn (tối đa ${Math.round(maxBytes / 1024 / 1024)} MB).`);
+      onError(t("Ảnh quá lớn (tối đa {mb} MB).", { mb: Math.round(maxBytes / 1024 / 1024) }));
       return;
     }
     setLocalPreview(URL.createObjectURL(file));
@@ -73,7 +75,7 @@ export function ImageUpload({
     setLocalPreview(null);
     if (inputRef.current) inputRef.current.value = "";
     if (!response?.ok || typeof result?.url !== "string") {
-      onError(typeof result?.error === "string" ? result.error : "Không tải được ảnh lên. Vui lòng thử lại.");
+      onError(typeof result?.error === "string" ? result.error : t("Không tải được ảnh lên. Vui lòng thử lại."));
       return;
     }
     onChange(result.url);
@@ -99,7 +101,7 @@ export function ImageUpload({
         <div className="relative size-[118px]">
           <Image
             src={preview}
-            alt={alt}
+            alt={alt ?? t("Ảnh")}
             fill
             unoptimized
             className={`rounded-lg object-contain transition-opacity ${uploading ? "opacity-50" : ""}`}
@@ -107,7 +109,7 @@ export function ImageUpload({
           {!uploading && (
             <button
               type="button"
-              aria-label="Xóa ảnh"
+              aria-label={t("Xóa ảnh")}
               onClick={() => onChange(null)}
               className="absolute top-1 right-1 flex size-5 items-center justify-center rounded-full bg-black/75"
             >
@@ -117,8 +119,8 @@ export function ImageUpload({
         </div>
       ) : (
         <>
-          <p className="text-sm leading-5 text-black/90">Kéo và thả file ảnh vào đây</p>
-          <p className="text-sm leading-5 text-black/60">hoặc</p>
+          <p className="text-sm leading-5 text-black/90">{t("Kéo và thả file ảnh vào đây")}</p>
+          <p className="text-sm leading-5 text-black/60">{t("hoặc")}</p>
         </>
       )}
       <button
@@ -128,7 +130,7 @@ export function ImageUpload({
         className="flex items-center gap-2 rounded-lg border border-black/12 bg-white px-2.5 py-1.5 font-roboto text-sm leading-5 font-medium text-black/90 transition-colors hover:bg-black/4 disabled:opacity-50"
       >
         <Image src="/images/admin/plus-dark.svg" alt="" width={20} height={20} />
-        {uploading ? "Đang tải lên…" : "Chọn file từ máy"}
+        {uploading ? t("Đang tải lên…") : t("Chọn file từ máy")}
       </button>
       <input
         ref={inputRef}

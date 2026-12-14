@@ -4,6 +4,7 @@ import { AdminHeader, adminButtonClass } from "@/components/admin/admin-header";
 import { PostTable } from "@/components/admin/post-table";
 import { NoAccess } from "@/components/admin/admin-ui";
 import { getAdminSession, sessionCan } from "@/lib/admin/auth";
+import { getAdminT } from "@/lib/admin/i18n/server";
 import { listPostCategories, listPosts } from "@/lib/posts/store";
 
 export default async function AdminPostsPage() {
@@ -12,21 +13,21 @@ export default async function AdminPostsPage() {
   if (!session) return null;
   if (!sessionCan(session, "post.view")) return <NoAccess />;
 
-  const [posts, categories] = await Promise.all([listPosts(), listPostCategories()]);
+  const [posts, categories, t] = await Promise.all([listPosts(), listPostCategories(), getAdminT()]);
 
   return (
     <>
-      <AdminHeader title="Quản lý bài viết" mobileFab>
+      <AdminHeader title={t("Quản lý bài viết")} mobileFab>
         {sessionCan(session, "post.create") && (
           <Link href="/admin/posts/ai" className={`${adminButtonClass("outline")} max-lg:hidden`}>
             <Image src="/images/admin/file-plus-blue.svg" alt="" width={20} height={20} />
-            Viết bài AI
+            {t("Viết bài AI")}
           </Link>
         )}
         {sessionCan(session, "post.create") && (
           <Link href="/admin/posts/new" className={adminButtonClass()}>
             <Image src="/images/admin/plus.svg" alt="" width={20} height={20} />
-            Tạo
+            {t("Tạo")}
           </Link>
         )}
       </AdminHeader>

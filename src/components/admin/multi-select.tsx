@@ -3,6 +3,7 @@
 import Image from "next/image";
 import { useEffect, useId, useRef, useState } from "react";
 import type { SelectOption } from "@/components/ui/select";
+import { useAdminT } from "./admin-locale";
 import { CheckboxBox, SearchInput } from "./admin-ui";
 
 type MultiSelectProps = {
@@ -27,10 +28,11 @@ export function MultiSelect({
   value,
   onChange,
   placeholder,
-  searchLabel = "Tìm sản phẩm",
-  emptyText = "Không tìm thấy sản phẩm",
+  searchLabel,
+  emptyText,
   chipClassName = CHIP_CLASS,
 }: MultiSelectProps) {
+  const t = useAdminT();
   const id = useId();
   const rootRef = useRef<HTMLDivElement>(null);
   const [open, setOpen] = useState(false);
@@ -102,8 +104,8 @@ export function MultiSelect({
           <div className="px-4 py-2">
             <SearchInput
               autoFocus
-              aria-label={searchLabel}
-              placeholder="Tìm kiếm"
+              aria-label={searchLabel ?? t("Tìm sản phẩm")}
+              placeholder={t("Tìm kiếm")}
               value={query}
               onChange={(e) => setQuery(e.target.value)}
             />
@@ -125,7 +127,7 @@ export function MultiSelect({
               );
             })}
             {filtered.length === 0 && (
-              <li className="px-4 py-2.5 font-roboto text-sm leading-5 text-black/60">{emptyText}</li>
+              <li className="px-4 py-2.5 font-roboto text-sm leading-5 text-black/60">{emptyText ?? t("Không tìm thấy sản phẩm")}</li>
             )}
           </ul>
         </div>

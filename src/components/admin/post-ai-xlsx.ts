@@ -1,7 +1,9 @@
 /*
  * File Excel của hàng đợi viết bài AI: mỗi dòng một tiêu đề, kèm chuyên mục và
  * (tuỳ chọn) từ khoá, ghi chú cho AI. Thư viện chỉ tải khi dùng tới.
+ * Tiêu đề cột của file mẫu theo ngôn ngữ quản trị; khi đọc nhận cả tên tiếng Việt lẫn tiếng Anh.
  */
+import type { AdminT } from "@/lib/admin/i18n";
 import type { AiSheetRow } from "@/lib/posts/ai-queue-types";
 
 type Key = "title" | "category" | "keyword" | "note";
@@ -34,7 +36,7 @@ const COLUMNS: { key: Key; header: string; aliases: string[]; width: number; exa
   {
     key: "note",
     header: "Ghi chú cho AI",
-    aliases: ["ghi chu", "note", "huong noi dung", "yeu cau"],
+    aliases: ["ghi chu", "note", "notes", "note for ai", "notes for ai", "huong noi dung", "yeu cau"],
     width: 60,
     example: ["Thời điểm có băng, trang phục chống rét, có bảng checklist hành lý", ""],
   },
@@ -56,16 +58,16 @@ const LOOKUP = new Map<string, Key>(
 const text = (value: unknown) => (value === null || value === undefined ? "" : String(value).trim());
 
 /** Các dòng của sheet đầu tiên. Dòng tiêu đề cột là dòng đầu tiên có cột "Tiêu đề". */
-export async function readAiSheet(file: File): Promise<AiSheetRow[]> {
+export async function readAiSheet(file: File, t: AdminT): Promise<AiSheetRow[]> {
   const { readSheet } = await import("read-excel-file/browser");
   let data: unknown[][];
   try {
     data = (await readSheet(file)) as unknown[][];
   } catch {
-    throw new Error("Không đọc được file. Hãy chọn file Excel .xlsx (không hỗ trợ .xls cũ).");
+    throw new Error(t("Không đọc được file. Hãy chọn file Excel .xlsx (không hỗ trợ .xls cũ)."));
   }
   const headerIndex = data.findIndex((row) => row.some((cell) => LOOKUP.get(normalize(text(cell))) === "title"));
-  if (headerIndex < 0) throw new Error('Không thấy cột "Tiêu đề". Hãy dùng file mẫu.');
+  if (headerIndex < 0) throw new Error(t('Không thấy cột "Tiêu đề". Hãy dùng file mẫu.'));
 
   const keys = data[headerIndex].map((cell) => LOOKUP.get(normalize(text(cell))));
   const rows: AiSheetRow[] = [];
@@ -79,15 +81,15 @@ export async function readAiSheet(file: File): Promise<AiSheetRow[]> {
   return rows;
 }
 
-/** File mẫu với hai dòng ví dụ. */
-export async function downloadAiTemplate() {
+/** File mẫu với hai dòng ví dụ (dữ liệu ví dụ giữ tiếng Việt). */
+export async function downloadAiTemplate(t: AdminT) {
   const { default: writeXlsxFile } = await import("write-excel-file/browser");
   const blob = await writeXlsxFile(
     [
-      COLUMNS.map((column) => ({ value: column.header, fontWeight: "bold" as const })),
+      COLUMNS.map((column) => ({ value: t(column.header), fontWeight: "bold" as const })),
       ...[0, 1].map((i) => COLUMNS.map((column) => ({ value: column.example[i], wrap: true }))),
     ],
-    { sheet: "Bài viết", stickyRowsCount: 1, columns: COLUMNS.map(({ width }) => ({ width })) },
+    { sheet: t("Bài viết"), stickyRowsCount: 1, columns: COLUMNS.map(({ width }) => ({ width })) },
   ).toBlob();
   const url = URL.createObjectURL(blob);
   const link = document.createElement("a");

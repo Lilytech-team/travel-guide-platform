@@ -7,6 +7,7 @@ import { createPortal } from "react-dom";
 import { formatCost, type Cost } from "@/lib/ai/pricing";
 import { LINK_KIND_LABEL, type LinkDetail, type LinkProposal, type LinkRow } from "@/lib/internal-links/types";
 import { AdminButton } from "./admin-header";
+import { useAdminT } from "./admin-locale";
 import { Checkbox } from "./admin-ui";
 import { askConfirm, type ConfirmOptions } from "./confirm-dialog";
 import { useModalExit } from "./use-modal-exit";
@@ -30,8 +31,9 @@ async function request<T>(url: string, init: RequestInit, fallback: string): Pro
 
 /** Tô đậm anchor trong đoạn ngữ cảnh. */
 function Highlight({ text, anchor }: { text: string; anchor: string }) {
+  const t = useAdminT();
   const idx = text.toLowerCase().indexOf(anchor.toLowerCase());
-  if (!text) return <span className="text-black/38">Không đọc được đoạn văn.</span>;
+  if (!text) return <span className="text-black/38">{t("Không đọc được đoạn văn.")}</span>;
   if (idx < 0) return <>{text}</>;
   return (
     <>
@@ -52,6 +54,7 @@ type Props = {
 
 /** Xem link hiện có của một bài, gỡ link, và tạo gợi ý mới để duyệt trước khi lưu. */
 export function InternalLinkModal({ row, canRun, onClose, onChanged }: Props) {
+  const t = useAdminT();
   const [tab, setTab] = useState<"suggest" | "current">(canRun ? "suggest" : "current");
   const [detail, setDetail] = useState<LinkDetail | null>(null);
   const [proposals, setProposals] = useState<LinkProposal[] | null>(null);
@@ -74,21 +77,22 @@ export function InternalLinkModal({ row, canRun, onClose, onChanged }: Props) {
 
   const loadDetail = async () => {
     try {
-      setDetail(await request<LinkDetail>(`/api/admin/internal-links/${row.id}`, { method: "GET" }, "Không tải được danh sách link."));
+      setDetail(await request<LinkDetail>(`/api/admin/internal-links/${row.id}`, { method: "GET" }, t("Không tải được danh sách link.")));
     } catch (e) {
-      setError(e instanceof Error ? e.message : "Không tải được danh sách link.");
+      setError(e instanceof Error ? e.message : t("Không tải được danh sách link."));
     }
   };
 
   useEffect(() => {
     let alive = true;
-    request<LinkDetail>(`/api/admin/internal-links/${row.id}`, { method: "GET" }, "Không tải được danh sách link.")
+    const fallback = t("Không tải được danh sách link.");
+    request<LinkDetail>(`/api/admin/internal-links/${row.id}`, { method: "GET" }, fallback)
       .then((data) => alive && setDetail(data))
-      .catch((e) => alive && setError(e instanceof Error ? e.message : "Không tải được danh sách link."));
+      .catch((e) => alive && setError(e instanceof Error ? e.message : fallback));
     return () => {
       alive = false;
     };
-  }, [row.id]);
+  }, [row.id, t]);
 
   const suggest = async () => {
     if (busy) return;
@@ -99,14 +103,14 @@ export function InternalLinkModal({ row, canRun, onClose, onChanged }: Props) {
       const data = await request<{ proposals: LinkProposal[]; warnings: string[]; cost: Cost }>(
         "/api/admin/internal-links/plan",
         { method: "POST", body: JSON.stringify({ postId: row.id }) },
-        "Không tạo được gợi ý.",
+        t("Không tạo được gợi ý."),
       );
       setProposals(data.proposals);
       setChecked(data.proposals.map(() => true));
       setWarnings(data.warnings);
       setCost(data.cost);
     } catch (e) {
-      setError(e instanceof Error ? e.message : "Không tạo được gợi ý.");
+      setError(e instanceof Error ? e.message : t("Không tạo được gợi ý."));
     }
     setBusy("");
   };
@@ -120,12 +124,12 @@ export function InternalLinkModal({ row, canRun, onClose, onChanged }: Props) {
       const data = await request<{ applied: number; changedPosts: number }>(
         "/api/admin/internal-links/apply",
         { method: "POST", body: JSON.stringify({ postId: row.id, proposals: chosen }) },
-        "Không lưu được link.",
+        t("Không lưu được link."),
       );
       setNotice(
         data.applied
-          ? `Đã chèn ${data.applied} link vào ${data.changedPosts} bài.`
-          : "Không chèn được link nào (anchor không còn trong bài hoặc link đã có).",
+          ? t("Đã chèn {applied} link vào {posts} bài.", { applied: data.applied, posts: data.changedPosts })
+          : t("Không chèn được link nào (anchor không còn trong bài hoặc link đã có)."),
       );
       setProposals(null);
       setWarnings([]);
@@ -133,14 +137,14 @@ export function InternalLinkModal({ row, canRun, onClose, onChanged }: Props) {
       await loadDetail();
       setTab("current");
     } catch (e) {
-      setError(e instanceof Error ? e.message : "Không lưu được link.");
+      setError(e instanceof Error ? e.message : t("Không lưu được link."));
     }
     setBusy("");
   };
 
   /** Gỡ link trong bài `postId`: tới `href`, hoặc mọi link nội bộ khi `href` rỗng. */
   const remove = async (postId: string, href: string | null, ask: ConfirmOptions) => {
-    if (busy || !(await askConfirm({ confirmLabel: "Gỡ link", danger: true, ...ask }))) return;
+    if (busy || !(await askConfirm({ confirmLabel: t("Gỡ link"), danger: true, ...ask }))) return;
     setBusy("remove");
     setError("");
     setNotice("");
@@ -148,13 +152,13 @@ export function InternalLinkModal({ row, canRun, onClose, onChanged }: Props) {
       const data = await request<{ removed: number }>(
         `/api/admin/internal-links/${postId}`,
         { method: "DELETE", body: JSON.stringify(href ? { href } : { all: true }) },
-        "Không gỡ được link.",
+        t("Không gỡ được link."),
       );
-      setNotice(`Đã gỡ ${data.removed} link.`);
+      setNotice(t("Đã gỡ {count} link.", { count: data.removed }));
       onChanged();
       await loadDetail();
     } catch (e) {
-      setError(e instanceof Error ? e.message : "Không gỡ được link.");
+      setError(e instanceof Error ? e.message : t("Không gỡ được link."));
     }
     setBusy("");
   };
@@ -189,11 +193,11 @@ export function InternalLinkModal({ row, canRun, onClose, onChanged }: Props) {
               </Link>
               <span className="max-sm:hidden">{" · "}</span>
               <span className="whitespace-nowrap max-sm:block max-sm:pt-0.5 max-sm:text-xs">
-                {row.outgoing} link ra · {row.incoming} link vào
+                {t("{outgoing} link ra · {incoming} link vào", { outgoing: row.outgoing, incoming: row.incoming })}
               </span>
             </p>
           </div>
-          <button type="button" aria-label="Đóng" onClick={onClose} className="shrink-0 rounded-lg transition-opacity hover:opacity-70">
+          <button type="button" aria-label={t("Đóng")} onClick={onClose} className="shrink-0 rounded-lg transition-opacity hover:opacity-70">
             <Image src="/images/admin/close.svg" alt="" width={24} height={24} />
           </button>
         </div>
@@ -201,11 +205,12 @@ export function InternalLinkModal({ row, canRun, onClose, onChanged }: Props) {
         <div role="tablist" className="mt-2 flex gap-6 border-b border-black/12 px-4 sm:px-6">
           {canRun && (
             <button type="button" role="tab" aria-selected={tab === "suggest"} onClick={() => setTab("suggest")} className={tabClass(tab === "suggest")}>
-              Gợi ý mới
+              {t("Gợi ý mới")}
             </button>
           )}
           <button type="button" role="tab" aria-selected={tab === "current"} onClick={() => setTab("current")} className={tabClass(tab === "current")}>
-            Link hiện có{detail ? ` (${detail.outgoing.length + detail.incoming.length})` : ""}
+            {t("Link hiện có")}
+            {detail ? ` (${detail.outgoing.length + detail.incoming.length})` : ""}
           </button>
         </div>
 
@@ -226,16 +231,17 @@ export function InternalLinkModal({ row, canRun, onClose, onChanged }: Props) {
               {proposals === null ? (
                 <div className="flex flex-col items-center gap-3 py-8 text-center font-roboto text-sm text-black/60">
                   <p className="max-w-[520px]">
-                    AI tìm bài liên quan để gắn link ra, và tìm bài khác có thể chèn link trỏ về bài này. Bạn xem và bỏ chọn
-                    link không hợp trước khi lưu.
+                    {t(
+                      "AI tìm bài liên quan để gắn link ra, và tìm bài khác có thể chèn link trỏ về bài này. Bạn xem và bỏ chọn link không hợp trước khi lưu.",
+                    )}
                   </p>
                   <AdminButton icon="/images/admin/link-white.svg" onClick={suggest} disabled={busy !== ""}>
-                    {busy === "suggest" ? "Đang tìm gợi ý… (có thể mất 1 phút)" : "Tạo gợi ý"}
+                    {busy === "suggest" ? t("Đang tìm gợi ý… (có thể mất 1 phút)") : t("Tạo gợi ý")}
                   </AdminButton>
                 </div>
               ) : proposals.length === 0 ? (
                 <p className="py-8 text-center font-roboto text-sm text-black/60">
-                  Không tìm thấy link phù hợp. Bài có thể chưa có bài liên quan đủ gần, hoặc đã được link đủ.
+                  {t("Không tìm thấy link phù hợp. Bài có thể chưa có bài liên quan đủ gần, hoặc đã được link đủ.")}
                 </p>
               ) : (
                 <ul className="flex flex-col gap-3">
@@ -244,23 +250,25 @@ export function InternalLinkModal({ row, canRun, onClose, onChanged }: Props) {
                       <Checkbox
                         checked={checked[i]}
                         onChange={(value) => setChecked(checked.map((c, j) => (j === i ? value : c)))}
-                        label={`Chọn link "${p.anchor}"`}
+                        label={t("Chọn link \"{anchor}\"", { anchor: p.anchor })}
                       />
                       <div className="flex min-w-0 flex-1 flex-col gap-1.5 font-roboto text-sm">
                         <div className="flex flex-wrap items-center gap-2">
-                          <span className={`rounded-full border px-2 py-0.5 text-xs ${KIND_CLASS[p.kind]}`}>{LINK_KIND_LABEL[p.kind]}</span>
+                          <span className={`rounded-full border px-2 py-0.5 text-xs ${KIND_CLASS[p.kind]}`}>{t(LINK_KIND_LABEL[p.kind])}</span>
                           <span className="min-w-0 text-black/90">
                             {p.kind === "reverse" ? (
                               <>
-                                Trong bài <b className="font-medium">{p.sourceTitle}</b>
+                                {t("Trong bài")} <b className="font-medium">{p.sourceTitle}</b>
                               </>
                             ) : (
                               <>
-                                Tới <b className="font-medium">{p.targetTitle}</b>
+                                {t("Tới")} <b className="font-medium">{p.targetTitle}</b>
                               </>
                             )}
                           </span>
-                          {p.score !== undefined && <span className="text-xs text-black/38">giống {Math.round(p.score * 100)}%</span>}
+                          {p.score !== undefined && <span className="text-xs text-black/38">
+                              {t("giống {percent}%", { percent: Math.round(p.score * 100) })}
+                            </span>}
                         </div>
                         <p className="leading-5 text-black/70">
                           <Highlight text={p.context} anchor={p.anchor} />
@@ -278,19 +286,19 @@ export function InternalLinkModal({ row, canRun, onClose, onChanged }: Props) {
                   ))}
                 </ul>
               )}
-              {cost && proposals && <p className="font-roboto text-xs text-black/38">Chi phí AI: {formatCost(cost)}</p>}
+              {cost && proposals && <p className="font-roboto text-xs text-black/38">{t("Chi phí AI: {cost}", { cost: formatCost(cost) })}</p>}
             </>
           )}
 
           {tab === "current" && (
             <>
               {!detail ? (
-                <p className="py-8 text-center font-roboto text-sm text-black/60">Đang tải…</p>
+                <p className="py-8 text-center font-roboto text-sm text-black/60">{t("Đang tải…")}</p>
               ) : (
                 <>
                   <LinkList
-                    title={`Link ra (${detail.outgoing.length})`}
-                    empty="Bài chưa link tới trang nào."
+                    title={t("Link ra ({count})", { count: detail.outgoing.length })}
+                    empty={t("Bài chưa link tới trang nào.")}
                     items={detail.outgoing.map((ref) => ({
                       key: `o-${ref.href}-${ref.anchor}`,
                       anchor: ref.anchor,
@@ -298,10 +306,11 @@ export function InternalLinkModal({ row, canRun, onClose, onChanged }: Props) {
                       onRemove: canRun
                         ? () =>
                             remove(row.id, ref.href, {
-                              title: "Gỡ link này?",
+                              title: t("Gỡ link này?"),
                               message: (
                                 <>
-                                  Gỡ link <b className="text-black/87">“{ref.anchor}”</b> tới bài {ref.title}. Chữ trong bài vẫn được giữ.
+                                  {t("Gỡ link")} <b className="text-black/87">“{ref.anchor}”</b>{" "}
+                                  {t("tới bài {title}. Chữ trong bài vẫn được giữ.", { title: ref.title })}
                                 </>
                               ),
                             })
@@ -314,20 +323,22 @@ export function InternalLinkModal({ row, canRun, onClose, onChanged }: Props) {
                           disabled={busy !== ""}
                           onClick={() =>
                             remove(row.id, null, {
-                              title: "Gỡ tất cả link?",
-                              message: `Gỡ toàn bộ ${detail.outgoing.length} link nội bộ trong bài này. Chữ trong bài vẫn được giữ.`,
-                              confirmLabel: "Gỡ tất cả",
+                              title: t("Gỡ tất cả link?"),
+                              message: t("Gỡ toàn bộ {count} link nội bộ trong bài này. Chữ trong bài vẫn được giữ.", {
+                                count: detail.outgoing.length,
+                              }),
+                              confirmLabel: t("Gỡ tất cả"),
                             })}
                           className="font-roboto text-sm text-[#d32f2f] hover:underline disabled:opacity-50"
                         >
-                          Gỡ tất cả
+                          {t("Gỡ tất cả")}
                         </button>
                       ) : null
                     }
                   />
                   <LinkList
-                    title={`Link vào (${detail.incoming.length})`}
-                    empty="Chưa bài nào link tới bài này."
+                    title={t("Link vào ({count})", { count: detail.incoming.length })}
+                    empty={t("Chưa bài nào link tới bài này.")}
                     items={detail.incoming.map((ref) => ({
                       key: `i-${ref.postId}-${ref.anchor}`,
                       anchor: ref.anchor,
@@ -336,10 +347,11 @@ export function InternalLinkModal({ row, canRun, onClose, onChanged }: Props) {
                         canRun && ref.postId
                           ? () =>
                               remove(ref.postId!, ref.href, {
-                                title: "Gỡ link này?",
+                                title: t("Gỡ link này?"),
                                 message: (
                                   <>
-                                    Gỡ link <b className="text-black/87">“{ref.anchor}”</b> trong bài {ref.title}. Chữ trong bài vẫn được giữ.
+                                    {t("Gỡ link")} <b className="text-black/87">“{ref.anchor}”</b>{" "}
+                                    {t("trong bài {title}. Chữ trong bài vẫn được giữ.", { title: ref.title })}
                                   </>
                                 ),
                               })
@@ -360,10 +372,10 @@ export function InternalLinkModal({ row, canRun, onClose, onChanged }: Props) {
               disabled={busy !== ""}
               className="h-10 rounded-xl px-3 font-roboto text-sm text-black/90 transition-colors hover:bg-black/4 disabled:opacity-50"
             >
-              {busy === "suggest" ? "Đang tìm…" : "Gợi ý lại"}
+              {busy === "suggest" ? t("Đang tìm…") : t("Gợi ý lại")}
             </button>
             <AdminButton icon="/images/admin/floppy.svg" onClick={apply} disabled={busy !== "" || selectedCount === 0}>
-              {busy === "apply" ? "Đang lưu…" : `Áp dụng ${selectedCount} link`}
+              {busy === "apply" ? t("Đang lưu…") : t("Áp dụng {count} link", { count: selectedCount })}
             </AdminButton>
           </div>
         )}
@@ -376,6 +388,7 @@ export function InternalLinkModal({ row, canRun, onClose, onChanged }: Props) {
 type ListItem = { key: string; anchor: string; label: string; onRemove?: () => void };
 
 function LinkList({ title, empty, items, action }: { title: string; empty: string; items: ListItem[]; action?: React.ReactNode }) {
+  const t = useAdminT();
   return (
     <section className="flex flex-col gap-2">
       <div className="flex items-center justify-between gap-3">
@@ -394,7 +407,7 @@ function LinkList({ title, empty, items, action }: { title: string; empty: strin
               </div>
               {item.onRemove && (
                 <button type="button" onClick={item.onRemove} className="-my-1 h-8 shrink-0 rounded-lg px-2 text-xs text-[#d32f2f] hover:underline active:bg-[#fdf3f3]">
-                  Gỡ
+                  {t("Gỡ")}
                 </button>
               )}
             </li>

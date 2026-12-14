@@ -6,6 +6,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { MaskIcon } from "@/components/mask-icon";
 import { AccountAvatar } from "./account-avatar";
+import { AdminLangSwitch, useAdminT } from "./admin-locale";
 import { BOTTOM_TABS, useAdminNav, type NavGroup } from "./admin-nav";
 import { useSignOut } from "./admin-sidebar";
 
@@ -15,6 +16,7 @@ import { useSignOut } from "./admin-sidebar";
  */
 export function AdminMobileTop() {
   const { user, groups, activeHref, activeGroup, isDetail } = useAdminNav();
+  const t = useAdminT();
   const [menuOpen, setMenuOpen] = useState(false);
   const activeTab = useRef<HTMLAnchorElement>(null);
 
@@ -39,7 +41,7 @@ export function AdminMobileTop() {
         </div>
         <button
           type="button"
-          aria-label="Mở menu"
+          aria-label={t("Mở menu")}
           aria-expanded={menuOpen}
           onClick={() => setMenuOpen(true)}
           className="shrink-0 rounded-lg p-1.5 transition-[background-color,transform] hover:bg-black/4 active:scale-90"
@@ -88,13 +90,14 @@ export function AdminMobileTop() {
  */
 export function AdminMobileBottom() {
   const { groups, activeGroup, isDetail } = useAdminNav();
+  const t = useAdminT();
   const [moreOpen, setMoreOpen] = useState(false);
 
   if (isDetail) return <div aria-hidden="true" className="h-52 shrink-0 lg:hidden" />;
 
   const tabs = BOTTOM_TABS.map((tab) => ({
     ...tab,
-    groups: groups.filter((group) => tab.groups.includes(group.title)),
+    groups: groups.filter((group) => tab.groups.includes(group.key ?? group.title)),
   })).filter((tab) => tab.groups.length > 0);
   if (tabs.length === 0) return null;
 
@@ -102,7 +105,7 @@ export function AdminMobileBottom() {
     <>
       <div aria-hidden="true" className="h-28 shrink-0 lg:hidden" />
       <nav
-        aria-label="Điều hướng quản trị"
+        aria-label={t("Điều hướng quản trị")}
         className="fixed inset-x-4 bottom-[max(12px,env(safe-area-inset-bottom))] z-40 flex rounded-full border border-black/8 bg-white p-1 shadow-[0_4px_16px_rgba(0,0,0,0.12)] lg:hidden"
       >
         {tabs.map((tab) => {
@@ -125,7 +128,7 @@ export function AdminMobileBottom() {
                   <circle cx="12" cy="19" r="1.5" />
                 </svg>
               )}
-              <span className="w-full truncate text-center">{tab.label}</span>
+              <span className="w-full truncate text-center">{t(tab.label)}</span>
             </>
           );
           // Tab có nhiều nhóm (Khác) mở bảng chọn; tab còn lại đi thẳng tới mục đầu tiên
@@ -153,7 +156,7 @@ export function AdminMobileBottom() {
       </nav>
       {moreOpen && (
         <MoreSheet
-          title="Khác"
+          title={t("Khác")}
           groups={tabs.find((tab) => tab.groups.length > 1)?.groups ?? []}
           onClose={() => setMoreOpen(false)}
         />
@@ -228,6 +231,7 @@ function NavGroups({ groups, activeHref, onNavigate }: { groups: NavGroup[]; act
 
 function MenuDrawer({ groups, activeHref, onClose }: { groups: NavGroup[]; activeHref?: string; onClose: () => void }) {
   const { user } = useAdminNav();
+  const t = useAdminT();
   const { signingOut, signOut } = useSignOut();
   const { closing, close } = useOverlay(onClose);
 
@@ -235,14 +239,14 @@ function MenuDrawer({ groups, activeHref, onClose }: { groups: NavGroup[]; activ
     <div className="fixed inset-0 z-[100] lg:hidden">
       <button
         type="button"
-        aria-label="Đóng menu"
+        aria-label={t("Đóng menu")}
         onClick={close}
         className={`absolute inset-0 bg-black/40 ${closing ? "animate-fade-out" : "animate-fade-in"}`}
       />
       <div
         role="dialog"
         aria-modal="true"
-        aria-label="Menu quản trị"
+        aria-label={t("Menu quản trị")}
         className={`absolute inset-y-0 left-0 flex w-[320px] max-w-[85vw] flex-col bg-white shadow-xl ${
           closing ? "animate-drawer-out" : "animate-drawer-in"
         }`}
@@ -261,7 +265,7 @@ function MenuDrawer({ groups, activeHref, onClose }: { groups: NavGroup[]; activ
           )}
           <button
             type="button"
-            aria-label="Đóng menu"
+            aria-label={t("Đóng menu")}
             onClick={close}
             className="shrink-0 rounded-lg p-1.5 transition-colors hover:bg-black/4"
           >
@@ -271,15 +275,16 @@ function MenuDrawer({ groups, activeHref, onClose }: { groups: NavGroup[]; activ
         <nav className="flex-1 overflow-y-auto py-4">
           <NavGroups groups={groups} activeHref={activeHref} onNavigate={close} />
         </nav>
-        <div className="border-t border-black/12 px-4 py-3 pb-[max(12px,env(safe-area-inset-bottom))]">
+        <div className="flex items-center justify-between gap-3 border-t border-black/12 px-4 py-3 pb-[max(12px,env(safe-area-inset-bottom))]">
           <button
             type="button"
             onClick={signOut}
             disabled={signingOut}
             className="text-sm leading-5 text-[#2563eb] hover:underline disabled:opacity-50"
           >
-            {signingOut ? "Đang đăng xuất…" : "Đăng xuất"}
+            {signingOut ? t("Đang đăng xuất…") : t("Đăng xuất")}
           </button>
+          <AdminLangSwitch />
         </div>
       </div>
     </div>,
@@ -289,13 +294,14 @@ function MenuDrawer({ groups, activeHref, onClose }: { groups: NavGroup[]; activ
 
 function MoreSheet({ title, groups, onClose }: { title: string; groups: NavGroup[]; onClose: () => void }) {
   const { activeHref } = useAdminNav();
+  const t = useAdminT();
   const { closing, close } = useOverlay(onClose);
 
   return createPortal(
     <div className="fixed inset-0 z-[100] flex items-end lg:hidden">
       <button
         type="button"
-        aria-label="Đóng"
+        aria-label={t("Đóng")}
         onClick={close}
         className={`absolute inset-0 bg-black/20 backdrop-blur-[5px] ${closing ? "animate-fade-out" : "animate-fade-in"}`}
       />
@@ -308,7 +314,7 @@ function MoreSheet({ title, groups, onClose }: { title: string; groups: NavGroup
         }`}
       >
         <div className="flex items-center gap-2 px-4 pt-5 pb-3">
-          <button type="button" aria-label="Quay lại" onClick={close} className="rounded-lg p-1 hover:bg-black/4">
+          <button type="button" aria-label={t("Quay lại")} onClick={close} className="rounded-lg p-1 hover:bg-black/4">
             <Image src="/images/admin/arrow-left.svg" alt="" width={24} height={24} />
           </button>
           <h2 className="text-xl leading-8 font-semibold text-black/87">{title}</h2>

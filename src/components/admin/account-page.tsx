@@ -18,6 +18,7 @@ import {
 import { AccountAvatar } from "./account-avatar";
 import { AccountModal } from "./account-modal";
 import { AdminButton, AdminHeader, mobileFabClass } from "./admin-header";
+import { useAdminT } from "./admin-locale";
 import { useAdminUser } from "./admin-user";
 import { Checkbox, SearchInput } from "./admin-ui";
 import { PageNav, PageSizeSelect } from "./table-pagination";
@@ -31,8 +32,6 @@ const TABS: { kind: AccountKind; label: string; href: string }[] = [
   { kind: "staff", label: "Nhân sự hệ thống", href: "/admin/users/staff" },
 ];
 
-const SORT_OPTIONS = Object.entries(ACCOUNT_SORTS).map(([value, label]) => ({ value, label }));
-
 /** Modal đang mở: tạo mới, hoặc sửa một tài khoản. */
 type Editing = { mode: "create" } | { mode: "edit"; account: AccountRow } | null;
 
@@ -44,6 +43,7 @@ const errorOf = async (response: Response | null, fallback: string) => {
 /** Trang người dùng và nhân sự; hai tab dùng chung tìm kiếm, sắp xếp và modal. */
 /** `roles`: vai trò nhân sự (không có "user"), theo thứ tự hiển thị. */
 export function AccountPage({ kind, accounts, roles }: { kind: AccountKind; accounts: AccountRow[]; roles: Role[] }) {
+  const t = useAdminT();
   const router = useRouter();
   const me = useAdminUser();
   const [error, setError] = useState("");
@@ -63,13 +63,15 @@ export function AccountPage({ kind, accounts, roles }: { kind: AccountKind; acco
 
   /** True khi đã xóa xong. */
   const remove = async (account: AccountRow) => {
-    const what = kind === "user" ? "người dùng" : "nhân sự";
-    const posts = account.postCount ? ` ${account.postCount} bài viết đứng tên người này sẽ được giữ lại.` : "";
-    if (!(await askConfirm({ title: `Xóa ${what} "${account.name}"?`, message: posts.trim() || undefined, confirmLabel: "Xóa", danger: true }))) return false;
+    const title = kind === "user" ? t('Xóa người dùng "{name}"?', { name: account.name }) : t('Xóa nhân sự "{name}"?', { name: account.name });
+    const posts = account.postCount
+      ? t("{n} bài viết đứng tên người này sẽ được giữ lại.", { n: account.postCount })
+      : undefined;
+    if (!(await askConfirm({ title, message: posts, confirmLabel: t("Xóa"), danger: true }))) return false;
     setError("");
     const response = await fetch(`/api/admin/users/${account.id}`, { method: "DELETE" }).catch(() => null);
     if (!response?.ok) {
-      setError(await errorOf(response, "Không xóa được tài khoản. Vui lòng thử lại."));
+      setError(await errorOf(response, t("Không xóa được tài khoản. Vui lòng thử lại.")));
       return false;
     }
     router.refresh();
@@ -86,7 +88,7 @@ export function AccountPage({ kind, accounts, roles }: { kind: AccountKind; acco
         body: JSON.stringify(next),
       },
     ).catch(() => null);
-    if (!response?.ok) return errorOf(response, "Không lưu được tài khoản. Vui lòng thử lại.");
+    if (!response?.ok) return errorOf(response, t("Không lưu được tài khoản. Vui lòng thử lại."));
     setEditing(null);
     router.refresh();
     return null;
@@ -97,7 +99,7 @@ export function AccountPage({ kind, accounts, roles }: { kind: AccountKind; acco
       {/* Không cho tự xóa mình */}
       <button
         type="button"
-        aria-label={`Xóa ${account.name}`}
+        aria-label={t("Xóa {name}", { name: account.name })}
         disabled={account.id === me?.id}
         onClick={() => remove(account)}
         className="transition-opacity hover:opacity-70 disabled:cursor-not-allowed disabled:opacity-30"
@@ -106,7 +108,7 @@ export function AccountPage({ kind, accounts, roles }: { kind: AccountKind; acco
       </button>
       <button
         type="button"
-        aria-label={`Sửa ${account.name}`}
+        aria-label={t("Sửa {name}", { name: account.name })}
         onClick={() => setEditing({ mode: "edit", account })}
         className="transition-opacity hover:opacity-70"
       >
@@ -117,9 +119,9 @@ export function AccountPage({ kind, accounts, roles }: { kind: AccountKind; acco
 
   return (
     <>
-      <AdminHeader title="Quản lý người dùng và nhân sự" />
+      <AdminHeader title={t("Quản lý người dùng và nhân sự")} />
 
-      <nav aria-label="Loại tài khoản" className="flex gap-2 border-b border-black/12 bg-white px-4">
+      <nav aria-label={t("Loại tài khoản")} className="flex gap-2 border-b border-black/12 bg-white px-4">
         {TABS.map((tab) => (
           <Link
             key={tab.kind}
@@ -131,7 +133,7 @@ export function AccountPage({ kind, accounts, roles }: { kind: AccountKind; acco
                 : "border-transparent text-black/60 hover:text-black/90"
             }`}
           >
-            {tab.label}
+            {t(tab.label)}
           </Link>
         ))}
       </nav>
@@ -140,8 +142,8 @@ export function AccountPage({ kind, accounts, roles }: { kind: AccountKind; acco
         <div className="flex flex-wrap items-center justify-between gap-4">
           <div className="flex w-full items-center gap-4 sm:w-auto">
             <SearchInput
-              aria-label={kind === "user" ? "Tìm người dùng" : "Tìm nhân sự"}
-              placeholder="Tìm kiếm"
+              aria-label={kind === "user" ? t("Tìm người dùng") : t("Tìm nhân sự")}
+              placeholder={t("Tìm kiếm")}
               value={keyword}
               onChange={(e) => setKeyword(e.target.value)}
               wrapperClassName="min-w-0 flex-1 sm:w-[360px] sm:flex-none"
@@ -149,21 +151,21 @@ export function AccountPage({ kind, accounts, roles }: { kind: AccountKind; acco
             <div className="w-[140px] shrink-0">
               <Select
                 name="sort"
-                options={SORT_OPTIONS}
-                placeholder="Sắp xếp theo"
+                options={Object.entries(ACCOUNT_SORTS).map(([value, label]) => ({ value, label: t(label) }))}
+                placeholder={t("Sắp xếp theo")}
                 size="filter"
                 onChange={(value) => setSort(value as AccountSort)}
               />
             </div>
           </div>
           <div className="flex items-center gap-4">
-            <p className="text-sm leading-5 text-black/90">Tổng bản ghi: {accounts.length}</p>
+            <p className="text-sm leading-5 text-black/90">{t("Tổng bản ghi: {n}", { n: accounts.length })}</p>
             <AdminButton
               icon="/images/admin/plus.svg"
               onClick={() => setEditing({ mode: "create" })}
               className={mobileFabClass}
             >
-              {kind === "user" ? "Tạo người dùng mới" : "Tạo nhân sự mới"}
+              {kind === "user" ? t("Tạo người dùng mới") : t("Tạo nhân sự mới")}
             </AdminButton>
           </div>
         </div>
@@ -182,7 +184,7 @@ export function AccountPage({ kind, accounts, roles }: { kind: AccountKind; acco
             // Đổi từ khóa hoặc cách sắp xếp thì về trang đầu
             key={`${query}|${sort}`}
             accounts={filtered}
-            empty={accounts.length === 0 ? "Chưa có người dùng nào" : "Không tìm thấy người dùng phù hợp"}
+            empty={accounts.length === 0 ? t("Chưa có người dùng nào") : t("Không tìm thấy người dùng phù hợp")}
             actions={actions}
           />
         ) : (
@@ -214,6 +216,7 @@ type ListProps = {
 };
 
 function UserTable({ accounts, empty, actions }: ListProps & { empty: string }) {
+  const t = useAdminT();
   const [page, setPage] = useState(1);
   const [size, setSize] = useState<number>(PAGE_SIZES[0]);
   const [selected, setSelected] = useState<string[]>([]);
@@ -245,17 +248,17 @@ function UserTable({ accounts, empty, actions }: ListProps & { empty: string }) 
                     checked={allSelected}
                     indeterminate={someSelected}
                     onChange={toggleAll}
-                    label="Chọn tất cả người dùng trong trang"
+                    label={t("Chọn tất cả người dùng trong trang")}
                   />
-                  Ảnh
+                  {t("Ảnh")}
                 </div>
               </th>
-              <th className={th}>Tên người dùng</th>
-              <th className={th}>Quốc gia</th>
-              <th className={th}>Số bài đánh giá</th>
-              <th className={th}>Email</th>
+              <th className={th}>{t("Tên người dùng")}</th>
+              <th className={th}>{t("Quốc gia")}</th>
+              <th className={th}>{t("Số bình luận")}</th>
+              <th className={th}>{t("Email")}</th>
               <th className={`${th} w-[100px]`}>
-                <span className="sr-only">Thao tác</span>
+                <span className="sr-only">{t("Thao tác")}</span>
               </th>
             </tr>
           </thead>
@@ -267,7 +270,7 @@ function UserTable({ accounts, empty, actions }: ListProps & { empty: string }) 
                     <Checkbox
                       checked={selected.includes(account.id)}
                       onChange={() => toggleOne(account.id)}
-                      label={`Chọn ${account.name}`}
+                      label={t("Chọn {name}", { name: account.name })}
                     />
                     <AccountAvatar name={account.name} image={account.image} />
                   </div>
@@ -299,11 +302,11 @@ function UserTable({ accounts, empty, actions }: ListProps & { empty: string }) 
           }}
         />
         <p className="font-roboto text-sm leading-5 text-black/60">
-          Hiển thị từ {from} đến {to} trong {accounts.length} kết quả
+          {t("Hiển thị từ {from} đến {to} trong {total} kết quả", { from, to, total: accounts.length })}
         </p>
         {/* Thiết kế ẩn phân trang khi chỉ có một trang; giữ chỗ để hai khối kia không xê dịch */}
         <div className={pageCount > 1 ? "" : "invisible"}>
-          <PageNav label="Phân trang người dùng" page={current} pageCount={pageCount} onChange={setPage} />
+          <PageNav label={t("Phân trang người dùng")} page={current} pageCount={pageCount} onChange={setPage} />
         </div>
       </div>
     </div>
@@ -312,6 +315,7 @@ function UserTable({ accounts, empty, actions }: ListProps & { empty: string }) 
 
 /** Nhân sự chia theo vai trò; khi đang tìm thì ẩn nhóm không có kết quả. */
 function StaffGroups({ roles, accounts, searching, actions }: ListProps & { roles: Role[]; searching: boolean }) {
+  const t = useAdminT();
   const groups = roles
     .map((role) => ({
       role,
@@ -320,7 +324,7 @@ function StaffGroups({ roles, accounts, searching, actions }: ListProps & { role
     .filter((group) => !searching || group.members.length);
 
   if (!groups.length) {
-    return <p className="py-10 text-center font-roboto text-sm text-black/60">Không tìm thấy nhân sự phù hợp</p>;
+    return <p className="py-10 text-center font-roboto text-sm text-black/60">{t("Không tìm thấy nhân sự phù hợp")}</p>;
   }
 
   return groups.map(({ role, members }) => (
@@ -331,9 +335,9 @@ function StaffGroups({ roles, accounts, searching, actions }: ListProps & { role
     >
       <header className="border-b border-black/12 p-4">
         <h2 id={`staff-${role.id}`} className="text-base leading-6 font-semibold text-black/90">
-          {role.name} ({members.length})
+          {t(role.name)} ({members.length})
         </h2>
-        {role.description && <p className="mt-1 text-sm leading-5 text-black/60">{role.description}</p>}
+        {role.description && <p className="mt-1 text-sm leading-5 text-black/60">{t(role.description)}</p>}
       </header>
       <ul>
         {members.map((account) => (
@@ -345,13 +349,13 @@ function StaffGroups({ roles, accounts, searching, actions }: ListProps & { role
             <div className="min-w-0 flex-1">
               <p className="truncate text-sm leading-5 font-semibold text-black/90">{account.name}</p>
               <p className="truncate text-sm leading-5 text-black/60">
-                {account.postCount} bài viết · {account.email}
+                {t("{n} bài viết", { n: account.postCount })} · {account.email}
               </p>
             </div>
             {actions(account)}
           </li>
         ))}
-        {members.length === 0 && <li className="px-4 py-4 text-sm leading-5 text-black/60">Chưa có nhân sự</li>}
+        {members.length === 0 && <li className="px-4 py-4 text-sm leading-5 text-black/60">{t("Chưa có nhân sự")}</li>}
       </ul>
     </section>
   ));

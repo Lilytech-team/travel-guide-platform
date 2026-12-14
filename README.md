@@ -43,10 +43,15 @@ cp .env.example .env.local   # điền DATABASE_URL, BETTER_AUTH_SECRET, ADMIN_E
 npm install
 npm run db:migrate           # tạo bảng
 npm run db:seed              # vai trò, tài khoản admin, 6 chuyên mục điểm đến mặc định
+npm run db:seed-demo         # (tuỳ chọn) 36 bài demo song ngữ, bình luận, yêu cầu tư vấn… — `-- --reset` để xoá
 npm run dev
 ```
 
 Mở http://localhost:3000, admin ở http://localhost:3000/admin.
+
+Trang quản trị có nút **VI / EN** ở cuối menu (và trang đăng nhập) để đổi ngôn ngữ giao diện. Bản dịch nằm trong
+`src/lib/admin/i18n/en/*.ts`, khoá là chuỗi tiếng Việt gốc trong code: thêm chữ mới thì bọc `t("...")` và thêm
+bản dịch vào file của nhóm màn hình tương ứng.
 
 ## Deploy lên Railway
 

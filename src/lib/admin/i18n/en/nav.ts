@@ -1,0 +1,61 @@
+/** Bản dịch tiếng Anh: menu, thanh điều hướng, đăng nhập/đăng xuất, quyền truy cập. */
+const en: Record<string, string> = {
+  // Nhóm menu
+  "Cấu hình trang": "Site settings",
+  "Bài viết": "Posts",
+  "Khách hàng": "Customers",
+  "Chat AI": "AI chat",
+  "Người dùng": "Users",
+  // Mục menu
+  "Cấu hình chung": "General settings",
+  "Thương hiệu và footer": "Brand and footer",
+  "Chỉnh sửa trang chủ": "Edit homepage",
+  "Chỉnh sửa trang bài viết": "Edit blog page",
+  "Chỉnh sửa liên hệ": "Edit contact page",
+  "Banner quảng cáo": "Ad banners",
+  "Menu dưới cùng (mobile)": "Bottom menu (mobile)",
+  "Trang thông tin": "Info pages",
+  "Quản lý SEO": "SEO",
+  "Quản lý bài viết": "Manage posts",
+  "Quản lý chuyên mục": "Manage categories",
+  "Bài viết nổi bật": "Featured posts",
+  "Internal link": "Internal links",
+  "Yêu cầu tư vấn": "Inquiries",
+  "Hội thoại Chat AI": "AI chat conversations",
+  "Hướng dẫn Chat AI": "AI chat instructions",
+  "Quản lý bình luận": "Manage comments",
+  "Đăng ký nhận tin": "Newsletter signups",
+  "Quản lý người dùng và nhân sự": "Users and staff",
+  "Vai trò và quyền hạn": "Roles and permissions",
+  // Thanh dưới (mobile)
+  "Cấu hình": "Settings",
+  "Khác": "More",
+  // Điều hướng
+  "Mở menu": "Open menu",
+  "Đóng menu": "Close menu",
+  "Menu quản trị": "Admin menu",
+  "Điều hướng quản trị": "Admin navigation",
+  "Đóng": "Close",
+  "Quay lại": "Back",
+  "Đăng xuất": "Sign out",
+  "Đang đăng xuất…": "Signing out…",
+  // Đăng nhập
+  "Đăng nhập quản trị": "Admin sign in",
+  "Dùng tài khoản được cấp để quản lý nội dung website.": "Use the account you were given to manage the website content.",
+  "Mật khẩu": "Password",
+  "Đăng nhập": "Sign in",
+  "Đang đăng nhập…": "Signing in…",
+  "Đăng nhập thất bại. Vui lòng thử lại.": "Sign-in failed. Please try again.",
+  "Email hoặc mật khẩu không đúng.": "Incorrect email or password.",
+  "Email không hợp lệ.": "Invalid email address.",
+  "Tài khoản này đã bị khoá. Liên hệ quản trị viên.": "This account has been locked. Contact an administrator.",
+  "Email này đã có tài khoản.": "An account with this email already exists.",
+  "Mật khẩu cần ít nhất 8 ký tự.": "Password must be at least 8 characters.",
+  "Mật khẩu quá dài.": "Password is too long.",
+  "Bạn thử quá nhiều lần. Vui lòng đợi một lát.": "Too many attempts. Please wait a moment.",
+  // Quyền truy cập (route handler)
+  "Tài khoản của bạn không có quyền thực hiện thao tác này.": "Your account doesn't have permission to do this.",
+  "Chưa đăng nhập.": "You are not signed in.",
+};
+
+export default en;

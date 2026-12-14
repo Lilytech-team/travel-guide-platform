@@ -2,23 +2,24 @@
 
 import Image from "next/image";
 import { useRouter } from "next/navigation";
-import { useState } from "react";
+import { useMemo, useState } from "react";
 import { PAGE_SIZES } from "@/lib/admin/table";
 import type { InquiryRow } from "@/lib/inquiries/store";
 import { AdminHeader } from "./admin-header";
+import { useAdminIntlLocale, useAdminT } from "./admin-locale";
 import { SearchInput, Switch } from "./admin-ui";
 import { useCan } from "./admin-user";
 import { askConfirm } from "./confirm-dialog";
 import { PageNav, PageSizeSelect } from "./table-pagination";
 
-const dateFormat = new Intl.DateTimeFormat("vi-VN", {
+const DATE_OPTIONS: Intl.DateTimeFormatOptions = {
   day: "2-digit",
   month: "2-digit",
   year: "numeric",
   hour: "2-digit",
   minute: "2-digit",
   timeZone: "Asia/Ho_Chi_Minh",
-});
+};
 
 const LOCALE_LABEL: Record<string, string> = { vi: "Tiếng Việt", en: "Tiếng Anh" };
 
@@ -31,6 +32,9 @@ const FILTERS: { value: Filter; label: string }[] = [
 
 /** Yêu cầu tư vấn / đặt hướng dẫn viên gửi từ trang Liên hệ. */
 export function InquiryTable({ inquiries }: { inquiries: InquiryRow[] }) {
+  const t = useAdminT();
+  const intlLocale = useAdminIntlLocale();
+  const dateFormat = useMemo(() => new Intl.DateTimeFormat(intlLocale, DATE_OPTIONS), [intlLocale]);
   const router = useRouter();
   const canHandle = useCan("inquiry.handle");
   const canDelete = useCan("inquiry.delete");
@@ -72,24 +76,24 @@ export function InquiryTable({ inquiries }: { inquiries: InquiryRow[] }) {
   const remove = async (row: InquiryRow) => {
     if (busy) return;
     const ok = await askConfirm({
-      title: "Xóa yêu cầu này?",
-      message: `Yêu cầu của ${row.name} sẽ bị xóa. Thao tác này không thể hoàn tác.`,
-      confirmLabel: "Xóa",
+      title: t("Xóa yêu cầu này?"),
+      message: t("Yêu cầu của {name} sẽ bị xóa. Thao tác này không thể hoàn tác.", { name: row.name }),
+      confirmLabel: t("Xóa"),
       danger: true,
     });
-    if (ok) await send("DELETE", { ids: [row.id] }, "Không xóa được yêu cầu. Vui lòng thử lại.");
+    if (ok) await send("DELETE", { ids: [row.id] }, t("Không xóa được yêu cầu. Vui lòng thử lại."));
   };
 
   return (
     <>
       <AdminHeader
-        title="Yêu cầu tư vấn"
-        subtitle={`Khách gửi từ trang Liên hệ. ${openCount} yêu cầu chưa xử lý.`}
+        title={t("Yêu cầu tư vấn")}
+        subtitle={t("Khách gửi từ trang Liên hệ. {n} yêu cầu chưa xử lý.", { n: openCount })}
       />
 
       <div className="flex flex-col gap-4 p-4">
         <div className="flex flex-wrap items-center justify-between gap-4">
-          <div role="group" aria-label="Lọc theo trạng thái" className="flex gap-1 rounded-xl bg-black/4 p-1">
+          <div role="group" aria-label={t("Lọc theo trạng thái")} className="flex gap-1 rounded-xl bg-black/4 p-1">
             {FILTERS.map((item) => (
               <button
                 key={item.value}
@@ -103,13 +107,13 @@ export function InquiryTable({ inquiries }: { inquiries: InquiryRow[] }) {
                   filter === item.value ? "bg-white font-medium text-black/90 shadow-sm" : "text-black/60 hover:text-black/90"
                 }`}
               >
-                {item.label}
+                {t(item.label)}
               </button>
             ))}
           </div>
           <SearchInput
-            aria-label="Tìm yêu cầu"
-            placeholder="Tìm theo tên, email, số điện thoại, nội dung"
+            aria-label={t("Tìm yêu cầu")}
+            placeholder={t("Tìm theo tên, email, số điện thoại, nội dung")}
             value={keyword}
             onChange={(e) => {
               setKeyword(e.target.value);
@@ -140,7 +144,7 @@ export function InquiryTable({ inquiries }: { inquiries: InquiryRow[] }) {
                         {row.phone}
                       </a>
                     )}
-                    <span>{LOCALE_LABEL[row.locale] ?? row.locale}</span>
+                    <span>{LOCALE_LABEL[row.locale] ? t(LOCALE_LABEL[row.locale]) : row.locale}</span>
                     <span>{dateFormat.format(new Date(row.createdAt))}</span>
                   </p>
                 </div>
@@ -149,18 +153,18 @@ export function InquiryTable({ inquiries }: { inquiries: InquiryRow[] }) {
                     <span className="flex items-center gap-2 text-sm text-black/90">
                       <Switch
                         checked={row.handled}
-                        label="Đã xử lý"
+                        label={t("Đã xử lý")}
                         onChange={() =>
-                          !busy && send("PATCH", { id: row.id, handled: !row.handled }, "Không cập nhật được. Vui lòng thử lại.")
+                          !busy && send("PATCH", { id: row.id, handled: !row.handled }, t("Không cập nhật được. Vui lòng thử lại."))
                         }
                       />
-                      Đã xử lý
+                      {t("Đã xử lý")}
                     </span>
                   )}
                   {canDelete && (
                     <button
                       type="button"
-                      aria-label={`Xóa yêu cầu của ${row.name}`}
+                      aria-label={t("Xóa yêu cầu của {name}", { name: row.name })}
                       disabled={busy}
                       onClick={() => remove(row)}
                       className="flex transition-opacity hover:opacity-70 disabled:opacity-40"
@@ -174,13 +178,13 @@ export function InquiryTable({ inquiries }: { inquiries: InquiryRow[] }) {
                 <p className="flex flex-wrap gap-x-6 gap-y-1 text-sm text-black/90">
                   {row.travelDate && (
                     <span>
-                      <span className="text-black/60">Thời gian đi: </span>
+                      <span className="text-black/60">{t("Thời gian đi:")} </span>
                       {row.travelDate}
                     </span>
                   )}
                   {row.groupSize && (
                     <span>
-                      <span className="text-black/60">Số người: </span>
+                      <span className="text-black/60">{t("Số người:")} </span>
                       {row.groupSize}
                     </span>
                   )}
@@ -191,7 +195,7 @@ export function InquiryTable({ inquiries }: { inquiries: InquiryRow[] }) {
           ))}
           {visible.length === 0 && (
             <li className="rounded-2xl border border-black/12 bg-white py-10 text-center font-roboto text-sm text-black/60">
-              {inquiries.length === 0 ? "Chưa có yêu cầu nào" : "Không có yêu cầu phù hợp"}
+              {inquiries.length === 0 ? t("Chưa có yêu cầu nào") : t("Không có yêu cầu phù hợp")}
             </li>
           )}
         </ul>
@@ -205,7 +209,7 @@ export function InquiryTable({ inquiries }: { inquiries: InquiryRow[] }) {
             }}
           />
           <div className={pageCount > 1 ? "" : "invisible"}>
-            <PageNav label="Phân trang yêu cầu" page={current} pageCount={pageCount} onChange={setPage} />
+            <PageNav label={t("Phân trang yêu cầu")} page={current} pageCount={pageCount} onChange={setPage} />
           </div>
         </div>
       </div>

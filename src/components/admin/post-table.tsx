@@ -12,21 +12,18 @@ import { Checkbox, SearchInput } from "./admin-ui";
 import { exportPostsXlsx } from "./post-xlsx";
 import { PageNav, PageSizeSelect } from "./table-pagination";
 import { askConfirm } from "./confirm-dialog";
+import { useAdminT } from "./admin-locale";
 
 const th = "border-r border-[#e0e0e0] px-4 text-left font-semibold last:border-r-0";
 const td = "px-4";
 
-const STATUS_OPTIONS = [
-  { value: "", label: "Tất cả trạng thái" },
-  ...Object.entries(POST_STATUS_LABEL).map(([value, label]) => ({ value, label })),
-];
-
 export function PostStatusBadge({ status }: { status: PostStatus }) {
+  const t = useAdminT();
   return (
     <span
       className={`inline-flex shrink-0 rounded-full border px-3 py-1 text-xs leading-[17px] font-medium ${POST_STATUS_CLASS[status]}`}
     >
-      {POST_STATUS_LABEL[status]}
+      {t(POST_STATUS_LABEL[status])}
     </span>
   );
 }
@@ -54,6 +51,7 @@ type PostTableProps = {
 
 /** Bảng bài viết. Lọc và phân trang ở trình duyệt, xoá gọi API rồi tải lại danh sách. */
 export function PostTable({ posts, categoryCount, canDelete, canImport }: PostTableProps) {
+  const t = useAdminT();
   const router = useRouter();
   const [error, setError] = useState("");
   const [keyword, setKeyword] = useState("");
@@ -62,6 +60,11 @@ export function PostTable({ posts, categoryCount, canDelete, canImport }: PostTa
   const [size, setSize] = useState<number>(PAGE_SIZES[0]);
   const [selected, setSelected] = useState<string[]>([]);
   const [exporting, setExporting] = useState(false);
+
+  const statusOptions = [
+    { value: "", label: t("Tất cả trạng thái") },
+    ...Object.entries(POST_STATUS_LABEL).map(([value, label]) => ({ value, label: t(label) })),
+  ];
 
   const query = keyword.trim().toLowerCase();
   const filtered = posts.filter(
@@ -95,18 +98,18 @@ export function PostTable({ posts, categoryCount, canDelete, canImport }: PostTa
     if (exporting || ids.length === 0) return;
     setError("");
     setExporting(true);
-    const failure = await exportPostsXlsx(ids);
+    const failure = await exportPostsXlsx(ids, t);
     setExporting(false);
     if (failure) setError(failure);
   };
 
   const remove = async (post: PostRow) => {
-    if (!(await askConfirm({ title: `Xóa bài viết "${post.title}"?`, message: "Thao tác này không thể hoàn tác.", confirmLabel: "Xóa", danger: true }))) return;
+    if (!(await askConfirm({ title: t("Xóa bài viết \"{title}\"?", { title: post.title }), message: t("Thao tác này không thể hoàn tác."), confirmLabel: t("Xóa"), danger: true }))) return;
     setError("");
     const response = await fetch(`/api/admin/posts/${post.id}`, { method: "DELETE" }).catch(() => null);
     if (!response?.ok) {
       const result = await response?.json().catch(() => null);
-      setError(typeof result?.error === "string" ? result.error : "Không xóa được bài viết. Vui lòng thử lại.");
+      setError(typeof result?.error === "string" ? result.error : t("Không xóa được bài viết. Vui lòng thử lại."));
       return;
     }
     setSelected(selected.filter((id) => id !== post.id));
@@ -116,17 +119,21 @@ export function PostTable({ posts, categoryCount, canDelete, canImport }: PostTa
   return (
     <>
       <div className="grid grid-cols-1 gap-[14px] px-4 pt-4 sm:grid-cols-3">
-        <Stat label="Tổng bài viết" value={String(posts.length)} note={`${published} đang hiển thị${pending ? `, ${pending} chờ duyệt` : ""}`} />
-        <Stat label="Chuyên mục" value={String(categoryCount)} note="Quản lý ở trang Chuyên mục" />
-        <Stat label="Bài mới nhất" value={latest?.updatedAt.split(" ")[0] ?? "—"} note={latest?.title ?? "Chưa có bài viết"} />
+        <Stat
+          label={t("Tổng bài viết")}
+          value={String(posts.length)}
+          note={`${t("{n} đang hiển thị", { n: published })}${pending ? `, ${t("{n} chờ duyệt", { n: pending })}` : ""}`}
+        />
+        <Stat label={t("Chuyên mục")} value={String(categoryCount)} note={t("Quản lý ở trang Chuyên mục")} />
+        <Stat label={t("Bài mới nhất")} value={latest?.updatedAt.split(" ")[0] ?? "—"} note={latest?.title ?? t("Chưa có bài viết")} />
       </div>
 
       <div className="flex flex-col gap-4 p-4">
         <div className="flex flex-wrap items-center gap-4">
           <div className="flex min-w-0 flex-1 items-center gap-4 sm:flex-none">
             <SearchInput
-              aria-label="Tìm bài viết"
-              placeholder="Tìm kiếm"
+              aria-label={t("Tìm bài viết")}
+              placeholder={t("Tìm kiếm")}
               value={keyword}
               onChange={(e) => {
                 setKeyword(e.target.value);
@@ -137,7 +144,7 @@ export function PostTable({ posts, categoryCount, canDelete, canImport }: PostTa
             <div className="w-[150px] shrink-0 sm:w-[170px]">
               <Select
                 name="status"
-                options={STATUS_OPTIONS}
+                options={statusOptions}
                 defaultValue=""
                 size="filter"
                 onChange={(value) => {
@@ -150,16 +157,16 @@ export function PostTable({ posts, categoryCount, canDelete, canImport }: PostTa
           <div className="flex items-center gap-3 max-sm:w-full sm:ml-auto">
             {chosen.length > 0 && (
               <p className="font-roboto text-sm leading-5 text-black/60 max-sm:flex-1">
-                Đã chọn {chosen.length} ·{" "}
+                {t("Đã chọn {n}", { n: chosen.length })} ·{" "}
                 <button type="button" onClick={() => setSelected([])} className="text-[#2563eb] hover:underline">
-                  Bỏ chọn
+                  {t("Bỏ chọn")}
                 </button>
               </p>
             )}
             {canImport && (
               <Link href="/admin/posts/ai" className={`${adminButtonClass("outline")} lg:hidden max-sm:flex-1`}>
                 <Image src="/images/admin/file-plus-blue.svg" alt="" width={20} height={20} />
-                Viết bài AI
+                {t("Viết bài AI")}
               </Link>
             )}
             <button
@@ -169,7 +176,7 @@ export function PostTable({ posts, categoryCount, canDelete, canImport }: PostTa
               className={`${adminButtonClass("neutral")} max-sm:flex-1`}
             >
               <Image src="/images/admin/download.svg" alt="" width={20} height={20} />
-              {exporting ? "Đang xuất…" : chosen.length ? `Xuất Excel (${chosen.length})` : "Xuất Excel"}
+              {exporting ? t("Đang xuất…") : chosen.length ? t("Xuất Excel ({n})", { n: chosen.length }) : t("Xuất Excel")}
             </button>
           </div>
         </div>
@@ -191,17 +198,17 @@ export function PostTable({ posts, categoryCount, canDelete, canImport }: PostTa
                         checked={allSelected}
                         indeterminate={someSelected}
                         onChange={toggleAll}
-                        label="Chọn tất cả"
+                        label={t("Chọn tất cả")}
                       />
-                      Ảnh
+                      {t("Ảnh")}
                     </div>
                   </th>
-                  <th className={th}>Tên bài viết</th>
-                  <th className={`${th} w-[180px]`}>Chuyên mục</th>
-                  <th className={`${th} w-[160px]`}>Trạng thái</th>
-                  <th className={`${th} w-[180px]`}>Ngày cập nhật</th>
+                  <th className={th}>{t("Tên bài viết")}</th>
+                  <th className={`${th} w-[180px]`}>{t("Chuyên mục")}</th>
+                  <th className={`${th} w-[160px]`}>{t("Trạng thái")}</th>
+                  <th className={`${th} w-[180px]`}>{t("Ngày cập nhật")}</th>
                   <th className={`${th} w-[100px]`}>
-                    <span className="sr-only">Thao tác</span>
+                    <span className="sr-only">{t("Thao tác")}</span>
                   </th>
                 </tr>
               </thead>
@@ -213,7 +220,7 @@ export function PostTable({ posts, categoryCount, canDelete, canImport }: PostTa
                         <Checkbox
                           checked={selected.includes(post.id)}
                           onChange={() => toggleOne(post.id)}
-                          label={`Chọn ${post.title}`}
+                          label={t("Chọn {title}", { title: post.title })}
                         />
                         {post.image ? (
                           <Image
@@ -240,7 +247,7 @@ export function PostTable({ posts, categoryCount, canDelete, canImport }: PostTa
                           {post.category}
                         </span>
                       ) : (
-                        <span className="text-black/38">Chưa có</span>
+                        <span className="text-black/38">{t("Chưa có")}</span>
                       )}
                     </td>
                     <td className={td}>
@@ -252,7 +259,7 @@ export function PostTable({ posts, categoryCount, canDelete, canImport }: PostTa
                         {canDelete && (
                           <button
                             type="button"
-                            aria-label={`Xóa ${post.title}`}
+                            aria-label={t("Xóa {title}", { title: post.title })}
                             onClick={() => remove(post)}
                             className="transition-opacity hover:opacity-70"
                           >
@@ -261,7 +268,7 @@ export function PostTable({ posts, categoryCount, canDelete, canImport }: PostTa
                         )}
                         <Link
                           href={`/admin/posts/${post.id}`}
-                          aria-label={`Sửa ${post.title}`}
+                          aria-label={t("Sửa {title}", { title: post.title })}
                           className="transition-opacity hover:opacity-70"
                         >
                           <Image src="/images/admin/pencil.svg" alt="" width={24} height={24} />
@@ -273,7 +280,7 @@ export function PostTable({ posts, categoryCount, canDelete, canImport }: PostTa
                 {visible.length === 0 && (
                   <tr>
                     <td colSpan={6} className="py-10 text-center text-black/60">
-                      {posts.length === 0 ? "Chưa có bài viết nào" : "Không tìm thấy bài viết phù hợp"}
+                      {posts.length === 0 ? t("Chưa có bài viết nào") : t("Không tìm thấy bài viết phù hợp")}
                     </td>
                   </tr>
                 )}
@@ -290,9 +297,9 @@ export function PostTable({ posts, categoryCount, canDelete, canImport }: PostTa
               }}
             />
             <p className="font-roboto text-sm leading-5 text-black/60">
-              Hiển thị từ {from} đến {to} trong {filtered.length} kết quả
+              {t("Hiển thị từ {from} đến {to} trong {total} kết quả", { from, to, total: filtered.length })}
             </p>
-            <PageNav label="Phân trang bài viết" page={current} pageCount={pageCount} onChange={setPage} />
+            <PageNav label={t("Phân trang bài viết")} page={current} pageCount={pageCount} onChange={setPage} />
           </div>
         </div>
       </div>

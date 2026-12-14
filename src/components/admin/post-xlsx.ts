@@ -1,7 +1,10 @@
 /*
  * Đọc và ghi file Excel bài viết ngay trên trình duyệt. Thư viện chỉ được tải
  * khi dùng tới, không làm nặng trang danh sách.
+ * Tiêu đề cột giữ tiếng Việt (máy chủ nhận cột theo đúng tên này, file xuất nhập lại được);
+ * tên sheet, sheet hướng dẫn và lời báo lỗi theo ngôn ngữ quản trị.
  */
+import { adminTranslator, type AdminT } from "@/lib/admin/i18n";
 import {
   MAX_CELL,
   POST_EXPORT_EXTRA,
@@ -14,6 +17,9 @@ import {
 
 const header = (value: string) => ({ value, fontWeight: "bold" as const });
 
+/** Người gọi chưa truyền `t` thì báo lỗi bằng tiếng Việt như trước. */
+const VI = adminTranslator("vi");
+
 /** Giá trị một ô thành chữ. Ô ngày của Excel thành yyyy-mm-dd. */
 function cellText(value: unknown): string {
   if (value === null || value === undefined) return "";
@@ -25,17 +31,17 @@ function cellText(value: unknown): string {
  * Các dòng bài viết trong sheet đầu tiên. Dòng tiêu đề cột là dòng đầu tiên có cột
  * "Tiêu đề"; các cột không nhận ra bị bỏ qua. Lỗi đọc file thì ném Error có lời nhắn.
  */
-export async function readPostSheet(file: File): Promise<PostSheetRow[]> {
+export async function readPostSheet(file: File, t: AdminT): Promise<PostSheetRow[]> {
   const { readSheet } = await import("read-excel-file/browser");
   let data: unknown[][];
   try {
     data = (await readSheet(file)) as unknown[][];
   } catch {
-    throw new Error("Không đọc được file. Hãy chọn file Excel .xlsx (không hỗ trợ .xls cũ).");
+    throw new Error(t("Không đọc được file. Hãy chọn file Excel .xlsx (không hỗ trợ .xls cũ)."));
   }
 
   const headerIndex = data.findIndex((row) => row.some((cell) => matchPostSheetHeader(cellText(cell)) === "title"));
-  if (headerIndex < 0) throw new Error('Không thấy cột "Tiêu đề". Hãy dùng file mẫu để nhập.');
+  if (headerIndex < 0) throw new Error(t('Không thấy cột "Tiêu đề". Hãy dùng file mẫu để nhập.'));
 
   const keys = data[headerIndex].map((cell) => matchPostSheetHeader(cellText(cell)));
   const rows: PostSheetRow[] = [];
@@ -86,11 +92,11 @@ const EXAMPLES: Partial<Record<PostSheetKey, string>>[] = [
 ];
 
 /** File mẫu: sheet nhập liệu với hai dòng ví dụ, và sheet giải thích từng cột. */
-export async function downloadPostTemplate() {
+export async function downloadPostTemplate(t: AdminT) {
   const { default: writeXlsxFile } = await import("write-excel-file/browser");
   const blob = await writeXlsxFile([
     {
-      sheet: "Bài viết",
+      sheet: t("Bài viết"),
       stickyRowsCount: 1,
       columns: POST_SHEET_COLUMNS.map(({ width }) => ({ width })),
       data: [
@@ -99,13 +105,13 @@ export async function downloadPostTemplate() {
       ],
     },
     {
-      sheet: "Hướng dẫn",
+      sheet: t("Hướng dẫn"),
       columns: [{ width: 20 }, { width: 90 }],
       data: [
-        [header("Cột"), header("Cách điền")],
-        ...POST_SHEET_COLUMNS.map((column) => [{ value: column.header }, { value: column.note, wrap: true }]),
+        [header(t("Cột")), header(t("Cách điền"))],
+        ...POST_SHEET_COLUMNS.map((column) => [{ value: column.header }, { value: t(column.note), wrap: true }]),
         [{ value: "" }, { value: "" }],
-        [{ value: "Lưu ý" }, { value: "Xóa hai dòng ví dụ trước khi nhập. Mỗi lần nhập tối đa 200 bài.", wrap: true }],
+        [{ value: t("Lưu ý") }, { value: t("Xóa hai dòng ví dụ trước khi nhập. Mỗi lần nhập tối đa 200 bài."), wrap: true }],
       ],
     },
   ]).toBlob();
@@ -113,14 +119,14 @@ export async function downloadPostTemplate() {
 }
 
 /** Xuất các bài theo `ids` ra file .xlsx. Trả về lỗi để hiện cho người dùng, null khi xong. */
-export async function exportPostsXlsx(ids: string[]): Promise<string | null> {
+export async function exportPostsXlsx(ids: string[], t: AdminT = VI): Promise<string | null> {
   const response = await fetch("/api/admin/posts/export", {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify({ ids }),
   }).catch(() => null);
   const result = (await response?.json().catch(() => null)) as { rows?: PostExportRow[]; error?: string } | null;
-  if (!response?.ok || !result?.rows) return result?.error ?? "Không xuất được file. Vui lòng thử lại.";
+  if (!response?.ok || !result?.rows) return result?.error ?? t("Không xuất được file. Vui lòng thử lại.");
 
   const { default: writeXlsxFile } = await import("write-excel-file/browser");
   const blob = await writeXlsxFile(
@@ -134,7 +140,7 @@ export async function exportPostsXlsx(ids: string[]): Promise<string | null> {
       ]),
     ],
     {
-      sheet: "Bài viết",
+      sheet: t("Bài viết"),
       stickyRowsCount: 1,
       columns: [...POST_SHEET_COLUMNS, ...POST_EXPORT_EXTRA].map(({ width }) => ({ width })),
     },

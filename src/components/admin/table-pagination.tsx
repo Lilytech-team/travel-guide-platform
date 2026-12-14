@@ -1,8 +1,9 @@
+"use client";
+
 import Image from "next/image";
 import { pageItems } from "@/components/pagination";
 import { PAGE_SIZES } from "@/lib/admin/table";
-
-const PAGE_SIZE_OPTIONS = PAGE_SIZES.map((n) => ({ value: String(n), label: `Hiển thị ${n} dòng mỗi trang` }));
+import { useAdminT } from "./admin-locale";
 
 type PageNavProps = {
   label: string;
@@ -40,10 +41,11 @@ export function PageNav({ label, page, pageCount, onChange }: PageNavProps) {
 }
 
 function PageArrow({ direction, disabled, onClick }: { direction: "left" | "right"; disabled: boolean; onClick: () => void }) {
+  const t = useAdminT();
   return (
     <button
       type="button"
-      aria-label={direction === "left" ? "Trang trước" : "Trang sau"}
+      aria-label={direction === "left" ? t("Trang trước") : t("Trang sau")}
       disabled={disabled}
       onClick={onClick}
       className="flex size-8 items-center justify-center rounded-lg transition-colors hover:bg-black/4 disabled:cursor-not-allowed disabled:opacity-40"
@@ -54,17 +56,18 @@ function PageArrow({ direction, disabled, onClick }: { direction: "left" | "righ
 }
 
 export function PageSizeSelect({ value, onChange }: { value: number; onChange: (size: number) => void }) {
+  const t = useAdminT();
   return (
     <label className="relative flex h-8 items-stretch overflow-hidden rounded border border-[#d9d9d9] bg-white font-roboto text-sm text-black/90">
-      <span className="sr-only">Số dòng mỗi trang</span>
+      <span className="sr-only">{t("Số dòng mỗi trang")}</span>
       <select
         value={value}
         onChange={(e) => onChange(Number(e.target.value))}
         className="cursor-pointer appearance-none bg-transparent pr-10 pl-3 outline-none"
       >
-        {PAGE_SIZE_OPTIONS.map((option) => (
-          <option key={option.value} value={option.value}>
-            {option.label}
+        {PAGE_SIZES.map((n) => (
+          <option key={n} value={String(n)}>
+            {t("Hiển thị {n} dòng mỗi trang", { n })}
           </option>
         ))}
       </select>

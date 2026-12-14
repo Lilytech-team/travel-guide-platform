@@ -1,5 +1,6 @@
 import { after, NextResponse } from "next/server";
 import { authorize, sessionCan } from "@/lib/admin/auth";
+import { getAdminT } from "@/lib/admin/i18n/server";
 import {
   cancelAiJobs,
   enqueueAiJobs,
@@ -49,20 +50,21 @@ export async function GET() {
 export async function POST(request: Request) {
   const guard = await authorize("post.create");
   if ("error" in guard) return guard.error;
+  const t = await getAdminT();
   const body = (await request.json().catch(() => null)) as Record<string, unknown> | null;
   const action = body?.action;
 
   if (action === "enqueue") {
     const raw = Array.isArray(body?.rows) ? body.rows : null;
-    if (!raw?.length) return NextResponse.json({ error: "Không có bài nào để viết." }, { status: 400 });
+    if (!raw?.length) return NextResponse.json({ error: t("Không có bài nào để viết.") }, { status: 400 });
     if (raw.length > MAX_AI_ROWS)
-      return NextResponse.json({ error: `Mỗi lần tối đa ${MAX_AI_ROWS} bài.` }, { status: 400 });
+      return NextResponse.json({ error: t("Mỗi lần tối đa {n} bài.", { n: MAX_AI_ROWS }) }, { status: 400 });
 
     const categories = new Set((await listPostCategories()).map((c) => c.id));
     const jobs: NewAiJob[] = [];
     for (const item of raw as Record<string, unknown>[]) {
       const title = str(item?.title, 300);
-      if (!title) return NextResponse.json({ error: "Có bài thiếu tiêu đề." }, { status: 400 });
+      if (!title) return NextResponse.json({ error: t("Có bài thiếu tiêu đề.") }, { status: 400 });
       const categoryId = str(item.categoryId, 100);
       jobs.push({
         title,
@@ -82,7 +84,7 @@ export async function POST(request: Request) {
     await retryAiJobs(ids);
     after(kickAiQueue);
   } else if (action === "remove") await removeAiJobs(ids);
-  else return NextResponse.json({ error: "Yêu cầu không hợp lệ." }, { status: 400 });
+  else return NextResponse.json({ error: t("Yêu cầu không hợp lệ.") }, { status: 400 });
 
   return NextResponse.json({ jobs: await listAiJobs() });
 }

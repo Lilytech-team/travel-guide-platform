@@ -3,10 +3,12 @@
 import Image from "next/image";
 import { useRouter } from "next/navigation";
 import { useId, useState } from "react";
+import type { AdminT } from "@/lib/admin/i18n";
 import type { Locale } from "@/lib/i18n/config";
 import { isTranslatable, type SiteField, type SiteKey, type SitePage, type SiteValues } from "@/lib/site/types";
 import { fieldError, HEX_COLOR_RE, siteFields } from "@/lib/site/validate";
 import { AdminButton, AdminHeader } from "./admin-header";
+import { useAdminT } from "./admin-locale";
 import { Card, Field, fieldClass, Switch } from "./admin-ui";
 import { ImageUpload } from "./image-upload";
 
@@ -31,10 +33,23 @@ const SAVE_BUTTON_MOBILE =
   "max-lg:h-auto max-lg:bg-transparent max-lg:px-1 max-lg:text-[#3b82f6] max-lg:hover:bg-transparent max-lg:[&>img]:hidden";
 
 /**
+ * Lỗi của ô theo ngôn ngữ quản trị. `fieldError` (dùng chung với API) trả câu tiếng Việt
+ * đã ghép nhãn; gọi nó với nhãn `{label}` để lấy mẫu câu làm khoá dịch rồi điền nhãn đã dịch.
+ */
+function localFieldError(field: SiteField, value: unknown, t: AdminT) {
+  const template = fieldError({ ...field, label: "{label}" }, value);
+  if (!template) return null;
+  const key = field.max ? template.replace(` ${field.max} `, " {max} ") : template;
+  const label = t(field.label);
+  return t(key, { label: key.startsWith("Hãy nhập") ? label.toLowerCase() : label, max: field.max ?? "" });
+}
+
+/**
  * Form của một trang "Cấu hình trang"; các ô nhập sinh từ `page.sections`.
  * Tab Tiếng Anh chỉ hiện ô chữ, ô bỏ trống thì trang /en hiện bản tiếng Việt.
  */
 export function SiteSettingsForm({ settingKey, page, initial, translation }: SiteSettingsFormProps) {
+  const t = useAdminT();
   const router = useRouter();
   const formId = useId();
   const [locale, setLocale] = useState<Locale>("vi");
@@ -64,7 +79,7 @@ export function SiteSettingsForm({ settingKey, page, initial, translation }: Sit
     e.preventDefault();
     if (busy || uploading) return;
     for (const field of siteFields(settingKey, locale)) {
-      const message = fieldError(field, values[field.name]);
+      const message = localFieldError(field, values[field.name], t);
       if (message) return setError(message);
     }
 
@@ -78,7 +93,7 @@ export function SiteSettingsForm({ settingKey, page, initial, translation }: Sit
     setBusy(false);
     if (!response?.ok) {
       const body = await response?.json().catch(() => null);
-      setError(typeof body?.error === "string" ? body.error : "Không lưu được thay đổi. Vui lòng thử lại.");
+      setError(typeof body?.error === "string" ? body.error : t("Không lưu được thay đổi. Vui lòng thử lại."));
       return;
     }
     setSaved(true);
@@ -87,7 +102,7 @@ export function SiteSettingsForm({ settingKey, page, initial, translation }: Sit
 
   return (
     <>
-      <AdminHeader title={page.title}>
+      <AdminHeader title={t(page.title)}>
         <AdminButton
           type="submit"
           form={formId}
@@ -95,7 +110,7 @@ export function SiteSettingsForm({ settingKey, page, initial, translation }: Sit
           icon="/images/admin/floppy.svg"
           className={SAVE_BUTTON_MOBILE}
         >
-          {busy ? "Đang lưu…" : "Lưu lại"}
+          {busy ? t("Đang lưu…") : t("Lưu lại")}
         </AdminButton>
       </AdminHeader>
 
@@ -118,13 +133,13 @@ export function SiteSettingsForm({ settingKey, page, initial, translation }: Sit
             role="status"
             className="rounded-xl border border-[#2e7d32]/30 bg-[#2e7d32]/8 px-4 py-2.5 text-sm text-[#2e7d32]"
           >
-            Đã lưu. Nội dung mới đã hiện trên website.
+            {t("Đã lưu. Nội dung mới đã hiện trên website.")}
           </p>
         )}
 
         {hasTranslation && (
           <div className="flex flex-wrap items-center justify-between gap-3">
-            <div role="radiogroup" aria-label="Ngôn ngữ nội dung" className="flex rounded-xl bg-black/4 p-1">
+            <div role="radiogroup" aria-label={t("Ngôn ngữ nội dung")} className="flex rounded-xl bg-black/4 p-1">
               {LOCALE_OPTIONS.map((option) => (
                 <button
                   key={option.value}
@@ -140,13 +155,13 @@ export function SiteSettingsForm({ settingKey, page, initial, translation }: Sit
                     locale === option.value ? "bg-white text-[#2563eb] shadow-sm" : "text-black/60 hover:text-black/90"
                   }`}
                 >
-                  {option.label}
+                  {t(option.label)}
                 </button>
               ))}
             </div>
             {english && (
               <p className="text-sm leading-5 text-black/60">
-                Nội dung này hiện ở trang tiếng Anh (/en). Lưu lại chỉ lưu bản tiếng Anh.
+                {t("Nội dung này hiện ở trang tiếng Anh (/en). Lưu lại chỉ lưu bản tiếng Anh.")}
               </p>
             )}
           </div>
@@ -155,7 +170,7 @@ export function SiteSettingsForm({ settingKey, page, initial, translation }: Sit
         {sections.map((section) => {
           if (section.upload) {
             return (
-              <Card key={section.title} title={section.title} subtitle={section.subtitle}>
+              <Card key={section.title} title={t(section.title)} subtitle={section.subtitle && t(section.subtitle)}>
                 {section.fields.map((field) => (
                   <ImageUpload
                     key={field.name}
@@ -163,7 +178,7 @@ export function SiteSettingsForm({ settingKey, page, initial, translation }: Sit
                     onChange={(url) => set(field.name, url ?? "")}
                     onUploading={setUploading}
                     onError={setError}
-                    alt={field.label}
+                    alt={t(field.label)}
                     svg={field.svg}
                     maxBytes={field.svg ? LOGO_MAX_BYTES : undefined}
                     className="min-h-[212px] bg-[#f7f7f7] px-4 py-6"
@@ -181,10 +196,10 @@ export function SiteSettingsForm({ settingKey, page, initial, translation }: Sit
               return (
                 <div key={field.name} className="flex items-start justify-between gap-4">
                   <div className="flex flex-col gap-1">
-                    <span className="text-base leading-6 font-bold text-black/90">{field.label}</span>
-                    {field.hint && <p className="text-xs leading-[17px] text-black/60">{field.hint}</p>}
+                    <span className="text-base leading-6 font-bold text-black/90">{t(field.label)}</span>
+                    {field.hint && <p className="text-xs leading-[17px] text-black/60">{t(field.hint)}</p>}
                   </div>
-                  <Switch checked={value === true} onChange={(on) => set(field.name, on)} label={field.label} />
+                  <Switch checked={value === true} onChange={(on) => set(field.name, on)} label={t(field.label)} />
                 </div>
               );
             }
@@ -197,13 +212,18 @@ export function SiteSettingsForm({ settingKey, page, initial, translation }: Sit
             }
             if (field.type === "image") {
               return (
-                <Field key={field.name} label={field.label} required={field.required} hint={field.hint}>
+                <Field
+                  key={field.name}
+                  label={t(field.label)}
+                  required={field.required}
+                  hint={field.hint && t(field.hint)}
+                >
                   <ImageUpload
                     value={text || null}
                     onChange={(url) => set(field.name, url ?? "")}
                     onUploading={setUploading}
                     onError={setError}
-                    alt={field.label}
+                    alt={t(field.label)}
                     svg={field.svg}
                   />
                   {field.defaultValue && text !== field.defaultValue && (
@@ -213,7 +233,7 @@ export function SiteSettingsForm({ settingKey, page, initial, translation }: Sit
                       className="flex items-center gap-1.5 self-start text-sm leading-5 font-medium text-[#2563eb] hover:underline"
                     >
                       <Image src="/images/icon-arrows-clockwise.svg" alt="" width={16} height={16} />
-                      Khôi phục mặc định
+                      {t("Khôi phục mặc định")}
                     </button>
                   )}
                 </Field>
@@ -225,18 +245,20 @@ export function SiteSettingsForm({ settingKey, page, initial, translation }: Sit
               value: text,
               maxLength: field.max,
               placeholder: english
-                ? String(viValues[field.name] || field.placeholder || "Điền thông tin")
-                : (field.placeholder ?? "Điền thông tin"),
+                ? String(viValues[field.name] || (field.placeholder && t(field.placeholder)) || t("Điền thông tin"))
+                : field.placeholder
+                  ? t(field.placeholder)
+                  : t("Điền thông tin"),
               onChange: (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) =>
                 set(field.name, e.target.value),
             };
             return (
               <Field
                 key={field.name}
-                label={field.label}
+                label={t(field.label)}
                 htmlFor={id}
                 required={field.required && !english}
-                hint={field.hint}
+                hint={field.hint && t(field.hint)}
               >
                 {field.type === "textarea" ? (
                   <textarea {...common} rows={3} className={`${fieldClass} h-auto min-h-[104px] resize-y py-3.5`} />
@@ -252,7 +274,7 @@ export function SiteSettingsForm({ settingKey, page, initial, translation }: Sit
           });
 
           return (
-            <Card key={section.title} title={section.title} subtitle={section.subtitle}>
+            <Card key={section.title} title={t(section.title)} subtitle={section.subtitle && t(section.subtitle)}>
               {section.fields.every((field) => field.type === "color") ? (
                 <div className="grid gap-x-6 gap-y-5 sm:grid-cols-2">{fields}</div>
               ) : (
@@ -270,14 +292,16 @@ type ColorFieldProps = { id: string; field: SiteField; value: string; onChange: 
 
 /** Ô màu: ô xem trước, ô nhập mã #RRGGBB và nút mở bảng chọn màu của trình duyệt. */
 function ColorField({ id, field, value, onChange }: ColorFieldProps) {
+  const t = useAdminT();
+  const label = t(field.label);
   const valid = HEX_COLOR_RE.test(value);
   return (
     <div className="flex flex-col gap-2">
       <div className="flex flex-col gap-1">
         <label htmlFor={id} className="text-sm leading-5 font-bold text-black/90">
-          {field.label}
+          {label}
         </label>
-        {field.hint && <p className="text-xs leading-[17px] text-black/60">{field.hint}</p>}
+        {field.hint && <p className="text-xs leading-[17px] text-black/60">{t(field.hint)}</p>}
       </div>
       <div className="flex items-center gap-2">
         <span
@@ -299,7 +323,7 @@ function ColorField({ id, field, value, onChange }: ColorFieldProps) {
             }`}
           />
           <label
-            title="Chọn màu"
+            title={t("Chọn màu")}
             className="relative flex size-10 shrink-0 cursor-pointer items-center justify-center rounded-md transition-colors hover:bg-white/70"
           >
             <Image src="/images/admin/palette.svg" alt="" width={20} height={20} />
@@ -307,7 +331,7 @@ function ColorField({ id, field, value, onChange }: ColorFieldProps) {
               type="color"
               value={valid ? value.toLowerCase() : "#000000"}
               onChange={(e) => onChange(e.target.value.toUpperCase())}
-              aria-label={`Chọn ${field.label.toLowerCase()}`}
+              aria-label={t("Chọn {label}", { label: label.toLowerCase() })}
               className="absolute inset-0 size-full cursor-pointer opacity-0"
             />
           </label>
