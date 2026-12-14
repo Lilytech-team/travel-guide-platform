@@ -1,3 +1,4 @@
+import Image from "next/image";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -56,7 +57,9 @@ export default async function CategoryPage({ params }: PageProps<"/[lang]/danh-m
     getSiteContent("seo", locale),
     getSiteContent("home", locale),
   ]);
-  const posts = allPosts.filter((post) => post.category?.slug === category.slug);
+  const posts = allPosts.filter(
+    (post) => post.category?.slug === category.slug && (locale !== "en" || post.translated),
+  );
   const others = categories.filter((c) => c.slug !== category.slug);
   const origin = siteOrigin(seo);
   const path = `/danh-muc/${category.slug}`;
@@ -89,39 +92,53 @@ export default async function CategoryPage({ params }: PageProps<"/[lang]/danh-m
         ]}
       />
       <Navbar />
-      <main className="flex-1 bg-page pt-[69px] sm:pt-[73px]">
-        <section className="border-b border-line bg-surface">
-          <div className="mx-auto flex max-w-[1536px] flex-col gap-4 px-4 py-10 lg:px-[120px] lg:py-14">
+      <main className="flex-1 bg-surface pt-[72px]">
+        {/* Hero chuyên mục bằng ảnh đại diện điểm đến */}
+        <section className="relative isolate flex min-h-[460px] items-end overflow-hidden bg-[#0b1722] text-white lg:min-h-[560px]">
+          <Image
+            src={category.image}
+            alt=""
+            fill
+            priority
+            sizes="100vw"
+            unoptimized={!category.image.startsWith("/images/")}
+            className="-z-10 object-cover"
+          />
+          <div className="absolute inset-0 -z-10 bg-[linear-gradient(0deg,rgba(8,16,24,0.85)_0%,rgba(8,16,24,0.35)_55%,rgba(8,16,24,0.2)_100%)]" />
+          <div className="mx-auto flex w-full max-w-[1320px] flex-col gap-5 px-5 pt-24 pb-12 lg:px-10 lg:pb-16">
             <nav aria-label={t.blog.breadcrumb}>
-              <ol className="flex flex-wrap items-center gap-2 text-sm text-ink/60">
+              <ol className="flex flex-wrap items-center gap-2 text-[11px] font-semibold tracking-[0.16em] text-white/65 uppercase">
                 <li>
-                  <Link href={href("/")} className="hover:text-primary">
+                  <Link href={href("/")} className="hover:text-white">
                     {t.nav.home}
                   </Link>
                 </li>
                 <li aria-hidden>/</li>
                 <li>
-                  <Link href={href("/bai-viet")} className="hover:text-primary">
+                  <Link href={href("/bai-viet")} className="hover:text-white">
                     {t.nav.posts}
                   </Link>
                 </li>
                 <li aria-hidden>/</li>
-                <li aria-current="page" className="text-ink/90">
+                <li aria-current="page" className="text-white">
                   {category.name}
                 </li>
               </ol>
             </nav>
-            <h1 className="text-4xl leading-[1.2] font-semibold text-ink/90 md:text-[56px]">{category.name}</h1>
+            <h1 className="font-display text-5xl leading-[1.05] font-medium tracking-[-0.01em] md:text-7xl">{category.name}</h1>
             {category.description && (
-              <p className="max-w-[860px] text-lg leading-[1.6] whitespace-pre-line text-ink/70">{category.description}</p>
+              <p className="max-w-[760px] text-base leading-[1.7] whitespace-pre-line text-white/80 md:text-lg">{category.description}</p>
             )}
-            <p className="text-sm text-ink/60">{format(t.category.postsIn, { count: posts.length, name: category.name })}</p>
+            <p className="flex items-center gap-3 text-xs font-semibold tracking-[0.16em] text-white/70 uppercase">
+              <span aria-hidden="true" className="h-px w-10 bg-accent" />
+              {format(t.category.postsIn, { count: posts.length, name: category.name })}
+            </p>
           </div>
         </section>
 
-        <section className="mx-auto max-w-[1536px] px-4 py-12 lg:px-[120px]">
+        <section className="mx-auto max-w-[1320px] px-5 py-16 lg:px-10 lg:py-24">
           {posts.length > 0 ? (
-            <ul className="grid grid-cols-1 gap-10 sm:grid-cols-2 lg:grid-cols-3">
+            <ul className="grid grid-cols-1 gap-x-8 gap-y-14 sm:grid-cols-2 lg:grid-cols-3">
               {posts.map((post, i) => (
                 <li key={post.slug}>
                   <PostCard post={post} locale={locale} href={href} priority={i < 3} headingLevel="h2" />
@@ -129,25 +146,26 @@ export default async function CategoryPage({ params }: PageProps<"/[lang]/danh-m
               ))}
             </ul>
           ) : (
-            <p className="rounded-xl border border-dashed border-line bg-surface p-10 text-center text-ink/60">
+            <p className="border border-dashed border-line bg-surface p-10 text-center text-ink/60">
               {t.category.empty}
             </p>
           )}
         </section>
 
         {others.length > 0 && (
-          <nav aria-labelledby="other-destinations" className="mx-auto max-w-[1536px] px-4 pb-14 lg:px-[120px]">
-            <h2 id="other-destinations" className="pb-4 text-xl font-semibold text-ink/90">
+          <nav aria-labelledby="other-destinations" className="mx-auto max-w-[1320px] px-5 pb-20 lg:px-10">
+            <h2 id="other-destinations" className="border-t border-ink/10 pt-10 pb-5 text-xs font-semibold tracking-[0.2em] text-ink/55 uppercase">
               {t.category.other}
             </h2>
-            <ul className="flex flex-wrap gap-2">
+            <ul className="flex flex-wrap gap-x-10 gap-y-3">
               {others.map((other) => (
                 <li key={other.slug}>
                   <Link
                     href={href(`/danh-muc/${other.slug}`)}
-                    className="block rounded-full border border-line bg-surface px-4 py-2 text-sm text-ink/90 transition-colors hover:border-primary hover:text-primary"
+                    className="group flex items-center gap-2 font-display text-2xl text-ink transition-colors hover:text-primary"
                   >
                     {other.name}
+                    <span aria-hidden="true" className="text-base transition-transform group-hover:translate-x-1">→</span>
                   </Link>
                 </li>
               ))}
@@ -155,7 +173,7 @@ export default async function CategoryPage({ params }: PageProps<"/[lang]/danh-m
           </nav>
         )}
 
-        <BookingBand title={home.ctaTitle} text={home.ctaDescription} button={home.ctaButton} href={href("/contact")} />
+        <BookingBand eyebrow={t.home.ctaEyebrow} title={home.ctaTitle} text={home.ctaDescription} button={home.ctaButton} href={href("/contact")} />
       </main>
       <Footer />
       <MascotButton />

@@ -36,10 +36,10 @@ export async function ContentPageView({ slug }: { slug: PageSlug }) {
   return (
     <>
       <Navbar />
-      <main className="flex-1 bg-surface pt-[69px] sm:pt-[73px]">
-        <article className="mx-auto flex max-w-[1536px] flex-col gap-6 px-4 py-10 lg:px-[120px] lg:py-12">
+      <main className="flex-1 bg-surface pt-[72px]">
+        <article className="mx-auto flex max-w-[1320px] flex-col gap-6 px-4 py-10 lg:px-10 lg:py-12">
           <header className="flex flex-col gap-2 border-b border-line pb-6 lg:mx-auto lg:w-full lg:max-w-[864px]">
-            <h1 className="text-[32px] leading-[1.2] font-medium text-balance text-ink/90 lg:text-5xl">
+            <h1 className="font-display text-4xl leading-[1.1] font-medium text-balance text-ink lg:text-6xl">
               {page.title}
             </h1>
             {updated && (

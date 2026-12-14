@@ -10,7 +10,7 @@ import { getLocale } from "@/lib/i18n/server";
 import { siteOrigin } from "@/lib/site/seo";
 import { getSiteContent } from "@/lib/site/store";
 import { siteThemeStyle } from "@/lib/site/theme";
-import { fontClassName } from "../fonts";
+import { fontClassName, inter, playfair } from "../fonts";
 import "../globals.css";
 
 export function generateStaticParams() {
@@ -65,8 +65,8 @@ export default async function RootLayout({ children, params }: LayoutProps<"/[la
   ]);
 
   return (
-    <html lang={lang} className={fontClassName} style={siteThemeStyle(general)}>
-      <body className="min-h-full flex flex-col bg-surface font-sans text-ink">
+    <html lang={lang} className={`${fontClassName} ${inter.variable} ${playfair.variable}`} style={siteThemeStyle(general)}>
+      <body className="site-ui min-h-full flex flex-col bg-surface font-sans text-ink">
         <I18nProvider locale={lang}>
           <SiteBrandProvider brand={{ chatLogo: general.chatLogo, brandName }}>
             {children}

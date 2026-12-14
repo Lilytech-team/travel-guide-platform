@@ -64,11 +64,11 @@ export function BlogExplorer({ posts, categories, searchPlaceholder }: BlogExplo
 
   return (
     <div id="danh-sach-bai-viet" className="flex scroll-mt-24 flex-col">
-      <div className="flex flex-col gap-4 py-6 lg:py-10 xl:flex-row xl:items-center xl:gap-6">
+      <div className="mb-12 flex flex-col gap-4 border-b border-ink/10 pt-8 xl:flex-row xl:items-end xl:gap-6">
         <div
           role="group"
           aria-label={t.blog.categories}
-          className="flex w-fit max-w-full gap-1 overflow-x-auto rounded-lg border border-line bg-surface p-1 [scrollbar-width:none]"
+          className="-mb-px flex max-w-full gap-7 overflow-x-auto [scrollbar-width:none]"
         >
           {tabs.map((item) => {
             const active = item.value === category;
@@ -81,8 +81,8 @@ export function BlogExplorer({ posts, categories, searchPlaceholder }: BlogExplo
                   setCategory(item.value);
                   setPage(1);
                 }}
-                className={`shrink-0 rounded-lg px-4 py-2 text-base leading-6 whitespace-nowrap uppercase transition-colors ${
-                  active ? "bg-primary-500 text-white" : "text-ink/60 hover:bg-ink/4 hover:text-ink/90"
+                className={`shrink-0 border-b-2 py-4 text-xs font-semibold tracking-[0.14em] whitespace-nowrap uppercase transition-colors ${
+                  active ? "border-ink text-ink" : "border-transparent text-ink/50 hover:text-ink"
                 }`}
               >
                 {item.label}
@@ -91,11 +91,11 @@ export function BlogExplorer({ posts, categories, searchPlaceholder }: BlogExplo
           })}
         </div>
 
-        <div className="flex flex-col gap-4 sm:flex-row xl:flex-1 xl:justify-end">
+        <div className="flex flex-col gap-4 pb-3 sm:flex-row xl:flex-1 xl:justify-end">
           <form
             role="search"
             onSubmit={(e) => e.preventDefault()}
-            className="flex items-center gap-2 rounded-lg border border-line bg-surface py-2 pr-2 pl-4 focus-within:border-primary sm:w-[300px]"
+            className="flex items-center gap-2 border border-ink/15 bg-white py-1.5 pr-1.5 pl-4 focus-within:border-ink sm:w-[300px]"
           >
             <input
               type="search"
@@ -106,17 +106,17 @@ export function BlogExplorer({ posts, categories, searchPlaceholder }: BlogExplo
               }}
               aria-label={searchPlaceholder}
               placeholder={searchPlaceholder}
-              className="min-w-0 flex-1 bg-transparent text-base leading-6 text-ink/90 outline-none placeholder:text-ink/60"
+              className="min-w-0 flex-1 bg-transparent text-sm leading-6 text-ink outline-none placeholder:text-ink/45"
             />
             <button
               type="submit"
               aria-label={t.common.search}
-              className="flex size-8 shrink-0 items-center justify-center rounded-md bg-primary-500 transition-colors hover:bg-primary"
+              className="flex size-8 shrink-0 items-center justify-center bg-[#0b1722] transition-colors hover:bg-primary"
             >
               <Image src="/images/icon-search.svg" alt="" width={20} height={20} />
             </button>
           </form>
-          <div className="sm:w-[240px]">
+          <div className="sm:w-[240px] [&_[role=combobox]]:rounded-none [&_[role=combobox]]:border-ink/15 [&_[role=combobox]]:py-2.5 [&_[role=combobox]]:text-sm">
             <Select
               name="sort"
               size="lg"
@@ -134,7 +134,7 @@ export function BlogExplorer({ posts, categories, searchPlaceholder }: BlogExplo
 
       <div aria-live="polite">
         {visible.length > 0 ? (
-          <ul className="grid grid-cols-1 gap-10 sm:grid-cols-2 lg:grid-cols-3">
+          <ul className="grid grid-cols-1 gap-x-8 gap-y-14 sm:grid-cols-2 lg:grid-cols-3">
             {visible.map((post, i) => (
               <li key={post.slug}>
                 <PostCard post={post} priority={page === 1 && i < 3} />
@@ -142,7 +142,7 @@ export function BlogExplorer({ posts, categories, searchPlaceholder }: BlogExplo
             ))}
           </ul>
         ) : (
-          <p className="rounded-xl border border-dashed border-line bg-surface p-10 text-center text-base text-ink/60">
+          <p className="border border-dashed border-line bg-surface p-10 text-center text-base text-ink/60">
             {t.blog.empty}
           </p>
         )}
@@ -164,8 +164,8 @@ export function BlogExplorer({ posts, categories, searchPlaceholder }: BlogExplo
 function PostCard({ post, priority }: { post: PublicPostCard; priority: boolean }) {
   const { locale, href } = useI18n();
   return (
-    <article className="group relative flex cursor-pointer flex-col gap-6">
-      <div className="relative h-[240px] overflow-hidden rounded-xl bg-ink/4 sm:h-[270px]">
+    <article className="group relative flex cursor-pointer flex-col gap-5">
+      <div className="relative aspect-[3/2] overflow-hidden bg-[#0b1722]">
         <Image
           src={post.image}
           alt=""
@@ -174,28 +174,25 @@ function PostCard({ post, priority }: { post: PublicPostCard; priority: boolean 
           // Ảnh tải lên (R2, /uploads) không qua bộ tối ưu ảnh
           unoptimized={!post.image.startsWith("/images/")}
           sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
-          className="object-cover transition-transform duration-300 group-hover:scale-105"
+          className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04]"
         />
       </div>
-      <div className="flex flex-col gap-4 pr-6">
-        <p className="flex items-center gap-2 text-sm leading-[1.43]">
-          {post.category && <span className="text-ink/90 uppercase">{post.category.name}</span>}
-          <time dateTime={post.date} className="text-ink/60">
+      <div className="flex flex-col gap-3">
+        <p className="flex items-center gap-3 text-[11px] font-semibold tracking-[0.16em] uppercase">
+          {post.category && <span className="text-primary">{post.category.name}</span>}
+          {post.category && <span aria-hidden="true" className="h-3 w-px bg-ink/20" />}
+          <time dateTime={post.date} className="text-ink/50">
             {formatDay(post.date, locale)}
           </time>
         </p>
-        <h2 className="text-lg leading-[1.3] font-medium text-ink/90 transition-colors group-hover:text-primary">
+        <h2 className="font-display text-[22px] leading-[1.3] text-ink">
           {/* Lớp ::after phủ toàn thẻ để bấm vào đâu cũng mở bài viết */}
-          <Link href={href(postHref(post.slug))} className="after:absolute after:inset-0 after:rounded-xl">
+          <Link href={href(postHref(post.slug))} className="decoration-1 underline-offset-4 group-hover:underline after:absolute after:inset-0">
             {post.title}
           </Link>
         </h2>
-        <p className="flex items-center gap-2 text-sm leading-[1.43] text-ink/60">
-          <span className="flex size-6 shrink-0 items-center justify-center overflow-hidden rounded-full border border-line bg-surface">
-            <Image src="/images/blog/avatar.svg" alt="" width={24} height={24} />
-          </span>
-          {post.author}
-        </p>
+        {post.excerpt && <p className="line-clamp-2 text-[15px] leading-[1.65] text-ink/60">{post.excerpt}</p>}
+        <p className="text-xs text-ink/45">{post.author}</p>
       </div>
     </article>
   );

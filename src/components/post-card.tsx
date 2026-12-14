@@ -19,7 +19,7 @@ export function PostCard({ post, locale, href, priority = false, headingLevel = 
   const Heading = headingLevel;
   return (
     <article className="group relative flex flex-col gap-5">
-      <div className="relative aspect-[4/3] overflow-hidden rounded-xl bg-ink/4">
+      <div className="relative aspect-[3/2] overflow-hidden bg-[#0b1722]">
         <Image
           src={post.image}
           alt=""
@@ -27,22 +27,24 @@ export function PostCard({ post, locale, href, priority = false, headingLevel = 
           priority={priority}
           unoptimized={!post.image.startsWith("/images/")}
           sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
-          className="object-cover transition-transform duration-300 group-hover:scale-105"
+          className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04]"
         />
       </div>
       <div className="flex flex-col gap-3">
-        <p className="flex items-center gap-2 text-sm leading-[1.43]">
-          {post.category && <span className="font-medium text-secondary uppercase">{post.category.name}</span>}
-          <time dateTime={post.date} className="text-ink/60">
+        <p className="flex items-center gap-3 text-[11px] font-semibold tracking-[0.16em] uppercase">
+          {post.category && <span className="text-primary">{post.category.name}</span>}
+          {post.category && <span aria-hidden="true" className="h-3 w-px bg-ink/20" />}
+          <time dateTime={post.date} className="text-ink/50">
             {formatDay(post.date, locale)}
           </time>
         </p>
-        <Heading className="text-lg leading-[1.35] font-semibold text-ink/90 transition-colors group-hover:text-primary">
+        <Heading className="font-display text-[22px] leading-[1.3] text-ink">
           {/* Lớp ::after phủ toàn thẻ để bấm vào đâu cũng mở bài viết */}
-          <Link href={href(postHref(post.slug))} className="after:absolute after:inset-0 after:rounded-xl">
+          <Link href={href(postHref(post.slug))} className="decoration-1 underline-offset-4 group-hover:underline after:absolute after:inset-0">
             {post.title}
           </Link>
         </Heading>
+        {post.excerpt && <p className="line-clamp-2 text-[15px] leading-[1.65] text-ink/60">{post.excerpt}</p>}
       </div>
     </article>
   );

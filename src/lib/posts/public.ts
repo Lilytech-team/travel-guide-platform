@@ -37,6 +37,8 @@ export type PublicPostCard = {
   translated: boolean;
   author: string;
   views: number;
+  /** Đoạn tóm tắt, hiện trên thẻ bài kiểu tạp chí. */
+  excerpt: string;
 };
 
 export type { PublicPostHeading };
@@ -130,6 +132,7 @@ export async function listPublishedPosts(locale: Locale = "vi"): Promise<PublicP
     .select({
       slug: post.slug,
       title: post.title,
+      excerpt: post.excerpt,
       en: post.en,
       cover: post.cover,
       categorySlug: postCategory.slug,
@@ -149,7 +152,7 @@ export async function listPublishedPosts(locale: Locale = "vi"): Promise<PublicP
 
   return rows.map((row) => ({
     slug: row.slug,
-    title: translate(locale, { title: row.title }, row.en).title,
+    ...translate(locale, { title: row.title, excerpt: row.excerpt }, row.en),
     image: row.cover || FALLBACK_COVER,
     category: category(locale, row.categorySlug, row.categoryName, row.categoryEn),
     date: row.date,

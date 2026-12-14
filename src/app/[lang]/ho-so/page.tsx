@@ -21,7 +21,7 @@ export default function ProfilePage() {
   return (
     <>
       <Navbar />
-      <main className="flex-1 bg-page pt-[69px] sm:pt-[73px]">
+      <main className="flex-1 bg-page pt-[72px]">
         <Suspense fallback={<div className="h-[161px] border-b border-line bg-surface" />}>
           <Profile />
         </Suspense>

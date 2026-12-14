@@ -48,17 +48,17 @@ export function NewsletterForm() {
           placeholder={f.emailPlaceholder}
           aria-label="Email"
           onInput={() => status.kind !== "busy" && setStatus({ kind: "idle" })}
-          className="h-10 min-w-0 flex-1 rounded-md border border-line bg-surface px-3.5 text-xs text-ink/90 outline-none placeholder:text-ink/60 focus:border-primary"
+          className="h-11 min-w-0 flex-1 border-b border-white/30 bg-transparent px-0 text-sm text-white outline-none placeholder:text-white/40 focus:border-white"
         />
         <button
           type="submit"
           disabled={status.kind === "busy"}
-          className="h-10 shrink-0 rounded-md bg-primary px-4 text-[13px] font-medium text-white shadow-[0_1px_2px_rgba(0,0,0,0.1)] transition-colors hover:bg-primary-700 disabled:opacity-60"
+          className="h-11 shrink-0 bg-accent px-4 text-xs font-semibold tracking-[0.1em] text-[#0b1722] uppercase transition-colors hover:bg-white disabled:opacity-60"
         >
           {f.subscribe}
         </button>
       </div>
-      <label className="flex cursor-pointer items-center gap-2 text-xs leading-[1.43] text-ink/70">
+      <label className="flex cursor-pointer items-center gap-2 text-xs leading-[1.43] text-white/55">
         <input
           type="checkbox"
           name="consent"
@@ -68,12 +68,12 @@ export function NewsletterForm() {
         {format(f.consent, { brand: brandName })}
       </label>
       {status.kind === "done" && (
-        <p role="status" className="text-xs leading-[1.43] text-secondary">
+        <p role="status" className="text-xs leading-[1.43] text-accent">
           {f.subscribed}
         </p>
       )}
       {status.kind === "error" && (
-        <p role="alert" className="text-xs leading-[1.43] text-red-600">
+        <p role="alert" className="text-xs leading-[1.43] text-red-300">
           {status.message}
         </p>
       )}

@@ -53,10 +53,10 @@ export function MobileBottomNav({ settings }: { settings: MobileNavSettings }) {
   ];
 
   return (
-    <div className="pointer-events-none fixed inset-x-0 bottom-0 z-40 px-4 pt-2 pb-[max(20px,env(safe-area-inset-bottom))] md:hidden">
+    <div className="fixed inset-x-0 bottom-0 z-40 border-t border-ink/10 bg-white/95 pb-[env(safe-area-inset-bottom)] backdrop-blur-md md:hidden">
       <nav
         aria-label={t.nav.menu}
-        className="pointer-events-auto mx-auto grid max-w-[420px] grid-cols-5 gap-2 rounded-full border border-black/8 bg-white p-2 shadow-[0_5px_10px_rgba(0,0,0,0.1)]"
+        className="mx-auto grid max-w-[480px] grid-cols-5 px-2"
       >
         {items.map((item) => {
           const active = item.active(rel);
@@ -65,14 +65,14 @@ export function MobileBottomNav({ settings }: { settings: MobileNavSettings }) {
               key={item.href}
               href={item.href}
               aria-current={active ? "page" : undefined}
-              className={`flex min-w-0 flex-col items-center justify-center gap-0.5 rounded-full px-0.5 py-1.5 transition-[color,background-color,transform] duration-200 active:scale-95 ${
+              className={`flex min-w-0 flex-col items-center justify-center gap-1 border-t-2 px-0.5 pt-2 pb-2.5 transition-colors duration-200 ${
                 active
-                  ? "bg-[#eff6ff] font-semibold text-[#3b82f6] shadow-[0_1.5px_1px_rgba(30,58,138,0.2)]"
-                  : "text-black/60 hover:bg-black/4"
+                  ? "border-ink font-semibold text-ink"
+                  : "border-transparent text-ink/50 hover:text-ink"
               }`}
             >
               <span className={`flex ${active ? "" : "[&>img]:opacity-60"}`}>{item.icon}</span>
-              <span className="w-full truncate text-center font-sans text-[10px] leading-[1.2]">{item.label}</span>
+              <span className="w-full truncate text-center font-sans text-[10px] leading-[1.2] font-medium tracking-[0.02em]">{item.label}</span>
             </Link>
           );
         })}

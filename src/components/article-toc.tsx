@@ -26,8 +26,8 @@ export function ArticleToc({ items }: { items: TocItem[] }) {
   }, [items]);
 
   return (
-    <nav aria-label={t.blog.toc} className="flex flex-col rounded-xl border border-line bg-surface p-4">
-      <p className="flex items-center gap-3 py-2 text-xs leading-[1.6] font-medium text-ink/38 uppercase">
+    <nav aria-label={t.blog.toc} className="flex flex-col border-t-2 border-ink pt-4">
+      <p className="flex items-center gap-3 py-2 text-[11px] leading-[1.6] font-semibold tracking-[0.18em] text-ink/55 uppercase">
         <Image src="/images/blog/icon-book.svg" alt="" width={20} height={20} />
         {t.blog.toc}
       </p>
@@ -39,7 +39,7 @@ export function ArticleToc({ items }: { items: TocItem[] }) {
               <a
                 href={`#${item.id}`}
                 aria-current={current ? "location" : undefined}
-                className={`-ml-px block border-l py-0.5 pl-3 text-xs leading-[1.5] font-medium transition-colors ${
+                className={`-ml-px block border-l py-0.5 pl-3 text-[13px] leading-[1.5] transition-colors ${
                   current ? "border-black/87 text-ink/87" : "border-transparent text-ink/60 hover:text-ink/87"
                 }`}
               >

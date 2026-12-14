@@ -69,7 +69,7 @@ export default async function BlogDetailPage({ params }: PageProps<"/[lang]/bai-
   const origin = siteOrigin(seo);
   const path = postHref(post.slug);
   // Cùng chuyên mục trước, thiếu thì lấy bài mới nhất
-  const others = allPosts.filter((p) => p.slug !== post.slug);
+  const others = allPosts.filter((p) => p.slug !== post.slug && (locale !== "en" || p.translated));
   const related = [
     ...others.filter((p) => post.category && p.category?.slug === post.category.slug),
     ...others.filter((p) => !post.category || p.category?.slug !== post.category.slug),
@@ -107,27 +107,27 @@ export default async function BlogDetailPage({ params }: PageProps<"/[lang]/bai-
         ]}
       />
       <Navbar />
-      <main className="flex-1 bg-surface pt-[69px] sm:pt-[73px]">
-        <nav aria-label={t.blog.breadcrumb} className="mx-auto max-w-[1536px] px-4 pt-6 lg:px-[120px]">
-          <ol className="flex flex-wrap items-center gap-2 text-sm text-ink/60 xl:px-[calc(100%/6)]">
-            {crumbs.slice(0, -1).map(([name, crumbPath]) => (
+      <main className="flex-1 bg-surface pt-[72px]">
+        <nav aria-label={t.blog.breadcrumb} className="mx-auto max-w-[1320px] px-5 pt-10 lg:px-10">
+          <ol className="flex flex-wrap items-center justify-center gap-2 text-[11px] font-semibold tracking-[0.16em] text-ink/50 uppercase">
+            {crumbs.slice(0, -1).map(([name, crumbPath], i) => (
               <li key={crumbPath} className="flex items-center gap-2">
-                <Link href={localePath(locale, crumbPath)} className="hover:text-primary">
+                {i > 0 && <span aria-hidden>/</span>}
+                <Link href={localePath(locale, crumbPath)} className="hover:text-ink">
                   {name}
                 </Link>
-                <span aria-hidden>/</span>
               </li>
             ))}
           </ol>
         </nav>
         <PostArticle post={post} locale={locale} reviewedBy={t.blog.reviewedBy} />
-        <BookingBand title={t.blog.bookCtaTitle} text={t.blog.bookCtaText} button={home.ctaButton} href={href("/contact")} />
+        <BookingBand eyebrow={t.home.ctaEyebrow} title={t.blog.bookCtaTitle} text={t.blog.bookCtaText} button={home.ctaButton} href={href("/contact")} />
         {related.length > 0 && (
-          <section aria-labelledby="related-title" className="mx-auto max-w-[1536px] px-4 py-14 lg:px-[120px]">
-            <h2 id="related-title" className="pb-8 text-2xl font-semibold text-ink/90 md:text-[32px]">
+          <section aria-labelledby="related-title" className="mx-auto max-w-[1320px] px-5 py-20 lg:px-10 lg:py-24">
+            <h2 id="related-title" className="pb-10 font-display text-4xl font-medium text-ink md:text-5xl">
               {t.blog.related}
             </h2>
-            <ul className="grid grid-cols-1 gap-10 sm:grid-cols-2 lg:grid-cols-3">
+            <ul className="grid grid-cols-1 gap-x-8 gap-y-14 sm:grid-cols-2 lg:grid-cols-3">
               {related.map((item) => (
                 <li key={item.slug}>
                   <PostCard post={item} locale={locale} href={href} />

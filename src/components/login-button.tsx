@@ -24,7 +24,7 @@ export function LoginButton() {
       <button
         type="button"
         onClick={() => setOpen(true)}
-        className="rounded-xl bg-primary px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-primary-700"
+        className="px-1 py-2 text-xs font-semibold tracking-[0.12em] whitespace-nowrap text-ink/75 uppercase transition-colors hover:text-ink"
       >
         {t.common.login}
       </button>
@@ -80,7 +80,7 @@ function AccountMenu({ user }: { user: MenuUser }) {
       {open && (
         <div
           role="menu"
-          className="absolute top-full right-0 mt-2 w-48 overflow-hidden rounded-xl border border-line bg-surface py-1 shadow-[0_8px_24px_rgba(0,0,0,0.12)]"
+          className="absolute top-full right-0 mt-2 w-48 overflow-hidden rounded-sm border border-line bg-surface py-1 shadow-[0_12px_32px_rgba(8,16,24,0.14)]"
         >
           <Link role="menuitem" href={href("/ho-so")} onClick={() => setOpen(false)} className={item}>
             {t.account.myProfile}

@@ -5,17 +5,18 @@ import { BookingBand } from "@/components/booking-band";
 import { Footer } from "@/components/footer";
 import { MascotButton } from "@/components/mascot-button";
 import { Navbar } from "@/components/navbar";
-import { PostCard } from "@/components/post-card";
-import { format } from "@/lib/i18n/config";
+import { format, formatDay, type Locale } from "@/lib/i18n/config";
 import { alternates, getI18n } from "@/lib/i18n/server";
-import { listPublicCategoryDetails, listPublishedPosts } from "@/lib/posts/public";
+import { listPublicCategoryDetails, listPublishedPosts, type PublicPostCard } from "@/lib/posts/public";
+import { postHref } from "@/lib/posts/types";
 import { absoluteImage, absoluteUrl, inLanguage, JsonLd } from "@/lib/seo/json-ld";
 import { siteOrigin } from "@/lib/site/seo";
 import { getSiteContent } from "@/lib/site/store";
 import { DEFAULT_LOGOS } from "@/lib/site/theme";
 
-const DEFAULT_HERO = "/images/hero-siberia.svg";
-const LATEST_COUNT = 6;
+const DEFAULT_HERO = "/images/home/hero-baikal.jpg";
+const WHY_IMAGE = "/images/home/olkhon-summer.jpg";
+const LATEST_COUNT = 5;
 
 export async function generateMetadata(): Promise<Metadata> {
   const { locale } = await getI18n();
@@ -34,11 +35,16 @@ export default async function Home() {
     getSiteContent("general"),
   ]);
   const origin = siteOrigin(seo);
-  const latest = posts.slice(0, LATEST_COUNT);
+  // Trang /en chỉ giới thiệu bài đã có bản tiếng Anh
+  const latest = posts.filter((post) => locale !== "en" || post.translated).slice(0, LATEST_COUNT);
+  const [lead, ...more] = latest;
+  // Ảnh hero cũ (hình vẽ SVG) thay bằng ảnh thật; ảnh tải lên ở trang quản trị vẫn được dùng
+  const heroImage = home.heroImage && !home.heroImage.endsWith(".svg") ? home.heroImage : DEFAULT_HERO;
+  const highlights = t.home.highlights.split("|");
   const reasons = [
-    { title: home.why1Title, text: home.why1Text, icon: ICONS.chat },
-    { title: home.why2Title, text: home.why2Text, icon: ICONS.route },
-    { title: home.why3Title, text: home.why3Text, icon: ICONS.snow },
+    { title: home.why1Title, text: home.why1Text },
+    { title: home.why2Title, text: home.why2Text },
+    { title: home.why3Title, text: home.why3Text },
   ].filter((reason) => reason.title);
   const sameAs = [footer.facebookUrl, footer.youtubeUrl, footer.tiktokUrl].filter(Boolean);
 
@@ -61,7 +67,7 @@ export default async function Home() {
             url: absoluteUrl(origin, locale, "/"),
             description: seo.description,
             logo: absoluteImage(origin, general.headerLogo || DEFAULT_LOGOS.header),
-            image: absoluteImage(origin, home.heroImage || seo.ogImage || DEFAULT_HERO),
+            image: absoluteImage(origin, heroImage),
             email: contact.email || undefined,
             telephone: contact.phone || undefined,
             address: contact.address ? { "@type": "PostalAddress", streetAddress: contact.address } : undefined,
@@ -73,50 +79,70 @@ export default async function Home() {
       />
       <Navbar />
       <main className="flex-1">
-        <section className="relative isolate flex min-h-[620px] items-end overflow-hidden bg-primary-900 lg:min-h-[760px]">
+        {/* Hero toàn màn hình bằng ảnh thật, chữ tiêu đề có chân như tạp chí du lịch */}
+        <section className="relative isolate flex min-h-[640px] items-end overflow-hidden bg-[#0b1722] lg:min-h-[calc(100vh-72px)] lg:max-h-[920px]">
           <Image
-            src={home.heroImage || DEFAULT_HERO}
+            src={heroImage}
             alt=""
             fill
             priority
             sizes="100vw"
-            unoptimized
+            unoptimized={!heroImage.startsWith("/images/")}
             className="-z-10 object-cover"
           />
-          <div className="absolute inset-0 -z-10 bg-[linear-gradient(180deg,rgba(0,0,0,0.15)_0%,rgba(0,0,0,0.55)_100%)]" />
-          <div className="mx-auto w-full max-w-[1536px] px-4 pt-32 pb-16 lg:px-[120px] lg:pb-24">
-            <div className="flex max-w-[820px] flex-col gap-6 text-white">
-              <h1 className="text-4xl leading-[1.15] font-semibold text-balance md:text-6xl">{home.heroTitle}</h1>
-              <p className="max-w-[680px] text-lg leading-[1.5] text-white/85 md:text-xl">{home.heroDescription}</p>
-              <div className="flex flex-col gap-3 pt-2 sm:flex-row">
+          <div className="absolute inset-0 -z-10 bg-[linear-gradient(90deg,rgba(8,16,24,0.78)_0%,rgba(8,16,24,0.35)_55%,rgba(8,16,24,0.1)_100%),linear-gradient(0deg,rgba(8,16,24,0.7)_0%,rgba(8,16,24,0)_45%)]" />
+          <div className="mx-auto w-full max-w-[1320px] px-5 pt-32 pb-10 lg:px-10 lg:pb-14">
+            <div className="flex max-w-[760px] flex-col gap-6 text-white">
+              <p className="flex items-center gap-3 text-xs font-semibold tracking-[0.22em] text-white/80 uppercase">
+                <span aria-hidden="true" className="h-px w-10 bg-accent" />
+                {t.home.heroEyebrow}
+              </p>
+              <h1 className="font-display text-[44px] leading-[1.05] font-medium tracking-[-0.01em] text-balance md:text-7xl">
+                {home.heroTitle}
+              </h1>
+              <p className="max-w-[600px] text-base leading-[1.7] text-white/80 md:text-lg">{home.heroDescription}</p>
+              <div className="flex flex-col gap-3 pt-3 sm:flex-row">
                 <Link
                   href={href("/contact")}
-                  className="flex items-center justify-center gap-2 rounded-xl bg-accent px-6 py-4 text-base leading-6 font-semibold text-ink transition-[filter] hover:brightness-95"
+                  className="group flex items-center justify-center gap-3 bg-accent px-7 py-4 text-sm font-semibold tracking-[0.08em] text-[#0b1722] uppercase transition-colors hover:bg-white"
                 >
                   {home.heroPrimaryCta}
-                  <Image src="/images/icon-arrow-right.svg" alt="" width={20} height={20} className="invert" />
+                  <span aria-hidden="true" className="transition-transform group-hover:translate-x-1">→</span>
                 </Link>
                 <Link
                   href={href("/bai-viet")}
-                  className="flex items-center justify-center rounded-xl border border-white/60 px-6 py-4 text-base leading-6 font-semibold text-white transition-colors hover:bg-white/10"
+                  className="flex items-center justify-center border border-white/50 px-7 py-4 text-sm font-semibold tracking-[0.08em] text-white uppercase transition-colors hover:border-white hover:bg-white/10"
                 >
                   {home.heroSecondaryCta}
                 </Link>
               </div>
             </div>
+            <ul className="mt-14 grid grid-cols-1 border-t border-white/20 text-white sm:grid-cols-3 lg:mt-20">
+              {highlights.map((item, i) => (
+                <li key={item} className="flex items-center gap-4 py-5 sm:pr-6 sm:[&:not(:first-child)]:border-l sm:[&:not(:first-child)]:border-white/20 sm:[&:not(:first-child)]:pl-6">
+                  <span className="font-display text-2xl text-accent italic">0{i + 1}</span>
+                  <span className="text-sm leading-snug text-white/85">{item}</span>
+                </li>
+              ))}
+            </ul>
           </div>
         </section>
 
         {destinations.length > 0 && (
-          <section id="diem-den" aria-labelledby="destinations-title" className="scroll-mt-24 bg-surface">
-            <div className="mx-auto flex max-w-[1536px] flex-col gap-10 px-4 py-16 lg:px-[120px] lg:py-24">
-              <SectionHeading id="destinations-title" title={home.destinationsTitle} text={home.destinationsDescription} />
-              <ul className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          <section id="diem-den" aria-labelledby="destinations-title" className="scroll-mt-24 bg-[#f6f3ee]">
+            <div className="mx-auto flex max-w-[1320px] flex-col gap-12 px-5 py-20 lg:px-10 lg:py-28">
+              <SectionHeading
+                id="destinations-title"
+                eyebrow={t.home.destinationsEyebrow}
+                title={home.destinationsTitle}
+                text={home.destinationsDescription}
+              />
+              <ul className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
                 {destinations.map((place, i) => (
                   <li key={place.slug}>
                     <Link
                       href={href(`/danh-muc/${place.slug}`)}
-                      className="group relative flex aspect-[4/3] flex-col justify-end overflow-hidden rounded-2xl bg-primary-900 p-6 text-white"
+                      className="group relative flex aspect-[4/3] flex-col justify-end sm:aspect-[4/5] overflow-hidden bg-[#0b1722] p-7 text-white"
                     >
                       <Image
                         src={place.image}
@@ -125,12 +151,18 @@ export default async function Home() {
                         priority={i < 3}
                         unoptimized={!place.image.startsWith("/images/")}
                         sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
-                        className="-z-0 object-cover transition-transform duration-500 group-hover:scale-105"
+                        className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04]"
                       />
-                      <span className="absolute inset-0 bg-[linear-gradient(180deg,rgba(0,0,0,0)_35%,rgba(0,0,0,0.75)_100%)]" />
-                      <span className="relative flex flex-col gap-1">
-                        <span className="text-2xl leading-[1.2] font-semibold">{place.name}</span>
-                        <span className="text-sm text-white/80">{format(t.home.postsCount, { count: place.postCount })}</span>
+                      <span className="absolute inset-0 bg-[linear-gradient(180deg,rgba(8,16,24,0)_40%,rgba(8,16,24,0.82)_100%)]" />
+                      <span className="relative flex flex-col gap-3">
+                        <span className="text-[11px] font-semibold tracking-[0.2em] text-white/70 uppercase">
+                          {format(t.home.postsCount, { count: place.postCount })}
+                        </span>
+                        <span className="font-display text-[32px] leading-[1.1]">{place.name}</span>
+                        <span className="flex items-center gap-2 text-xs font-semibold tracking-[0.14em] text-accent uppercase">
+                          {t.home.explore}
+                          <span aria-hidden="true" className="transition-transform group-hover:translate-x-1">→</span>
+                        </span>
                       </span>
                     </Link>
                   </li>
@@ -140,51 +172,102 @@ export default async function Home() {
           </section>
         )}
 
-        {latest.length > 0 && (
-          <section aria-labelledby="latest-title" className="bg-page">
-            <div className="mx-auto flex max-w-[1536px] flex-col gap-10 px-4 py-16 lg:px-[120px] lg:py-24">
+        {lead && (
+          <section aria-labelledby="latest-title" className="bg-white">
+            <div className="mx-auto flex max-w-[1320px] flex-col gap-12 px-5 py-20 lg:px-10 lg:py-28">
               <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
-                <SectionHeading id="latest-title" title={home.latestTitle} text={home.latestDescription} />
+                <SectionHeading id="latest-title" eyebrow={t.home.latestEyebrow} title={home.latestTitle} text={home.latestDescription} />
                 <Link
                   href={href("/bai-viet")}
-                  className="shrink-0 text-base font-semibold text-primary underline-offset-4 hover:underline"
+                  className="shrink-0 border-b border-ink/30 pb-1 text-xs font-semibold tracking-[0.14em] text-ink uppercase transition-colors hover:border-ink"
                 >
                   {t.home.viewAll} →
                 </Link>
               </div>
-              <ul className="grid grid-cols-1 gap-10 sm:grid-cols-2 lg:grid-cols-3">
-                {latest.map((post) => (
-                  <li key={post.slug}>
-                    <PostCard post={post} locale={locale} href={href} />
-                  </li>
-                ))}
-              </ul>
+              <div className="grid gap-10 lg:grid-cols-12 lg:gap-12">
+                <article className="group relative flex flex-col gap-6 lg:col-span-7">
+                  <div className="relative aspect-[16/10] overflow-hidden bg-[#0b1722]">
+                    <Image
+                      src={lead.image}
+                      alt=""
+                      fill
+                      sizes="(min-width: 1024px) 58vw, 100vw"
+                      unoptimized={!lead.image.startsWith("/images/")}
+                      className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03]"
+                    />
+                  </div>
+                  <div className="flex flex-col gap-3">
+                    <PostMeta post={lead} locale={locale} />
+                    <h3 className="font-display text-3xl leading-[1.2] text-ink md:text-[40px]">
+                      <Link href={href(postHref(lead.slug))} className="after:absolute after:inset-0 group-hover:underline decoration-1 underline-offset-[6px]">
+                        {lead.title}
+                      </Link>
+                    </h3>
+                    {lead.excerpt && <p className="line-clamp-3 max-w-[640px] text-base leading-[1.7] text-ink/65">{lead.excerpt}</p>}
+                  </div>
+                </article>
+                <ul className="flex flex-col divide-y divide-ink/10 border-y border-ink/10 lg:col-span-5 lg:self-start">
+                  {more.map((post) => (
+                    <li key={post.slug}>
+                      <article className="group relative flex gap-5 py-5">
+                        <div className="relative aspect-[4/3] w-32 shrink-0 overflow-hidden bg-[#0b1722] sm:w-40">
+                          <Image
+                            src={post.image}
+                            alt=""
+                            fill
+                            sizes="160px"
+                            unoptimized={!post.image.startsWith("/images/")}
+                            className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.05]"
+                          />
+                        </div>
+                        <div className="flex min-w-0 flex-col justify-center gap-2">
+                          <PostMeta post={post} locale={locale} />
+                          <h3 className="font-display text-lg leading-[1.3] text-ink md:text-xl">
+                            <Link href={href(postHref(post.slug))} className="after:absolute after:inset-0 group-hover:underline decoration-1 underline-offset-4">
+                              {post.title}
+                            </Link>
+                          </h3>
+                        </div>
+                      </article>
+                    </li>
+                  ))}
+                </ul>
+              </div>
             </div>
           </section>
         )}
 
         {reasons.length > 0 && (
-          <section aria-labelledby="why-title" className="bg-surface">
-            <div className="mx-auto flex max-w-[1536px] flex-col gap-10 px-4 py-16 lg:px-[120px] lg:py-24">
-              <SectionHeading id="why-title" title={home.whyTitle} />
-              <ul className="grid grid-cols-1 gap-6 md:grid-cols-3">
-                {reasons.map((reason) => (
-                  <li key={reason.title} className="flex flex-col gap-4 rounded-2xl border border-line bg-page p-6">
-                    <span className="flex size-12 items-center justify-center rounded-xl bg-primary-50 text-primary">
-                      <svg width="26" height="26" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true">
-                        <path d={reason.icon} />
-                      </svg>
-                    </span>
-                    <h3 className="text-xl leading-[1.3] font-semibold text-ink/90">{reason.title}</h3>
-                    <p className="text-base leading-[1.6] text-ink/70">{reason.text}</p>
-                  </li>
-                ))}
-              </ul>
+          <section aria-labelledby="why-title" className="bg-[#f6f3ee]">
+            <div className="mx-auto grid max-w-[1320px] items-center gap-12 px-5 py-20 lg:grid-cols-12 lg:gap-16 lg:px-10 lg:py-28">
+              <div className="relative aspect-[4/5] overflow-hidden lg:col-span-5">
+                <Image src={WHY_IMAGE} alt="" fill sizes="(min-width: 1024px) 40vw, 100vw" className="object-cover" />
+              </div>
+              <div className="flex flex-col gap-10 lg:col-span-7">
+                <SectionHeading id="why-title" eyebrow={t.home.whyEyebrow} title={home.whyTitle} />
+                <ol className="flex flex-col">
+                  {reasons.map((reason, i) => (
+                    <li key={reason.title} className="grid grid-cols-[56px_1fr] gap-x-4 border-t border-ink/12 py-7 last:border-b">
+                      <span className="font-display text-3xl text-primary italic">0{i + 1}</span>
+                      <div className="flex flex-col gap-2">
+                        <h3 className="font-display text-2xl leading-[1.25] text-ink">{reason.title}</h3>
+                        <p className="max-w-[560px] text-base leading-[1.7] text-ink/60">{reason.text}</p>
+                      </div>
+                    </li>
+                  ))}
+                </ol>
+              </div>
             </div>
           </section>
         )}
 
-        <BookingBand title={home.ctaTitle} text={home.ctaDescription} button={home.ctaButton} href={href("/contact")} />
+        <BookingBand
+          eyebrow={t.home.ctaEyebrow}
+          title={home.ctaTitle}
+          text={home.ctaDescription}
+          button={home.ctaButton}
+          href={href("/contact")}
+        />
       </main>
       <Footer />
       <MascotButton />
@@ -192,21 +275,31 @@ export default async function Home() {
   );
 }
 
-function SectionHeading({ id, title, text }: { id: string; title: string; text?: string }) {
+function SectionHeading({ id, eyebrow, title, text, dark }: { id: string; eyebrow?: string; title: string; text?: string; dark?: boolean }) {
   return (
-    <div className="flex max-w-[760px] flex-col gap-3">
-      <h2 id={id} className="text-3xl leading-[1.2] font-semibold text-ink/90 md:text-[40px]">
+    <div className="flex max-w-[720px] flex-col gap-4">
+      {eyebrow && (
+        <p className={`flex items-center gap-3 text-xs font-semibold tracking-[0.22em] uppercase ${dark ? "text-white/70" : "text-ink/55"}`}>
+          <span aria-hidden="true" className="h-px w-10 bg-accent" />
+          {eyebrow}
+        </p>
+      )}
+      <h2 id={id} className={`font-display text-4xl leading-[1.12] font-medium tracking-[-0.01em] md:text-5xl ${dark ? "text-white" : "text-ink"}`}>
         {title}
       </h2>
-      {text && <p className="text-lg leading-[1.5] text-ink/60">{text}</p>}
+      {text && <p className={`text-base leading-[1.7] md:text-lg ${dark ? "text-white/70" : "text-ink/60"}`}>{text}</p>}
     </div>
   );
 }
 
-/** Icon Phosphor (regular), viewBox 256. */
-const ICONS = {
-  chat: "M128,24A104,104,0,0,0,36.18,176.88L24.83,210.93a16,16,0,0,0,20.24,20.24l34.05-11.35A104,104,0,1,0,128,24Zm0,192a87.87,87.87,0,0,1-44.06-11.81,8,8,0,0,0-6.54-.67L40,216,52.47,178.6a8,8,0,0,0-.66-6.54A88,88,0,1,1,128,216Z",
-  route:
-    "M200,168a32.06,32.06,0,0,0-31,24H72a32,32,0,0,1,0-64h96a40,40,0,0,0,0-80H72a8,8,0,0,0,0,16h96a24,24,0,0,1,0,48H72a48,48,0,0,0,0,96h97a32,32,0,1,0,31-40Zm0,48a16,16,0,1,1,16-16A16,16,0,0,1,200,216Z",
-  snow: "M223.77,150.25a8,8,0,0,1-5.86,9.68L187.57,168l8.14,30.34a8,8,0,0,1-5.66,9.8,8.17,8.17,0,0,1-2.07.27,8,8,0,0,1-7.72-5.93l-10.44-38.92L136,143.86V184l28.48,28.48a8,8,0,0,1-11.32,11.32L128,198.63l-25.16,25.17a8,8,0,0,1-11.32-11.32L120,184V143.86L86.18,163.39,75.74,202.31A8,8,0,0,1,68,208.24a8.17,8.17,0,0,1-2.07-.27,8,8,0,0,1-5.66-9.8L68.43,168l-30.34-8.13a8,8,0,1,1,4.14-15.46l38.92,10.44L114.94,135,81.15,115.53,42.23,126a8.15,8.15,0,0,1-2.07.27,8,8,0,0,1-2.07-15.73L68.43,102.4,60.29,72.06a8,8,0,0,1,15.45-4.14l10.44,38.92L120,126.36V86.23L91.52,57.75a8,8,0,0,1,11.32-11.32L128,71.6l25.16-25.17a8,8,0,0,1,11.32,11.32L136,86.23v40.13l33.82-19.52,10.44-38.92a8,8,0,1,1,15.45,4.14l-8.14,30.34,30.34,8.13a8,8,0,1,1-4.14,15.46l-38.92-10.44L141.06,135l33.77,19.5,38.92-10.44A8,8,0,0,1,223.77,150.25Z",
-};
+function PostMeta({ post, locale }: { post: PublicPostCard; locale: Locale }) {
+  return (
+    <p className="flex items-center gap-3 text-[11px] font-semibold tracking-[0.16em] uppercase">
+      {post.category && <span className="text-primary">{post.category.name}</span>}
+      {post.category && <span aria-hidden="true" className="h-3 w-px bg-ink/20" />}
+      <time dateTime={post.date} className="text-ink/50">
+        {formatDay(post.date, locale)}
+      </time>
+    </p>
+  );
+}

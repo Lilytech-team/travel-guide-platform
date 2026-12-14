@@ -1,4 +1,4 @@
-import { Google_Sans, Inter, Roboto } from "next/font/google";
+import { Google_Sans, Inter, Playfair_Display, Roboto } from "next/font/google";
 
 export const googleSans = Google_Sans({
   variable: "--font-google-sans",
@@ -15,6 +15,12 @@ export const roboto = Roboto({
 // Font của trang quản trị (giao diện kiểu Shopify Polaris)
 export const inter = Inter({
   variable: "--font-inter",
+  subsets: ["latin", "vietnamese"],
+});
+
+// Font tiêu đề có chân cho trang công khai (giọng tạp chí du lịch)
+export const playfair = Playfair_Display({
+  variable: "--font-playfair",
   subsets: ["latin", "vietnamese"],
 });
 

@@ -34,6 +34,7 @@
   --color-line: var(--site-border);
   --font-sans: var(--font-google-sans), sans-serif;
   --font-roboto: var(--font-roboto-src), sans-serif;
+  --font-display: var(--font-playfair), Georgia, "Times New Roman", serif;
 }
 
 body {
@@ -46,6 +47,13 @@ body {
   [role="button"]:not(:disabled) {
     cursor: pointer;
   }
+}
+
+/* Trang công khai: chữ thường Inter, tiêu đề Playfair Display (xem utility font-display) */
+.site-ui {
+  --font-google-sans: var(--font-inter);
+  --font-roboto-src: var(--font-inter);
+  font-feature-settings: "cv11";
 }
 
 /* Trang quản trị: giao diện kiểu Shopify Polaris (font Inter, bóng thẻ và nút) */

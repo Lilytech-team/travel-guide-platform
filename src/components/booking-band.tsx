@@ -1,19 +1,43 @@
+import Image from "next/image";
 import Link from "next/link";
 
-/** Dải kêu gọi đặt hướng dẫn viên, dùng ở trang chủ, chuyên mục và cuối bài viết. */
-export function BookingBand({ title, text, button, href }: { title: string; text: string; button: string; href: string }) {
+const BAND_IMAGE = "/images/home/altai-valley.jpg";
+
+/** Dải kêu gọi đặt hướng dẫn viên trên nền ảnh, dùng ở trang chủ, chuyên mục và cuối bài viết. */
+export function BookingBand({
+  eyebrow,
+  title,
+  text,
+  button,
+  href,
+}: {
+  eyebrow?: string;
+  title: string;
+  text: string;
+  button: string;
+  href: string;
+}) {
   return (
-    <section className="bg-primary-900 text-white">
-      <div className="mx-auto flex max-w-[1536px] flex-col items-start justify-between gap-6 px-4 py-14 md:flex-row md:items-center lg:px-[120px]">
-        <div className="flex max-w-[760px] flex-col gap-2">
-          <h2 className="text-2xl leading-[1.25] font-semibold md:text-[32px]">{title}</h2>
-          <p className="text-base leading-[1.5] text-white/80 md:text-lg">{text}</p>
+    <section className="relative isolate overflow-hidden bg-[#0b1722] text-white">
+      <Image src={BAND_IMAGE} alt="" fill sizes="100vw" className="-z-10 object-cover" />
+      <div className="absolute inset-0 -z-10 bg-[linear-gradient(90deg,rgba(8,16,24,0.85)_0%,rgba(8,16,24,0.55)_60%,rgba(8,16,24,0.35)_100%)]" />
+      <div className="mx-auto flex max-w-[1320px] flex-col items-start gap-8 px-5 py-20 lg:px-10 lg:py-28">
+        <div className="flex max-w-[680px] flex-col gap-4">
+          {eyebrow && (
+            <p className="flex items-center gap-3 text-xs font-semibold tracking-[0.22em] text-white/75 uppercase">
+              <span aria-hidden="true" className="h-px w-10 bg-accent" />
+              {eyebrow}
+            </p>
+          )}
+          <h2 className="font-display text-4xl leading-[1.12] font-medium md:text-5xl">{title}</h2>
+          <p className="text-base leading-[1.7] text-white/80 md:text-lg">{text}</p>
         </div>
         <Link
           href={href}
-          className="shrink-0 rounded-xl bg-accent px-6 py-4 text-base leading-6 font-semibold text-ink transition-[filter] hover:brightness-95"
+          className="group flex items-center gap-3 bg-accent px-7 py-4 text-sm font-semibold tracking-[0.08em] text-[#0b1722] uppercase transition-colors hover:bg-white"
         >
           {button}
+          <span aria-hidden="true" className="transition-transform group-hover:translate-x-1">→</span>
         </Link>
       </div>
     </section>
