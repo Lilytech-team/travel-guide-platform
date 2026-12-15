@@ -453,7 +453,7 @@ export const SITE_PAGES: Record<SiteKey, SitePage> = {
             type: "image",
             hint: "Ảnh ngang, tối thiểu 1920×1080, nên nén dưới 400 KB. Để trống thì dùng nền minh hoạ mặc định.",
           },
-          { name: "heroPrimaryCta", label: "Nút chính (tới trang Liên hệ)", type: "text", max: 40, required: true },
+          { name: "heroPrimaryCta", label: "Nút chính (tới trang Hướng dẫn viên)", type: "text", max: 40, required: true },
           { name: "heroSecondaryCta", label: "Nút phụ (tới Cẩm nang)", type: "text", max: 40, required: true },
         ],
       },

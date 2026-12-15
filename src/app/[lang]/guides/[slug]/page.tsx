@@ -173,10 +173,10 @@ export default async function GuidePage({ params }: PageProps<"/[lang]/guides/[s
               <h2 id="other-guides" className="pb-10 font-display text-4xl font-medium text-ink md:text-5xl">
                 {t.guides.others}
               </h2>
-              <ul className={`grid grid-cols-1 gap-x-8 gap-y-14 sm:grid-cols-2 ${others.length >= 4 ? "lg:grid-cols-4" : "lg:grid-cols-3"}`}>
+              <ul className={`grid grid-cols-2 gap-x-4 gap-y-10 sm:gap-x-8 sm:gap-y-14 ${others.length >= 4 ? "lg:grid-cols-4" : "lg:grid-cols-3"}`}>
                 {others.map((other) => (
                   <li key={other.slug}>
-                    <GuideCard guide={other} href={href(`/guides/${other.slug}`)} />
+                    <GuideCard guide={other} href={href(`/guides/${other.slug}`)} years={t.guides.years} />
                   </li>
                 ))}
               </ul>

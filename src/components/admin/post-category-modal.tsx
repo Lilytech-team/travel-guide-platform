@@ -7,6 +7,7 @@ import { MAX_CATEGORY_DESCRIPTION, type PostCategory, type PostCategoryForm } fr
 import { toSlug } from "@/lib/slug";
 import { AdminButton } from "./admin-header";
 import { useAdminT } from "./admin-locale";
+import { DropZone, uploadMedia } from "./editor-modals";
 import { useModalExit } from "./use-modal-exit";
 import { Field, fieldClass } from "./admin-ui";
 
@@ -30,8 +31,22 @@ export function PostCategoryModal({ category, takenSlugs, onClose, onSave, onDel
   const [slug, setSlug] = useState(category?.slug ?? "");
   const [description, setDescription] = useState(category?.description ?? "");
   const [descriptionRu, setDescriptionRu] = useState(category?.descriptionRu ?? "");
+  const [image, setImage] = useState(category?.image ?? "");
+  const [uploading, setUploading] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
+
+  const pickImage = async (file: File) => {
+    setUploading(true);
+    setError(null);
+    try {
+      setImage(await uploadMedia(file, t));
+    } catch (e) {
+      setError(e instanceof Error ? e.message : t("Không tải được ảnh lên."));
+    } finally {
+      setUploading(false);
+    }
+  };
 
   useEffect(() => {
     document.body.style.overflow = "hidden";
@@ -44,7 +59,7 @@ export function PostCategoryModal({ category, takenSlugs, onClose, onSave, onDel
 
   const submit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (busy) return;
+    if (busy || uploading) return;
     if (!name.trim()) {
       setError(t("Chuyên mục cần có tên."));
       return;
@@ -65,6 +80,7 @@ export function PostCategoryModal({ category, takenSlugs, onClose, onSave, onDel
       nameRu: nameRu.trim(),
       description: description.trim(),
       descriptionRu: descriptionRu.trim(),
+      image,
     });
     setBusy(false);
     if (failure) setError(failure);
@@ -173,6 +189,18 @@ export function PostCategoryModal({ category, takenSlugs, onClose, onSave, onDel
               className={`${fieldClass} h-auto resize-y py-3`}
             />
           </Field>
+          <Field
+            label={t("Ảnh điểm đến")}
+            hint={t("Hiện trên thẻ điểm đến ở trang chủ. Nên dùng ảnh ngang, tối thiểu 1200px chiều rộng. Bỏ trống sẽ lấy ảnh bìa bài viết mới nhất.")}
+          >
+            <DropZone
+              kind="image"
+              value={image || null}
+              uploading={uploading}
+              onPick={pickImage}
+              onClear={() => setImage("")}
+            />
+          </Field>
           {error && (
             <p role="alert" className="font-roboto text-sm leading-5 text-[#c70a24]">
               {error}
@@ -202,7 +230,7 @@ export function PostCategoryModal({ category, takenSlugs, onClose, onSave, onDel
             )}
             <AdminButton
               type="submit"
-              disabled={busy}
+              disabled={busy || uploading}
               icon={editing ? "/images/admin/floppy.svg" : "/images/admin/plus.svg"}
             >
               {editing ? t("Lưu lại") : t("Tạo")}

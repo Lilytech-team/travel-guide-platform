@@ -118,6 +118,8 @@ export const postCategory = pgTable("post_category", {
   name: text("name").notNull(),
   /** Đoạn giới thiệu đầu trang chuyên mục, cũng làm meta description. */
   description: text("description").notNull().default(""),
+  /** Ảnh thẻ điểm đến ở trang chủ; rỗng thì lấy ảnh bìa bài mới nhất trong chuyên mục. */
+  image: text("image").notNull().default(""),
   /** Bản tiếng Anh, chỉ các trường đã dịch (xem `@/lib/i18n/content`). */
   ru: jsonb("ru").$type<CategoryRu>(),
   /** Thứ tự hiển thị, nhỏ đứng trước. */

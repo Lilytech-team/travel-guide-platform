@@ -4,6 +4,9 @@ import { categorySlugTaken } from "@/lib/posts/store";
 import { MAX_CATEGORY_DESCRIPTION, type PostCategoryInput } from "@/lib/posts/types";
 import { toSlug } from "@/lib/slug";
 
+/** Ảnh phải là file đã tải lên hoặc ảnh có sẵn của site. */
+const isImagePath = (value: string) => value === "" || /^\/(uploads|images)\/[\w./-]+$/.test(value) || /^https:\/\//.test(value);
+
 /** Đổi dữ liệu modal gửi lên thành chuyên mục, hoặc thành lỗi để modal hiển thị. */
 export async function readPostCategory(
   request: Request,
@@ -27,6 +30,8 @@ export async function readPostCategory(
   const nameRu = text("nameRu", 100);
   const description = text("description", MAX_CATEGORY_DESCRIPTION);
   const descriptionRu = text("descriptionRu", MAX_CATEGORY_DESCRIPTION);
+  const image = text("image", 500);
+  if (!isImagePath(image)) return fail(t("Ảnh không hợp lệ."));
   const ru = { ...(nameRu && { name: nameRu }), ...(descriptionRu && { description: descriptionRu }) };
-  return { category: { name, slug, description, ru: Object.keys(ru).length ? ru : null } };
+  return { category: { name, slug, description, image, ru: Object.keys(ru).length ? ru : null } };
 }

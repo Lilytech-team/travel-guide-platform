@@ -74,10 +74,10 @@ export default async function GuidesPage() {
 
         <section className="mx-auto max-w-[1320px] px-5 py-16 lg:px-10 lg:py-24">
           {guides.length > 0 ? (
-            <ul className="grid grid-cols-1 gap-x-8 gap-y-14 sm:grid-cols-2 lg:grid-cols-3">
+            <ul className="grid grid-cols-2 gap-x-4 gap-y-10 sm:gap-x-8 sm:gap-y-14 lg:grid-cols-3">
               {guides.map((guide, i) => (
                 <li key={guide.slug}>
-                  <GuideCard guide={guide} href={href(`${PATH}/${guide.slug}`)} priority={i < 3} headingLevel="h2" />
+                  <GuideCard guide={guide} href={href(`${PATH}/${guide.slug}`)} years={t.guides.years} priority={i < 3} headingLevel="h2" />
                 </li>
               ))}
             </ul>
