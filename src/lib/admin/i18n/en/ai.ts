@@ -62,9 +62,9 @@ const en: Record<string, string> = {
   "Ảnh bìa": "Cover image",
   "Vẽ ảnh bìa theo tiêu đề": "Draw a cover image from the title",
   "Vẽ ảnh bìa": "Draw cover image",
-  "Bản tiếng Anh": "English version",
-  "Dịch thêm sang tiếng Anh cho trang /en": "Also translate into English for the /en site",
-  "Dịch tiếng Anh": "Translate to English",
+  "Bản tiếng Anh": "Russian version",
+  "Dịch thêm sang tiếng Anh cho trang /en": "Also translate into Russian for the /ru site",
+  "Dịch tiếng Anh": "Translate to Russian",
   "Sau khi viết xong": "When finished",
   "Bạn không có quyền xuất bản trực tiếp": "You don't have permission to publish directly",
   "Trạng thái bài sau khi viết": "Post status after writing",
@@ -109,7 +109,7 @@ const en: Record<string, string> = {
   // Bước đang làm do máy chủ ghi (bước có số lượng ảnh giữ tiếng Việt)
   "Bắt đầu": "Starting",
   "Đang viết nội dung": "Writing content",
-  "Đang dịch tiếng Anh": "Translating to English",
+  "Đang dịch tiếng Anh": "Translating to Russian",
   "Đang lưu bài": "Saving post",
   "Đang gắn internal link": "Adding internal links",
 
@@ -174,7 +174,7 @@ const en: Record<string, string> = {
   "Về danh sách bài viết": "Back to posts",
   "Xem trước · dòng {line}": "Preview · row {line}",
   "Đóng": "Close",
-  "có bản tiếng Anh": "has English version",
+  "có bản tiếng Anh": "has Russian version",
   "Bài chưa có nội dung.": "This post has no content yet.",
 
   // File Excel bài viết (post-xlsx.ts) — tiêu đề cột giữ tiếng Việt để nhập lại được
@@ -200,8 +200,8 @@ const en: Record<string, string> = {
   "Đường dẫn ảnh đã tải lên trang quản trị (/uploads/…). Ảnh từ trang khác bị bỏ qua.":
     "Path of an image uploaded in the admin (/uploads/…). Images from other sites are ignored.",
   "Văn bản thay thế của ảnh bìa.": "Alt text for the cover image.",
-  "Bản tiếng Anh, không bắt buộc.": "English version, optional.",
-  "Bản tiếng Anh, cùng định dạng với cột Nội dung.": "English version, same format as the Nội dung (Content) column.",
+  "Bản tiếng Anh, không bắt buộc.": "Russian version, optional.",
+  "Bản tiếng Anh, cùng định dạng với cột Nội dung.": "Russian version, same format as the Nội dung (Content) column.",
 };
 
 export default en;

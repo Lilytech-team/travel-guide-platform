@@ -18,18 +18,18 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     listPublishedPosts(),
     listPublicCategoryDetails(),
     // Trang đã tắt thì không đưa vào sitemap; bật hay tắt giống nhau ở mọi ngôn ngữ
-    listVisiblePages("vi"),
+    listVisiblePages("en"),
     listPublicGuides(),
   ]);
   const origin = siteOrigin(seo);
 
   const pages: Page[] = [
     { path: "/", changeFrequency: "daily", priority: 1 },
-    { path: "/bai-viet", changeFrequency: "daily", priority: 0.8 },
+    { path: "/blog", changeFrequency: "daily", priority: 0.8 },
     { path: "/contact", changeFrequency: "yearly", priority: 0.3 },
-    { path: "/huong-dan-vien", changeFrequency: "monthly", priority: 0.6 },
+    { path: "/guides", changeFrequency: "monthly", priority: 0.6 },
     ...guides.map((guide) => ({
-      path: `/huong-dan-vien/${guide.slug}`,
+      path: `/guides/${guide.slug}`,
       lastModified: guide.updated,
       changeFrequency: "monthly" as const,
       priority: 0.5,
@@ -43,12 +43,12 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     ...categories.map((category) => {
       // Chuyên mục đổi khi có bài mới hoặc bài trong đó được sửa
       const latest = posts.filter((post) => post.category?.slug === category.slug).map((post) => post.updated).sort().at(-1);
-      return { path: `/danh-muc/${category.slug}`, lastModified: latest, changeFrequency: "weekly" as const, priority: 0.8 };
+      return { path: `/category/${category.slug}`, lastModified: latest, changeFrequency: "weekly" as const, priority: 0.8 };
     }),
     ...posts.map((post) => ({
-      path: `/bai-viet/${post.slug}`,
+      path: `/blog/${post.slug}`,
       lastModified: post.updated,
-      locales: post.translated ? LOCALES : (["vi"] as const),
+      locales: post.translated ? LOCALES : (["en"] as const),
       changeFrequency: "monthly" as const,
       priority: 0.7,
     })),

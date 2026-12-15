@@ -220,7 +220,7 @@ const clock = (ms: number) => {
 };
 
 const TIME_FORMAT: Intl.DateTimeFormatOptions = {
-  timeZone: "Asia/Ho_Chi_Minh",
+  timeZone: "Asia/Irkutsk",
   hour: "2-digit",
   minute: "2-digit",
   day: "2-digit",
@@ -236,7 +236,7 @@ function optionSummary(o: AiJobOptions, t: AdminT) {
     lengthWord(o.length, t),
     o.cover ? t("ảnh bìa") : "",
     o.images ? t("{n} ảnh", { n: o.images }) : "",
-    o.translate ? "EN" : "",
+    o.translate ? "RU" : "",
   ]
     .filter(Boolean)
     .join(" · ");

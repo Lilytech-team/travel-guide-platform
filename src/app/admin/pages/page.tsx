@@ -17,7 +17,7 @@ const DATE_OPTIONS: Intl.DateTimeFormatOptions = {
   year: "numeric",
   hour: "2-digit",
   minute: "2-digit",
-  timeZone: "Asia/Ho_Chi_Minh",
+  timeZone: "Asia/Irkutsk",
 };
 
 const badge = "rounded-full border px-2 py-0.5 text-xs leading-[17px]";

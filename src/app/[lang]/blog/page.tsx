@@ -11,13 +11,13 @@ import { getSiteContent } from "@/lib/site/store";
 export async function generateMetadata(): Promise<Metadata> {
   const locale = await getLocale();
   const { title, description } = await getSiteContent("blog", locale);
-  return { title, description, alternates: alternates(locale, "/bai-viet") };
+  return { title, description, alternates: alternates(locale, "/blog") };
 }
 
 export default async function BlogPage() {
   const { locale, t, href } = await getI18n();
   const [posts, categories, content] = await Promise.all([
-    listPublishedPosts(locale).then((all) => (locale === "en" ? all.filter((post) => post.translated) : all)),
+    listPublishedPosts(locale).then((all) => (locale === "ru" ? all.filter((post) => post.translated) : all)),
     listPublicPostCategories(locale),
     getSiteContent("blog", locale),
   ]);
@@ -42,7 +42,7 @@ export default async function BlogPage() {
                     {categories.map((category) => (
                       <li key={category.slug}>
                         <Link
-                          href={href(`/danh-muc/${category.slug}`)}
+                          href={href(`/category/${category.slug}`)}
                           className="block border-b border-transparent py-1 text-xs font-semibold tracking-[0.14em] text-ink/65 uppercase transition-colors hover:border-ink hover:text-ink"
                         >
                           {category.name}

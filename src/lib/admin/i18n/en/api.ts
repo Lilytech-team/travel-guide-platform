@@ -18,7 +18,7 @@ const en: Record<string, string> = {
   "Hãy nhập prompt tạo ảnh.": "Enter an image prompt.",
   "Không tạo được ảnh.": "Couldn't generate the image.",
   "Cần có tiêu đề và nội dung bài để lên ý tưởng ảnh.": "The post needs a title and content to plan images.",
-  "Bài cần có tiêu đề tiếng Việt để dịch.": "The post needs a Vietnamese title to translate.",
+  "Bài cần có tiêu đề tiếng Việt để dịch.": "The post needs an English title to translate.",
   "Bài quá dài để dịch một lần.": "The post is too long to translate in one go.",
   "Hãy nhập từ khoá.": "Enter a keyword.",
   "Hãy chọn một tiêu đề.": "Choose a title.",
@@ -33,7 +33,7 @@ const en: Record<string, string> = {
   "Thân bài quá dài, hoặc có ảnh/video không được tải lên từ trang quản trị.":
     "The body is too long, or contains images/videos not uploaded from the admin.",
   "Thân bài tiếng Anh quá dài, hoặc có ảnh/video không được tải lên từ trang quản trị.":
-    "The English body is too long, or contains images/videos not uploaded from the admin.",
+    "The Russian body is too long, or contains images/videos not uploaded from the admin.",
   "Tài khoản của bạn không có quyền xuất bản bài viết. Hãy gửi duyệt để người có quyền đăng.":
     "Your account can't publish posts. Submit it for review so someone with permission can publish it.",
   "Bài viết không còn tồn tại.": "The post no longer exists.",
@@ -51,8 +51,8 @@ const en: Record<string, string> = {
   // Chuyên mục
   "Chuyên mục cần có tên.": "The category needs a name.",
   "Đường dẫn không hợp lệ.": "Invalid slug.",
-  "Đường dẫn /danh-muc/{slug} đã được dùng cho chuyên mục khác.":
-    "The path /danh-muc/{slug} is already used by another category.",
+  "Đường dẫn /category/{slug} đã được dùng cho chuyên mục khác.":
+    "The path /category/{slug} is already used by another category.",
   "Chuyên mục không còn tồn tại.": "The category no longer exists.",
 
   // Internal link
@@ -72,7 +72,7 @@ const en: Record<string, string> = {
   "Nội dung có ảnh, video không hợp lệ hoặc quá dài.": "The content has invalid images or videos, or is too long.",
   "Hãy nhập nội dung trang.": "Enter the page content.",
   "Nội dung tiếng Anh có ảnh, video không hợp lệ hoặc quá dài.":
-    "The English content has invalid images or videos, or is too long.",
+    "The Russian content has invalid images or videos, or is too long.",
   "Không có trang cấu hình này.": "This settings page doesn't exist.",
   "Ngôn ngữ không hợp lệ.": "Invalid language.",
 

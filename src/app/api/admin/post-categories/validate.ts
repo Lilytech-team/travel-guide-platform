@@ -21,12 +21,12 @@ export async function readPostCategory(
   const slug = toSlug(typeof body.slug === "string" && body.slug.trim() ? body.slug : name);
   if (!slug) return fail(t("Đường dẫn không hợp lệ."));
   if (await categorySlugTaken(slug, currentId)) {
-    return fail(t("Đường dẫn /danh-muc/{slug} đã được dùng cho chuyên mục khác.", { slug }), 409);
+    return fail(t("Đường dẫn /category/{slug} đã được dùng cho chuyên mục khác.", { slug }), 409);
   }
   const text = (key: string, max: number) => (typeof body[key] === "string" ? body[key].trim().slice(0, max) : "");
-  const nameEn = text("nameEn", 100);
+  const nameRu = text("nameRu", 100);
   const description = text("description", MAX_CATEGORY_DESCRIPTION);
-  const descriptionEn = text("descriptionEn", MAX_CATEGORY_DESCRIPTION);
-  const en = { ...(nameEn && { name: nameEn }), ...(descriptionEn && { description: descriptionEn }) };
-  return { category: { name, slug, description, en: Object.keys(en).length ? en : null } };
+  const descriptionRu = text("descriptionRu", MAX_CATEGORY_DESCRIPTION);
+  const ru = { ...(nameRu && { name: nameRu }), ...(descriptionRu && { description: descriptionRu }) };
+  return { category: { name, slug, description, ru: Object.keys(ru).length ? ru : null } };
 }

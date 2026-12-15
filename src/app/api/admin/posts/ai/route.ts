@@ -35,7 +35,8 @@ const str = (value: unknown, max = 200) => (typeof value === "string" ? value.tr
  * AI viết bài ở trang tạo bài viết:
  * - `ideas`: từ khoá → 5 hướng bài (tiêu đề, slug, mô tả).
  * - `write`: viết bản nháp cho hướng bài đã chọn.
- * - `translate`: dịch tiêu đề, tóm tắt, alt ảnh bìa và chữ trong thân bài sang tiếng Anh.
+ * - `translate`: dịch tiêu đề, tóm tắt, alt ảnh bìa và chữ trong thân bài từ
+ *   bản tiếng Anh (bản gốc) sang tiếng Nga.
  * - `illustrate`: đọc thân bài và lên kế hoạch ảnh minh hoạ (đặt ở mục nào, vẽ
  *   gì, alt, chú thích); ảnh được vẽ từng cái một qua `ai/image`.
  * Không lưu gì ở đây: bản nháp trả về form để người soạn kiểm tra rồi mới lưu.
@@ -69,6 +70,7 @@ export async function POST(request: Request) {
         .map((t) => (typeof t === "string" ? t : ""));
       const title = str(body.title, 300);
       const size = texts.reduce((n, t) => n + t.length, 0);
+      // Khoá dịch giữ chữ cũ; nghĩa trong từ điển: "bài cần có tiêu đề tiếng Anh (bản gốc) để dịch"
       if (!title) return NextResponse.json({ error: t("Bài cần có tiêu đề tiếng Việt để dịch.") }, { status: 400 });
       if (size > TRANSLATE_INPUT) return NextResponse.json({ error: t("Bài quá dài để dịch một lần.") }, { status: 400 });
 
@@ -89,8 +91,8 @@ export async function POST(request: Request) {
         name: "post_ideas",
         schema: IDEAS_SCHEMA,
         meter,
-        instructions: `${AI_AUTHOR}\nĐề xuất đúng 5 hướng bài blog khác nhau cho từ khoá được cho. Mỗi hướng gồm: title (tiêu đề chuẩn SEO, chứa từ khoá, tối đa 70 ký tự), slug (không dấu, chữ thường, nối bằng gạch ngang, tối đa 60 ký tự), angle (một câu mô tả nội dung bài sẽ viết).`,
-        input: `Từ khoá: ${keyword}`,
+        instructions: `${AI_AUTHOR}\nSuggest exactly 5 different English blog post ideas for the given keyword. Each idea has: title (SEO title in English, containing the keyword, at most 70 characters), slug (lowercase ASCII letters and digits joined by hyphens, at most 60 characters), angle (one sentence in English describing what the post will cover).`,
+        input: `Keyword: ${keyword}`,
       });
       return NextResponse.json({
         cost,

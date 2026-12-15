@@ -1,7 +1,7 @@
 /*
  * File Excel của hàng đợi viết bài AI: mỗi dòng một tiêu đề, kèm chuyên mục và
  * (tuỳ chọn) từ khoá, ghi chú cho AI. Thư viện chỉ tải khi dùng tới.
- * Tiêu đề cột của file mẫu theo ngôn ngữ quản trị; khi đọc nhận cả tên tiếng Việt lẫn tiếng Anh.
+ * Tiêu đề cột của file mẫu theo ngôn ngữ quản trị; khi đọc nhận cả khoá tiếng Việt gốc lẫn tên tiếng Anh.
  */
 import type { AdminT } from "@/lib/admin/i18n";
 import type { AiSheetRow } from "@/lib/posts/ai-queue-types";
@@ -15,8 +15,8 @@ const COLUMNS: { key: Key; header: string; aliases: string[]; width: number; exa
     aliases: ["tieu de", "title", "ten bai viet"],
     width: 60,
     example: [
-      "Kinh nghiệm du lịch hồ Baikal mùa đông",
-      "Lịch trình 5 ngày Irkutsk – Olkhon",
+      "Lake Baikal in winter: a practical travel guide",
+      "5-day Irkutsk and Olkhon Island itinerary",
     ],
   },
   {
@@ -24,21 +24,21 @@ const COLUMNS: { key: Key; header: string; aliases: string[]; width: number; exa
     header: "Chuyên mục",
     aliases: ["category", "danh muc"],
     width: 24,
-    example: ["Kinh nghiệm du lịch", "Lịch trình"],
+    example: ["Siberia travel tips", "Sample itineraries"],
   },
   {
     key: "keyword",
     header: "Từ khoá",
     aliases: ["tu khoa", "keyword", "tu khoa chinh", "tu khoa seo"],
     width: 30,
-    example: ["du lịch hồ Baikal mùa đông", ""],
+    example: ["lake baikal in winter", ""],
   },
   {
     key: "note",
     header: "Ghi chú cho AI",
     aliases: ["ghi chu", "note", "notes", "note for ai", "notes for ai", "huong noi dung", "yeu cau"],
     width: 60,
-    example: ["Thời điểm có băng, trang phục chống rét, có bảng checklist hành lý", ""],
+    example: ["When the ice is safe, cold-weather clothing, include a packing checklist", ""],
   },
 ];
 
@@ -81,7 +81,7 @@ export async function readAiSheet(file: File, t: AdminT): Promise<AiSheetRow[]> 
   return rows;
 }
 
-/** File mẫu với hai dòng ví dụ (dữ liệu ví dụ giữ tiếng Việt). */
+/** File mẫu với hai dòng ví dụ (dữ liệu ví dụ bằng tiếng Anh, ngôn ngữ gốc của bài). */
 export async function downloadAiTemplate(t: AdminT) {
   const { default: writeXlsxFile } = await import("write-excel-file/browser");
   const blob = await writeXlsxFile(

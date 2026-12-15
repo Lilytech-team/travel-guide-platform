@@ -27,7 +27,7 @@ async function findCategory(slug: string) {
   return { locale, categories, category: categories.find((c) => c.slug === slug) ?? null };
 }
 
-export async function generateMetadata({ params }: PageProps<"/[lang]/danh-muc/[slug]">): Promise<Metadata> {
+export async function generateMetadata({ params }: PageProps<"/[lang]/category/[slug]">): Promise<Metadata> {
   const { slug } = await params;
   const { locale, category } = await findCategory(slug);
   if (!category) return {};
@@ -36,7 +36,7 @@ export async function generateMetadata({ params }: PageProps<"/[lang]/danh-muc/[
   return {
     title: category.name,
     description: description.slice(0, 300),
-    alternates: alternates(locale, `/danh-muc/${category.slug}`),
+    alternates: alternates(locale, `/category/${category.slug}`),
     openGraph: {
       type: "website",
       locale: OG_LOCALE[locale],
@@ -48,7 +48,7 @@ export async function generateMetadata({ params }: PageProps<"/[lang]/danh-muc/[
   };
 }
 
-export default async function CategoryPage({ params }: PageProps<"/[lang]/danh-muc/[slug]">) {
+export default async function CategoryPage({ params }: PageProps<"/[lang]/category/[slug]">) {
   const { slug } = await params;
   const [{ locale, categories, category }, { t, href }] = await Promise.all([findCategory(slug), getI18n()]);
   if (!category) notFound();
@@ -58,11 +58,11 @@ export default async function CategoryPage({ params }: PageProps<"/[lang]/danh-m
     getSiteContent("home", locale),
   ]);
   const posts = allPosts.filter(
-    (post) => post.category?.slug === category.slug && (locale !== "en" || post.translated),
+    (post) => post.category?.slug === category.slug && (locale !== "ru" || post.translated),
   );
   const others = categories.filter((c) => c.slug !== category.slug);
   const origin = siteOrigin(seo);
-  const path = `/danh-muc/${category.slug}`;
+  const path = `/category/${category.slug}`;
 
   return (
     <>
@@ -70,7 +70,7 @@ export default async function CategoryPage({ params }: PageProps<"/[lang]/danh-m
         data={[
           breadcrumbLd(origin, locale, [
             [t.nav.home, "/"],
-            [t.nav.posts, "/bai-viet"],
+            [t.nav.posts, "/blog"],
             [category.name, path],
           ]),
           {
@@ -115,7 +115,7 @@ export default async function CategoryPage({ params }: PageProps<"/[lang]/danh-m
                 </li>
                 <li aria-hidden>/</li>
                 <li>
-                  <Link href={href("/bai-viet")} className="hover:text-white">
+                  <Link href={href("/blog")} className="hover:text-white">
                     {t.nav.posts}
                   </Link>
                 </li>
@@ -161,7 +161,7 @@ export default async function CategoryPage({ params }: PageProps<"/[lang]/danh-m
               {others.map((other) => (
                 <li key={other.slug}>
                   <Link
-                    href={href(`/danh-muc/${other.slug}`)}
+                    href={href(`/category/${other.slug}`)}
                     className="group flex items-center gap-2 font-display text-2xl text-ink transition-colors hover:text-primary"
                   >
                     {other.name}

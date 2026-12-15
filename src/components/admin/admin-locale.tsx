@@ -41,7 +41,7 @@ function saveAdminLocale(locale: AdminLocale) {
   document.cookie = `${ADMIN_LOCALE_COOKIE}=${locale}; path=/; max-age=31536000; samesite=lax`;
 }
 
-/** Nút chuyển VI / EN: lưu cookie một năm rồi tải lại dữ liệu trang từ server. */
+/** Nút chuyển EN / RU: lưu cookie một năm rồi tải lại dữ liệu trang từ server. */
 export function AdminLangSwitch({ className = "", tone = "light" }: { className?: string; tone?: "light" | "dark" }) {
   const locale = useAdminLocale();
   const router = useRouter();
@@ -56,10 +56,10 @@ export function AdminLangSwitch({ className = "", tone = "light" }: { className?
   return (
     <div
       role="group"
-      aria-label={locale === "en" ? "Interface language" : "Ngôn ngữ giao diện"}
+      aria-label={locale === "ru" ? "Язык интерфейса" : "Interface language"}
       className={`inline-flex rounded-lg border p-0.5 text-xs font-medium ${tone === "dark" ? "border-[#4a4a4a] bg-[#303030]" : "border-[#e3e3e3] bg-white"} ${pending ? "opacity-60" : ""} ${className}`}
     >
-      {(["vi", "en"] as const).map((value) => (
+      {(["en", "ru"] as const).map((value) => (
         <button
           key={value}
           type="button"

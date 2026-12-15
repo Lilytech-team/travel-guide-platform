@@ -18,10 +18,10 @@ const DATE_OPTIONS: Intl.DateTimeFormatOptions = {
   year: "numeric",
   hour: "2-digit",
   minute: "2-digit",
-  timeZone: "Asia/Ho_Chi_Minh",
+  timeZone: "Asia/Irkutsk",
 };
 
-const LOCALE_LABEL: Record<string, string> = { vi: "Tiếng Việt", en: "Tiếng Anh" };
+const LOCALE_LABEL: Record<string, string> = { en: "Tiếng Việt", ru: "Tiếng Anh" };
 
 type Filter = "open" | "handled" | "all";
 const FILTERS: { value: Filter; label: string }[] = [

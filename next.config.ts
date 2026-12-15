@@ -14,29 +14,42 @@ const nextConfig: NextConfig = {
     contentDispositionType: "attachment",
     contentSecurityPolicy: "default-src 'self'; script-src 'none'; sandbox;",
   },
-  // Bài viết đã chuyển từ /blog sang /bai-viet, giữ link cũ và thứ hạng tìm kiếm
+  // Site bỏ tiếng Việt: đường dẫn cũ (/bai-viet, /vi/...) chuyển sang địa chỉ
+  // tiếng Anh mới để giữ link đã chia sẻ.
   async redirects() {
+    const legacy: [string, string][] = [
+      ["bai-viet", "blog"],
+      ["danh-muc", "category"],
+      ["huong-dan-vien", "guides"],
+      ["ho-so", "account"],
+    ];
     return [
-      { source: "/blog", destination: "/bai-viet", permanent: true },
-      { source: "/blog/:slug", destination: "/bai-viet/:slug", permanent: true },
-      // Mỗi trang chỉ một địa chỉ: tiếng Việt dùng URL không tiền tố
+      ...legacy.flatMap(([from, to]) => [
+        { source: `/${from}`, destination: `/${to}`, permanent: true },
+        { source: `/${from}/:slug`, destination: `/${to}/:slug`, permanent: true },
+        { source: `/en/${from}`, destination: `/${to}`, permanent: true },
+        { source: `/en/${from}/:slug`, destination: `/${to}/:slug`, permanent: true },
+      ]),
       { source: "/vi", destination: "/", permanent: true },
       { source: "/vi/:path*", destination: "/:path*", permanent: true },
+      // Mỗi trang chỉ một địa chỉ: tiếng Anh dùng URL không tiền tố
+      { source: "/en", destination: "/", permanent: true },
+      { source: "/en/:path*", destination: "/:path*", permanent: true },
     ];
   },
   /*
-   * Site công khai nằm dưới `app/[lang]`; URL không tiền tố là tiếng Việt nên
-   * rewrite sang /vi/... Làm ở đây thay vì proxy.ts: proxy đổi host 127.0.0.1
+   * Site công khai nằm dưới `app/[lang]`; URL không tiền tố là tiếng Anh nên
+   * rewrite sang /en/... Làm ở đây thay vì proxy.ts: proxy đổi host 127.0.0.1
    * thành localhost nên rewrite bị coi là sang server khác khi chạy sau nginx.
-   * Bỏ qua /en, quản trị, API, file tải lên, file nội bộ và file tĩnh (có đuôi).
+   * Bỏ qua /ru, quản trị, API, file tải lên, file nội bộ và file tĩnh (có đuôi).
    */
   async rewrites() {
     return {
       beforeFiles: [
-        { source: "/", destination: "/vi" },
+        { source: "/", destination: "/en" },
         {
-          source: "/:path((?!(?:en|vi|admin|api|uploads|cms|_next|_vercel)(?:/|$))(?!.*\\.[^/]+$).+)",
-          destination: "/vi/:path",
+          source: "/:path((?!(?:en|ru|admin|api|uploads|cms|_next|_vercel)(?:/|$))(?!.*\\.[^/]+$).+)",
+          destination: "/en/:path",
         },
       ],
       afterFiles: [],

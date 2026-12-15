@@ -67,7 +67,7 @@ export async function listFeaturedPostOptions(): Promise<FeaturedPostOption[]> {
  * Bài hiện ngoài site: bài đã chọn (chỉ bài đã xuất bản, đúng thứ tự đã sắp).
  * Chưa chọn bài nào thì lấy các bài mới đăng nhất; chưa có bài nào thì trả rỗng (khung bị ẩn).
  */
-export async function listFeaturedPosts(locale: Locale = "vi"): Promise<FeaturedPostCard[]> {
+export async function listFeaturedPosts(locale: Locale = "en"): Promise<FeaturedPostCard[]> {
   "use cache";
   cacheTag(POSTS_TAG);
   cacheLife("max");
@@ -75,7 +75,7 @@ export async function listFeaturedPosts(locale: Locale = "vi"): Promise<Featured
   const ids = await getFeaturedPostIds();
   const published = eq(post.status, "published");
   const query = db
-    .select({ id: post.id, slug: post.slug, title: post.title, en: post.en, cover: post.cover, author: user.name })
+    .select({ id: post.id, slug: post.slug, title: post.title, ru: post.ru, cover: post.cover, author: user.name })
     .from(post)
     .leftJoin(user, eq(user.id, post.authorId));
   const selected = ids.length
@@ -91,7 +91,7 @@ export async function listFeaturedPosts(locale: Locale = "vi"): Promise<Featured
   const { brandName } = await getSiteContent("footer", locale);
   return rows.map((row) => ({
     key: row.id,
-    title: translate(locale, { title: row.title }, row.en).title,
+    title: translate(locale, { title: row.title }, row.ru).title,
     author: row.author ?? brandName,
     image: row.cover || FALLBACK_COVER,
     href: postHref(row.slug),

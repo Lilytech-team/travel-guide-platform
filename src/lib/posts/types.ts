@@ -1,5 +1,5 @@
 import type { PostContentBlock, PostStatus } from "@/lib/db/schema";
-import type { CategoryEn, PostEn } from "@/lib/i18n/content";
+import type { CategoryRu, PostRu } from "@/lib/i18n/content";
 
 export type { PostContentBlock, PostStatus };
 
@@ -23,7 +23,7 @@ export const POST_STATUS_CLASS: Record<PostStatus, string> = {
 export const FALLBACK_COVER = "/images/cover-siberia.svg";
 
 /** Địa chỉ trang công khai của bài viết. */
-export const postHref = (slug: string) => `/bai-viet/${slug}`;
+export const postHref = (slug: string) => `/blog/${slug}`;
 
 /** Một dòng trong bảng danh sách bài viết. */
 export type PostRow = {
@@ -55,7 +55,7 @@ export type PostInput = {
   editorId: string | null;
   moderatorId: string | null;
   /** Bản tiếng Anh; phần bỏ trống hiện tiếng Việt trên trang /en. Null khi chưa dịch gì. */
-  en: PostEn | null;
+  ru: PostRu | null;
 };
 
 export type Post = PostInput & {
@@ -71,9 +71,9 @@ export type PostCategory = {
   slug: string;
   name: string;
   /** Tên tiếng Anh, rỗng khi chưa dịch. */
-  nameEn: string;
+  nameRu: string;
   description: string;
-  descriptionEn: string;
+  descriptionRu: string;
   /** Số bài thuộc chuyên mục, kể cả bản nháp. */
   postCount: number;
 };
@@ -81,15 +81,15 @@ export type PostCategory = {
 /** Đoạn giới thiệu chuyên mục: đủ dài cho trang đích, meta description lấy ~160 ký tự đầu. */
 export const MAX_CATEGORY_DESCRIPTION = 1000;
 
-export type PostCategoryInput = { name: string; slug: string; description: string; en: CategoryEn | null };
+export type PostCategoryInput = { name: string; slug: string; description: string; ru: CategoryRu | null };
 
 /** Modal chuyên mục gửi lên. */
 export type PostCategoryForm = {
   name: string;
   slug: string;
-  nameEn: string;
+  nameRu: string;
   description: string;
-  descriptionEn: string;
+  descriptionRu: string;
 };
 
 /** Lựa chọn trong ô Chuyên mục, Tác giả… */

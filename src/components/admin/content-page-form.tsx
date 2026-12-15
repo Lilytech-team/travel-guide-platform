@@ -11,8 +11,8 @@ import { Card, Field, fieldClass, Switch } from "./admin-ui";
 import { PostEditor, withKeys, withoutKeys } from "./post-editor";
 
 const LOCALE_OPTIONS: { value: Locale; label: string }[] = [
-  { value: "vi", label: "Tiếng Việt" },
-  { value: "en", label: "Tiếng Anh" },
+  { value: "en", label: "Tiếng Việt" },
+  { value: "ru", label: "Tiếng Anh" },
 ];
 
 const EMPTY_BODY: PostContentBlock[] = [{ type: "text", html: "" }];
@@ -33,13 +33,13 @@ export function ContentPageForm({ initial }: { initial: ContentPageEdit }) {
   const t = useAdminT();
   const router = useRouter();
   const formId = useId();
-  const [locale, setLocale] = useState<Locale>("vi");
-  const english = locale === "en";
+  const [locale, setLocale] = useState<Locale>("en");
+  const english = locale === "ru";
   const [title, setTitle] = useState(initial.title);
   const [blocks, setBlocks] = useState(() => withKeys(initial.content.length ? initial.content : EMPTY_BODY));
-  const [enTitle, setEnTitle] = useState(initial.en.title);
+  const [enTitle, setEnTitle] = useState(initial.ru.title);
   const [enBlocks, setEnBlocks] = useState(() =>
-    withKeys(initial.en.content.length ? initial.en.content : EMPTY_BODY),
+    withKeys(initial.ru.content.length ? initial.ru.content : EMPTY_BODY),
   );
   const [visible, setVisible] = useState(initial.visible);
   const [busy, setBusy] = useState(false);
@@ -61,11 +61,11 @@ export function ContentPageForm({ initial }: { initial: ContentPageEdit }) {
     const content = withoutKeys(blocks);
     // Lỗi ở bản tiếng Việt thì chuyển về tab đó để người sửa thấy ngay
     if (!title.trim()) {
-      setLocale("vi");
+      setLocale("en");
       return setError(t("Hãy nhập tiêu đề trang."));
     }
     if (!hasText(content)) {
-      setLocale("vi");
+      setLocale("en");
       return setError(t("Hãy nhập nội dung trang."));
     }
 
@@ -74,7 +74,7 @@ export function ContentPageForm({ initial }: { initial: ContentPageEdit }) {
     const response = await fetch(`/api/admin/pages/${initial.slug}`, {
       method: "PUT",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ title, content, visible, en: { title: enTitle, content: withoutKeys(enBlocks) } }),
+      body: JSON.stringify({ title, content, visible, ru: { title: enTitle, content: withoutKeys(enBlocks) } }),
     }).catch(() => null);
     setBusy(false);
     if (!response?.ok) {

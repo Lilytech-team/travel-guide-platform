@@ -18,7 +18,7 @@ export default async function AdminDashboardPage() {
   const [data, t, locale] = await Promise.all([getDashboardData(), getAdminT(), getAdminLocale()]);
   const number = new Intl.NumberFormat(ADMIN_INTL_LOCALE[locale]);
   const date = new Intl.DateTimeFormat(ADMIN_INTL_LOCALE[locale], {
-    timeZone: "Asia/Ho_Chi_Minh",
+    timeZone: "Asia/Irkutsk",
     day: "2-digit",
     month: "2-digit",
     hour: "2-digit",

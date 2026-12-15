@@ -9,9 +9,9 @@ import { LoginButton } from "./login-button";
 export async function Navbar() {
   const [{ t, href }, { headerLogo }] = await Promise.all([getI18n(), getSiteContent("general")]);
   const links = [
-    { href: href("/bai-viet"), label: t.nav.posts },
+    { href: href("/blog"), label: t.nav.posts },
     { href: href("/#diem-den"), label: t.nav.destinations },
-    { href: href("/huong-dan-vien"), label: t.nav.guides },
+    { href: href("/guides"), label: t.nav.guides },
     { href: href("/about"), label: t.nav.about },
     { href: href("/contact"), label: t.nav.contact },
   ];

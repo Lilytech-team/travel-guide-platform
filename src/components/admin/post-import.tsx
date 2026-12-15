@@ -521,7 +521,7 @@ function PreviewModal({ post, onClose }: { post: PostImportPreview; onClose: () 
             <span className="font-roboto text-xs text-[#616161]">
               {post.publishedAt.split("-").reverse().join("/")}
               {post.author && ` · ${post.author}`}
-              {post.hasEn && ` · ${t("có bản tiếng Anh")}`}
+              {post.hasRu && ` · ${t("có bản tiếng Anh")}`}
             </span>
           </div>
           <h2 id="import-preview-title" className="text-2xl leading-[1.4] font-semibold text-[#303030]">

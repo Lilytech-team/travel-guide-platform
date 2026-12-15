@@ -24,7 +24,7 @@ const DATE_OPTIONS: Intl.DateTimeFormatOptions = {
   year: "numeric",
   hour: "2-digit",
   minute: "2-digit",
-  timeZone: "Asia/Ho_Chi_Minh",
+  timeZone: "Asia/Irkutsk",
 };
 
 const errorOf = async (response: Response | null, fallback: string) => {

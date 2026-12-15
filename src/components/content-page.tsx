@@ -30,7 +30,7 @@ export async function ContentPageView({ slug }: { slug: PageSlug }) {
   const page = await getContentPage(slug, locale);
   if (!page.visible) notFound();
   const updated = page.updatedAt
-    ? new Date(page.updatedAt).toLocaleDateString("en-CA", { timeZone: "Asia/Ho_Chi_Minh" })
+    ? new Date(page.updatedAt).toLocaleDateString("en-CA", { timeZone: "Asia/Irkutsk" })
     : null;
 
   return (

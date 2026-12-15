@@ -10,7 +10,7 @@ import {
   timestamp,
   uniqueIndex,
 } from "drizzle-orm/pg-core";
-import type { CategoryEn, GuideEn, PageEn, PostEn } from "@/lib/i18n/content";
+import type { CategoryRu, GuideRu, PageRu, PostRu } from "@/lib/i18n/content";
 import type { ChatTurn } from "@/lib/chat/types";
 import type { AiJobOptions, AiJobStatus } from "@/lib/posts/ai-queue-types";
 
@@ -92,7 +92,7 @@ export const verification = pgTable("verification", {
 export type ModerationStatus = "pending" | "approved" | "rejected";
 
 /*
- * Bài viết, sửa trong trang quản trị và hiện ở `/bai-viet/<slug>`.
+ * Bài viết, sửa trong trang quản trị và hiện ở `/blog/<slug>`.
  */
 
 /**
@@ -113,13 +113,13 @@ export type PostContentBlock =
 
 export const postCategory = pgTable("post_category", {
   id: text("id").primaryKey(),
-  /** Địa chỉ `/danh-muc/<slug>`. */
+  /** Địa chỉ `/category/<slug>`. */
   slug: text("slug").notNull().unique(),
   name: text("name").notNull(),
   /** Đoạn giới thiệu đầu trang chuyên mục, cũng làm meta description. */
   description: text("description").notNull().default(""),
   /** Bản tiếng Anh, chỉ các trường đã dịch (xem `@/lib/i18n/content`). */
-  en: jsonb("en").$type<CategoryEn>(),
+  ru: jsonb("ru").$type<CategoryRu>(),
   /** Thứ tự hiển thị, nhỏ đứng trước. */
   position: integer("position").notNull().default(0),
   createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
@@ -130,7 +130,7 @@ export const post = pgTable(
   "post",
   {
     id: text("id").primaryKey(),
-    /** Địa chỉ trang công khai `/bai-viet/<slug>`. */
+    /** Địa chỉ trang công khai `/blog/<slug>`. */
     slug: text("slug").notNull().unique(),
     title: text("title").notNull(),
     categoryId: text("category_id").references(() => postCategory.id, { onDelete: "set null" }),
@@ -143,7 +143,7 @@ export const post = pgTable(
     excerpt: text("excerpt").notNull().default(""),
     content: jsonb("content").$type<PostContentBlock[]>().notNull().default([]),
     /** Bản tiếng Anh, chỉ các trường đã dịch (xem `@/lib/i18n/content`). */
-    en: jsonb("en").$type<PostEn>(),
+    ru: jsonb("ru").$type<PostRu>(),
     authorId: text("author_id").references(() => user.id, { onDelete: "set null" }),
     editorId: text("editor_id").references(() => user.id, { onDelete: "set null" }),
     moderatorId: text("moderator_id").references(() => user.id, { onDelete: "set null" }),
@@ -241,7 +241,7 @@ export const chatSession = pgTable(
     handled: boolean("handled").notNull().default(false),
     visitorId: text("visitor_id").notNull(),
     /** Ngôn ngữ trang khách đang xem khi bắt đầu chat. */
-    locale: text("locale").notNull().default("vi"),
+    locale: text("locale").notNull().default("en"),
     createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
     updatedAt: timestamp("updated_at", { withTimezone: true }).notNull().defaultNow(),
   },
@@ -259,7 +259,7 @@ export const contentPage = pgTable("content_page", {
   content: jsonb("content").$type<PostContentBlock[]>().notNull().default([]),
   /** Tắt thì trang trả 404 và biến khỏi footer, sitemap. */
   visible: boolean("visible").notNull().default(true),
-  en: jsonb("en").$type<PageEn>(),
+  ru: jsonb("ru").$type<PageRu>(),
   updatedAt: timestamp("updated_at", { withTimezone: true }).notNull().defaultNow(),
   updatedBy: text("updated_by").references(() => user.id, { onDelete: "set null" }),
 });
@@ -274,7 +274,7 @@ export const newsletterSubscriber = pgTable(
     id: text("id").primaryKey(),
     email: text("email").notNull(),
     /** Ngôn ngữ trang khách đang xem khi đăng ký. */
-    locale: text("locale").notNull().default("vi"),
+    locale: text("locale").notNull().default("en"),
     createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
   },
   (t) => [
@@ -332,7 +332,7 @@ export const inquiry = pgTable(
     groupSize: text("group_size").notNull().default(""),
     message: text("message").notNull(),
     /** Ngôn ngữ trang khách đang xem khi gửi. */
-    locale: text("locale").notNull().default("vi"),
+    locale: text("locale").notNull().default("en"),
     handled: boolean("handled").notNull().default(false),
     createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
   },
@@ -340,7 +340,7 @@ export const inquiry = pgTable(
 );
 
 /**
- * Hồ sơ hướng dẫn viên hiện ở `/huong-dan-vien` và `/huong-dan-vien/<slug>`,
+ * Hồ sơ hướng dẫn viên hiện ở `/guides` và `/guides/<slug>`,
  * quản lý ở `/admin/guides`. Không gắn với tài khoản đăng nhập: hướng dẫn viên
  * không cần vào trang quản trị.
  */
@@ -362,7 +362,7 @@ export const tourGuide = pgTable("tour_guide", {
   /** Giới thiệu đầy đủ; các đoạn cách nhau bằng một dòng trống. */
   bio: text("bio").notNull().default(""),
   /** Bản tiếng Anh, chỉ các trường đã dịch (xem `@/lib/i18n/content`). */
-  en: jsonb("en").$type<GuideEn>(),
+  ru: jsonb("ru").$type<GuideRu>(),
   /** Tắt thì ẩn khỏi website nhưng vẫn giữ hồ sơ. */
   visible: boolean("visible").notNull().default(true),
   /** Thứ tự hiển thị, nhỏ đứng trước. */

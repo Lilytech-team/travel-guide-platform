@@ -18,7 +18,7 @@ import {
 const header = (value: string) => ({ value, fontWeight: "bold" as const });
 
 /** Người gọi chưa truyền `t` thì báo lỗi bằng tiếng Việt như trước. */
-const VI = adminTranslator("vi");
+const VI = adminTranslator("en");
 
 /** Giá trị một ô thành chữ. Ô ngày của Excel thành yyyy-mm-dd. */
 function cellText(value: unknown): string {
@@ -74,20 +74,20 @@ const stamp = () => new Date().toLocaleDateString("sv-SE").replaceAll("-", "");
 
 const EXAMPLES: Partial<Record<PostSheetKey, string>>[] = [
   {
-    title: "Kinh nghiệm du lịch hồ Baikal mùa đông",
+    title: "Lake Baikal in winter: what to know before you go",
     slug: "",
-    status: "Bản nháp",
+    status: "Draft",
     publishedAt: new Date().toLocaleDateString("sv-SE"),
-    excerpt: "Thời điểm có băng đẹp, trang phục chống rét và những trải nghiệm nên thử trên hồ Baikal mùa đông.",
+    excerpt: "When the ice is at its best, what to wear in the cold and the experiences worth trying on frozen Lake Baikal.",
     content:
-      "Đoạn mở đầu của bài viết.\n\n## Khi nào mặt hồ đóng băng\n\nMỗi dòng trống tách thành một đoạn mới.\n\n- Ý thứ nhất\n- Ý thứ hai",
+      "Opening paragraph of the post.\n\n## When does the lake freeze?\n\nEach blank line starts a new paragraph.\n\n- First point\n- Second point",
   },
   {
-    title: "Lịch trình 5 ngày Irkutsk – Olkhon",
-    status: "Chờ duyệt",
-    excerpt: "Gợi ý lịch trình 5 ngày từ Irkutsk ra đảo Olkhon cho chuyến đi đầu tiên tới Baikal.",
-    content: "<p>Nội dung viết bằng <strong>HTML</strong> cũng được.</p><h2>Ngày 1</h2><p>Khám phá trung tâm Irkutsk.</p>",
-    titleEn: "5-day Irkutsk – Olkhon itinerary",
+    title: "5-day Irkutsk – Olkhon itinerary",
+    status: "Pending",
+    excerpt: "A suggested 5-day route from Irkutsk to Olkhon Island for a first trip to Baikal.",
+    content: "<p>You can also write the content in <strong>HTML</strong>.</p><h2>Day 1</h2><p>Explore central Irkutsk.</p>",
+    titleRu: "Маршрут на 5 дней: Иркутск – Ольхон",
   },
 ];
 

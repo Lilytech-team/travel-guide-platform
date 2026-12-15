@@ -14,7 +14,7 @@ export type AiJobOptions = {
   cover: boolean;
   /** Số ảnh minh hoạ trong thân bài, 0 là không vẽ */
   images: number;
-  /** Dịch thêm bản tiếng Anh */
+  /** Dịch thêm bản tiếng Nga */
   translate: boolean;
   /** Trạng thái bài sau khi viết xong */
   status: "draft" | "pending" | "published";

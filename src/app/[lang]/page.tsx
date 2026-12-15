@@ -40,7 +40,7 @@ export default async function Home() {
   ]);
   const origin = siteOrigin(seo);
   // Trang /en chỉ giới thiệu bài đã có bản tiếng Anh
-  const latest = posts.filter((post) => locale !== "en" || post.translated).slice(0, LATEST_COUNT);
+  const latest = posts.filter((post) => locale !== "ru" || post.translated).slice(0, LATEST_COUNT);
   const [lead, ...more] = latest;
   // Ảnh hero cũ (hình vẽ SVG) thay bằng ảnh thật; ảnh tải lên ở trang quản trị vẫn được dùng
   const heroImage = home.heroImage && !home.heroImage.endsWith(".svg") ? home.heroImage : DEFAULT_HERO;
@@ -76,7 +76,7 @@ export default async function Home() {
             telephone: contact.phone || undefined,
             address: contact.address ? { "@type": "PostalAddress", streetAddress: contact.address } : undefined,
             areaServed: { "@type": "Place", name: "Siberia" },
-            knowsLanguage: ["vi", "en", "ru"],
+            knowsLanguage: ["en", "ru"],
             sameAs: sameAs.length ? sameAs : undefined,
           },
         ]}
@@ -114,7 +114,7 @@ export default async function Home() {
                   <span aria-hidden="true" className="transition-transform group-hover:translate-x-1">→</span>
                 </Link>
                 <Link
-                  href={href("/bai-viet")}
+                  href={href("/blog")}
                   className="flex items-center justify-center border border-white/50 px-7 py-4 text-sm font-semibold tracking-[0.08em] text-white uppercase transition-colors hover:border-white hover:bg-white/10"
                 >
                   {home.heroSecondaryCta}
@@ -145,7 +145,7 @@ export default async function Home() {
                 {destinations.map((place, i) => (
                   <li key={place.slug}>
                     <Link
-                      href={href(`/danh-muc/${place.slug}`)}
+                      href={href(`/category/${place.slug}`)}
                       className="group relative flex aspect-[4/3] flex-col justify-end sm:aspect-[4/5] overflow-hidden bg-[#0b1722] p-7 text-white"
                     >
                       <Image
@@ -182,7 +182,7 @@ export default async function Home() {
               <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
                 <SectionHeading id="latest-title" eyebrow={t.home.latestEyebrow} title={home.latestTitle} text={home.latestDescription} />
                 <Link
-                  href={href("/bai-viet")}
+                  href={href("/blog")}
                   className="shrink-0 border-b border-ink/30 pb-1 text-xs font-semibold tracking-[0.14em] text-ink uppercase transition-colors hover:border-ink"
                 >
                   {t.home.viewAll} →
@@ -247,7 +247,7 @@ export default async function Home() {
               <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
                 <SectionHeading id="guides-title" eyebrow={t.guides.eyebrow} title={t.guides.homeTitle} text={t.guides.homeText} />
                 <Link
-                  href={href("/huong-dan-vien")}
+                  href={href("/guides")}
                   className="shrink-0 border-b border-ink/30 pb-1 text-xs font-semibold tracking-[0.14em] text-ink uppercase transition-colors hover:border-ink"
                 >
                   {t.guides.viewAll} →
@@ -256,7 +256,7 @@ export default async function Home() {
               <ul className={`grid grid-cols-1 gap-x-8 gap-y-14 sm:grid-cols-2 ${guides.length >= 4 ? "lg:grid-cols-4" : "lg:grid-cols-3"}`}>
                 {guides.slice(0, GUIDES_COUNT).map((guide) => (
                   <li key={guide.slug}>
-                    <GuideCard guide={guide} href={href(`/huong-dan-vien/${guide.slug}`)} />
+                    <GuideCard guide={guide} href={href(`/guides/${guide.slug}`)} />
                   </li>
                 ))}
               </ul>

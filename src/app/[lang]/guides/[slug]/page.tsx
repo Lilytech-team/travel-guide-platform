@@ -21,7 +21,7 @@ export async function generateStaticParams() {
   return guides.length ? guides.map(({ slug }) => ({ slug })) : [{ slug: "chua-co-huong-dan-vien" }];
 }
 
-export async function generateMetadata({ params }: PageProps<"/[lang]/huong-dan-vien/[slug]">): Promise<Metadata> {
+export async function generateMetadata({ params }: PageProps<"/[lang]/guides/[slug]">): Promise<Metadata> {
   const { slug } = await params;
   const locale = await getLocale();
   const guide = await getPublicGuide(slug, locale);
@@ -30,7 +30,7 @@ export async function generateMetadata({ params }: PageProps<"/[lang]/huong-dan-
   return {
     title: guide.title ? `${guide.name} – ${guide.title}` : guide.name,
     description,
-    alternates: alternates(locale, `/huong-dan-vien/${guide.slug}`),
+    alternates: alternates(locale, `/guides/${guide.slug}`),
     openGraph: {
       type: "profile",
       locale: OG_LOCALE[locale],
@@ -41,7 +41,7 @@ export async function generateMetadata({ params }: PageProps<"/[lang]/huong-dan-
   };
 }
 
-export default async function GuidePage({ params }: PageProps<"/[lang]/huong-dan-vien/[slug]">) {
+export default async function GuidePage({ params }: PageProps<"/[lang]/guides/[slug]">) {
   const { slug } = await params;
   const { locale, t, href } = await getI18n();
   const [guide, guides, seo, footer] = await Promise.all([
@@ -53,7 +53,7 @@ export default async function GuidePage({ params }: PageProps<"/[lang]/huong-dan
   if (!guide) notFound();
 
   const origin = siteOrigin(seo);
-  const path = `/huong-dan-vien/${guide.slug}`;
+  const path = `/guides/${guide.slug}`;
   const others = guides.filter((other) => other.slug !== guide.slug).slice(0, OTHERS_COUNT);
   const facts = [
     guide.experienceYears !== null && { label: t.guides.experience, value: format(t.guides.years, { count: guide.experienceYears }) },
@@ -67,7 +67,7 @@ export default async function GuidePage({ params }: PageProps<"/[lang]/huong-dan
         data={[
           breadcrumbLd(origin, locale, [
             [t.nav.home, "/"],
-            [t.guides.title, "/huong-dan-vien"],
+            [t.guides.title, "/guides"],
             [guide.name, path],
           ]),
           {
@@ -102,7 +102,7 @@ export default async function GuidePage({ params }: PageProps<"/[lang]/huong-dan
                 </li>
                 <li aria-hidden>/</li>
                 <li>
-                  <Link href={href("/huong-dan-vien")} className="hover:text-ink">
+                  <Link href={href("/guides")} className="hover:text-ink">
                     {t.guides.title}
                   </Link>
                 </li>
@@ -158,7 +158,7 @@ export default async function GuidePage({ params }: PageProps<"/[lang]/huong-dan
                 <span aria-hidden="true" className="transition-transform group-hover:translate-x-1">→</span>
               </Link>
               <Link
-                href={href("/huong-dan-vien")}
+                href={href("/guides")}
                 className="flex items-center justify-center border border-ink/20 px-7 py-4 text-sm font-semibold tracking-[0.08em] text-ink uppercase transition-colors hover:border-ink"
               >
                 {t.guides.others}
@@ -176,7 +176,7 @@ export default async function GuidePage({ params }: PageProps<"/[lang]/huong-dan
               <ul className={`grid grid-cols-1 gap-x-8 gap-y-14 sm:grid-cols-2 ${others.length >= 4 ? "lg:grid-cols-4" : "lg:grid-cols-3"}`}>
                 {others.map((other) => (
                   <li key={other.slug}>
-                    <GuideCard guide={other} href={href(`/huong-dan-vien/${other.slug}`)} />
+                    <GuideCard guide={other} href={href(`/guides/${other.slug}`)} />
                   </li>
                 ))}
               </ul>

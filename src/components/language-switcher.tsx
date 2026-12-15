@@ -6,8 +6,8 @@ import { localePath, splitLocale, type Locale } from "@/lib/i18n/config";
 import { useI18n } from "./i18n-provider";
 
 const OPTIONS: { locale: Locale; label: string }[] = [
-  { locale: "vi", label: "VI" },
   { locale: "en", label: "EN" },
+  { locale: "ru", label: "RU" },
 ];
 
 /**

@@ -40,7 +40,7 @@ async function Profile() {
   const dateFormat = new Intl.DateTimeFormat(LOCALE_TAG[locale], {
     month: "2-digit",
     year: "numeric",
-    timeZone: "Asia/Ho_Chi_Minh",
+    timeZone: "Asia/Irkutsk",
   });
   const comments = (await commentCounts([user.id])).get(user.id) ?? 0;
 

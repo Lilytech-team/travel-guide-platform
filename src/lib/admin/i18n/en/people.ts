@@ -32,8 +32,8 @@ const en: Record<string, string> = {
   "Trạng thái": "Status",
   "Lọc theo trạng thái": "Filter by status",
   "Ngôn ngữ": "Language",
-  "Tiếng Việt": "Vietnamese",
-  "Tiếng Anh": "English",
+  "Tiếng Việt": "English",
+  "Tiếng Anh": "Russian",
 
   // --- Kiểm duyệt (lib/moderation) ---
   "Chờ duyệt": "Pending review",

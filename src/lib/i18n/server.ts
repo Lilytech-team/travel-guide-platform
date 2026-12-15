@@ -21,6 +21,6 @@ export async function getI18n() {
 export function alternates(locale: Locale, path: string) {
   return {
     canonical: localePath(locale, path),
-    languages: { vi: path, en: localePath("en", path), "x-default": path },
+    languages: { en: path, ru: localePath("ru", path), "x-default": path },
   };
 }

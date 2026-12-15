@@ -16,7 +16,7 @@ function toPublic(row: GuideRow, locale: Locale): PublicGuide {
   const text = translate(
     locale,
     { title: row.title, languages: row.languages, regions: row.regions, summary: row.summary, bio: row.bio },
-    row.en,
+    row.ru,
   );
   return {
     slug: row.slug,
@@ -36,7 +36,7 @@ function toPublic(row: GuideRow, locale: Locale): PublicGuide {
 }
 
 /** Hướng dẫn viên đang hiện trên website, theo thứ tự trong trang quản trị. */
-export async function listPublicGuides(locale: Locale = "vi"): Promise<PublicGuide[]> {
+export async function listPublicGuides(locale: Locale = "en"): Promise<PublicGuide[]> {
   "use cache";
   cacheTag(GUIDES_TAG);
   cacheLife("max");
@@ -50,7 +50,7 @@ export async function listPublicGuides(locale: Locale = "vi"): Promise<PublicGui
 }
 
 /** Hồ sơ theo slug, null khi không có hoặc đang ẩn. */
-export async function getPublicGuide(slug: string, locale: Locale = "vi"): Promise<PublicGuide | null> {
+export async function getPublicGuide(slug: string, locale: Locale = "en"): Promise<PublicGuide | null> {
   "use cache";
   cacheTag(GUIDES_TAG);
   cacheLife("max");

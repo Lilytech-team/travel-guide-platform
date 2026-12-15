@@ -36,7 +36,7 @@ export async function POST(request: Request) {
   if (!EMAIL_RE.test(input.email)) return fail("Invalid email.");
   if (!input.message) return fail("Message required.");
 
-  await addInquiry(input, isLocale(body.locale) ? body.locale : "vi");
+  await addInquiry(input, isLocale(body.locale) ? body.locale : "en");
   revalidatePath("/admin/inquiries");
   return NextResponse.json({ ok: true });
 }

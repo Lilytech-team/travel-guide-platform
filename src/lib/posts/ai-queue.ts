@@ -31,7 +31,7 @@ const AI_TIMEOUT = 180_000;
 /** Bài "đang viết" mà quá lâu không có bước mới coi như đã chết. */
 const STALE_MS = 10 * 60_000;
 
-const todayVn = () => new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Ho_Chi_Minh" }).format(new Date());
+const todayVn = () => new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Irkutsk" }).format(new Date());
 
 const iso = (date: Date | null) => (date ? date.toISOString() : null);
 
@@ -245,8 +245,9 @@ async function processJob(job: Job) {
       }
     }
 
-    let en = null;
+    let ru = null;
     if (options.translate) {
+      // Dịch bản tiếng Anh vừa viết sang tiếng Nga; chữ của bước là khoá dịch nên giữ nguyên
       await setStep(job.id, "Đang dịch tiếng Anh", cost);
       try {
         const result = await twice(() =>
@@ -258,9 +259,9 @@ async function processJob(job: Job) {
             ...call,
           }),
         );
-        en = { title: result.title, excerpt: result.excerpt, coverAlt: result.coverAlt, content: withTexts(content, result.texts) };
+        ru = { title: result.title, excerpt: result.excerpt, coverAlt: result.coverAlt, content: withTexts(content, result.texts) };
       } catch (e) {
-        warnings.push(`Không dịch được tiếng Anh: ${messageOf(e, "lỗi không rõ")}`);
+        warnings.push(`Không dịch được tiếng Nga: ${messageOf(e, "lỗi không rõ")}`);
       }
     }
 
@@ -268,7 +269,7 @@ async function processJob(job: Job) {
     const postId = await createPost(
       {
         title: job.title,
-        // Slug lấy từ từ khoá (vd "seo-la-gi"), không phải cả tiêu đề; thiếu thì dùng tiêu đề
+        // Slug lấy từ từ khoá (vd "lake-baikal-in-winter"), không phải cả tiêu đề; thiếu thì dùng tiêu đề
         slug: await uniquePostSlug(keyword),
         categoryId: job.categoryId,
         status: options.status,
@@ -281,7 +282,7 @@ async function processJob(job: Job) {
         authorId: job.createdBy,
         editorId: null,
         moderatorId: null,
-        en,
+        ru,
       },
       job.createdBy,
     );

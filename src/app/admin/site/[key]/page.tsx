@@ -16,7 +16,7 @@ export default async function AdminSiteSettingsPage({ params }: PageProps<"/admi
     return <NoAccess>{t("Bạn không có quyền chỉnh sửa cấu hình này.")}</NoAccess>;
   }
 
-  const [content, translation] = await Promise.all([getSiteContent(key), getSiteTranslation(key, "en")]);
+  const [content, translation] = await Promise.all([getSiteContent(key), getSiteTranslation(key, "ru")]);
   return (
     <SiteSettingsForm key={key} settingKey={key} page={SITE_PAGES[key]} initial={content} translation={translation} />
   );

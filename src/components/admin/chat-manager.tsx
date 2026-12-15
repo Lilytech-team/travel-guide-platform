@@ -25,7 +25,7 @@ const DATE_OPTIONS: Intl.DateTimeFormatOptions = {
   day: "2-digit",
   month: "2-digit",
   year: "numeric",
-  timeZone: "Asia/Ho_Chi_Minh",
+  timeZone: "Asia/Irkutsk",
 };
 
 /** "08:31 19/10/2026" như Figma; bỏ dấu phẩy Intl có thể chèn giữa giờ và ngày. */
@@ -222,7 +222,7 @@ function ChatCard({ session, busy, canHandle, canDelete, onHandle, onDelete }: C
             </a>
             <span aria-hidden>•</span>
             <time dateTime={session.updatedAt}>{when(session.updatedAt)}</time>
-            {session.locale === "en" && (
+            {session.locale === "ru" && (
               <>
                 <span aria-hidden>•</span>
                 <span>{t("Tiếng Anh")}</span>

@@ -82,7 +82,7 @@ function AccountMenu({ user }: { user: MenuUser }) {
           role="menu"
           className="absolute top-full right-0 mt-2 w-48 overflow-hidden rounded-sm border border-line bg-surface py-1 shadow-[0_12px_32px_rgba(8,16,24,0.14)]"
         >
-          <Link role="menuitem" href={href("/ho-so")} onClick={() => setOpen(false)} className={item}>
+          <Link role="menuitem" href={href("/account")} onClick={() => setOpen(false)} className={item}>
             {t.account.myProfile}
           </Link>
           {/* Vai trò nào khác "user" cũng là nhân sự; trang quản trị kiểm tra lại */}

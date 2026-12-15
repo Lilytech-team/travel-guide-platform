@@ -16,7 +16,7 @@ export default async function NotFound() {
   const [{ t, href }, { chatLogo }] = await Promise.all([getI18n(), getSiteContent("general")]);
   const suggestions = [
     { href: href("/#diem-den"), label: t.notFound.exploreDestinations },
-    { href: href("/bai-viet"), label: t.notFound.latestPosts },
+    { href: href("/blog"), label: t.notFound.latestPosts },
     { href: href("/contact"), label: t.notFound.support },
   ];
   return (
@@ -59,7 +59,7 @@ export default async function NotFound() {
                 <Image src="/images/icon-arrow-right.svg" alt="" width={20} height={20} />
               </Link>
               <Link
-                href={href("/bai-viet")}
+                href={href("/blog")}
                 className="flex items-center justify-center rounded-xl border border-black/23 bg-surface px-6 py-4 font-roboto text-base leading-6 font-medium text-ink/90 transition-colors hover:border-primary hover:text-primary"
               >
                 {t.notFound.posts}

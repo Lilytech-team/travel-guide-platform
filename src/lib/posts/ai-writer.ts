@@ -11,7 +11,7 @@ import { htmlHeadings, htmlToPlainText, sanitizeRichText } from "./html";
  */
 
 /** Vai trò chung của mọi prompt viết bài. */
-const AUTHOR = `Bạn là biên tập viên nội dung SEO của một trang cẩm nang du lịch Siberia (Nga) dành cho du khách Việt, do đội ngũ hướng dẫn viên nói tiếng Việt sống tại Siberia vận hành. Chủ đề gồm hồ Baikal, Irkutsk, Listvyanka, đảo Olkhon, Altai, Novosibirsk, Krasnoyarsk, tàu xuyên Siberia, du lịch mùa đông băng giá, visa, thời tiết, trang phục, ẩm thực, di chuyển và lịch trình. Viết bằng tiếng Việt có dấu, giọng thực tế, gần gũi như người đã đi và sống ở đó, chính xác và hữu ích, hướng tới người đọc đang chuẩn bị chuyến đi. Không bịa số liệu cụ thể (giá vé, giá tour, quy định visa, lịch tàu, giờ mở cửa, ngày tháng) khi không chắc chắn; với thông tin hay thay đổi thì nói rõ và khuyên người đọc kiểm tra lại trên nguồn chính thức (đại sứ quán, cổng thông tin chính phủ, hãng vận chuyển) trước khi đi. Viết đúng tên địa danh, có thể kèm tên tiếng Nga hoặc tiếng Anh thông dụng ở lần nhắc đầu.`;
+const AUTHOR = `You are the SEO content editor of a Siberia (Russia) travel-guide website run by a private guiding service with English- and Russian-speaking local guides who live in Siberia. Topics include Lake Baikal, Irkutsk, Listvyanka, Olkhon Island, Altai, Novosibirsk, Krasnoyarsk, the Trans-Siberian Railway, deep-winter travel, visas, weather, clothing, food, getting around and itineraries. Write in natural British/international English for travellers: practical, friendly and first-hand, like someone who has done the trip and lives there; accurate and genuinely useful for a reader who is preparing a trip. Never invent specific figures (ticket prices, tour prices, visa rules, train timetables, opening hours, dates) when you are not sure; for information that changes often, say so and advise the reader to check the official source (embassy, government portal, transport operator) before travelling. Use the standard English spelling of place names (Lake Baikal, Olkhon Island, Irkutsk, Listvyanka, Altai, Trans-Siberian Railway...); you may add the Russian name in brackets on first mention.`;
 
 export const AI_AUTHOR = AUTHOR;
 
@@ -84,7 +84,7 @@ export async function writeDraft({
   // Bắt buộc có tên thương hiệu để lúc đi internal link có chữ gắn link về trang chủ.
   // Nêu rõ đây là tên website và cho ví dụ cách lồng vào câu để LLM viết tự nhiên, đúng ngữ cảnh.
   const brandRule = brand
-    ? `\n- Bài này đăng trên website "${brand}". BẮT BUỘC nhắc tên thương hiệu "${brand}" ít nhất một lần trong thân bài (lý tưởng là ở đoạn mở bài hoặc mục kết luận), viết ĐÚNG NGUYÊN VĂN "${brand}" — giữ nguyên hoa thường, viết liền, không dịch, không tách chữ, không thêm dấu. Lồng vào câu tự nhiên, hợp ngữ cảnh như một nguồn kinh nghiệm/tư vấn du lịch, ví dụ: "Theo kinh nghiệm của hướng dẫn viên ${brand}, ...", "${brand} gợi ý bạn nên ...", "Đội ngũ ${brand} thường ...". Không viết như quảng cáo lộ liễu và không tạo mục <h2>/<h3> riêng cho thương hiệu.`
+    ? `\n- This article is published on the "${brand}" website. You MUST mention the brand name "${brand}" at least once in the body (ideally in the introduction or the conclusion), written EXACTLY as "${brand}": same capitalisation and spacing, not translated, not split, no added punctuation. Work it into a sentence naturally, in context, as a source of local experience or travel advice, for example: "In the experience of ${brand}'s guides, ...", "${brand} recommends ...", "The ${brand} team usually ...". Do not make it read like an obvious advert and do not create a separate <h2>/<h3> section for the brand.`
     : "";
   const post = await generateJson<PostDraft>({
     name: "post",
@@ -92,12 +92,12 @@ export async function writeDraft({
     meter,
     timeout,
     instructions: `${AUTHOR}
-Viết một bài blog hoàn chỉnh khoảng ${words} từ, tối ưu SEO cho từ khoá chính.
-- html: chỉ dùng các thẻ <h2>, <h3>, <p>, <ul>, <ol>, <li>, <strong>, <em>, <blockquote>. Không lặp lại tiêu đề bài ở đầu, không dùng <h1>, không có ảnh, không có link.
-- Mở bài 1–2 đoạn <p>, sau đó ${sections} mục <h2> (có thể có <h3> bên trong), cuối bài là mục <h2> kết luận tóm lại lời khuyên chính cho người đọc.
-- excerpt: tóm tắt 1–2 câu, tối đa 170 ký tự, chứa từ khoá.
-- coverAlt: thẻ alt cho ảnh bìa, 60–125 ký tự, chứa từ khoá, không bắt đầu bằng "Hình ảnh" hay "Ảnh".${brandRule}`,
-    input: `Từ khoá chính: ${keyword}\nTiêu đề: ${title}${angle ? `\nHướng nội dung: ${angle}` : ""}${brand ? `\nTên thương hiệu: ${brand}` : ""}`,
+Write a complete blog post of about ${words} words in English, SEO-optimised for the main keyword.
+- html: use only the tags <h2>, <h3>, <p>, <ul>, <ol>, <li>, <strong>, <em>, <blockquote>. Do not repeat the post title at the top, no <h1>, no images, no links.
+- Open with 1–2 <p> paragraphs, then ${sections} <h2> sections (they may contain <h3>), and finish with a concluding <h2> section that sums up the key advice for the reader.
+- excerpt: a 1–2 sentence summary, at most 170 characters, containing the keyword.
+- coverAlt: alt text for the cover image, 60–125 characters, containing the keyword, not starting with "Image of", "Picture of" or "Photo of".${brandRule}`,
+    input: `Main keyword: ${keyword}\nTitle: ${title}${angle ? `\nContent angle: ${angle}` : ""}${brand ? `\nBrand name: ${brand}` : ""}`,
   });
 
   const html = sanitizeRichText(post.html);
@@ -122,16 +122,16 @@ export async function planIllustrations({
     meter,
     timeout,
     instructions: `${AUTHOR}
-Bạn là giám đốc hình ảnh. Đọc bài viết và lên kế hoạch đúng ${count} ảnh minh hoạ chèn vào thân bài, mỗi ảnh cho một mục <h2> khác nhau (ưu tiên các mục nội dung chính, không chọn mục kết luận). Trả về mảng images, mỗi phần tử gồm:
-- heading: chép NGUYÊN VĂN tên mục <h2> mà ảnh sẽ đặt vào, lấy từ danh sách mục được cho.
-- prompt: mô tả ảnh bằng tiếng Việt, 40–80 từ, cụ thể về chủ thể, bối cảnh, góc máy, ánh sáng; phong cách ảnh chụp du lịch chân thực, chuyên nghiệp về phong cảnh, thành phố, con người và các mùa ở Siberia (hồ Baikal, rừng taiga, núi Altai, phố cổ Irkutsk, tàu xuyên Siberia, băng và tuyết mùa đông, mùa hè xanh), ánh sáng tự nhiên, màu sắc trung thực, bố cục ngang. Tuyệt đối không có chữ, logo, biển hiệu đọc được, watermark hay giao diện có chữ trong ảnh. Cả ${count} prompt phải cùng một phong cách để bài viết đồng nhất.
-- alt: thẻ alt chuẩn SEO bằng tiếng Việt có dấu, 60–125 ký tự, mô tả đúng nội dung ảnh một cách tự nhiên và chứa từ khoá chính của bài; không bắt đầu bằng "Hình ảnh" hay "Ảnh".
-- caption: chú thích hiện dưới ảnh, tiếng Việt, 1 câu 60–160 ký tự, bổ sung ý cho mục đó, chứa từ khoá chính hoặc từ khoá liên quan.`,
-    input: `Tiêu đề: ${title}${keyword ? `\nTừ khoá chính: ${keyword}` : ""}
-Các mục <h2> trong bài:
-${headings.map((h) => `- ${h}`).join("\n") || "(bài chưa có mục h2)"}
+You are the photo director. Read the article and plan exactly ${count} illustrations to insert into the body, each for a different <h2> section (prefer the main content sections, not the conclusion). Return an images array; each item has:
+- heading: copy VERBATIM the title of the <h2> section the image goes into, taken from the list of sections given.
+- prompt: an English description of the image, 40–80 words, specific about subject, setting, camera angle and light; realistic, professional travel photography of Siberian landscapes, towns, people and seasons (Lake Baikal, the taiga, the Altai Mountains, old Irkutsk, the Trans-Siberian Railway, winter ice and snow, green summers), natural light, true-to-life colours, landscape orientation. Absolutely no text, logos, readable signs, watermarks or interfaces with text in the image. All ${count} prompts must share the same style so the article looks consistent.
+- alt: SEO alt text in English, 60–125 characters, describing what the image shows naturally and containing the article's main keyword; not starting with "Image of", "Picture of" or "Photo of".
+- caption: the caption shown under the image, in English, one sentence of 60–160 characters that adds to that section and contains the main keyword or a related keyword.`,
+    input: `Title: ${title}${keyword ? `\nMain keyword: ${keyword}` : ""}
+<h2> sections in the article:
+${headings.map((h) => `- ${h}`).join("\n") || "(the article has no h2 sections yet)"}
 
-Nội dung bài:
+Article content:
 ${text}`,
   });
 
@@ -146,7 +146,8 @@ ${text}`,
 export type Translation = { title: string; excerpt: string; coverAlt: string; texts: string[] };
 
 /**
- * Dịch tiêu đề, tóm tắt, alt ảnh bìa và các đoạn chữ sang tiếng Anh. Đoạn có
+ * Dịch tiêu đề, tóm tắt, alt ảnh bìa và các đoạn chữ từ bản tiếng Anh (bản gốc)
+ * sang tiếng Nga (bản dịch). Đoạn có
  * HTML được lọc lại; AI trả thiếu đoạn nào thì đoạn đó để trống.
  */
 export async function translateFields({
@@ -162,7 +163,7 @@ export async function translateFields({
     schema: TRANSLATE_SCHEMA,
     meter,
     timeout,
-    instructions: `You translate Vietnamese articles from a Siberia (Russia) travel-guide site, run by Vietnamese-speaking local tour guides, into natural, fluent English for international travellers. Keep the meaning, practical tone and SEO intent; keep brand names unchanged; use the standard English spelling of place names (Lake Baikal, Olkhon Island, Irkutsk, Listvyanka, Altai, Novosibirsk, Krasnoyarsk, Trans-Siberian Railway...); keep numbers, currencies, temperatures and dates accurate.
+    instructions: `You translate English articles from a Siberia (Russia) travel-guide website, run by a private guiding service with English- and Russian-speaking local guides, into natural, fluent Russian (Cyrillic) for Russian-speaking travellers. Write as a native Russian travel editor would, not word for word: keep the meaning, practical tone and SEO intent, and adapt keywords to how Russian speakers actually search. Keep brand names unchanged (do not transliterate them). Use the standard Russian names of places (Байкал, остров Ольхон, Иркутск, Листвянка, Алтай, Новосибирск, Красноярск, Транссибирская магистраль...). Keep numbers, currencies, temperatures and dates accurate, using Russian conventions (e.g. 15 февраля, −30 °C, 1 500 ₽).
 - Translate title, excerpt and coverAlt. If a field is empty, return an empty string.
 - texts is an array of segments: translate each one and return an array with EXACTLY the same number of items, in the same order. Empty segments stay empty.
 - Segments containing HTML: keep every tag and attribute (including href) exactly as is, translate only the text between tags.`,
