@@ -107,7 +107,7 @@ export default async function Home() {
               <p className="max-w-[600px] text-base leading-[1.7] text-white/80 md:text-lg">{home.heroDescription}</p>
               <div className="flex flex-col gap-3 pt-3 sm:flex-row">
                 <Link
-                  href={href("/contact")}
+                  href={href("/guides")}
                   className="group flex items-center justify-center gap-3 bg-accent px-7 py-4 text-sm font-semibold tracking-[0.08em] text-[#0b1722] uppercase transition-colors hover:bg-white"
                 >
                   {home.heroPrimaryCta}
@@ -253,10 +253,10 @@ export default async function Home() {
                   {t.guides.viewAll} →
                 </Link>
               </div>
-              <ul className={`grid grid-cols-1 gap-x-8 gap-y-14 sm:grid-cols-2 ${guides.length >= 4 ? "lg:grid-cols-4" : "lg:grid-cols-3"}`}>
+              <ul className={`grid grid-cols-2 gap-x-4 gap-y-10 sm:gap-x-8 sm:gap-y-14 ${guides.length >= 4 ? "lg:grid-cols-4" : "lg:grid-cols-3"}`}>
                 {guides.slice(0, GUIDES_COUNT).map((guide) => (
                   <li key={guide.slug}>
-                    <GuideCard guide={guide} href={href(`/guides/${guide.slug}`)} />
+                    <GuideCard guide={guide} href={href(`/guides/${guide.slug}`)} years={t.guides.years} />
                   </li>
                 ))}
               </ul>

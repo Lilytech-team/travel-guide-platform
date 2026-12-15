@@ -74,6 +74,8 @@ export type PostCategory = {
   nameRu: string;
   description: string;
   descriptionRu: string;
+  /** Ảnh thẻ điểm đến ở trang chủ, rỗng khi dùng ảnh bài viết. */
+  image: string;
   /** Số bài thuộc chuyên mục, kể cả bản nháp. */
   postCount: number;
 };
@@ -81,7 +83,7 @@ export type PostCategory = {
 /** Đoạn giới thiệu chuyên mục: đủ dài cho trang đích, meta description lấy ~160 ký tự đầu. */
 export const MAX_CATEGORY_DESCRIPTION = 1000;
 
-export type PostCategoryInput = { name: string; slug: string; description: string; ru: CategoryRu | null };
+export type PostCategoryInput = { name: string; slug: string; description: string; image: string; ru: CategoryRu | null };
 
 /** Modal chuyên mục gửi lên. */
 export type PostCategoryForm = {
@@ -90,6 +92,7 @@ export type PostCategoryForm = {
   nameRu: string;
   description: string;
   descriptionRu: string;
+  image: string;
 };
 
 /** Lựa chọn trong ô Chuyên mục, Tác giả… */

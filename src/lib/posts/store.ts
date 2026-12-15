@@ -125,6 +125,7 @@ export async function listPostCategories(): Promise<PostCategory[]> {
         slug: postCategory.slug,
         name: postCategory.name,
         description: postCategory.description,
+        image: postCategory.image,
         ru: postCategory.ru,
       })
       .from(postCategory)

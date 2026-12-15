@@ -1,0 +1,1 @@
+ALTER TABLE "post_category" ADD COLUMN "image" text DEFAULT '' NOT NULL;

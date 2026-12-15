@@ -105,6 +105,7 @@ export async function listPublicCategoryDetails(locale: Locale = "en"): Promise<
         slug: postCategory.slug,
         name: postCategory.name,
         description: postCategory.description,
+        image: postCategory.image,
         ru: postCategory.ru,
       })
       .from(postCategory)
@@ -117,7 +118,8 @@ export async function listPublicCategoryDetails(locale: Locale = "en"): Promise<
     // Bản tiếng Anh chưa dịch giới thiệu thì để trống, không hiện tiếng Việt trên trang /en
     const text = translate(locale, { name: row.name, description: row.description }, row.ru);
     const description = locale === "en" || row.ru?.description ? text.description : "";
-    const cover = inCategory.find((p) => p.image !== FALLBACK_COVER)?.image ?? FALLBACK_COVER;
+    // Ảnh chọn trong trang quản trị đứng trước, không có thì lấy ảnh bìa bài mới nhất
+    const cover = row.image || (inCategory.find((p) => p.image !== FALLBACK_COVER)?.image ?? FALLBACK_COVER);
     return [{ slug: row.slug, name: text.name, description, postCount: inCategory.length, image: cover }];
   });
 }
