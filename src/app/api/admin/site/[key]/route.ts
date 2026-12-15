@@ -16,7 +16,7 @@ export async function PUT(request: Request, ctx: RouteContext<"/api/admin/site/[
   if ("error" in guard) return guard.error;
 
   // ?locale=en lưu bản tiếng Anh; không có thì là bản tiếng Việt
-  const param = new URL(request.url).searchParams.get("locale") ?? "vi";
+  const param = new URL(request.url).searchParams.get("locale") ?? "en";
   if (!isLocale(param)) return NextResponse.json({ error: t("Ngôn ngữ không hợp lệ.") }, { status: 400 });
 
   const body = await request.json().catch(() => null);

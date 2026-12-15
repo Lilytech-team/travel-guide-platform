@@ -26,13 +26,13 @@ export async function generateStaticParams() {
   return posts.length ? posts.map(({ slug }) => ({ slug })) : [{ slug: "chua-co-bai-viet" }];
 }
 
-export async function generateMetadata({ params }: PageProps<"/[lang]/bai-viet/[slug]">): Promise<Metadata> {
+export async function generateMetadata({ params }: PageProps<"/[lang]/blog/[slug]">): Promise<Metadata> {
   const locale = await getLocale();
   const post = await getPublishedPost((await params).slug, locale);
   if (!post) return {};
   const path = postHref(post.slug);
   // Bài chưa dịch: /en chỉ hiện lại tiếng Việt → không index, canonical về bản tiếng Việt
-  const untranslated = locale !== "vi" && !post.translated;
+  const untranslated = locale !== "en" && !post.translated;
   return {
     title: post.title,
     description: post.excerpt,
@@ -52,7 +52,7 @@ export async function generateMetadata({ params }: PageProps<"/[lang]/bai-viet/[
   };
 }
 
-export default async function BlogDetailPage({ params }: PageProps<"/[lang]/bai-viet/[slug]">) {
+export default async function BlogDetailPage({ params }: PageProps<"/[lang]/blog/[slug]">) {
   const { slug } = await params;
   const { locale, t, href } = await getI18n();
   const [post, comments, allPosts, seo, footer, general, home] = await Promise.all([
@@ -69,15 +69,15 @@ export default async function BlogDetailPage({ params }: PageProps<"/[lang]/bai-
   const origin = siteOrigin(seo);
   const path = postHref(post.slug);
   // Cùng chuyên mục trước, thiếu thì lấy bài mới nhất
-  const others = allPosts.filter((p) => p.slug !== post.slug && (locale !== "en" || p.translated));
+  const others = allPosts.filter((p) => p.slug !== post.slug && (locale !== "ru" || p.translated));
   const related = [
     ...others.filter((p) => post.category && p.category?.slug === post.category.slug),
     ...others.filter((p) => !post.category || p.category?.slug !== post.category.slug),
   ].slice(0, RELATED_COUNT);
   const crumbs: [string, string][] = [
     [t.nav.home, "/"],
-    [t.nav.posts, "/bai-viet"],
-    ...(post.category ? [[post.category.name, `/danh-muc/${post.category.slug}`] as [string, string]] : []),
+    [t.nav.posts, "/blog"],
+    ...(post.category ? [[post.category.name, `/category/${post.category.slug}`] as [string, string]] : []),
     [post.title, path],
   ];
 
@@ -94,7 +94,7 @@ export default async function BlogDetailPage({ params }: PageProps<"/[lang]/bai-
             image: absoluteImage(origin, post.image),
             datePublished: post.date,
             dateModified: post.updated,
-            inLanguage: inLanguage(post.translated ? locale : "vi"),
+            inLanguage: inLanguage(post.translated ? locale : "en"),
             mainEntityOfPage: absoluteUrl(origin, locale, path),
             articleSection: post.category?.name,
             author: { "@type": "Person", name: post.author },

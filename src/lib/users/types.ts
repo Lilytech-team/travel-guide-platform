@@ -42,7 +42,7 @@ export type AccountSort = keyof typeof ACCOUNT_SORTS;
 export function sortAccounts(rows: AccountRow[], sort: AccountSort | "") {
   if (!sort) return rows;
   return [...rows].sort((a, b) => {
-    if (sort === "name") return a.name.localeCompare(b.name, "vi");
+    if (sort === "name") return a.name.localeCompare(b.name, "en");
     return sort === "newest" ? b.createdAt.localeCompare(a.createdAt) : a.createdAt.localeCompare(b.createdAt);
   });
 }

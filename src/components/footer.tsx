@@ -28,13 +28,13 @@ export async function Footer() {
       title: f.explore,
       links: [
         { label: t.nav.home, href: href("/") },
-        { label: t.nav.posts, href: href("/bai-viet") },
+        { label: t.nav.posts, href: href("/blog") },
         { label: t.nav.contact, href: href("/contact") },
       ],
     },
     {
       title: t.nav.destinations,
-      links: destinations.map((place) => ({ label: place.name, href: href(`/danh-muc/${place.slug}`) })),
+      links: destinations.map((place) => ({ label: place.name, href: href(`/category/${place.slug}`) })),
     },
     { title: f.info, links: pages.map((page) => ({ label: page.title, href: href(`/${page.slug}`) })) },
   ].filter((group) => group.links.length > 0);

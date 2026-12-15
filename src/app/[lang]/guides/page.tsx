@@ -10,7 +10,7 @@ import { absoluteUrl, breadcrumbLd, inLanguage, JsonLd } from "@/lib/seo/json-ld
 import { siteOrigin } from "@/lib/site/seo";
 import { getSiteContent } from "@/lib/site/store";
 
-const PATH = "/huong-dan-vien";
+const PATH = "/guides";
 
 export async function generateMetadata(): Promise<Metadata> {
   const { locale, t } = await getI18n();

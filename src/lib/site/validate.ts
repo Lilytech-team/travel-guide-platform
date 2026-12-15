@@ -32,9 +32,9 @@ export function fieldError(field: SiteField, value: unknown): string | null {
 }
 
 /** Các ô của trang `key` theo ngôn ngữ: bản tiếng Anh chỉ gồm ô chữ, ô nào cũng được bỏ trống. */
-export function siteFields(key: SiteKey, locale: Locale = "vi"): SiteField[] {
+export function siteFields(key: SiteKey, locale: Locale = "en"): SiteField[] {
   const fields = SITE_PAGES[key].sections.flatMap((section) => section.fields);
-  return locale === "vi" ? fields : fields.filter(isTranslatable).map((field) => ({ ...field, required: false }));
+  return locale === "en" ? fields : fields.filter(isTranslatable).map((field) => ({ ...field, required: false }));
 }
 
 /**
@@ -44,17 +44,17 @@ export function siteFields(key: SiteKey, locale: Locale = "vi"): SiteField[] {
 export function readSiteValues(
   key: SiteKey,
   body: unknown,
-  locale: Locale = "vi",
+  locale: Locale = "en",
 ): { values: SiteValues } | { error: string } {
   if (!body || typeof body !== "object") return { error: "Dữ liệu không hợp lệ." };
   const input = body as Record<string, unknown>;
   const values: SiteValues = {};
   for (const field of siteFields(key, locale)) {
-    const raw = locale === "vi" ? input[field.name] : (input[field.name] ?? "");
+    const raw = locale === "en" ? input[field.name] : (input[field.name] ?? "");
     const error = fieldError(field, raw);
     if (error) return { error };
     const value = typeof raw === "string" ? raw.trim() : (raw as boolean);
-    if (locale === "vi" || value) values[field.name] = value;
+    if (locale === "en" || value) values[field.name] = value;
   }
   return { values };
 }

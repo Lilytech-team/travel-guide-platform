@@ -1,10 +1,10 @@
 import type { Locale } from "../config";
-import { en } from "./en";
-import { vi, type Dictionary } from "./vi";
+import { en, type Dictionary } from "./en";
+import { ru } from "./ru";
 
 export type { Dictionary };
 
-const DICTIONARIES: Record<Locale, Dictionary> = { vi, en };
+const DICTIONARIES: Record<Locale, Dictionary> = { en, ru };
 
 export function getDictionary(locale: Locale): Dictionary {
   return DICTIONARIES[locale];

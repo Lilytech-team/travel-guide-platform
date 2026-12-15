@@ -18,7 +18,7 @@ export async function POST(request: Request) {
   if (!email || email.length > MAX_EMAIL || !EMAIL_RE.test(email)) return fail("Invalid email.");
   if (body?.consent !== true) return fail("Consent required.");
 
-  await addSubscriber(email, isLocale(body.locale) ? body.locale : "vi");
+  await addSubscriber(email, isLocale(body.locale) ? body.locale : "en");
   revalidatePath("/admin/newsletter");
   return NextResponse.json({ ok: true });
 }

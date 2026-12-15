@@ -26,10 +26,10 @@ export function PostCategoryModal({ category, takenSlugs, onClose, onSave, onDel
   const t = useAdminT();
   const editing = Boolean(category);
   const [name, setName] = useState(category?.name ?? "");
-  const [nameEn, setNameEn] = useState(category?.nameEn ?? "");
+  const [nameRu, setNameRu] = useState(category?.nameRu ?? "");
   const [slug, setSlug] = useState(category?.slug ?? "");
   const [description, setDescription] = useState(category?.description ?? "");
-  const [descriptionEn, setDescriptionEn] = useState(category?.descriptionEn ?? "");
+  const [descriptionRu, setDescriptionRu] = useState(category?.descriptionRu ?? "");
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
 
@@ -54,7 +54,7 @@ export function PostCategoryModal({ category, takenSlugs, onClose, onSave, onDel
       return;
     }
     if (finalSlug !== category?.slug && takenSlugs.includes(finalSlug)) {
-      setError(t("Đường dẫn /danh-muc/{slug} đã được dùng cho chuyên mục khác.", { slug: finalSlug }));
+      setError(t("Đường dẫn /category/{slug} đã được dùng cho chuyên mục khác.", { slug: finalSlug }));
       return;
     }
     setBusy(true);
@@ -62,9 +62,9 @@ export function PostCategoryModal({ category, takenSlugs, onClose, onSave, onDel
     const failure = await onSave({
       name: name.trim(),
       slug: finalSlug,
-      nameEn: nameEn.trim(),
+      nameRu: nameRu.trim(),
       description: description.trim(),
-      descriptionEn: descriptionEn.trim(),
+      descriptionRu: descriptionRu.trim(),
     });
     setBusy(false);
     if (failure) setError(failure);
@@ -121,9 +121,9 @@ export function PostCategoryModal({ category, takenSlugs, onClose, onSave, onDel
           >
             <input
               id="post-category-name-en"
-              value={nameEn}
+              value={nameRu}
               maxLength={100}
-              onChange={(e) => setNameEn(e.target.value)}
+              onChange={(e) => setNameRu(e.target.value)}
               placeholder={name.trim() || t("Điền thông tin")}
               className={fieldClass}
             />
@@ -131,7 +131,7 @@ export function PostCategoryModal({ category, takenSlugs, onClose, onSave, onDel
           <Field
             label={t("Đường dẫn")}
             htmlFor="post-category-slug"
-            hint={t("Bỏ trống để lấy theo tên. Địa chỉ chuyên mục: /danh-muc/{slug}", { slug: finalSlug || "…" })}
+            hint={t("Bỏ trống để lấy theo tên. Địa chỉ chuyên mục: /category/{slug}", { slug: finalSlug || "…" })}
           >
             <input
               id="post-category-slug"
@@ -165,10 +165,10 @@ export function PostCategoryModal({ category, takenSlugs, onClose, onSave, onDel
           >
             <textarea
               id="post-category-description-en"
-              value={descriptionEn}
+              value={descriptionRu}
               maxLength={MAX_CATEGORY_DESCRIPTION}
               rows={4}
-              onChange={(e) => setDescriptionEn(e.target.value)}
+              onChange={(e) => setDescriptionRu(e.target.value)}
               placeholder={t("Điền thông tin")}
               className={`${fieldClass} h-auto resize-y py-3`}
             />

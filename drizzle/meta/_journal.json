@@ -15,6 +15,13 @@
       "when": 1797319225979,
       "tag": "0001_tour_guides",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1797405600000,
+      "tag": "0002_en_ru_locales",
+      "breakpoints": true
     }
   ]
 }

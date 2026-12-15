@@ -16,9 +16,9 @@ export type PostSheetKey =
   | "content"
   | "cover"
   | "coverAlt"
-  | "titleEn"
-  | "excerptEn"
-  | "contentEn";
+  | "titleRu"
+  | "excerptRu"
+  | "contentRu";
 
 type PostSheetColumn = {
   key: PostSheetKey;
@@ -83,16 +83,16 @@ export const POST_SHEET_COLUMNS: PostSheetColumn[] = [
     note: "Đường dẫn ảnh đã tải lên trang quản trị (/uploads/…). Ảnh từ trang khác bị bỏ qua.",
   },
   { key: "coverAlt", header: "Mô tả ảnh bìa", aliases: ["cover alt", "alt"], width: 30, note: "Văn bản thay thế của ảnh bìa." },
-  { key: "titleEn", header: "Tiêu đề (EN)", aliases: ["title en", "tieu de tieng anh"], width: 40, note: "Bản tiếng Anh, không bắt buộc." },
+  { key: "titleRu", header: "Tiêu đề (EN)", aliases: ["title en", "tieu de tieng anh"], width: 40, note: "Bản tiếng Anh, không bắt buộc." },
   {
-    key: "excerptEn",
+    key: "excerptRu",
     header: "Mô tả ngắn (EN)",
     aliases: ["excerpt en", "mo ta ngan tieng anh"],
     width: 40,
     note: "Bản tiếng Anh, không bắt buộc.",
   },
   {
-    key: "contentEn",
+    key: "contentRu",
     header: "Nội dung (EN)",
     aliases: ["content en", "noi dung tieng anh"],
     width: 60,
@@ -146,7 +146,7 @@ export type PostImportPreview = {
   excerpt: string;
   cover: string | null;
   content: PostContentBlock[];
-  hasEn: boolean;
+  hasRu: boolean;
   /** Lỗi chặn việc tạo bài */
   errors: string[];
   /** Điểm đã được tự sửa, vẫn tạo được */

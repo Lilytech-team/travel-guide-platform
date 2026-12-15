@@ -15,6 +15,7 @@ import { hashPassword } from "better-auth/crypto";
 import { eq } from "drizzle-orm";
 import { BUILT_IN_ROLES } from "@/lib/auth/permissions";
 import { db, pool, schema } from "@/lib/db";
+import { DEMO_CATEGORIES } from "./demo-posts";
 
 async function seedRoles() {
   const now = Date.now();
@@ -54,7 +55,7 @@ async function seedAdmin() {
   await db.transaction(async (tx) => {
     await tx.insert(schema.user).values({
       id: userId,
-      name: process.env.ADMIN_NAME?.trim() || "Quản trị viên",
+      name: process.env.ADMIN_NAME?.trim() || "Siberia Guide team",
       email,
       emailVerified: true,
       role: "admin",
@@ -72,77 +73,19 @@ async function seedAdmin() {
 }
 
 /**
- * Chuyên mục = trang đích "điểm đến" (/danh-muc/<slug>). Slug tiếng Việt không
- * dấu, ngắn, chứa từ khoá chính. Sửa tên, giới thiệu, bản tiếng Anh trong
- * trang quản trị "Quản lý chuyên mục".
+ * Chuyên mục = trang đích "điểm đến" (/category/<slug>), tiếng Anh kèm bản tiếng
+ * Nga (danh sách ở scripts/demo-posts). Sửa trong trang quản trị "Quản lý chuyên mục".
  */
-const CATEGORIES: { slug: string; name: string; nameEn: string; description: string; descriptionEn: string }[] = [
-  {
-    slug: "ho-baikal",
-    name: "Hồ Baikal",
-    nameEn: "Lake Baikal",
-    description:
-      "Kinh nghiệm du lịch hồ Baikal theo mùa: mùa băng xanh tháng 2–3, mùa hè trên đảo Olkhon, cách đi từ Irkutsk, nơi ở, chi phí và những điểm không nên bỏ lỡ.",
-    descriptionEn:
-      "Seasonal Lake Baikal travel tips: blue ice in February–March, summer on Olkhon Island, getting there from Irkutsk, where to stay, costs and must-see spots.",
-  },
-  {
-    slug: "irkutsk",
-    name: "Irkutsk",
-    nameEn: "Irkutsk",
-    description:
-      "Irkutsk – cửa ngõ vào hồ Baikal: đi lại từ sân bay, khu phố cổ, ăn gì, ở đâu và lịch trình 1–2 ngày trước khi ra hồ.",
-    descriptionEn:
-      "Irkutsk, the gateway to Lake Baikal: airport transfers, the old town, where to eat and stay, and a 1–2 day itinerary before heading to the lake.",
-  },
-  {
-    slug: "altai",
-    name: "Altai",
-    nameEn: "Altai",
-    description:
-      "Dãy núi Altai với thung lũng, hồ núi và đường Chuysky: thời điểm đẹp nhất, cung đường gợi ý và lưu ý khi đi xe đường dài.",
-    descriptionEn:
-      "The Altai Mountains, valleys, alpine lakes and the Chuysky Trakt: best time to go, suggested routes and tips for long road trips.",
-  },
-  {
-    slug: "tau-xuyen-siberia",
-    name: "Tàu xuyên Siberia",
-    nameEn: "Trans-Siberian Railway",
-    description:
-      "Hành trình tàu xuyên Siberia: chọn chặng, hạng ghế, đặt vé, sinh hoạt trên tàu và các ga nên dừng lại.",
-    descriptionEn:
-      "Riding the Trans-Siberian: choosing a route and class, booking tickets, life on board and the stops worth getting off for.",
-  },
-  {
-    slug: "kinh-nghiem",
-    name: "Kinh nghiệm du lịch Siberia",
-    nameEn: "Siberia travel tips",
-    description:
-      "Thông tin cần biết trước chuyến đi: thời tiết từng tháng, trang phục mùa đông, visa, tiền tệ và thanh toán, sim điện thoại, an toàn.",
-    descriptionEn:
-      "What to know before you go: monthly weather, winter clothing, visas, money and payments, SIM cards and safety.",
-  },
-  {
-    slug: "lich-trinh",
-    name: "Lịch trình gợi ý",
-    nameEn: "Sample itineraries",
-    description:
-      "Lịch trình du lịch Siberia 4–10 ngày đã chạy thực tế, kèm chi phí tham khảo và phương án khi thời tiết xấu.",
-    descriptionEn:
-      "Tested 4–10 day Siberia itineraries with reference costs and backup plans for bad weather.",
-  },
-];
-
 async function seedCategories() {
   const rows = await db
     .insert(schema.postCategory)
     .values(
-      CATEGORIES.map((c, position) => ({
+      DEMO_CATEGORIES.map((c, position) => ({
         id: c.slug,
         slug: c.slug,
         name: c.name,
         description: c.description,
-        en: { name: c.nameEn, description: c.descriptionEn },
+        ru: c.ru,
         position,
       })),
     )

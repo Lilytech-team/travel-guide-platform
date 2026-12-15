@@ -130,14 +130,14 @@ export function LinkModal({ initialText, initialUrl, onClose, onSubmit }: LinkMo
         label={t("Địa chỉ liên kết")}
         htmlFor="editor-link-url"
         required
-        hint={t("Link bài trong site nên dùng dạng /bai-viet/ten-bai. Link ra ngoài sẽ mở ở tab mới.")}
+        hint={t("Link bài trong site nên dùng dạng /blog/post-name. Link ra ngoài sẽ mở ở tab mới.")}
       >
         <input
           id="editor-link-url"
           autoFocus
           value={url}
           onChange={(e) => setUrl(e.target.value)}
-          placeholder={t("https://… hoặc /bai-viet/…")}
+          placeholder={t("https://… hoặc /blog/…")}
           className={fieldClass}
         />
       </Field>
@@ -150,7 +150,7 @@ const VIDEO_ACCEPT = Object.keys(VIDEO_TYPES).join(",");
 
 /** Tải một file lên; nginx trả trang HTML khi file quá lớn nên phải tự đoán lỗi. */
 /** Tải một ảnh/video lên; trả về địa chỉ đã lưu, lỗi thì ném Error có thông báo (dịch bằng `t`). */
-export async function uploadMedia(file: File, t: AdminT = adminTranslator("vi")): Promise<string> {
+export async function uploadMedia(file: File, t: AdminT = adminTranslator("en")): Promise<string> {
   const body = new FormData();
   body.append("file", file);
   const response = await fetch("/api/admin/upload", { method: "POST", body }).catch(() => null);

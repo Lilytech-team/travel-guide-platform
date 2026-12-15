@@ -4,6 +4,8 @@
  * chung cho form (nhãn, kiểu ô nhập) và cho API (kiểm tra dữ liệu gửi lên).
  */
 
+import { SITE_TEXT_RU } from "./defaults-text";
+
 export const SITE_KEYS = ["general", "footer", "home", "blog", "contact", "ads", "seo", "mobileNav"] as const;
 export type SiteKey = (typeof SITE_KEYS)[number];
 
@@ -32,15 +34,15 @@ const GENERAL_DEFAULTS = {
 
 const FOOTER_DEFAULTS = {
   brandName: "Siberia Guide",
-  tagline: "Hướng dẫn viên tiếng Việt tại Siberia.",
+  tagline: "English- and Russian-speaking guides in Siberia.",
   intro:
-    "Cẩm nang du lịch Siberia viết từ trải nghiệm thực tế: hồ Baikal, Irkutsk, Altai, tàu xuyên Siberia. Nhận thiết kế lịch trình và dẫn tour riêng bằng tiếng Việt.",
+    "A Siberia travel guide written from real experience: Lake Baikal, Irkutsk, Altai and the Trans-Siberian. Private tours and custom itineraries with a local guide.",
   company: "",
   address: "",
   phone: "",
   license: "",
   responsible: "",
-  copyright: "© 2026 Siberia Guide. Tất cả quyền được bảo lưu.",
+  copyright: "© 2026 Siberia Guide. All rights reserved.",
   /** Rỗng thì ẩn biểu tượng mạng xã hội đó. */
   facebookUrl: "",
   youtubeUrl: "",
@@ -48,47 +50,47 @@ const FOOTER_DEFAULTS = {
 };
 
 const HOME_DEFAULTS = {
-  heroTitle: "Khám phá Siberia cùng hướng dẫn viên người Việt",
+  heroTitle: "Explore Siberia with a local guide",
   heroDescription:
-    "Hồ Baikal đóng băng, thảo nguyên Altai, tàu xuyên Siberia — lịch trình riêng, dẫn tour bằng tiếng Việt, hỗ trợ từ lúc lên kế hoạch đến khi về nước.",
+    "Frozen Lake Baikal, the Altai steppe, the Trans-Siberian railway — private itineraries and guided tours in English or Russian, with support from planning to your flight home.",
   /** Rỗng thì dùng nền minh hoạ mặc định. */
   heroImage: "",
-  heroPrimaryCta: "Đặt hướng dẫn viên",
-  heroSecondaryCta: "Đọc cẩm nang",
-  destinationsTitle: "Điểm đến nổi bật",
-  destinationsDescription: "Chọn vùng bạn muốn khám phá để xem kinh nghiệm, lịch trình và mẹo đi lại.",
-  latestTitle: "Cẩm nang mới nhất",
-  latestDescription: "Kinh nghiệm thực tế, cập nhật theo mùa từ những người đang sống và dẫn tour ở Siberia.",
-  whyTitle: "Vì sao đi cùng chúng tôi",
-  why1Title: "Hướng dẫn viên nói tiếng Việt",
-  why1Text: "Không lo rào cản ngôn ngữ: giao tiếp, gọi món, làm việc với khách sạn và tài xế đều có người lo.",
-  why2Title: "Lịch trình may đo",
-  why2Text: "Thiết kế theo mùa, sức khoẻ và ngân sách của đoàn; điều chỉnh linh hoạt khi thời tiết thay đổi.",
-  why3Title: "Hiểu Siberia từng mùa",
-  why3Text: "Biết lúc nào băng Baikal đủ dày, cung đường nào mở cửa, nên mặc gì ở −30°C.",
-  ctaTitle: "Bạn đang lên kế hoạch đi Siberia?",
-  ctaDescription: "Gửi thời gian dự kiến và số người, chúng tôi phản hồi lịch trình gợi ý trong 24 giờ.",
-  ctaButton: "Nhận tư vấn miễn phí",
+  heroPrimaryCta: "Book a guide",
+  heroSecondaryCta: "Read the travel guide",
+  destinationsTitle: "Top destinations",
+  destinationsDescription: "Pick a region to read practical tips, itineraries and how to get around.",
+  latestTitle: "Latest travel tips",
+  latestDescription: "Hands-on, seasonal advice from people who live and guide in Siberia.",
+  whyTitle: "Why travel with us",
+  why1Title: "English- and Russian-speaking guides",
+  why1Text: "Ordering food, checking in, dealing with drivers — someone always has your back.",
+  why2Title: "Tailor-made itineraries",
+  why2Text: "Planned around the season, your pace and budget, and adjusted when the weather changes.",
+  why3Title: "We know Siberia's seasons",
+  why3Text: "When Baikal ice is thick enough, which roads are open, and what to wear at −30°C.",
+  ctaTitle: "Planning a trip to Siberia?",
+  ctaDescription: "Tell us your dates and group size and we will send a suggested itinerary within 24 hours.",
+  ctaButton: "Get free advice",
 };
 
 const BLOG_DEFAULTS = {
-  title: "Cẩm nang du lịch Siberia",
+  title: "Siberia travel guide",
   description:
-    "Kinh nghiệm du lịch Siberia tự túc và theo tour: hồ Baikal, Irkutsk, Olkhon, Altai, tàu xuyên Siberia, thời tiết, visa, chi phí và lịch trình gợi ý.",
-  search: "Tìm bài viết",
+    "Practical Siberia travel tips: Lake Baikal, Irkutsk, Olkhon, Altai, the Trans-Siberian railway, weather, visas, costs and sample itineraries.",
+  search: "Search articles",
 };
 
 const CONTACT_DEFAULTS = {
   /** Rỗng thì dùng ảnh mặc định. */
   image: "",
-  title: "Đặt hướng dẫn viên tại Siberia",
+  title: "Book a guide in Siberia",
   description:
-    "Cho chúng tôi biết bạn muốn đi đâu, khi nào và đi mấy người. Chúng tôi sẽ gợi ý lịch trình, báo giá dịch vụ hướng dẫn và giải đáp mọi thắc mắc.",
+    "Tell us where you want to go, when, and how many people are travelling. We will suggest an itinerary, quote our guiding services and answer your questions.",
   email: "hello@example.com",
   /** Số điện thoại / Zalo / WhatsApp, rỗng thì ẩn. */
   phone: "",
-  address: "Irkutsk, Liên bang Nga",
-  hours: "09:00 - 21:00 (giờ Irkutsk, UTC+8)",
+  address: "Irkutsk, Russia",
+  hours: "09:00 - 21:00 (Irkutsk time, UTC+8)",
   mapUrl: "https://www.google.com/maps/search/?api=1&query=Irkutsk",
 };
 
@@ -97,15 +99,15 @@ const CONTACT_DEFAULTS = {
  * dùng icon mặc định; icon tải lên được tô theo màu chữ (mục đang chọn màu xanh).
  */
 const MOBILE_NAV_DEFAULTS = {
-  homeLabel: "Trang chủ",
+  homeLabel: "Home",
   homeIcon: "/images/nav/home.svg",
-  postsLabel: "Cẩm nang",
+  postsLabel: "Blog",
   postsIcon: "/images/nav/posts.svg",
-  aboutLabel: "Giới thiệu",
+  aboutLabel: "About",
   aboutIcon: "/images/nav/about.svg",
-  contactLabel: "Liên hệ",
+  contactLabel: "Contact",
   contactIcon: "/images/nav/contact.svg",
-  accountLabel: "Người dùng",
+  accountLabel: "Account",
   accountIcon: "/images/nav/account.svg",
 };
 
@@ -113,10 +115,10 @@ const SEO_DEFAULTS = {
   siteName: "Siberia Guide",
   /** Rỗng thì dùng BETTER_AUTH_URL. */
   siteUrl: "",
-  title: "Du lịch Siberia cùng hướng dẫn viên tiếng Việt | Siberia Guide",
+  title: "Siberia travel with a local guide | Siberia Guide",
   description:
-    "Cẩm nang du lịch Siberia và dịch vụ hướng dẫn viên tiếng Việt: hồ Baikal, Irkutsk, Olkhon, Altai, tàu xuyên Siberia. Lịch trình riêng, tư vấn miễn phí.",
-  keywords: "du lịch Siberia, hồ Baikal, hướng dẫn viên tiếng Việt tại Nga, tour Baikal, Irkutsk, Altai",
+    "Siberia travel guide and private guiding services: Lake Baikal, Irkutsk, Olkhon, Altai and the Trans-Siberian railway. Custom itineraries, free consultation.",
+  keywords: "Siberia travel, Lake Baikal tour, Irkutsk guide, English-speaking guide Russia, Olkhon island, Altai, Trans-Siberian railway",
   ogImage: "",
   allowIndexing: true,
   gaId: "",
@@ -149,69 +151,12 @@ export const SITE_DEFAULTS = {
 };
 
 /**
- * Chữ tiếng Anh mặc định cho trang /en khi quản trị chưa nhập bản dịch; cũng
- * điền sẵn vào form "Tiếng Anh" trong trang quản trị để sửa.
+ * Chữ tiếng Nga mặc định cho trang /ru khi quản trị chưa nhập bản dịch; cũng
+ * điền sẵn vào form "Русский" trong trang quản trị để sửa.
  */
-export const SITE_DEFAULTS_EN: {
+export const SITE_DEFAULTS_RU: {
   [K in SiteKey]: Partial<Record<keyof SiteContents[K], string>>;
-} = {
-  general: {},
-  footer: {
-    tagline: "Vietnamese-speaking guides in Siberia.",
-    intro:
-      "A Siberia travel guide written from real experience: Lake Baikal, Irkutsk, Altai and the Trans-Siberian. Private tours and custom itineraries with a local guide.",
-    copyright: "© 2026 Siberia Guide. All rights reserved.",
-  },
-  home: {
-    heroTitle: "Explore Siberia with a local guide",
-    heroDescription:
-      "Frozen Lake Baikal, the Altai steppe, the Trans-Siberian railway — private itineraries and guided tours, with support from planning to your flight home.",
-    heroPrimaryCta: "Book a guide",
-    heroSecondaryCta: "Read the travel guide",
-    destinationsTitle: "Top destinations",
-    destinationsDescription: "Pick a region to read practical tips, itineraries and how to get around.",
-    latestTitle: "Latest travel tips",
-    latestDescription: "Hands-on, seasonal advice from people who live and guide in Siberia.",
-    whyTitle: "Why travel with us",
-    why1Title: "Guides who speak your language",
-    why1Text: "Ordering food, checking in, dealing with drivers — someone always has your back.",
-    why2Title: "Tailor-made itineraries",
-    why2Text: "Planned around the season, your pace and budget, and adjusted when the weather changes.",
-    why3Title: "We know Siberia's seasons",
-    why3Text: "When Baikal ice is thick enough, which roads are open, and what to wear at −30°C.",
-    ctaTitle: "Planning a trip to Siberia?",
-    ctaDescription: "Tell us your dates and group size and we will send a suggested itinerary within 24 hours.",
-    ctaButton: "Get free advice",
-  },
-  blog: {
-    title: "Siberia travel guide",
-    description:
-      "Practical Siberia travel tips: Lake Baikal, Irkutsk, Olkhon, Altai, the Trans-Siberian railway, weather, visas, costs and sample itineraries.",
-    search: "Search articles",
-  },
-  contact: {
-    title: "Book a guide in Siberia",
-    description:
-      "Tell us where you want to go, when, and how many people are travelling. We will suggest an itinerary, quote our guiding services and answer your questions.",
-    address: "Irkutsk, Russia",
-    hours: "09:00 - 21:00 (Irkutsk time, UTC+8)",
-  },
-  ads: {},
-  mobileNav: {
-    homeLabel: "Home",
-    postsLabel: "Guides",
-    aboutLabel: "About",
-    contactLabel: "Contact",
-    accountLabel: "Account",
-  },
-  seo: {
-    siteName: "Siberia Guide",
-    title: "Siberia travel with a local guide | Siberia Guide",
-    description:
-      "Siberia travel guide and private guiding services: Lake Baikal, Irkutsk, Olkhon, Altai and the Trans-Siberian railway. Custom itineraries, free consultation.",
-    keywords: "Siberia travel, Lake Baikal tour, Irkutsk guide, Olkhon island, Altai, Trans-Siberian railway",
-  },
-};
+} = SITE_TEXT_RU;
 
 export type GeneralSettings = typeof GENERAL_DEFAULTS;
 export type FooterContent = typeof FOOTER_DEFAULTS;
@@ -264,10 +209,10 @@ const LOGO_HINT = "Hỗ trợ định dạng PNG, JPG, SVG. Dung lượng tối 
 /** Các mục của thanh điều hướng dưới cùng trên mobile, theo thứ tự hiển thị. */
 export const MOBILE_NAV_ITEMS = [
   { id: "home", label: "Trang chủ", href: "/" },
-  { id: "posts", label: "Cẩm nang", href: "/bai-viet" },
+  { id: "posts", label: "Cẩm nang", href: "/blog" },
   { id: "about", label: "Giới thiệu", href: "/about" },
   { id: "contact", label: "Liên hệ", href: "/contact" },
-  { id: "account", label: "Người dùng", href: "/ho-so" },
+  { id: "account", label: "Người dùng", href: "/account" },
 ] as const;
 
 const MOBILE_NAV_PAGE: SitePage = {

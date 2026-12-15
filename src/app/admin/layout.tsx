@@ -49,7 +49,7 @@ export const viewport: Viewport = {
 // Phiên đăng nhập đọc từ cookie nên phải nằm trong Suspense (cacheComponents)
 export default function AdminLayout({ children }: LayoutProps<"/admin">) {
   return (
-    <html lang="vi" className={`${fontClassName} ${inter.variable}`}>
+    <html lang="en" className={`${fontClassName} ${inter.variable}`}>
       <body className="admin-ui min-h-full flex flex-col bg-[#f1f1f1] font-sans">
         <PwaRegister />
         <Suspense fallback={<div className="min-h-screen flex-1 bg-[#f1f1f1]" />}>

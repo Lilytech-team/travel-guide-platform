@@ -14,8 +14,8 @@ export { coverPrompt } from "@/lib/posts/ai-blocks";
 
 type ImageBlock = Extract<PostContentBlock, { type: "image" }>;
 
-/** Người gọi chưa truyền `t` thì báo lỗi bằng tiếng Việt như trước. */
-const VI = adminTranslator("vi");
+/** Người gọi chưa truyền `t` thì báo lỗi bằng tiếng Anh (ngôn ngữ quản trị mặc định). */
+const EN = adminTranslator("en");
 
 async function post<T>(url: string, body: unknown, fallback: string): Promise<T> {
   const response = await fetch(url, {
@@ -29,11 +29,11 @@ async function post<T>(url: string, body: unknown, fallback: string): Promise<T>
 }
 
 /** Gọi `/api/admin/posts/ai` với một `action`. */
-export const askAi = <T>(body: Record<string, unknown>, t: AdminT = VI) =>
+export const askAi = <T>(body: Record<string, unknown>, t: AdminT = EN) =>
   post<T & { cost?: Cost }>("/api/admin/posts/ai", body, t("AI đang bận, vui lòng thử lại."));
 
 /** Vẽ một ảnh từ prompt; máy chủ lưu như ảnh tải lên và trả về URL. */
-export async function generateAiImage(prompt: string, t: AdminT = VI): Promise<{ url: string; cost: Cost }> {
+export async function generateAiImage(prompt: string, t: AdminT = EN): Promise<{ url: string; cost: Cost }> {
   const data = await post<{ url: string; cost?: Cost }>("/api/admin/posts/ai/image", { prompt }, t("Không tạo được ảnh."));
   return { url: data.url, cost: data.cost ?? NO_COST };
 }
@@ -48,7 +48,7 @@ export async function illustrate(
   html: string,
   count: number,
   onProgress: (message: string) => void,
-  t: AdminT = VI,
+  t: AdminT = EN,
 ): Promise<{ blocks: PostContentBlock[]; inserted: number; cost: Cost }> {
   onProgress(t("AI đang đọc bài và lên ý tưởng ảnh…"));
   const data = await askAi<{ images: IllustrationPlan[] }>({ action: "illustrate", title, keyword, html, count }, t);
@@ -161,7 +161,7 @@ export async function suggestLinks(
     keyword: string;
     blocks: PostContentBlock[];
   },
-  t: AdminT = VI,
+  t: AdminT = EN,
 ): Promise<{ suggestions: LinkSuggestion[]; cost: Cost }> {
   const html = input.blocks.flatMap((block) => (block.type === "text" ? [block.html] : [])).join("");
   const data = await post<{ suggestions?: LinkSuggestion[]; cost?: Cost }>(
@@ -207,7 +207,7 @@ export async function internalLinkPosts(
   return { results: data.results ?? [], cost: data.cost ?? NO_COST };
 }
 
-/** Dịch bản tiếng Việt sang tiếng Anh; ảnh, video giữ nguyên, chỉ thay chữ. */
+/** Dịch bản tiếng Anh (bản gốc) sang tiếng Nga; ảnh, video giữ nguyên, chỉ thay chữ. */
 export async function translatePost(
   input: {
     title: string;
@@ -215,7 +215,7 @@ export async function translatePost(
     coverAlt: string;
     content: PostContentBlock[];
   },
-  t: AdminT = VI,
+  t: AdminT = EN,
 ): Promise<{ title: string; excerpt: string; coverAlt: string; content: PostContentBlock[]; cost: Cost }> {
   const data = await askAi<{ title: string; excerpt: string; coverAlt: string; texts: string[] }>(
     {

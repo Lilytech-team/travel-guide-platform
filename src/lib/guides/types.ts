@@ -1,4 +1,4 @@
-import type { GuideEn } from "@/lib/i18n/content";
+import type { GuideRu } from "@/lib/i18n/content";
 
 export const MAX_GUIDE_SUMMARY = 400;
 export const MAX_GUIDE_BIO = 6000;
@@ -17,17 +17,17 @@ export type GuideInput = {
   experienceYears: number | null;
   summary: string;
   bio: string;
-  en: GuideEn | null;
+  ru: GuideRu | null;
   visible: boolean;
 };
 
 /** Một dòng trong trang quản trị, bản tiếng Anh tách thành từng ô. */
-export type GuideForm = Omit<GuideInput, "en"> & {
-  titleEn: string;
-  languagesEn: string;
-  regionsEn: string;
-  summaryEn: string;
-  bioEn: string;
+export type GuideForm = Omit<GuideInput, "ru"> & {
+  titleRu: string;
+  languagesRu: string;
+  regionsRu: string;
+  summaryRu: string;
+  bioRu: string;
 };
 
 export type Guide = GuideForm & { id: string };

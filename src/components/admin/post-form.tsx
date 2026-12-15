@@ -50,12 +50,12 @@ const labelOf = (options: PostOption[], id: string | null) => options.find((opti
 type Busy = "ideas" | "write" | "images" | "cover" | "links" | "translate" | null;
 
 /** Ngôn ngữ đang soạn; bản tiếng Anh chỉ gồm chữ, còn ảnh bìa, chuyên mục… dùng chung */
-type Lang = "vi" | "en";
+type Lang = "en" | "ru";
 
 /** Nhãn là khoá dịch, gọi `t(label)` khi hiển thị */
 const LANG_OPTIONS: { value: Lang; label: string }[] = [
-  { value: "vi", label: "Tiếng Việt" },
-  { value: "en", label: "Tiếng Anh" },
+  { value: "en", label: "Tiếng Việt" },
+  { value: "ru", label: "Tiếng Anh" },
 ];
 
 const EMPTY_BODY: PostContentBlock[] = [{ type: "text", html: "" }];
@@ -138,14 +138,14 @@ export function PostForm({ mode, initial, categories, people, currentUserId, can
   const [uploading, setUploading] = useState(false);
 
   // Bản tiếng Anh
-  const [lang, setLang] = useState<Lang>("vi");
-  const [enTitle, setEnTitle] = useState(initial?.en?.title ?? "");
+  const [lang, setLang] = useState<Lang>("en");
+  const [enTitle, setEnTitle] = useState(initial?.ru?.title ?? "");
   const [enBlocks, setEnBlocks] = useState<EditorBlock[]>(() =>
-    withKeys(initial?.en?.content?.length ? initial.en.content : EMPTY_BODY),
+    withKeys(initial?.ru?.content?.length ? initial.ru.content : EMPTY_BODY),
   );
-  const [enExcerpt, setEnExcerpt] = useState(initial?.en?.excerpt ?? "");
-  const [enCoverAlt, setEnCoverAlt] = useState(initial?.en?.coverAlt ?? "");
-  const english = lang === "en";
+  const [enExcerpt, setEnExcerpt] = useState(initial?.ru?.excerpt ?? "");
+  const [enCoverAlt, setEnCoverAlt] = useState(initial?.ru?.coverAlt ?? "");
+  const english = lang === "ru";
   const [notice, setNotice] = useState("");
   const [error, setError] = useState("");
 
@@ -164,7 +164,7 @@ export function PostForm({ mode, initial, categories, people, currentUserId, can
   const [chosen, setChosen] = useState<string[]>([]);
   const [linkNote, setLinkNote] = useState("");
 
-  const today = new Date().toLocaleDateString("en-CA", { timeZone: "Asia/Ho_Chi_Minh" });
+  const today = new Date().toLocaleDateString("en-CA", { timeZone: "Asia/Irkutsk" });
   const imageCountOptions = Array.from({ length: MAX_ILLUSTRATIONS + 1 }, (_, n) => ({
     value: String(n),
     label: n ? t("{n} ảnh", { n }) : t("Không tạo ảnh"),
@@ -188,7 +188,7 @@ export function PostForm({ mode, initial, categories, people, currentUserId, can
       editorId: idOf(form.get("editor")),
       moderatorId: idOf(form.get("moderator")),
       // Máy chủ bỏ phần trống; không dịch gì thì lưu null
-      en: { title: enTitle, excerpt: enExcerpt, coverAlt: enCoverAlt, content: withoutKeys(enBlocks) },
+      ru: { title: enTitle, excerpt: enExcerpt, coverAlt: enCoverAlt, content: withoutKeys(enBlocks) },
     };
   };
 
@@ -398,7 +398,7 @@ export function PostForm({ mode, initial, categories, people, currentUserId, can
     }
   };
 
-  /** Dịch bản tiếng Việt đang soạn sang tiếng Anh, ghi đè bản tiếng Anh */
+  /** Dịch bản tiếng Anh (bản gốc) đang soạn sang tiếng Nga, ghi đè bản tiếng Nga */
   const translate = async () => {
     if (busy || !title.trim()) return;
     const hasEnglish =
@@ -647,7 +647,7 @@ export function PostForm({ mode, initial, categories, people, currentUserId, can
                       <Field
                         label={t("Đường dẫn (slug)")}
                         htmlFor="post-ai-slug"
-                        hint={t("Địa chỉ bài viết: {path}", { path: `/bai-viet/${slugPreview}` })}
+                        hint={t("Địa chỉ bài viết: {path}", { path: `/blog/${slugPreview}` })}
                       >
                         <input
                           id="post-ai-slug"
@@ -847,7 +847,7 @@ export function PostForm({ mode, initial, categories, people, currentUserId, can
             <Field
               label={t("Đường dẫn")}
               htmlFor="post-slug"
-              hint={t("Bỏ trống để lấy theo tiêu đề. Địa chỉ bài viết: {path}", { path: `/bai-viet/${slugPreview}` })}
+              hint={t("Bỏ trống để lấy theo tiêu đề. Địa chỉ bài viết: {path}", { path: `/blog/${slugPreview}` })}
             >
               <input
                 id="post-slug"

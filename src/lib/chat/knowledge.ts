@@ -15,10 +15,10 @@ const clean = (text: string, max = 300) => text.replace(/\s+/g, " ").trim().slic
 async function excerpts(locale: Locale): Promise<Map<string, string>> {
   const { post } = schema;
   const rows = await db
-    .select({ slug: post.slug, excerpt: post.excerpt, en: post.en })
+    .select({ slug: post.slug, excerpt: post.excerpt, ru: post.ru })
     .from(post)
     .where(eq(post.status, "published"));
-  return new Map(rows.map((row) => [row.slug, translate(locale, { excerpt: row.excerpt }, row.en).excerpt]));
+  return new Map(rows.map((row) => [row.slug, translate(locale, { excerpt: row.excerpt }, row.ru).excerpt]));
 }
 
 /**
@@ -35,7 +35,7 @@ export async function getPostKnowledge(locale: Locale): Promise<string> {
   return cards
     .slice(0, MAX_POSTS)
     .map((card) => {
-      const lines = [`## ${card.title} (${localePath(locale, `/bai-viet/${card.slug}`)})`];
+      const lines = [`## ${card.title} (${localePath(locale, `/blog/${card.slug}`)})`];
       const info = [card.category?.name, card.date].filter(Boolean).join(" · ");
       if (info) lines.push(info);
       const excerpt = clean(summaries.get(card.slug) ?? "");

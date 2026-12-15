@@ -24,13 +24,13 @@ const en: Record<string, string> = {
   "Ảnh chân dung": "Portrait photo",
   "Nên dùng ảnh dọc, tỉ lệ 4:5, tối thiểu 800px chiều rộng.": "Use a portrait photo, 4:5 ratio, at least 800px wide.",
   "Họ và tên": "Full name",
-  "Bỏ trống để lấy theo tên. Địa chỉ hồ sơ: /huong-dan-vien/{slug}":
-    "Leave blank to use the name. Profile address: /huong-dan-vien/{slug}",
+  "Bỏ trống để lấy theo tên. Địa chỉ hồ sơ: /guides/{slug}":
+    "Leave blank to use the name. Profile address: /guides/{slug}",
   "Số năm kinh nghiệm": "Years of experience",
   "Hiện trên website": "Show on website",
   "Tắt để ẩn hồ sơ mà không cần xóa.": "Turn off to hide the profile without deleting it.",
   "Ô tiếng Anh (EN) để trống thì trang tiếng Anh dùng nội dung tiếng Việt.":
-    "Leave an English (EN) field blank to show the Vietnamese text on the English site.",
+    "Leave a Russian (RU) field blank to show the English text on the Russian site.",
   "Chức danh": "Title",
   "vd. Hướng dẫn viên chính tại Irkutsk": "e.g. Lead guide in Irkutsk",
   "Cách nhau bằng dấu phẩy.": "Separate with commas.",
@@ -44,8 +44,8 @@ const en: Record<string, string> = {
   "Thêm": "Add",
   // Lỗi từ API
   "Hướng dẫn viên cần có tên.": "The tour guide needs a name.",
-  "Đường dẫn /huong-dan-vien/{slug} đã được dùng cho hướng dẫn viên khác.":
-    "The address /huong-dan-vien/{slug} is already used by another tour guide.",
+  "Đường dẫn /guides/{slug} đã được dùng cho hướng dẫn viên khác.":
+    "The address /guides/{slug} is already used by another tour guide.",
   "Ảnh không hợp lệ.": "Invalid photo.",
   "Số năm kinh nghiệm phải từ 0 đến 60.": "Years of experience must be between 0 and 60.",
   "Hướng dẫn viên không còn tồn tại.": "This tour guide no longer exists.",

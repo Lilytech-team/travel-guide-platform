@@ -21,8 +21,8 @@ type SiteSettingsFormProps = {
 };
 
 const LOCALE_OPTIONS: { value: Locale; label: string }[] = [
-  { value: "vi", label: "Tiếng Việt" },
-  { value: "en", label: "Tiếng Anh" },
+  { value: "en", label: "Tiếng Việt" },
+  { value: "ru", label: "Tiếng Anh" },
 ];
 
 /** Logo, favicon: giới hạn ghi trong gợi ý của ô tải lên */
@@ -52,10 +52,10 @@ export function SiteSettingsForm({ settingKey, page, initial, translation }: Sit
   const t = useAdminT();
   const router = useRouter();
   const formId = useId();
-  const [locale, setLocale] = useState<Locale>("vi");
+  const [locale, setLocale] = useState<Locale>("en");
   const [viValues, setViValues] = useState(initial);
   const [enValues, setEnValues] = useState(translation);
-  const english = locale === "en";
+  const english = locale === "ru";
   // Trang chỉ có màu, ảnh (vd. "Cấu hình chung") không có bản tiếng Anh
   const hasTranslation = page.sections.some((section) => section.fields.some(isTranslatable));
   const values = english ? enValues : viValues;

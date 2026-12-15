@@ -42,8 +42,7 @@ export function addCost(a: Cost, b: Cost): Cost {
 
 export const NO_COST: Cost = { tokens: 0, usd: 0 };
 
-/** "$0.0412 (≈ 1.070 đ)" */
+/** "$0.0412" */
 export function formatCost({ usd }: Cost): string {
-  const vnd = Math.round(usd * USD_TO_VND).toLocaleString("vi-VN");
-  return `$${usd.toFixed(4)} (≈ ${vnd} đ)`;
+  return `$${usd.toFixed(4)}`;
 }

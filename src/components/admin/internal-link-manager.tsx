@@ -40,7 +40,7 @@ const DATE_OPTIONS: Intl.DateTimeFormatOptions = {
   year: "numeric",
   hour: "2-digit",
   minute: "2-digit",
-  timeZone: "Asia/Ho_Chi_Minh",
+  timeZone: "Asia/Irkutsk",
 };
 
 const QUEUE_STATUS_LABEL: Record<QueueItem["status"], string> = {

@@ -40,15 +40,15 @@ const SCHEMA = {
   },
 };
 
-const INSTRUCTIONS = `Bạn là biên tập viên SEO của một trang cẩm nang du lịch Siberia dành cho người Việt, chuyên gắn internal link cho bài blog tiếng Việt.
-Bạn nhận các đoạn văn của bài đang viết (đánh số) và danh sách bài đã đăng có thể link tới.
-Chọn tối đa ${MAX_LINKS} link. Quy tắc:
-- "anchor" phải là cụm từ CÓ NGUYÊN VĂN trong đoạn văn đó (đúng chữ, đúng dấu, đúng hoa thường), dài 2–8 từ, tự nhiên, mô tả đúng nội dung bài đích. Không dùng "tại đây", "xem thêm", "bài viết này".
-- Không dùng phần "…" (đó là chữ đã có link).
-- Chỉ link khi đoạn văn thật sự nói về chủ đề của bài đích (cùng điểm đến, mùa, lịch trình hay vấn đề chuẩn bị chuyến đi); ít mà đúng tốt hơn nhiều mà gượng.
-- Mỗi bài đích chỉ dùng một lần; mỗi đoạn văn tối đa một link; ưu tiên rải đều trong bài.
-- "slug" phải lấy đúng từ danh sách bài đích.
-- "reason": một câu ngắn bằng tiếng Việt giải thích vì sao link này giúp người đọc.`;
+const INSTRUCTIONS = `You are the SEO editor of a Siberia (Russia) travel-guide website, run by a private guiding service with English- and Russian-speaking local guides, and you add internal links to its English blog posts.
+You receive the numbered paragraphs of the post being written and a list of published posts it can link to.
+Choose at most ${MAX_LINKS} links. Rules:
+- "anchor" must be a phrase that appears VERBATIM in that paragraph (exact same letters, punctuation and capitalisation), 2–8 words long, natural, and accurately describing the target post. Never use "here", "click here", "read more" or "this article".
+- Do not use the "…" parts (that text is already linked).
+- Only link when the paragraph genuinely talks about the target post's topic (same destination, season, itinerary or trip-planning question); fewer, relevant links beat many forced ones.
+- Use each target post only once; at most one link per paragraph; spread links through the post.
+- "slug" must be copied exactly from the list of target posts.
+- "reason": one short sentence in English explaining why this link helps the reader.`;
 
 const str = (value: unknown) => (typeof value === "string" ? value : "");
 
@@ -111,12 +111,12 @@ export async function chooseAnchors(input: {
     schema: SCHEMA,
     instructions: INSTRUCTIONS,
     input: [
-      `Bài đang viết: ${title}`,
+      `Post being written: ${title}`,
       "",
-      "Các đoạn văn:",
+      "Paragraphs:",
       ...paragraphs.map((p) => `[${p.index}] ${p.text}`),
       "",
-      "Bài có thể link tới (slug — tiêu đề — tóm tắt):",
+      "Posts you can link to (slug — title — excerpt):",
       ...related.map((r) => `- ${r.post.slug} — ${r.post.title} — ${r.post.excerpt}`),
     ].join("\n"),
     meter: input.meter,

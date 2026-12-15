@@ -34,11 +34,11 @@ const EMPTY: GuideForm = {
   summary: "",
   bio: "",
   visible: true,
-  titleEn: "",
-  languagesEn: "",
-  regionsEn: "",
-  summaryEn: "",
-  bioEn: "",
+  titleRu: "",
+  languagesRu: "",
+  regionsRu: "",
+  summaryRu: "",
+  bioRu: "",
 };
 
 type TextKey = Exclude<keyof GuideForm, "experienceYears" | "visible">;
@@ -90,7 +90,7 @@ export function GuideModal({ guide, takenSlugs, onClose, onSave, onDelete }: Gui
       return;
     }
     if (finalSlug !== guide?.slug && takenSlugs.includes(finalSlug)) {
-      setError(t("Đường dẫn /huong-dan-vien/{slug} đã được dùng cho hướng dẫn viên khác.", { slug: finalSlug }));
+      setError(t("Đường dẫn /guides/{slug} đã được dùng cho hướng dẫn viên khác.", { slug: finalSlug }));
       return;
     }
     const experienceYears = years.trim() === "" ? null : Number(years);
@@ -115,7 +115,7 @@ export function GuideModal({ guide, takenSlugs, onClose, onSave, onDelete }: Gui
 
   const pair = (
     key: TextKey,
-    keyEn: TextKey,
+    keyRu: TextKey,
     label: string,
     options: { hint?: string; placeholder?: string; rows?: number; max?: number } = {},
   ) => {
@@ -146,8 +146,8 @@ export function GuideModal({ guide, takenSlugs, onClose, onSave, onDelete }: Gui
         <Field label={label} htmlFor={`guide-${key}`} hint={hint}>
           {input(`guide-${key}`, key)}
         </Field>
-        <Field label={`${label} (EN)`} htmlFor={`guide-${keyEn}`}>
-          {input(`guide-${keyEn}`, keyEn, form[key].trim())}
+        <Field label={`${label} (EN)`} htmlFor={`guide-${keyRu}`}>
+          {input(`guide-${keyRu}`, keyRu, form[key].trim())}
         </Field>
       </div>
     );
@@ -205,7 +205,7 @@ export function GuideModal({ guide, takenSlugs, onClose, onSave, onDelete }: Gui
                 <Field
                   label={t("Đường dẫn")}
                   htmlFor="guide-slug"
-                  hint={t("Bỏ trống để lấy theo tên. Địa chỉ hồ sơ: /huong-dan-vien/{slug}", { slug: finalSlug || "…" })}
+                  hint={t("Bỏ trống để lấy theo tên. Địa chỉ hồ sơ: /guides/{slug}", { slug: finalSlug || "…" })}
                 >
                   <input
                     id="guide-slug"
@@ -248,26 +248,26 @@ export function GuideModal({ guide, takenSlugs, onClose, onSave, onDelete }: Gui
           <p className="text-xs text-[#616161]">
             {t("Ô tiếng Anh (EN) để trống thì trang tiếng Anh dùng nội dung tiếng Việt.")}
           </p>
-          {pair("title", "titleEn", t("Chức danh"), {
+          {pair("title", "titleRu", t("Chức danh"), {
             placeholder: t("vd. Hướng dẫn viên chính tại Irkutsk"),
             max: 120,
           })}
-          {pair("languages", "languagesEn", t("Ngôn ngữ"), {
+          {pair("languages", "languagesRu", t("Ngôn ngữ"), {
             hint: t("Cách nhau bằng dấu phẩy."),
             placeholder: t("vd. Tiếng Việt, Tiếng Nga, Tiếng Anh"),
             max: 200,
           })}
-          {pair("regions", "regionsEn", t("Khu vực dẫn tour"), {
+          {pair("regions", "regionsRu", t("Khu vực dẫn tour"), {
             hint: t("Cách nhau bằng dấu phẩy."),
             placeholder: t("vd. Hồ Baikal, Irkutsk, Olkhon"),
             max: 200,
           })}
-          {pair("summary", "summaryEn", t("Giới thiệu ngắn"), {
+          {pair("summary", "summaryRu", t("Giới thiệu ngắn"), {
             hint: t("1–2 câu, hiện trên thẻ hồ sơ và làm mô tả SEO."),
             rows: 3,
             max: MAX_GUIDE_SUMMARY,
           })}
-          {pair("bio", "bioEn", t("Giới thiệu chi tiết"), {
+          {pair("bio", "bioRu", t("Giới thiệu chi tiết"), {
             hint: t("Kinh nghiệm, thế mạnh, kỷ niệm với khách. Các đoạn cách nhau bằng một dòng trống."),
             rows: 8,
             max: MAX_GUIDE_BIO,

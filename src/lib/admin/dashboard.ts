@@ -25,7 +25,7 @@ export async function getDashboardData(): Promise<DashboardData> {
     await Promise.all([
       db.select({ status: post.status, n: count() }).from(post).groupBy(post.status),
       db.select({ views: sum(post.views) }).from(post),
-      db.select({ n: count() }).from(post).where(and(eq(post.status, "published"), isNotNull(post.en))),
+      db.select({ n: count() }).from(post).where(and(eq(post.status, "published"), isNotNull(post.ru))),
       db.select({ n: count() }).from(comment).where(eq(comment.status, "pending")),
       db.select({ n: count() }).from(inquiry).where(eq(inquiry.handled, false)),
       db.select({ n: count() }).from(chatSession).where(eq(chatSession.handled, false)),

@@ -91,7 +91,7 @@ export function GuideTable({ guides }: { guides: Guide[] }) {
   return (
     <>
       <AdminHeader title={t("Hướng dẫn viên")} mobileFab>
-        <a href="/huong-dan-vien" target="_blank" rel="noopener" className={`${adminButtonClass("neutral")} max-lg:hidden!`}>
+        <a href="/guides" target="_blank" rel="noopener" className={`${adminButtonClass("neutral")} max-lg:hidden!`}>
           {t("Xem trên website")}
         </a>
         <AdminButton icon="/images/admin/plus.svg" onClick={() => setEditing({ mode: "create" })}>
@@ -177,7 +177,7 @@ export function GuideTable({ guides }: { guides: Guide[] }) {
                           <span className="flex min-w-0 flex-col">
                             <span className="truncate font-semibold hover:underline">{guide.name}</span>
                             <span className="truncate text-xs text-[#616161]">
-                              {guide.title || `/huong-dan-vien/${guide.slug}`}
+                              {guide.title || `/guides/${guide.slug}`}
                             </span>
                           </span>
                         </button>

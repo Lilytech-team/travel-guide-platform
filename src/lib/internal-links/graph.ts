@@ -55,7 +55,7 @@ const decode = (text: string) =>
     .replace(/\s+/g, " ")
     .trim();
 
-/** Đường dẫn trong site của một href ("/bai-viet/x"), hoặc null nếu là link ra ngoài. */
+/** Đường dẫn trong site của một href ("/blog/x"), hoặc null nếu là link ra ngoài. */
 export function internalPath(href: string): string | null {
   const value = href.trim();
   if (!value.startsWith("/") || value.startsWith("//")) return null;

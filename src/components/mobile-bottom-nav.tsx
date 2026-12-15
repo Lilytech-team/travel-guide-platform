@@ -45,11 +45,11 @@ export function MobileBottomNav({ settings }: { settings: MobileNavSettings }) {
   const rel = pathname.replace(/^\/en(?=\/|$)/, "") || "/";
 
   const items: Item[] = [
-    { href: href("/"), label: settings.homeLabel || t.nav.home, icon: icon(settings.homeIcon, PATHS.house), active: (p) => p === "/" || p.startsWith("/danh-muc") },
-    { href: href("/bai-viet"), label: settings.postsLabel || t.nav.posts, icon: icon(settings.postsIcon, PATHS.newspaper), active: (p) => p === "/bai-viet" || p.startsWith("/bai-viet/") },
+    { href: href("/"), label: settings.homeLabel || t.nav.home, icon: icon(settings.homeIcon, PATHS.house), active: (p) => p === "/" || p.startsWith("/category") },
+    { href: href("/blog"), label: settings.postsLabel || t.nav.posts, icon: icon(settings.postsIcon, PATHS.newspaper), active: (p) => p === "/blog" || p.startsWith("/blog/") },
     { href: href("/about"), label: settings.aboutLabel || t.nav.about, icon: icon(settings.aboutIcon, PATHS.fileText), active: (p) => p.startsWith("/about") },
     { href: href("/contact"), label: settings.contactLabel || t.nav.contact, icon: icon(settings.contactIcon, PATHS.phone), active: (p) => p.startsWith("/contact") },
-    { href: href("/ho-so"), label: settings.accountLabel || t.nav.account, icon: icon(settings.accountIcon, PATHS.user), active: (p) => p.startsWith("/ho-so") },
+    { href: href("/account"), label: settings.accountLabel || t.nav.account, icon: icon(settings.accountIcon, PATHS.user), active: (p) => p.startsWith("/account") },
   ];
 
   return (

@@ -139,7 +139,7 @@ export function PostCategoryTable({ categories, canDelete }: PostCategoryTablePr
                     <td className={td}>{String(order).padStart(2, "0")}</td>
                     <td className={`${td} truncate`}>{category.name}</td>
                     <td className={td}>{category.postCount}</td>
-                    <td className={`${td} truncate`}>/danh-muc/{category.slug}</td>
+                    <td className={`${td} truncate`}>/category/{category.slug}</td>
                     <td className={td}>
                       <div className="flex items-center gap-4">
                         {canDelete && (

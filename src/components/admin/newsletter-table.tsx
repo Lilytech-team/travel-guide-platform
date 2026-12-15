@@ -22,10 +22,10 @@ const DATE_OPTIONS: Intl.DateTimeFormatOptions = {
   year: "numeric",
   hour: "2-digit",
   minute: "2-digit",
-  timeZone: "Asia/Ho_Chi_Minh",
+  timeZone: "Asia/Irkutsk",
 };
 
-const LOCALE_LABEL: Record<string, string> = { vi: "Tiếng Việt", en: "Tiếng Anh" };
+const LOCALE_LABEL: Record<string, string> = { en: "Tiếng Việt", ru: "Tiếng Anh" };
 
 /** Ô bắt đầu bằng = + - @ bị Excel hiểu là công thức; thêm ' để giữ nguyên chữ */
 const csvSafe = (cell: string) => (/^[=+\-@\t\r]/.test(cell) ? `'${cell}` : cell);
@@ -43,7 +43,7 @@ function downloadCsv(rows: SubscriberRow[], t: AdminT, dateFormat: Intl.DateTime
   const url = URL.createObjectURL(new Blob(["\uFEFF" + lines.join("\r\n")], { type: "text/csv;charset=utf-8" }));
   const link = document.createElement("a");
   link.href = url;
-  link.download = `dang-ky-nhan-tin-${new Date().toLocaleDateString("en-CA", { timeZone: "Asia/Ho_Chi_Minh" })}.csv`;
+  link.download = `newsletter-${new Date().toLocaleDateString("en-CA", { timeZone: "Asia/Irkutsk" })}.csv`;
   link.click();
   URL.revokeObjectURL(url);
 }

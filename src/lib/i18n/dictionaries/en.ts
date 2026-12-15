@@ -1,6 +1,4 @@
-import type { Dictionary } from "./vi";
-
-export const en: Dictionary = {
+export const en = {
   nav: {
     home: "Home",
     posts: "Travel guide",
@@ -193,8 +191,8 @@ export const en: Dictionary = {
     postsCount: "{count} articles",
     viewAll: "View all articles",
     viewCategory: "Read the {name} guide",
-    heroEyebrow: "Siberia with a Vietnamese-speaking guide",
-    highlights: "Tailor-made itineraries|Vietnamese-speaking guides|Support throughout your trip",
+    heroEyebrow: "Siberia with a local guide",
+    highlights: "Tailor-made itineraries|English- and Russian-speaking guides|Support throughout your trip",
     destinationsEyebrow: "Destinations",
     latestEyebrow: "Travel guide",
     whyEyebrow: "Why travel with us",
@@ -205,7 +203,7 @@ export const en: Dictionary = {
   guides: {
     eyebrow: "Tour guides",
     title: "Meet our guides",
-    intro: "Vietnamese guides who live and work in Siberia, leading tours in Vietnamese and looking after you from planning to your flight home.",
+    intro: "Local guides who live and work in Siberia, leading tours in English and Russian and looking after you from planning to your flight home.",
     homeTitle: "The people you travel with",
     homeText: "Every guide has lived in Siberia for years and knows the weather, the roads and the local culture.",
     viewAll: "Meet the team",
@@ -230,3 +228,7 @@ export const en: Dictionary = {
     updated: "Last updated: {date}",
   },
 };
+
+type Strings<T> = { [K in keyof T]: T[K] extends string ? string : Strings<T[K]> };
+/** Từ điển gốc là tiếng Anh; ngôn ngữ khác phải có đủ các khoá giống hệt. */
+export type Dictionary = Strings<typeof en>;

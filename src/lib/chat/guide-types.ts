@@ -14,16 +14,16 @@ export const MAX_CHAT_GUIDE = 20000;
 export const MAX_CHAT_FALLBACK = 500;
 
 export const DEFAULT_CHAT_GUIDE: ChatGuide = {
-  guide: `{brand} là dịch vụ hướng dẫn viên du lịch nói tiếng Việt tại Siberia (Nga), kèm trang cẩm nang du lịch dành cho người Việt.
+  guide: `{brand} is a private guiding service in Siberia (Russia) with English- and Russian-speaking local guides, plus a travel guide website about the region.
 
-Trên {brand}, khách có thể:
-- Đọc cẩm nang và kinh nghiệm thực tế về các điểm đến ở Siberia: hồ Baikal, Irkutsk, Listvyanka, đảo Olkhon, Altai, Novosibirsk, Krasnoyarsk, tàu xuyên Siberia…
-- Tìm hiểu mùa du lịch (mùa đông băng giá, mùa hè), thời tiết, trang phục, ẩm thực, di chuyển và thủ tục visa.
-- Đặt hướng dẫn viên riêng nói tiếng Việt, nhờ tư vấn lịch trình và hỗ trợ phiên dịch trong chuyến đi.
+On {brand}, visitors can:
+- Read practical guides and first-hand tips about Siberian destinations: Lake Baikal, Irkutsk, Listvyanka, Olkhon Island, Altai, Novosibirsk, Krasnoyarsk, the Trans-Siberian railway…
+- Learn about the travel seasons (frozen winter, summer), weather, clothing, food, getting around and visa formalities.
+- Book a private English- or Russian-speaking guide, get help planning an itinerary, and get support during the trip.
 
-Để hướng dẫn viên liên hệ tư vấn, khách cho biết: thời gian dự kiến, số người, điểm đến muốn đi và mong muốn đặc biệt (chụp ảnh, trải nghiệm mùa đông, đi cùng trẻ nhỏ…). Khách cũng có thể gửi yêu cầu qua trang Liên hệ.
+So a guide can get in touch, visitors share: planned dates, group size, places they want to see and any special wishes (photography, winter activities, travelling with children…). They can also send a request through the Contact page.
 
-{brand} không bán vé máy bay, không làm visa thay khách. Giá dịch vụ và lịch trình được hướng dẫn viên báo và xác nhận riêng cho từng chuyến. Quy định visa, nhập cảnh, giá vé và lịch tàu có thể thay đổi, khách nên kiểm tra lại với nguồn chính thức trước khi đi.`,
+{brand} does not sell flights or apply for visas on the visitor's behalf. Prices and itineraries are quoted and confirmed by the guide for each trip. Visa and entry rules, ticket prices and train timetables can change; visitors should check official sources before travelling.`,
   fallback:
-    "Xin lỗi, mình chỉ hỗ trợ các câu hỏi về du lịch Siberia và dịch vụ hướng dẫn viên của {brand} thôi. Bạn đang dự định đi Baikal, Altai hay điểm nào khác ở Siberia?",
+    "Sorry, I can only help with questions about travelling in Siberia and the guiding services of {brand}. Are you thinking of Baikal, Altai or somewhere else in Siberia?",
 };

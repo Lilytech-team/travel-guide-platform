@@ -11,9 +11,9 @@ internal link, song ngữ; bỏ toàn bộ phần ngân hàng / xếp hạng / �
 | Đường dẫn | Nội dung |
 | --- | --- |
 | `/` | Trang chủ: hero, điểm đến (chuyên mục), bài mới, lý do chọn, kêu gọi đặt HDV |
-| `/bai-viet` | Cẩm nang: toàn bộ bài, lọc theo chuyên mục |
-| `/danh-muc/<slug>` | Trang đích điểm đến (Hồ Baikal, Irkutsk, Altai…): giới thiệu + danh sách bài |
-| `/bai-viet/<slug>` | Bài viết: mục lục, bài liên quan, CTA đặt HDV, bình luận |
+| `/blog` | Cẩm nang: toàn bộ bài, lọc theo chuyên mục |
+| `/category/<slug>` | Trang đích điểm đến (Hồ Baikal, Irkutsk, Altai…): giới thiệu + danh sách bài |
+| `/blog/<slug>` | Bài viết: mục lục, bài liên quan, CTA đặt HDV, bình luận |
 | `/contact` | Form đặt hướng dẫn viên → lưu vào **Yêu cầu tư vấn** trong admin |
 | `/about`, `/privacy`, `/terms` | Trang thông tin, sửa trong admin |
 

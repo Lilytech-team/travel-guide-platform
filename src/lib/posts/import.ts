@@ -1,7 +1,7 @@
 import { asc, eq, inArray, ne } from "drizzle-orm";
 import { db, schema } from "@/lib/db";
 import { USER_ROLE } from "@/lib/auth/permissions";
-import type { PostEn } from "@/lib/i18n/content";
+import type { PostRu } from "@/lib/i18n/content";
 import { isStoredMediaUrl } from "@/lib/storage";
 import { readContent, str } from "./content";
 import { uniquePostSlug } from "./store";
@@ -89,7 +89,7 @@ function readDate(value: string) {
   return date.toISOString().slice(0, 10);
 }
 
-const todayVn = () => new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Ho_Chi_Minh" }).format(new Date());
+const todayVn = () => new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Irkutsk" }).format(new Date());
 
 type ImportStatus = PostImportPreview["status"];
 
@@ -105,6 +105,10 @@ const STATUS_WORDS: Record<string, ImportStatus> = {
   "da xuat ban": "published",
   "xuat ban": "published",
   "da dang": "published",
+  "pending review": "pending",
+  "черновик": "draft",
+  "на проверке": "pending",
+  "опубликовано": "published",
 };
 
 type ImportContext = {
@@ -193,16 +197,16 @@ export async function readImportRow(row: PostSheetRow, ctx: ImportContext) {
   if (!content) errors.push("Nội dung quá dài.");
   else if (content.length === 0) warnings.push("Bài chưa có nội dung.");
 
-  let en: PostEn | null = null;
-  const contentEn = readBody(value("contentEn"), warnings, "Nội dung (EN)");
-  if (!contentEn) errors.push("Nội dung tiếng Anh quá dài.");
+  let ru: PostRu | null = null;
+  const contentRu = readBody(value("contentRu"), warnings, "Nội dung (EN)");
+  if (!contentRu) errors.push("Nội dung tiếng Anh quá dài.");
   else {
     const filled = Object.entries({
-      title: value("titleEn").slice(0, 300),
-      excerpt: value("excerptEn").slice(0, 1000),
-      content: contentEn,
+      title: value("titleRu").slice(0, 300),
+      excerpt: value("excerptRu").slice(0, 1000),
+      content: contentRu,
     }).filter(([, part]) => part.length > 0);
-    if (filled.length) en = Object.fromEntries(filled);
+    if (filled.length) ru = Object.fromEntries(filled);
   }
 
   // Lỗi thì không giữ chỗ slug, để dòng sửa lại sau vẫn nhận được slug đẹp
@@ -220,7 +224,7 @@ export async function readImportRow(row: PostSheetRow, ctx: ImportContext) {
     excerpt: value("excerpt").slice(0, 1000),
     cover,
     content: content ?? [],
-    hasEn: en !== null,
+    hasRu: ru !== null,
     errors,
     warnings,
   };
@@ -240,7 +244,7 @@ export async function readImportRow(row: PostSheetRow, ctx: ImportContext) {
         authorId: author?.id ?? null,
         editorId: null,
         moderatorId: null,
-        en,
+        ru,
       };
   return { preview, input };
 }
@@ -257,7 +261,7 @@ function bodyToHtml(blocks: PostContentBlock[] | undefined) {
 }
 
 const updatedFormat = new Intl.DateTimeFormat("en-GB", {
-  timeZone: "Asia/Ho_Chi_Minh",
+  timeZone: "Asia/Irkutsk",
   day: "2-digit",
   month: "2-digit",
   year: "numeric",
@@ -282,7 +286,7 @@ export async function exportPosts(ids: string[], origin: string): Promise<PostEx
       content: post.content,
       cover: post.cover,
       coverAlt: post.coverAlt,
-      en: post.en,
+      ru: post.ru,
       updatedAt: post.updatedAt,
       category: postCategory.name,
       author: user.name,
@@ -309,9 +313,9 @@ export async function exportPosts(ids: string[], origin: string): Promise<PostEx
         content: cell(bodyToHtml(row.content)),
         cover: row.cover ?? "",
         coverAlt: row.coverAlt,
-        titleEn: row.en?.title ?? "",
-        excerptEn: row.en?.excerpt ?? "",
-        contentEn: cell(bodyToHtml(row.en?.content)),
+        titleRu: row.ru?.title ?? "",
+        excerptRu: row.ru?.excerpt ?? "",
+        contentRu: cell(bodyToHtml(row.ru?.content)),
         link: row.status === "published" ? `${origin}${postHref(row.slug)}` : "",
         updatedAt: updatedFormat.format(row.updatedAt).replace(",", ""),
         id: row.id,

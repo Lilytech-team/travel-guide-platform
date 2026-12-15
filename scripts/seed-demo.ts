@@ -1,23 +1,24 @@
 /**
- * Nạp dữ liệu demo để xem thử giao diện: 36 bài viết (đa số có bản tiếng Anh),
- * bình luận, người dùng, yêu cầu tư vấn, đăng ký nhận tin, hội thoại Chat AI và
- * bài nổi bật. Chạy sau `npm run db:seed` (cần chuyên mục và tài khoản admin).
+ * Nạp dữ liệu demo để xem thử giao diện: 6 chuyên mục và 36 bài viết tiếng Anh
+ * kèm bản tiếng Nga, bình luận, người dùng, yêu cầu tư vấn, đăng ký nhận tin,
+ * hội thoại Chat AI và bài nổi bật. Chạy sau `npm run db:seed` (cần tài khoản admin).
  *
  *   npm run db:seed-demo            # thêm / cập nhật dữ liệu demo
  *   npm run db:seed-demo -- --reset # xoá dữ liệu demo đã nạp
  *
  * Mọi dòng demo có id bắt đầu bằng "demo-" (bài viết dùng slug trong
- * scripts/demo-data.ts), nên chạy lại chỉ cập nhật, không nhân đôi, và --reset
- * không đụng tới dữ liệu thật.
+ * scripts/demo-posts), nên chạy lại chỉ cập nhật, không nhân đôi, và --reset
+ * không đụng tới dữ liệu thật. Bài demo tiếng Việt cũ (slug = `photoKey`) và
+ * chuyên mục tiếng Việt cũ (`legacyId`) được thay bằng bản mới.
  */
 import "./env";
-import { eq, inArray, like } from "drizzle-orm";
+import { and, eq, inArray, like } from "drizzle-orm";
 import { db, pool, schema } from "@/lib/db";
 import type { PostContentBlock } from "@/lib/posts/types";
-import { DEMO_POSTS, type DemoLocaleContent, type DemoSection } from "./demo-data";
+import { DEMO_CATEGORIES, DEMO_POSTS, type DemoLocaleContent, type DemoSection } from "./demo-posts";
 import { DEMO_PHOTOS, POST_PHOTOS, photoSrc, type DemoPhoto } from "./demo-photos";
 
-const { post, comment, user, inquiry, newsletterSubscriber, chatSession, siteSetting } = schema;
+const { post, postCategory, comment, user, inquiry, newsletterSubscriber, chatSession, siteSetting } = schema;
 
 const DAY = 86_400_000;
 const daysAgo = (days: number, hours = 9) => new Date(Date.now() - days * DAY + hours * 3_600_000);
@@ -41,7 +42,7 @@ function sectionHtml(section: DemoSection) {
 }
 
 /** Thân bài: các phần chữ, chèn một ảnh minh hoạ sau phần thứ hai. */
-function contentBlocks(content: DemoLocaleContent, image: DemoPhoto, lang: "vi" | "en"): PostContentBlock[] {
+function contentBlocks(content: DemoLocaleContent, image: DemoPhoto, lang: "en" | "ru"): PostContentBlock[] {
   const [first, second, ...rest] = content.sections;
   const blocks: PostContentBlock[] = [{ type: "text", html: [first, second].filter(Boolean).map(sectionHtml).join("") }];
   if (rest.length) {
@@ -53,69 +54,69 @@ function contentBlocks(content: DemoLocaleContent, image: DemoPhoto, lang: "vi" 
 }
 
 const DEMO_USERS = [
-  ["Nguyễn Minh Anh", "Vietnam"],
-  ["Trần Quốc Bảo", "Vietnam"],
-  ["Lê Thu Hà", "Vietnam"],
-  ["Phạm Gia Huy", "Vietnam"],
-  ["Đỗ Khánh Linh", "Vietnam"],
-  ["Hoàng Đức Nam", "Vietnam"],
-  ["Vũ Ngọc Mai", "Vietnam"],
-  ["Bùi Thanh Tùng", "Vietnam"],
   ["Emily Carter", "United Kingdom"],
   ["Lucas Meyer", "Germany"],
   ["Sophie Martin", "France"],
   ["Daniel Kim", "South Korea"],
+  ["James O'Neill", "Ireland"],
+  ["Hannah Schulz", "Austria"],
+  ["Анна Смирнова", "Russia"],
+  ["Дмитрий Козлов", "Russia"],
+  ["Ольга Иванова", "Kazakhstan"],
+  ["Сергей Петров", "Russia"],
+  ["Мария Белова", "Belarus"],
+  ["Алексей Морозов", "Russia"],
 ] as const;
 
-const COMMENTS_VI = [
-  "Bài viết rất chi tiết, cảm ơn anh chị! Nhà mình đang tính đi tháng 2 năm sau.",
-  "Cho mình hỏi đi với trẻ 6 tuổi thì có ổn không ạ?",
-  "Mình đi năm ngoái, đúng là băng xanh đẹp không tưởng. Nhớ mang đinh bám giày nhé mọi người.",
-  "Hướng dẫn viên nói tiếng Việt là điểm cộng lớn, bố mẹ mình không nói được tiếng Anh.",
-  "Lịch trình hợp lý, mình sẽ tham khảo để đặt tour.",
-  "Đoạn về chuẩn bị quần áo hữu ích quá, lưu lại ngay.",
-  "Có nhóm ghép nào đi dịp Tết không ạ? Mình đi 2 người.",
-  "Ảnh minh hoạ đẹp, mong có thêm bài về mùa thu.",
-  "Mình bị say xe, đường đi Olkhon có xóc lắm không ạ?",
-  "Đã đặt tour theo bài này, chờ ngày khởi hành!",
-];
+const RUSSIAN_SPEAKING = new Set(["Russia", "Kazakhstan", "Belarus"]);
+
 const COMMENTS_EN = [
   "Super helpful write-up, thank you! Planning a trip for next March.",
   "Is this itinerary manageable for elderly parents?",
   "Great tips on layering — the cold is no joke.",
   "Loved the photos. Would you recommend summer or winter for a first visit?",
   "Booked a guide after reading this. Can't wait!",
+  "We went last year and the blue ice really is unreal. Bring ice cleats!",
+  "Is it OK to do this with a six-year-old?",
+  "Bookmarked — the packing section alone is worth it.",
+];
+const COMMENTS_RU = [
+  "Очень подробно, спасибо! Планируем поездку в феврале.",
+  "Подскажите, подойдёт ли такой маршрут для пожилых родителей?",
+  "Были в прошлом году — лёд правда невероятный. Не забудьте ледоступы!",
+  "Красивые фото. Хотелось бы больше статей про осень.",
+  "Забронировали гида после этой статьи, ждём поездку!",
+  "Сильно ли трясёт по дороге на Ольхон? Меня укачивает.",
 ];
 
 const INQUIRIES: [string, string, string, string, string, string, number][] = [
-  ["Nguyễn Văn Hùng", "0912 345 678", "02/2027", "4 người", "Gia đình 2 người lớn 2 trẻ em muốn đi hồ Baikal xem băng xanh khoảng 7 ngày.", "vi", 1],
-  ["Trần Thị Lan", "0987 654 321", "Tết 2027", "2", "Mình muốn đi tàu xuyên Siberia đoạn Irkutsk – Ulan-Ude, nhờ tư vấn lịch trình.", "vi", 2],
-  ["Lê Hoàng Phúc", "0903 111 222", "08/2027", "6 người", "Công ty muốn tổ chức team building ở Altai mùa hè, cần báo giá sơ bộ.", "vi", 3],
-  ["Phạm Thu Trang", "", "03/2027", "2", "Cặp đôi đi trăng mật, thích chụp ảnh, muốn có thợ ảnh đi cùng.", "vi", 4],
-  ["Emily Carter", "+44 7700 900123", "March 2027", "3", "Looking for a 10-day Baikal + Irkutsk trip with an English-speaking guide.", "en", 5],
-  ["Võ Minh Quân", "0935 888 999", "12/2026", "10 người", "Đoàn bạn bè 10 người, muốn xem cực quang và tắm banya.", "vi", 6],
-  ["Đặng Ngọc Ánh", "0978 222 333", "07/2027", "3", "Bố mẹ lớn tuổi đi cùng, cần lịch trình nhẹ nhàng, ít di chuyển.", "vi", 8],
-  ["Lucas Meyer", "", "September 2027", "2", "Interested in hiking in Altai and the Chuysky Trakt road trip.", "en", 10],
-  ["Bùi Văn Long", "0909 444 555", "Tháng 1", "5", "Cho hỏi tour 5 ngày Irkutsk – Olkhon còn chỗ không?", "vi", 12],
-  ["Hoàng Mỹ Linh", "0966 777 888", "", "1", "Đi một mình có ghép đoàn được không ạ?", "vi", 15],
-  ["Sophie Martin", "+33 6 12 34 56 78", "Feb 2027", "2", "Could you help with winter clothing rental near Irkutsk?", "en", 18],
-  ["Ngô Thanh Bình", "0912 000 111", "04/2027", "8", "Muốn kết hợp Moscow và Baikal trong 12 ngày.", "vi", 21],
-  ["Daniel Kim", "+82 10 1234 5678", "Summer 2027", "4", "Family trip, kids aged 8 and 11. Any kayak tours on Baikal?", "en", 25],
-  ["Trịnh Quang Huy", "0988 123 456", "10/2027", "2", "Mùa thu ở Altai có đẹp không, nên đi bao nhiêu ngày?", "vi", 30],
-  ["Mai Phương Thảo", "0905 654 987", "Tết", "7", "Đoàn gia đình muốn đón Tết ở Siberia, nhờ tư vấn.", "vi", 40],
+  ["Emily Carter", "+44 7700 900123", "March 2027", "3", "Looking for a 10-day Baikal + Irkutsk trip with an English-speaking guide.", "en", 1],
+  ["Анна Смирнова", "+7 912 345-67-89", "февраль 2027", "4", "Семья: двое взрослых и двое детей, хотим посмотреть голубой лёд на Байкале, около 7 дней.", "ru", 2],
+  ["Lucas Meyer", "", "September 2027", "2", "Interested in hiking in Altai and the Chuysky Trakt road trip.", "en", 3],
+  ["Дмитрий Козлов", "+7 903 111-22-33", "август 2027", "6", "Корпоративная поездка на Алтай летом, нужен предварительный расчёт.", "ru", 4],
+  ["Sophie Martin", "+33 6 12 34 56 78", "Feb 2027", "2", "Could you help with winter clothing rental near Irkutsk?", "en", 5],
+  ["Ольга Иванова", "", "март 2027", "2", "Свадебное путешествие, любим фотографировать, нужен фотограф в поездке.", "ru", 6],
+  ["Daniel Kim", "+82 10 1234 5678", "Summer 2027", "4", "Family trip, kids aged 8 and 11. Any kayak tours on Baikal?", "en", 8],
+  ["Сергей Петров", "+7 935 888-99-00", "декабрь 2026", "10", "Компания друзей, 10 человек, хотим баню и зимнюю рыбалку.", "ru", 10],
+  ["James O'Neill", "+353 85 123 4567", "July 2027", "3", "Travelling with older parents — we need a gentle pace and few transfers.", "en", 12],
+  ["Мария Белова", "", "январь", "5", "Есть ли места в туре Иркутск – Ольхон на 5 дней?", "ru", 15],
+  ["Hannah Schulz", "", "", "1", "Travelling solo — can I join a small group?", "en", 18],
+  ["Алексей Морозов", "+7 988 123-45-67", "апрель 2027", "8", "Хотим совместить Москву и Байкал за 12 дней.", "ru", 21],
+  ["Tom Becker", "+49 151 2345678", "October 2027", "2", "Is Altai beautiful in autumn? How many days would you suggest?", "en", 30],
+  ["Елена Соколова", "+7 905 654-98-70", "Новый год", "7", "Семья хочет встретить Новый год в Сибири, нужна консультация.", "ru", 40],
 ];
 
 const CHATS: [string, string, string, [string, string][], number][] = [
-  ["Anh Tuấn", "0912 111 333", "vi", [["Đi Baikal tháng mấy thì xem được băng xanh?", "Băng xanh đẹp nhất thường từ cuối tháng 2 đến giữa tháng 3, khi mặt hồ đóng băng dày và trong."], ["Có hướng dẫn viên nói tiếng Việt không?", "Có ạ, anh để lại số điện thoại, đội ngũ sẽ liên hệ tư vấn lịch trình chi tiết."]], 1],
-  ["Chị Hạnh", "0987 222 444", "vi", [["Đi tàu xuyên Siberia nên chọn khoang nào?", "Khoang 4 giường (kupe) cân bằng giữa riêng tư và chi phí; khoang 2 giường thoải mái hơn. Bài 'Chọn khoang tàu' trên trang có so sánh chi tiết."]], 3],
-  ["Mark", "+1 555 0100", "en", [["Is it safe to walk on the ice at Baikal?", "In mid-winter the ice is usually thick, but conditions change — always go with a local guide who checks the routes."]], 5],
-  ["Bạn Vy", "0933 555 666", "vi", [["Mang theo bao nhiêu lớp áo là đủ?", "Nên mặc 3 lớp: giữ nhiệt, lớp giữ ấm (lông cừu/fleece) và áo khoác chống gió. Bài 'Mặc gì khi đi Siberia' có danh sách đầy đủ."]], 9],
-  ["Anh Khoa", "0901 777 999", "vi", [["Tour Altai mùa hè đi mấy ngày?", "Thường 7–10 ngày để đi Chuysky Trakt và hồ Teletskoye thong thả."]], 14],
+  ["Mark", "+1 555 0100", "en", [["Is it safe to walk on the ice at Baikal?", "In mid-winter the ice is usually thick, but conditions change — always go with a local guide who checks the routes."]], 1],
+  ["Ирина", "+7 912 111-33-33", "ru", [["Когда лучше ехать на Байкал смотреть голубой лёд?", "Самый красивый лёд обычно с конца февраля до середины марта, когда озеро промерзает толсто и прозрачно."], ["У вас есть гиды?", "Да, оставьте номер телефона — гид свяжется с вами и поможет с маршрутом."]], 3],
+  ["Claire", "+44 7700 900456", "en", [["Which class should I book on the Trans-Siberian?", "Kupe (4-berth) balances privacy and cost; SV (2-berth) is more comfortable. Our article on choosing a berth compares them in detail."]], 5],
+  ["Павел", "+7 933 555-66-66", "ru", [["Сколько слоёв одежды брать зимой?", "Лучше три слоя: термобельё, утепляющий слой (флис или шерсть) и ветрозащитная куртка. В статье об одежде есть полный список."]], 9],
+  ["Ben", "", "en", [["How many days for a summer Altai tour?", "Usually 7–10 days to drive the Chuysky Trakt and visit Lake Teletskoye without rushing."]], 14],
 ];
 
 async function reset() {
-  const slugs = DEMO_POSTS.map((p) => p.slug);
-  await db.delete(post).where(inArray(post.id, slugs));
+  const ids = DEMO_POSTS.flatMap((p) => [p.slug, p.photoKey]);
+  await db.delete(post).where(inArray(post.id, ids));
   await db.delete(user).where(like(user.id, "demo-%"));
   await db.delete(inquiry).where(like(inquiry.id, "demo-%"));
   await db.delete(newsletterSubscriber).where(like(newsletterSubscriber.id, "demo-%"));
@@ -126,31 +127,49 @@ async function reset() {
 async function seed() {
   const [admin] = await db.select({ id: user.id }).from(user).where(eq(user.role, "admin")).limit(1);
   if (!admin) throw new Error("Chưa có tài khoản admin — chạy `npm run db:seed` trước.");
+  // Tên mặc định cũ của tài khoản admin là tiếng Việt và hiện ở dòng tác giả bài demo
+  await db.update(user).set({ name: "Siberia Guide team" }).where(and(eq(user.id, admin.id), eq(user.name, "Quản trị viên")));
+
+  // Chuyên mục: thêm bản tiếng Anh, chuyển bài khỏi chuyên mục tiếng Việt cũ rồi xoá nó
+  for (const [position, c] of DEMO_CATEGORIES.entries()) {
+    const row = { id: c.slug, slug: c.slug, name: c.name, description: c.description, ru: c.ru, position, updatedAt: new Date() };
+    if (c.legacyId !== c.slug) {
+      await db.update(postCategory).set({ slug: `${c.legacyId}-old` }).where(eq(postCategory.id, c.legacyId));
+    }
+    await db.insert(postCategory).values(row).onConflictDoUpdate({ target: postCategory.id, set: withoutId(row) });
+    if (c.legacyId !== c.slug) {
+      await db.update(post).set({ categoryId: c.slug }).where(eq(post.categoryId, c.legacyId));
+      await db.delete(postCategory).where(eq(postCategory.id, c.legacyId));
+    }
+  }
+  console.log(`✓ ${DEMO_CATEGORIES.length} chuyên mục.`);
+
+  // Bài demo tiếng Việt cũ (id = slug tiếng Việt) thay bằng bài mới
+  const legacy = DEMO_POSTS.map((p) => p.photoKey).filter((id) => !DEMO_POSTS.some((p) => p.slug === id));
+  await db.delete(post).where(inArray(post.id, legacy));
 
   // Bài viết
   for (const [index, demo] of DEMO_POSTS.entries()) {
     const date = daysAgo(demo.daysAgo);
-    const photos = POST_PHOTOS[demo.slug];
-    if (!photos) throw new Error(`Chưa chọn ảnh cho bài ${demo.slug} trong scripts/demo-photos.ts`);
+    const photos = POST_PHOTOS[demo.photoKey];
+    if (!photos) throw new Error(`Chưa chọn ảnh cho bài ${demo.photoKey} trong scripts/demo-photos.ts`);
     const values = {
       id: demo.slug,
       slug: demo.slug,
-      title: demo.vi.title,
+      title: demo.en.title,
       categoryId: demo.category,
       status: demo.status,
       publishedAt: isoDate(date),
       cover: photoSrc(photos.cover),
-      coverAlt: demo.vi.coverAlt,
-      excerpt: demo.vi.excerpt,
-      content: contentBlocks(demo.vi, photos.inline, "vi"),
-      en: demo.en
-        ? {
-            title: demo.en.title,
-            excerpt: demo.en.excerpt,
-            coverAlt: demo.en.coverAlt,
-            content: contentBlocks(demo.en, photos.inline, "en"),
-          }
-        : null,
+      coverAlt: demo.en.coverAlt,
+      excerpt: demo.en.excerpt,
+      content: contentBlocks(demo.en, photos.inline, "en"),
+      ru: {
+        title: demo.ru.title,
+        excerpt: demo.ru.excerpt,
+        coverAlt: demo.ru.coverAlt,
+        content: contentBlocks(demo.ru, photos.inline, "ru"),
+      },
       authorId: admin.id,
       views: demo.views,
       createdAt: date,
@@ -181,8 +200,8 @@ async function seed() {
     Array.from({ length: 1 + (i % 4) }, (_, k) => {
       const n = i * 4 + k;
       const author = users[n % users.length];
-      const english = author.country !== "Vietnam";
-      const text = english ? COMMENTS_EN[n % COMMENTS_EN.length] : COMMENTS_VI[n % COMMENTS_VI.length];
+      const russian = RUSSIAN_SPEAKING.has(author.country);
+      const text = russian ? COMMENTS_RU[n % COMMENTS_RU.length] : COMMENTS_EN[n % COMMENTS_EN.length];
       const created = daysAgo(Math.max(0, demo.daysAgo - 1 - k * 2), 10 + k);
       return {
         id: `demo-comment-${demo.slug}-${k}`,
@@ -205,7 +224,7 @@ async function seed() {
     const row = {
       id: `demo-inquiry-${i + 1}`,
       name,
-      email: `demo.khach${i + 1}@example.com`,
+      email: `demo.client${i + 1}@example.com`,
       phone,
       travelDate,
       groupSize,
@@ -223,7 +242,7 @@ async function seed() {
     const row = {
       id: `demo-newsletter-${i + 1}`,
       email: `demo.subscriber${i + 1}@example.com`,
-      locale: i % 4 === 0 ? "en" : "vi",
+      locale: i % 3 === 0 ? "ru" : "en",
       createdAt: daysAgo(i * 4 + 1, 7 + (i % 12)),
     };
     await db.insert(newsletterSubscriber).values(row).onConflictDoUpdate({ target: newsletterSubscriber.id, set: withoutId(row) });

@@ -10,7 +10,7 @@ type ImageBlock = Extract<PostContentBlock, { type: "image" }>;
 
 /** Prompt ảnh bìa mặc định khi người soạn chưa viết prompt. */
 export const coverPrompt = (title: string) =>
-  `Ảnh bìa blog minh hoạ cho bài viết "${title}". Phong cách ảnh chụp hiện đại, chuyên nghiệp, tông xanh dương, bố cục ngang, không chèn chữ, logo hay thương hiệu lên ảnh.`;
+  `Blog cover image for the article "${title}". Modern, professional travel photography, cool blue tones, landscape orientation, no text, logos or branding on the image.`;
 
 const plain = (html: string) =>
   html

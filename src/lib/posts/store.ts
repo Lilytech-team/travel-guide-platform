@@ -8,7 +8,7 @@ import type { Post, PostCategory, PostCategoryInput, PostInput, PostOption, Post
 const { post, postCategory, user } = schema;
 
 const dateFormat = new Intl.DateTimeFormat("en-GB", {
-  timeZone: "Asia/Ho_Chi_Minh",
+  timeZone: "Asia/Irkutsk",
   day: "2-digit",
   month: "2-digit",
   year: "numeric",
@@ -54,7 +54,7 @@ export async function getPost(id: string): Promise<Post | undefined> {
     authorId: row.authorId,
     editorId: row.editorId,
     moderatorId: row.moderatorId,
-    en: row.en,
+    ru: row.ru,
     reviewNote: row.reviewNote,
   };
 }
@@ -125,17 +125,17 @@ export async function listPostCategories(): Promise<PostCategory[]> {
         slug: postCategory.slug,
         name: postCategory.name,
         description: postCategory.description,
-        en: postCategory.en,
+        ru: postCategory.ru,
       })
       .from(postCategory)
       .orderBy(asc(postCategory.position), asc(postCategory.createdAt)),
     db.select({ categoryId: post.categoryId, n: count() }).from(post).groupBy(post.categoryId),
   ]);
   const byCategory = new Map(counts.map((row) => [row.categoryId, row.n]));
-  return categories.map(({ en, ...category }) => ({
+  return categories.map(({ ru, ...category }) => ({
     ...category,
-    nameEn: en?.name ?? "",
-    descriptionEn: en?.description ?? "",
+    nameRu: ru?.name ?? "",
+    descriptionRu: ru?.description ?? "",
     postCount: byCategory.get(category.id) ?? 0,
   }));
 }

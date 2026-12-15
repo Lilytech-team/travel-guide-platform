@@ -29,27 +29,27 @@ const AVATAR_TYPES: Record<string, string> = {
  */
 export async function PUT(request: Request) {
   const session = await getViewer();
-  if (!session) return fail("Vui lòng đăng nhập.", 401);
+  if (!session) return fail("Please sign in.", 401);
 
   const form = await request.formData().catch(() => null);
-  if (!form) return fail("Dữ liệu không hợp lệ.");
+  if (!form) return fail("Invalid data.");
   const name = String(form.get("name") ?? "").trim();
   const country = String(form.get("country") ?? "");
-  if (!name) return fail("Hãy nhập họ và tên.");
-  if (name.length > 80) return fail("Họ và tên tối đa 80 ký tự.");
-  if (!COUNTRIES.includes(country)) return fail("Hãy chọn quốc gia.");
+  if (!name) return fail("Please enter your full name.");
+  if (name.length > 80) return fail("Full name can be at most 80 characters.");
+  if (!COUNTRIES.includes(country)) return fail("Please choose a country.");
 
   let image = form.get("removeAvatar") === "1" ? null : session.user.image;
   const file = form.get("avatar");
   if (file instanceof File && file.size > 0) {
     const extension = AVATAR_TYPES[file.type];
-    if (!extension) return fail(`Định dạng ảnh không được hỗ trợ: ${file.type || "không rõ"}.`, 415);
-    if (file.size > MAX_AVATAR_BYTES) return fail("Ảnh quá lớn (tối đa 5MB).", 413);
+    if (!extension) return fail(`Unsupported image format: ${file.type || "unknown"}.`, 415);
+    if (file.size > MAX_AVATAR_BYTES) return fail("Image is too large (max 5 MB).", 413);
     try {
       image = await saveUpload(`${randomUUID()}${extension}`, await file.arrayBuffer(), file.type);
     } catch (error) {
       console.error(error);
-      return fail("Không lưu được ảnh. Vui lòng thử lại.", 502);
+      return fail("Could not save the image. Please try again.", 502);
     }
   }
 
@@ -63,9 +63,9 @@ export async function PUT(request: Request) {
 /** Người dùng tự xóa tài khoản; đánh giá của họ bị xóa theo. Nhân viên không tự xóa được. */
 export async function DELETE() {
   const session = await getViewer();
-  if (!session) return fail("Vui lòng đăng nhập.", 401);
+  if (!session) return fail("Please sign in.", 401);
   if (session.user.role !== "user") {
-    return fail("Tài khoản nhân viên chỉ quản trị viên mới xóa được.", 403);
+    return fail("Staff accounts can only be deleted by an administrator.", 403);
   }
 
   // Đăng xuất trước để xóa cookie phiên, rồi mới xóa tài khoản (phiên, đánh giá xóa theo)
