@@ -7,6 +7,8 @@ import { MascotButton } from "@/components/mascot-button";
 import { Navbar } from "@/components/navbar";
 import { format, formatDay, type Locale } from "@/lib/i18n/config";
 import { alternates, getI18n } from "@/lib/i18n/server";
+import { GuideCard } from "@/components/guide-card";
+import { listPublicGuides } from "@/lib/guides/public";
 import { listPublicCategoryDetails, listPublishedPosts, type PublicPostCard } from "@/lib/posts/public";
 import { postHref } from "@/lib/posts/types";
 import { absoluteImage, absoluteUrl, inLanguage, JsonLd } from "@/lib/seo/json-ld";
@@ -17,6 +19,7 @@ import { DEFAULT_LOGOS } from "@/lib/site/theme";
 const DEFAULT_HERO = "/images/home/hero-baikal.jpg";
 const WHY_IMAGE = "/images/home/olkhon-summer.jpg";
 const LATEST_COUNT = 5;
+const GUIDES_COUNT = 4;
 
 export async function generateMetadata(): Promise<Metadata> {
   const { locale } = await getI18n();
@@ -25,10 +28,11 @@ export async function generateMetadata(): Promise<Metadata> {
 
 export default async function Home() {
   const { locale, t, href } = await getI18n();
-  const [home, destinations, posts, seo, footer, contact, general] = await Promise.all([
+  const [home, destinations, posts, guides, seo, footer, contact, general] = await Promise.all([
     getSiteContent("home", locale),
     listPublicCategoryDetails(locale),
     listPublishedPosts(locale),
+    listPublicGuides(locale),
     getSiteContent("seo", locale),
     getSiteContent("footer", locale),
     getSiteContent("contact", locale),
@@ -233,6 +237,29 @@ export default async function Home() {
                   ))}
                 </ul>
               </div>
+            </div>
+          </section>
+        )}
+
+        {guides.length > 0 && (
+          <section aria-labelledby="guides-title" className="border-t border-ink/8 bg-white">
+            <div className="mx-auto flex max-w-[1320px] flex-col gap-12 px-5 py-20 lg:px-10 lg:py-28">
+              <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
+                <SectionHeading id="guides-title" eyebrow={t.guides.eyebrow} title={t.guides.homeTitle} text={t.guides.homeText} />
+                <Link
+                  href={href("/huong-dan-vien")}
+                  className="shrink-0 border-b border-ink/30 pb-1 text-xs font-semibold tracking-[0.14em] text-ink uppercase transition-colors hover:border-ink"
+                >
+                  {t.guides.viewAll} →
+                </Link>
+              </div>
+              <ul className={`grid grid-cols-1 gap-x-8 gap-y-14 sm:grid-cols-2 ${guides.length >= 4 ? "lg:grid-cols-4" : "lg:grid-cols-3"}`}>
+                {guides.slice(0, GUIDES_COUNT).map((guide) => (
+                  <li key={guide.slug}>
+                    <GuideCard guide={guide} href={href(`/huong-dan-vien/${guide.slug}`)} />
+                  </li>
+                ))}
+              </ul>
             </div>
           </section>
         )}
