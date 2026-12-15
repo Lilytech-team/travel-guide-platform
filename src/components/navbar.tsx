@@ -9,9 +9,9 @@ import { LoginButton } from "./login-button";
 export async function Navbar() {
   const [{ t, href }, { headerLogo }] = await Promise.all([getI18n(), getSiteContent("general")]);
   const links = [
-    { href: href("/"), label: t.nav.home },
     { href: href("/bai-viet"), label: t.nav.posts },
     { href: href("/#diem-den"), label: t.nav.destinations },
+    { href: href("/huong-dan-vien"), label: t.nav.guides },
     { href: href("/about"), label: t.nav.about },
     { href: href("/contact"), label: t.nav.contact },
   ];
@@ -20,7 +20,7 @@ export async function Navbar() {
     <header className="fixed inset-x-0 top-0 z-50 border-b border-ink/8 bg-white/92 backdrop-blur-md">
       <div className="mx-auto flex h-[72px] max-w-[1320px] items-center justify-between px-5 lg:px-10">
         <div className="flex items-center gap-8 xl:gap-12">
-          <Link href={href("/")} aria-label={t.nav.home}>
+          <Link href={href("/")} aria-label={t.nav.home} className="shrink-0">
             {headerLogo ? (
               // Logo tải lên có tỉ lệ bất kỳ: giữ chiều cao, chiều rộng theo ảnh
               <Image
@@ -48,7 +48,7 @@ export async function Navbar() {
               <Link
                 key={link.href}
                 href={link.href}
-                className="relative px-3 py-2 text-xs font-semibold tracking-[0.14em] whitespace-nowrap text-ink/75 uppercase transition-colors after:absolute after:inset-x-3 after:bottom-0 after:h-px after:origin-left after:scale-x-0 after:bg-ink after:transition-transform hover:text-ink hover:after:scale-x-100 xl:px-4"
+                className="relative px-3 py-2 text-xs font-semibold tracking-[0.14em] whitespace-nowrap text-ink/75 uppercase transition-colors after:absolute after:inset-x-3 after:bottom-0 after:h-px after:origin-left after:scale-x-0 after:bg-ink after:transition-transform hover:text-ink hover:after:scale-x-100 xl:px-3.5"
               >
                 {link.label}
               </Link>

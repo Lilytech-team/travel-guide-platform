@@ -168,8 +168,8 @@ const en: Record<string, string> = {
   "Xóa bình luận khỏi hệ thống": "Delete comments from the system",
   "Cấu hình trang và SEO": "Site settings and SEO",
   "Chỉnh sửa nội dung trang": "Edit page content",
-  "Sửa nội dung trang chủ, bài viết, liên hệ, thương hiệu, footer và các trang thông tin":
-    "Edit the home, posts, contact, brand, footer and information pages",
+  "Sửa nội dung trang chủ, bài viết, liên hệ, thương hiệu, footer, các trang thông tin và hồ sơ hướng dẫn viên":
+    "Edit the home, posts, contact, brand, footer and information pages, and tour guide profiles",
   "SEO và mã theo dõi": "SEO and tracking codes",
   "Sửa thẻ SEO, Google Analytics, Tag Manager và mã xác minh": "Edit SEO tags, Google Analytics, Tag Manager and verification codes",
   "Chat AI": "AI chat",

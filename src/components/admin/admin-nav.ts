@@ -54,6 +54,17 @@ export const NAV_GROUPS: NavGroup[] = [
     ],
   },
   {
+    title: "Hướng dẫn viên",
+    items: [
+      {
+        label: "Hướng dẫn viên",
+        icon: "identification-card",
+        href: "/admin/guides",
+        access: "site.pages",
+      },
+    ],
+  },
+  {
     title: "Khách hàng",
     items: [
       {
@@ -178,7 +189,7 @@ export const BOTTOM_TABS: { label: string; icon: string; groups: string[] }[] =
     { label: "Bài viết", icon: "newspaper", groups: ["Bài viết"] },
     { label: "Khách hàng", icon: "envelope", groups: ["Khách hàng"] },
     { label: "Người dùng", icon: "user", groups: ["Người dùng"] },
-    { label: "Khác", icon: "", groups: ["Cấu hình trang", "Chat AI"] },
+    { label: "Khác", icon: "", groups: ["Hướng dẫn viên", "Cấu hình trang", "Chat AI"] },
   ];
 
 /** Trang con của một mục menu nhưng vẫn là trang danh sách (không phải trang chi tiết). */

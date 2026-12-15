@@ -1,5 +1,6 @@
 import type { MetadataRoute } from "next";
 import { LOCALES, localePath, type Locale } from "@/lib/i18n/config";
+import { listPublicGuides } from "@/lib/guides/public";
 import { listVisiblePages } from "@/lib/pages/store";
 import { listPublicCategoryDetails, listPublishedPosts } from "@/lib/posts/public";
 import { siteOrigin } from "@/lib/site/seo";
@@ -12,12 +13,13 @@ type Page = Omit<MetadataRoute.Sitemap[number], "url"> & {
 };
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const [seo, posts, categories, infoPages] = await Promise.all([
+  const [seo, posts, categories, infoPages, guides] = await Promise.all([
     getSiteContent("seo"),
     listPublishedPosts(),
     listPublicCategoryDetails(),
     // Trang đã tắt thì không đưa vào sitemap; bật hay tắt giống nhau ở mọi ngôn ngữ
     listVisiblePages("vi"),
+    listPublicGuides(),
   ]);
   const origin = siteOrigin(seo);
 
@@ -25,6 +27,13 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { path: "/", changeFrequency: "daily", priority: 1 },
     { path: "/bai-viet", changeFrequency: "daily", priority: 0.8 },
     { path: "/contact", changeFrequency: "yearly", priority: 0.3 },
+    { path: "/huong-dan-vien", changeFrequency: "monthly", priority: 0.6 },
+    ...guides.map((guide) => ({
+      path: `/huong-dan-vien/${guide.slug}`,
+      lastModified: guide.updated,
+      changeFrequency: "monthly" as const,
+      priority: 0.5,
+    })),
     ...infoPages.map((page) => ({
       path: `/${page.slug}`,
       lastModified: page.updatedAt ?? undefined,

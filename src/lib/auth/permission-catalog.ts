@@ -39,7 +39,7 @@ export const PERMISSION_GROUPS = [
       {
         key: "site.pages",
         name: "Chỉnh sửa nội dung trang",
-        description: "Sửa nội dung trang chủ, bài viết, liên hệ, thương hiệu, footer và các trang thông tin",
+        description: "Sửa nội dung trang chủ, bài viết, liên hệ, thương hiệu, footer, các trang thông tin và hồ sơ hướng dẫn viên",
       },
       {
         key: "site.seo",

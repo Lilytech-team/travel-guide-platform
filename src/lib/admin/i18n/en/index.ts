@@ -2,6 +2,7 @@ import ai from "./ai";
 import api from "./api";
 import common from "./common";
 import content from "./content";
+import guides from "./guides";
 import nav from "./nav";
 import people from "./people";
 import posts from "./posts";
@@ -16,6 +17,7 @@ export const ADMIN_EN: Record<string, string> = {
   ...ai,
   ...content,
   ...people,
+  ...guides,
   ...api,
   // Menu cuối cùng: nhãn menu là chỗ dễ thấy nhất nên thắng khi trùng khoá
   ...nav,

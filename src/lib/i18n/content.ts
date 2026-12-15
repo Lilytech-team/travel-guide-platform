@@ -32,6 +32,15 @@ export type NameEn = { name?: string };
 /** Chuyên mục: tên và đoạn giới thiệu hiện ở trang /danh-muc/<slug>. */
 export type CategoryEn = NameEn & { description?: string };
 
+/** Hướng dẫn viên: các trường chữ hiện ở trang /huong-dan-vien. */
+export type GuideEn = {
+  title?: string;
+  languages?: string;
+  regions?: string;
+  summary?: string;
+  bio?: string;
+};
+
 export type PostEn = {
   title?: string;
   excerpt?: string;

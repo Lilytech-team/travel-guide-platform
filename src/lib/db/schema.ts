@@ -10,7 +10,7 @@ import {
   timestamp,
   uniqueIndex,
 } from "drizzle-orm/pg-core";
-import type { CategoryEn, PageEn, PostEn } from "@/lib/i18n/content";
+import type { CategoryEn, GuideEn, PageEn, PostEn } from "@/lib/i18n/content";
 import type { ChatTurn } from "@/lib/chat/types";
 import type { AiJobOptions, AiJobStatus } from "@/lib/posts/ai-queue-types";
 
@@ -338,3 +338,35 @@ export const inquiry = pgTable(
   },
   (t) => [index("inquiry_created_at_idx").on(t.createdAt)],
 );
+
+/**
+ * Hồ sơ hướng dẫn viên hiện ở `/huong-dan-vien` và `/huong-dan-vien/<slug>`,
+ * quản lý ở `/admin/guides`. Không gắn với tài khoản đăng nhập: hướng dẫn viên
+ * không cần vào trang quản trị.
+ */
+export const tourGuide = pgTable("tour_guide", {
+  id: text("id").primaryKey(),
+  slug: text("slug").notNull().unique(),
+  name: text("name").notNull(),
+  /** Ảnh chân dung; rỗng thì site hiện chữ cái đầu của tên. */
+  photo: text("photo").notNull().default(""),
+  /** Chức danh ngắn, vd. "Hướng dẫn viên chính tại Irkutsk". */
+  title: text("title").notNull().default(""),
+  /** Ngôn ngữ dẫn tour, cách nhau bằng dấu phẩy. */
+  languages: text("languages").notNull().default(""),
+  /** Khu vực dẫn tour, cách nhau bằng dấu phẩy. */
+  regions: text("regions").notNull().default(""),
+  experienceYears: integer("experience_years"),
+  /** Một hai câu giới thiệu trên thẻ hồ sơ, cũng làm mô tả SEO. */
+  summary: text("summary").notNull().default(""),
+  /** Giới thiệu đầy đủ; các đoạn cách nhau bằng một dòng trống. */
+  bio: text("bio").notNull().default(""),
+  /** Bản tiếng Anh, chỉ các trường đã dịch (xem `@/lib/i18n/content`). */
+  en: jsonb("en").$type<GuideEn>(),
+  /** Tắt thì ẩn khỏi website nhưng vẫn giữ hồ sơ. */
+  visible: boolean("visible").notNull().default(true),
+  /** Thứ tự hiển thị, nhỏ đứng trước. */
+  position: integer("position").notNull().default(0),
+  createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
+  updatedAt: timestamp("updated_at", { withTimezone: true }).notNull().defaultNow(),
+});
