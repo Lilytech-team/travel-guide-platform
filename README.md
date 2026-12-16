@@ -53,6 +53,11 @@ Trang quản trị có nút **VI / EN** ở cuối menu (và trang đăng nhập
 `src/lib/admin/i18n/en/*.ts`, khoá là chuỗi tiếng Việt gốc trong code: thêm chữ mới thì bọc `t("...")` và thêm
 bản dịch vào file của nhóm màn hình tương ứng.
 
+## Deploy lên server riêng (VPS)
+
+Xem [DEPLOY.md](DEPLOY.md): chuẩn bị server Ubuntu, gắn domain, HTTPS. Sau đó mỗi lần cập nhật chỉ cần
+`bash scripts/deploy.sh` trên server.
+
 ## Deploy lên Railway
 
 Lúc build, Next.js prerender trang chủ, chuyên mục, bài viết… nên **build cần kết nối được database
