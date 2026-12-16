@@ -7,6 +7,71 @@ mật khẩu database tự đặt.
 > Lúc build, Next.js prerender trang chủ, chuyên mục, bài viết… nên **build cần kết nối được database đã có
 > bảng**. Vì vậy build ngay trên server, sau khi đã tạo database và chạy migrate.
 
+## Tóm tắt nhanh
+
+Chi tiết từng bước ở các mục bên dưới.
+
+### Làm một lần khi cài server mới
+
+1. **Trỏ domain về server:** thêm bản ghi `A` cho `@` và `www`, cả hai trỏ về IP server. Làm trước vì DNS cần
+   thời gian để có hiệu lực ([mục 1](#1-trỏ-domain-về-server)).
+2. **Cài phần mềm:**
+
+   ```bash
+   apt update && apt upgrade -y && apt install -y nginx postgresql git curl ufw certbot python3-certbot-nginx
+   curl -fsSL https://deb.nodesource.com/setup_24.x | bash - && apt install -y nodejs && npm install -g pm2
+   ufw allow OpenSSH && ufw allow 'Nginx Full' && ufw enable
+   ```
+
+   Server chỉ có 2 GB RAM thì thêm swap ([mục 2](#2-cài-phần-mềm)).
+3. **Tạo database:**
+
+   ```bash
+   sudo -u postgres psql -c "CREATE USER siberia WITH PASSWORD 'MAT_KHAU_DB';" -c "CREATE DATABASE siberia_guide OWNER siberia;"
+   ```
+
+4. **Clone code và tạo thư mục ảnh.** Repo private nên server cần deploy key hoặc token chỉ đọc.
+
+   ```bash
+   git clone git@github.com:Lilytech-team/travel-guide-platform.git /var/www/siberia-guide
+   mkdir -p /var/lib/siberia-guide
+   ```
+
+5. **Tạo `/var/www/siberia-guide/.env.production`:**
+   - Điền `DATABASE_URL`, `BETTER_AUTH_SECRET`, `BETTER_AUTH_URL=https://tenmien.com`, `ADMIN_EMAIL`,
+     `ADMIN_PASSWORD` và `TOPLIST_DATA_DIR=/var/lib/siberia-guide`.
+   - `OPENAI_API_KEY` thì có key mới điền.
+   - Rồi chạy `chmod 600` cho file ([mục 5](#5-tạo-varwwwsiberia-guideenvproduction)).
+6. **Deploy lần đầu:**
+
+   ```bash
+   cd /var/www/siberia-guide && bash scripts/deploy.sh --seed
+   pm2 startup            # chạy đúng lệnh nó in ra để app tự bật khi server khởi động lại
+   ```
+
+7. **nginx và HTTPS:** tạo `/etc/nginx/sites-available/siberia-guide` theo mẫu ở [mục 8](#8-nginx-và-https), rồi:
+
+   ```bash
+   ln -s /etc/nginx/sites-available/siberia-guide /etc/nginx/sites-enabled/ && nginx -t && systemctl reload nginx
+   certbot --nginx -d tenmien.com -d www.tenmien.com
+   ```
+
+8. **Kiểm tra:** mở `https://tenmien.com`, vào `/admin` đăng nhập rồi đổi mật khẩu admin ngay.
+
+### Các lần cập nhật code sau
+
+```bash
+cd /var/www/siberia-guide && bash scripts/deploy.sh
+```
+
+Script tự `git pull`, `npm install`, migrate, build, restart pm2 và kiểm tra app trả về 200. Không cần chạy
+`git pull` hay `npm install` trước.
+
+### Nếu chuyển dữ liệu từ server cũ
+
+Muốn giữ bài viết, tài khoản và ảnh đang có thì chuyển database và ảnh sang **trước bước 6**. Khi đó ở bước 6
+chạy `bash scripts/deploy.sh` **không có** `--seed` ([chi tiết](#chuyển-dữ-liệu-từ-server-cũ)).
+
 ## 0. Chuẩn bị
 
 - **VPS** Ubuntu 24.04, RAM **tối thiểu 2 GB** (khuyên 4 GB): `npm run build` dùng tới khoảng 2 GB RAM.
