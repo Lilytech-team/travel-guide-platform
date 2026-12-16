@@ -36,7 +36,8 @@ const str = (value: unknown, max = 200) => (typeof value === "string" ? value.tr
  * - `ideas`: từ khoá → 5 hướng bài (tiêu đề, slug, mô tả).
  * - `write`: viết bản nháp cho hướng bài đã chọn.
  * - `translate`: dịch tiêu đề, tóm tắt, alt ảnh bìa và chữ trong thân bài từ
- *   bản tiếng Anh (bản gốc) sang tiếng Nga.
+ *   bản tiếng Anh (bản gốc) sang tiếng Nga; `from: "ru"` thì dịch ngược bản
+ *   tiếng Nga thành bản gốc tiếng Anh.
  * - `illustrate`: đọc thân bài và lên kế hoạch ảnh minh hoạ (đặt ở mục nào, vẽ
  *   gì, alt, chú thích); ảnh được vẽ từng cái một qua `ai/image`.
  * Không lưu gì ở đây: bản nháp trả về form để người soạn kiểm tra rồi mới lưu.
@@ -71,7 +72,12 @@ export async function POST(request: Request) {
       const title = str(body.title, 300);
       const size = texts.reduce((n, t) => n + t.length, 0);
       // Khoá dịch giữ chữ cũ; nghĩa trong từ điển: "bài cần có tiêu đề tiếng Anh (bản gốc) để dịch"
-      if (!title) return NextResponse.json({ error: t("Bài cần có tiêu đề tiếng Việt để dịch.") }, { status: 400 });
+      const from = body.from === "ru" ? "ru" : "en";
+      if (!title)
+        return NextResponse.json(
+          { error: from === "ru" ? t("Bản tiếng Nga cần có tiêu đề để dịch.") : t("Bài cần có tiêu đề tiếng Việt để dịch.") },
+          { status: 400 },
+        );
       if (size > TRANSLATE_INPUT) return NextResponse.json({ error: t("Bài quá dài để dịch một lần.") }, { status: 400 });
 
       const result = await translateFields({
@@ -80,6 +86,7 @@ export async function POST(request: Request) {
         coverAlt: str(body.coverAlt, 300),
         texts,
         meter,
+        from,
       });
       return NextResponse.json({ cost, ...result });
     }

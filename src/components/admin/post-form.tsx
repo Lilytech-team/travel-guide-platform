@@ -421,6 +421,41 @@ export function PostForm({ mode, initial, categories, people, currentUserId, can
     }
   };
 
+  /** Dịch ngược bản tiếng Nga đang soạn thành bản gốc tiếng Anh, ghi đè bản gốc */
+  const translateFromRussian = async () => {
+    if (busy || !enTitle.trim()) return;
+    const hasBase = title.trim() || excerpt.trim() || withoutKeys(blocks).some((b) => b.type !== "text" || b.html);
+    if (
+      hasBase &&
+      !(await askConfirm({
+        title: t("Ghi đè bản tiếng Anh gốc?"),
+        message: t("Tiêu đề, tóm tắt và nội dung tiếng Anh hiện tại sẽ được thay bằng bản dịch mới từ tiếng Nga."),
+        confirmLabel: t("Dịch và ghi đè"),
+      }))
+    )
+      return;
+    setBusy("translate");
+    setError("");
+    setNotice("");
+    try {
+      const result = await translatePost(
+        { title: enTitle, excerpt: enExcerpt, coverAlt: enCoverAlt, content: withoutKeys(enBlocks) },
+        t,
+        "ru",
+      );
+      setTitle(result.title);
+      setExcerpt(result.excerpt);
+      setCoverAlt(result.coverAlt);
+      // Bản tiếng Nga chưa có thân bài thì giữ nguyên thân bài tiếng Anh
+      if (result.content.some((b) => b.type !== "text" || b.html)) setBlocks(withKeys(result.content));
+      setNotice(t("Đã dịch từ tiếng Nga sang tiếng Anh. Kiểm tra lại rồi lưu bài. Chi phí AI: {cost}.", { cost: formatCost(result.cost) }));
+    } catch (e) {
+      setError(messageOf(e, t("Không dịch được bài viết.")));
+    } finally {
+      setBusy(null);
+    }
+  };
+
   const regenerate = async (key: number, imagePrompt: string) => {
     if (regenerating !== null) return;
     setRegenerating(key);
@@ -593,7 +628,14 @@ export function PostForm({ mode, initial, categories, people, currentUserId, can
                 {busy === "translate" ? t("Đang dịch… (khoảng 30 giây)") : t("Dịch tự động từ tiếng Việt")}
               </AdminButton>
             ) : (
-              <p className="text-sm leading-5 text-[#616161]">{t("Bản tiếng Anh: phần bỏ trống sẽ hiện tiếng Việt.")}</p>
+              <AdminButton
+                variant="outline"
+                disabled={busy !== null || !enTitle.trim()}
+                title={enTitle.trim() ? undefined : t("Viết bản tiếng Nga ở tab Русский trước rồi bấm để dịch sang tiếng Anh.")}
+                onClick={translateFromRussian}
+              >
+                {busy === "translate" ? t("Đang dịch… (khoảng 30 giây)") : t("Dịch tự động từ tiếng Nga")}
+              </AdminButton>
             )}
           </div>
 
