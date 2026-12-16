@@ -157,13 +157,14 @@ export async function translateFields({
   texts,
   meter,
   timeout,
-}: Call & Translation): Promise<Translation> {
+  from = "en",
+}: Call & Translation & { from?: "en" | "ru" }): Promise<Translation> {
   const result = await generateJson<Translation>({
     name: "post_translation",
     schema: TRANSLATE_SCHEMA,
     meter,
     timeout,
-    instructions: `You translate English articles from a Siberia (Russia) travel-guide website, run by a private guiding service with English- and Russian-speaking local guides, into natural, fluent Russian (Cyrillic) for Russian-speaking travellers. Write as a native Russian travel editor would, not word for word: keep the meaning, practical tone and SEO intent, and adapt keywords to how Russian speakers actually search. Keep brand names unchanged (do not transliterate them). Use the standard Russian names of places (Байкал, остров Ольхон, Иркутск, Листвянка, Алтай, Новосибирск, Красноярск, Транссибирская магистраль...). Keep numbers, currencies, temperatures and dates accurate, using Russian conventions (e.g. 15 февраля, −30 °C, 1 500 ₽).
+    instructions: from === "ru" ? RU_TO_EN_INSTRUCTIONS : `You translate English articles from a Siberia (Russia) travel-guide website, run by a private guiding service with English- and Russian-speaking local guides, into natural, fluent Russian (Cyrillic) for Russian-speaking travellers. Write as a native Russian travel editor would, not word for word: keep the meaning, practical tone and SEO intent, and adapt keywords to how Russian speakers actually search. Keep brand names unchanged (do not transliterate them). Use the standard Russian names of places (Байкал, остров Ольхон, Иркутск, Листвянка, Алтай, Новосибирск, Красноярск, Транссибирская магистраль...). Keep numbers, currencies, temperatures and dates accurate, using Russian conventions (e.g. 15 февраля, −30 °C, 1 500 ₽).
 - Translate title, excerpt and coverAlt. If a field is empty, return an empty string.
 - texts is an array of segments: translate each one and return an array with EXACTLY the same number of items, in the same order. Empty segments stay empty.
 - Segments containing HTML: keep every tag and attribute (including href) exactly as is, translate only the text between tags.`,
@@ -180,6 +181,12 @@ export async function translateFields({
     }),
   };
 }
+
+/** Chiều ngược lại: bài viết bằng tiếng Nga (ở tab Русский) dịch thành bản gốc tiếng Anh. */
+const RU_TO_EN_INSTRUCTIONS = `You translate Russian articles from a Siberia (Russia) travel-guide website, run by a private guiding service with English- and Russian-speaking local guides, into natural, fluent English for international travellers. Write as a native English travel editor would, not word for word: keep the meaning, practical tone and SEO intent, and adapt keywords to how English speakers actually search. Keep brand names unchanged. Use the standard English names of places (Lake Baikal, Olkhon Island, Irkutsk, Listvyanka, Altai, Novosibirsk, Krasnoyarsk, Trans-Siberian Railway...). Keep numbers, currencies, temperatures and dates accurate, using English conventions (e.g. 15 February, −30 °C, 1,500 ₽).
+- Translate title, excerpt and coverAlt. If a field is empty, return an empty string.
+- texts is an array of segments: translate each one and return an array with EXACTLY the same number of items, in the same order. Empty segments stay empty.
+- Segments containing HTML: keep every tag and attribute (including href) exactly as is, translate only the text between tags.`;
 
 /** Vẽ một ảnh từ prompt và lưu như ảnh tải lên; trả về URL. */
 export async function drawImage(prompt: string, { meter, timeout }: Call = {}): Promise<string> {

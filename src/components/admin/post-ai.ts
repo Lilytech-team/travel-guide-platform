@@ -216,10 +216,13 @@ export async function translatePost(
     content: PostContentBlock[];
   },
   t: AdminT = EN,
+  /** "ru": dịch bản tiếng Nga thành bản gốc tiếng Anh. */
+  from: "en" | "ru" = "en",
 ): Promise<{ title: string; excerpt: string; coverAlt: string; content: PostContentBlock[]; cost: Cost }> {
   const data = await askAi<{ title: string; excerpt: string; coverAlt: string; texts: string[] }>(
     {
       action: "translate",
+      from,
       title: input.title,
       excerpt: input.excerpt,
       coverAlt: input.coverAlt,

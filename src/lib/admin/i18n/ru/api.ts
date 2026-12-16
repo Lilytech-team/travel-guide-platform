@@ -127,6 +127,7 @@ const ru: Record<string, string> = {
   "Ảnh quá lớn (tối đa 5MB).": "Изображение слишком большое (максимум 5 МБ).",
   "File SVG không hợp lệ hoặc chứa mã script.": "Файл SVG недопустим или содержит скрипты.",
   "Không lưu được tệp. Vui lòng thử lại.": "Не удалось сохранить файл. Повторите попытку.",
+  "Bản tiếng Nga cần có tiêu đề để dịch.": "Для перевода у русской версии должен быть заголовок.",
 };
 
 export default ru;

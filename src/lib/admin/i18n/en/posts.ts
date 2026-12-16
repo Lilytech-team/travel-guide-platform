@@ -228,6 +228,11 @@ const en: Record<string, string> = {
   "Định dạng ảnh không được hỗ trợ.": "This image format is not supported.",
   "Ảnh quá lớn (tối đa {mb} MB).": "The image is too large (max {mb} MB).",
   "Không tải được ảnh lên. Vui lòng thử lại.": "Couldn't upload the image. Please try again.",
+  "Ghi đè bản tiếng Anh gốc?": "Overwrite the English version?",
+  "Tiêu đề, tóm tắt và nội dung tiếng Anh hiện tại sẽ được thay bằng bản dịch mới từ tiếng Nga.": "The current English title, excerpt and content will be replaced with a new translation from Russian.",
+  "Đã dịch từ tiếng Nga sang tiếng Anh. Kiểm tra lại rồi lưu bài. Chi phí AI: {cost}.": "Translated from Russian to English. Review it, then save the post. AI cost: {cost}.",
+  "Viết bản tiếng Nga ở tab Русский trước rồi bấm để dịch sang tiếng Anh.": "Write the Russian version in the Русский tab first, then click to translate it into English.",
+  "Dịch tự động từ tiếng Nga": "Auto-translate from Russian",
 };
 
 export default en;
