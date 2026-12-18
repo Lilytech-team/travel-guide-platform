@@ -44,6 +44,18 @@ lỗi, sửa lỗi được báo rồi chạy lại đúng lệnh cuối.
 
 Muốn chuyển dữ liệu từ server cũ thì làm theo [mục này](#chuyển-dữ-liệu-từ-server-cũ) trước khi mở site.
 
+### Thư mục `deploy/` (bộ khung dùng chung của team)
+
+| File | Vai trò |
+| --- | --- |
+| `deploy/install.sh` | Cài server lần đầu. **Dùng chung, không sửa theo project** |
+| `deploy/deploy.sh` | Cập nhật code: pull, cài thư viện, migrate, build, restart pm2. **Dùng chung** |
+| `deploy/app.conf` | Riêng project: tên app, cổng, database, lệnh migrate / seed |
+| `deploy/env.template` | Riêng project: khung `.env.production`; `install.sh` điền `{{DATABASE_URL}}`, `{{SECRET}}`, `{{SITE_URL}}`, `{{DOMAIN}}`, `{{ADMIN_EMAIL}}`, `{{ADMIN_PASSWORD}}`, `{{DATA_DIR}}`, `{{APP_NAME}}`, `{{PORT}}` |
+
+Nhiều project chạy chung một server được, miễn mỗi project có `APP_NAME`, `PORT`, `DB_NAME` và tên miền riêng.
+Sửa `install.sh` hoặc `deploy.sh` thì chép bản mới sang các project khác để giữ đồng bộ.
+
 ## Tóm tắt nhanh (cài tay)
 
 Chi tiết từng bước ở các mục bên dưới.

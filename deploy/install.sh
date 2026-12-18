@@ -1,26 +1,21 @@
 #!/usr/bin/env bash
 #
-# Cài toàn bộ site lên một VPS Ubuntu / Debian mới bằng một lệnh (chạy bằng root, trong thư mục code):
+# Cài app lên một VPS Ubuntu / Debian bằng một lệnh (chạy bằng root, trong thư mục code):
 #
 #   bash deploy/install.sh --domain tenmien.com --email ban@example.com
 #
+# Script DÙNG CHUNG cho các project Next.js + PostgreSQL + pm2 của team: không sửa file này theo project.
+# Phần riêng của project nằm ở deploy/app.conf (tên app, cổng, database…) và deploy/env.template.
+#
 # Làm lần lượt: cài Node 24, pm2, PostgreSQL, nginx, certbot, tường lửa, swap (máy ít RAM);
-# tạo database với mật khẩu ngẫu nhiên; tạo .env.production (hỏi email + mật khẩu admin đầu tiên);
+# tạo database với mật khẩu ngẫu nhiên; tạo file env từ env.template (hỏi tài khoản admin nếu template cần);
 # cấu hình nginx, xin HTTPS; rồi chạy deploy/deploy.sh --seed và bật pm2 cùng server.
 #
-# Chạy lại nhiều lần được: giữ nguyên .env.production, database và cấu hình nginx đã có.
-# Các lần cập nhật code sau chỉ cần: bash deploy/deploy.sh   (xem DEPLOY.md)
+# Chạy lại nhiều lần được: giữ nguyên file env, database và cấu hình nginx đã có.
+# Nhiều app trên cùng một server được, miễn mỗi app một PORT, DB_NAME và tên miền riêng.
+# Các lần cập nhật code sau chỉ cần: bash deploy/deploy.sh
 
 set -Eeuo pipefail
-
-APP_NAME=siberia-guide
-PORT=3400 # trùng deploy/deploy.sh
-DB_NAME=siberia_guide
-DB_USER=siberia
-DATA_DIR=/var/lib/siberia-guide
-NGINX_SITE=/etc/nginx/sites-available/siberia-guide
-
-DOMAIN="" EMAIL="" USE_SSL=1 USE_FIREWALL=1
 
 step() { printf '\n\033[1;34m==> %s\033[0m\n' "$*"; }
 warn() { printf '\033[1;33m[cảnh báo]\033[0m %s\n' "$*" >&2; }
@@ -39,6 +34,7 @@ Dùng: bash deploy/install.sh --domain <tên-miền> --email <email> [tùy chọ
 USAGE
 }
 
+DOMAIN="" EMAIL="" USE_SSL=1 USE_FIREWALL=1
 while [ $# -gt 0 ]; do
   case "$1" in
     --domain) DOMAIN="${2:-}"; shift 2 ;;
@@ -52,11 +48,18 @@ done
 
 cd "$(dirname "$0")/.."
 APP_DIR="$(pwd)"
-ENV_FILE="$APP_DIR/.env.production"
+[ -f deploy/app.conf ] || fail "Thiếu deploy/app.conf"
+[ -f deploy/env.template ] || fail "Thiếu deploy/env.template"
+# shellcheck source=/dev/null
+. deploy/app.conf
+for v in APP_NAME PORT DB_NAME DB_USER DATA_DIR ENV_FILE SITE_URL_VAR MIGRATE_CMD; do
+  [ -n "${!v:-}" ] || fail "deploy/app.conf thiếu $v"
+done
+ENV_PATH="$APP_DIR/$ENV_FILE"
+NGINX_SITE="/etc/nginx/sites-available/$APP_NAME"
 
 [ "$(id -u)" = 0 ] || fail "Cần chạy bằng root"
 command -v apt-get >/dev/null || fail "Server phải chạy Ubuntu hoặc Debian"
-[ -f package.json ] && grep -q '"name": "siberia-guide"' package.json || fail "Chạy script này trong thư mục code (vd. /var/www/siberia-guide)"
 
 norm_domain() {
   local d
@@ -65,11 +68,11 @@ norm_domain() {
 }
 DOMAIN="$(norm_domain "$DOMAIN")"
 
-# Lần chạy lại: lấy tên miền từ .env.production đã có.
-if [ -f "$ENV_FILE" ]; then
-  old="$(sed -n 's|^BETTER_AUTH_URL=["'\'']\{0,1\}https\{0,1\}://\([^/"'\'']*\).*|\1|p' "$ENV_FILE" | tail -1)"
+# Lần chạy lại: lấy tên miền từ file env đã có.
+if [ -f "$ENV_PATH" ]; then
+  old="$(sed -n "s|^$SITE_URL_VAR=[\"']\{0,1\}https\{0,1\}://\([^/\"']*\).*|\1|p" "$ENV_PATH" | tail -1)"
   if [ -n "$old" ]; then
-    [ -z "$DOMAIN" ] || [ "$DOMAIN" = "$old" ] || fail "Server đã cài với tên miền $old. Đổi tên miền: sửa BETTER_AUTH_URL trong $ENV_FILE và nginx (xem DEPLOY.md)"
+    [ -z "$DOMAIN" ] || [ "$DOMAIN" = "$old" ] || fail "App đã cài với tên miền $old. Đổi tên miền: sửa $SITE_URL_VAR trong $ENV_PATH và $NGINX_SITE"
     DOMAIN="$old"
   fi
 fi
@@ -85,6 +88,10 @@ if [ "$USE_SSL" = 1 ] && [ ! -f "/etc/letsencrypt/live/$DOMAIN/fullchain.pem" ] 
   [ -n "$EMAIL" ] || { USE_SSL=0; warn "Không có email: bỏ qua HTTPS."; }
 fi
 [ -z "$EMAIL" ] || [[ "$EMAIL" =~ ^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]+$ ]] || fail "Email không hợp lệ: $EMAIL"
+
+# Một cổng chỉ cho một app: báo lỗi nếu nginx của app khác đã dùng cổng này.
+other="$(grep -l "proxy_pass http://127.0.0.1:$PORT;" /etc/nginx/sites-available/* 2>/dev/null | grep -vx "$NGINX_SITE" || true)"
+[ -z "$other" ] || fail "Cổng $PORT đã được app khác dùng ($other). Đổi PORT trong deploy/app.conf"
 
 step "Cài phần mềm (Node 24, pm2, PostgreSQL, nginx, certbot)"
 export DEBIAN_FRONTEND=noninteractive
@@ -110,12 +117,12 @@ if [ "$USE_FIREWALL" = 1 ]; then
   ufw allow OpenSSH >/dev/null && ufw allow 'Nginx Full' >/dev/null && ufw --force enable
 fi
 
-step "Database"
+step "Database $DB_NAME"
 systemctl enable --now postgresql
 psql_q() { sudo -u postgres psql -tAc "$1"; }
-if [ -f "$ENV_FILE" ] && grep -q '^DATABASE_URL=' "$ENV_FILE"; then
-  echo "Giữ DATABASE_URL trong $ENV_FILE"
-  NEW_DB_URL=""
+NEW_DB_URL=""
+if [ -f "$ENV_PATH" ] && grep -q '^DATABASE_URL=.' "$ENV_PATH"; then
+  echo "Giữ DATABASE_URL trong $ENV_PATH"
 else
   db_pass="$(openssl rand -hex 24)"
   if [ "$(psql_q "SELECT 1 FROM pg_roles WHERE rolname='$DB_USER'")" = 1 ]; then
@@ -127,60 +134,49 @@ else
 fi
 [ "$(psql_q "SELECT 1 FROM pg_database WHERE datname='$DB_NAME'")" = 1 ] ||
   psql_q "CREATE DATABASE $DB_NAME OWNER $DB_USER" >/dev/null
-echo "Database $DB_NAME sẵn sàng"
 
 mkdir -p "$DATA_DIR"
 
-if [ ! -f "$ENV_FILE" ]; then
-  step "Tạo $ENV_FILE"
-  [ -t 0 ] || fail "Lần cài đầu cần nhập tài khoản admin: chạy lệnh trong cửa sổ terminal"
-  while :; do
-    read -r -p "Email admin đầu tiên: " admin_email
-    [[ "$admin_email" =~ ^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]+$ ]] && break
-    echo "Email không hợp lệ."
-  done
-  while :; do
-    read -r -s -p "Mật khẩu admin (ít nhất 8 ký tự, không có dấu \$ \" ' \\): " admin_pass; echo
-    if [ "${#admin_pass}" -lt 8 ]; then echo "Cần ít nhất 8 ký tự."; continue; fi
-    if [[ "$admin_pass" == *[\$\"\'\\]* ]]; then echo "Không dùng các dấu \$ \" ' \\."; continue; fi
-    read -r -s -p "Nhập lại mật khẩu: " admin_pass2; echo
-    [ "$admin_pass" = "$admin_pass2" ] && break
-    echo "Hai lần nhập không khớp."
-  done
+if [ ! -f "$ENV_PATH" ]; then
+  step "Tạo $ENV_PATH từ deploy/env.template"
+  tpl="$(cat deploy/env.template)"
+  admin_email="" admin_pass=""
+  if [[ "$tpl" == *"{{ADMIN_EMAIL}}"* ]]; then
+    [ -t 0 ] || fail "Lần cài đầu cần nhập tài khoản admin: chạy lệnh trong cửa sổ terminal"
+    while :; do
+      read -r -p "Email admin đầu tiên: " admin_email
+      [[ "$admin_email" =~ ^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]+$ ]] && break
+      echo "Email không hợp lệ."
+    done
+    while :; do
+      read -r -s -p "Mật khẩu admin (ít nhất 8 ký tự, không có dấu \$ \" ' \\): " admin_pass; echo
+      if [ "${#admin_pass}" -lt 8 ]; then echo "Cần ít nhất 8 ký tự."; continue; fi
+      if [[ "$admin_pass" == *[\$\"\'\\]* ]]; then echo "Không dùng các dấu \$ \" ' \\."; continue; fi
+      read -r -s -p "Nhập lại mật khẩu: " admin_pass2; echo
+      [ "$admin_pass" = "$admin_pass2" ] && break
+      echo "Hai lần nhập không khớp."
+    done
+  fi
   scheme=https; [ "$USE_SSL" = 1 ] || scheme=http
-  umask 077
-  cat > "$ENV_FILE" <<ENV
-DATABASE_URL=$NEW_DB_URL
-
-# Khoá ký phiên đăng nhập. Đổi khoá thì mọi người phải đăng nhập lại.
-BETTER_AUTH_SECRET=$(openssl rand -base64 32)
-# Domain thật, không có "/" ở cuối. Đổi thì phải build lại (bash deploy/deploy.sh --no-pull).
-BETTER_AUTH_URL=$scheme://$DOMAIN
-
-# Tài khoản admin đầu tiên, tạo bởi npm run db:seed. Đăng nhập xong nên đổi mật khẩu trong admin.
-ADMIN_EMAIL=$admin_email
-ADMIN_PASSWORD="$admin_pass"
-ADMIN_NAME="Siberia Guide team"
-
-TOPLIST_DATA_DIR=$DATA_DIR
-
-# Tuỳ chọn: AI viết bài, dịch, Chat AI. Thêm sau thì chạy: pm2 restart $APP_NAME --update-env
-OPENAI_API_KEY=
-
-# Tuỳ chọn: lưu ảnh lên Cloudflare R2 thay vì ổ đĩa (xem .env.example)
-R2_ACCOUNT_ID=
-R2_ACCESS_KEY_ID=
-R2_SECRET_ACCESS_KEY=
-R2_BUCKET=
-R2_PUBLIC_URL=
-ENV
-  umask 022
-  chmod 600 "$ENV_FILE"
-  echo "Đã tạo $ENV_FILE"
+  shopt -u patsub_replacement 2>/dev/null || true # bash 5.2: không coi "&" trong giá trị là ký tự đặc biệt
+  tpl="${tpl//\{\{DATABASE_URL\}\}/$NEW_DB_URL}"
+  tpl="${tpl//\{\{SECRET\}\}/$(openssl rand -base64 32)}"
+  tpl="${tpl//\{\{SITE_URL\}\}/$scheme://$DOMAIN}"
+  tpl="${tpl//\{\{DOMAIN\}\}/$DOMAIN}"
+  tpl="${tpl//\{\{ADMIN_EMAIL\}\}/$admin_email}"
+  tpl="${tpl//\{\{ADMIN_PASSWORD\}\}/$admin_pass}"
+  tpl="${tpl//\{\{DATA_DIR\}\}/$DATA_DIR}"
+  tpl="${tpl//\{\{APP_NAME\}\}/$APP_NAME}"
+  tpl="${tpl//\{\{PORT\}\}/$PORT}"
+  [[ "$tpl" != *"{{"* ]] || fail "deploy/env.template còn chỗ {{...}} không hiểu: $(grep -o '{{[A-Z_]*}}' deploy/env.template | sort -u | tr '\n' ' ')"
+  (umask 077 && printf '%s\n' "$tpl" > "$ENV_PATH")
+  echo "Đã tạo $ENV_PATH"
 elif [ -n "$NEW_DB_URL" ]; then
-  # Có .env.production nhưng thiếu DATABASE_URL: thêm vào.
-  printf '\nDATABASE_URL=%s\n' "$NEW_DB_URL" >> "$ENV_FILE"
+  # Có file env nhưng thiếu DATABASE_URL: thêm vào.
+  sed -i '/^DATABASE_URL=$/d' "$ENV_PATH"
+  printf '\nDATABASE_URL=%s\n' "$NEW_DB_URL" >> "$ENV_PATH"
 fi
+chmod 600 "$ENV_PATH"
 
 step "nginx"
 # Có www.<domain> trỏ DNS về server này thì phục vụ cả www.
@@ -208,7 +204,7 @@ NGINX
 else
   echo "Giữ cấu hình đã có: $NGINX_SITE"
 fi
-ln -sf "$NGINX_SITE" /etc/nginx/sites-enabled/siberia-guide
+ln -sf "$NGINX_SITE" "/etc/nginx/sites-enabled/$APP_NAME"
 nginx -t && systemctl reload nginx
 
 if [ "$USE_SSL" = 1 ] && [ ! -f "/etc/letsencrypt/live/$DOMAIN/fullchain.pem" ]; then
@@ -223,10 +219,10 @@ if [ "$USE_SSL" = 1 ] && [ ! -f "/etc/letsencrypt/live/$DOMAIN/fullchain.pem" ];
     warn "Chưa xin được HTTPS. Site vẫn chạy ở http. Trỏ DNS đúng rồi chạy lại lệnh cài là được."
 fi
 
-# Lần trước chưa có HTTPS, nay đã có: chuyển BETTER_AUTH_URL sang https (deploy.sh build lại ngay sau đây).
-if [ -f "/etc/letsencrypt/live/$DOMAIN/fullchain.pem" ] && grep -q "^BETTER_AUTH_URL=http://" "$ENV_FILE"; then
-  sed -i "s|^BETTER_AUTH_URL=http://|BETTER_AUTH_URL=https://|" "$ENV_FILE"
-  echo "BETTER_AUTH_URL chuyển sang https"
+# Lần trước chưa có HTTPS, nay đã có: chuyển địa chỉ web sang https (deploy.sh build lại ngay sau đây).
+if [ -f "/etc/letsencrypt/live/$DOMAIN/fullchain.pem" ] && grep -q "^$SITE_URL_VAR=http://" "$ENV_PATH"; then
+  sed -i "s|^$SITE_URL_VAR=http://|$SITE_URL_VAR=https://|" "$ENV_PATH"
+  echo "$SITE_URL_VAR chuyển sang https"
 fi
 
 step "Build và chạy app"
@@ -237,5 +233,5 @@ pm2 startup systemd -u root --hp /root >/dev/null
 pm2 save >/dev/null
 
 scheme=http; [ -f "/etc/letsencrypt/live/$DOMAIN/fullchain.pem" ] && scheme=https
-printf '\n\033[1;32m✓ Cài xong: %s://%s  –  quản trị: %s://%s/admin\033[0m\n' "$scheme" "$DOMAIN" "$scheme" "$DOMAIN"
+printf '\n\033[1;32m✓ Cài xong: %s://%s\033[0m\n' "$scheme" "$DOMAIN"
 echo "Cập nhật code về sau: cd $APP_DIR && bash deploy/deploy.sh"

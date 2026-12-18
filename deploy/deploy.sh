@@ -4,19 +4,16 @@
 # build rồi khởi động lại app bằng pm2. Lần đầu (chưa có tiến trình pm2) thì tạo mới.
 #
 #   bash deploy/deploy.sh            # cập nhật code thường ngày
-#   bash deploy/deploy.sh --seed     # lần cài đầu tiên: thêm bước tạo admin, vai trò, chuyên mục mặc định
-#   bash deploy/deploy.sh --no-pull  # build lại code đang có (vd. sau khi sửa .env.production)
+#   bash deploy/deploy.sh --seed     # thêm bước tạo dữ liệu ban đầu (SEED_CMD trong app.conf)
+#   bash deploy/deploy.sh --no-pull  # build lại code đang có (vd. sau khi sửa file env)
 #
-# Đổi tên tiến trình hoặc cổng: APP_NAME=... PORT=... bash deploy/deploy.sh
-# Xem DEPLOY.md để chuẩn bị server lần đầu.
+# Script DÙNG CHUNG cho các project của team: không sửa file này theo project, sửa deploy/app.conf.
+# Cài server lần đầu: bash deploy/install.sh (xem DEPLOY.md).
 
 set -euo pipefail
 
-APP_NAME="${APP_NAME:-siberia-guide}"
-PORT="${PORT:-3400}"
 SEED=0
 PULL=1
-
 for arg in "$@"; do
   case "$arg" in
     --seed) SEED=1 ;;
@@ -30,7 +27,14 @@ cd "$(dirname "$0")/.."
 step() { printf '\n\033[1;34m==> %s\033[0m\n' "$*"; }
 fail() { printf '\n\033[1;31m✗ %s\033[0m\n' "$*" >&2; exit 1; }
 
-[ -f .env.production ] || fail "Thiếu .env.production (xem DEPLOY.md, bước 5)."
+[ -f deploy/app.conf ] || fail "Thiếu deploy/app.conf"
+# shellcheck source=/dev/null
+. deploy/app.conf
+INSTALL_CMD="${INSTALL_CMD:-npm install --no-audit --no-fund}"
+BUILD_CMD="${BUILD_CMD:-npm run build}"
+HEALTH_PATH="${HEALTH_PATH:-/}"
+
+[ -f "$ENV_FILE" ] || fail "Thiếu $ENV_FILE. Cài lần đầu thì chạy: bash deploy/install.sh"
 command -v pm2 >/dev/null || fail "Chưa cài pm2: npm install -g pm2"
 
 if [ "$PULL" = 1 ]; then
@@ -38,36 +42,38 @@ if [ "$PULL" = 1 ]; then
   # `npm install` có thể ghi lại package-lock.json trên server; bỏ thay đổi đó để pull không bị chặn.
   git checkout -- package-lock.json 2>/dev/null || true
   git pull --ff-only || fail "git pull lỗi: trên server có thay đổi chưa commit hoặc nhánh đã lệch. Kiểm tra bằng git status."
+  # Code mới có thể đổi chính script này: chạy lại bản mới, không pull nữa.
+  exec bash deploy/deploy.sh --no-pull "$@"
 fi
 echo "Commit: $(git log -1 --format='%h %s')"
 
 step "Cài thư viện"
-# Không dùng `npm ci` (lockfile đang lệch); build và seed cần cả devDependencies.
-npm install --no-audit --no-fund
+# Mặc định `npm install` (build và seed cần cả devDependencies). Đổi bằng INSTALL_CMD trong app.conf.
+$INSTALL_CMD
 
 step "Migrate database"
-npm run db:migrate
+$MIGRATE_CMD
 
-if [ "$SEED" = 1 ]; then
+if [ "$SEED" = 1 ] && [ -n "${SEED_CMD:-}" ]; then
   step "Tạo dữ liệu ban đầu"
-  npm run db:seed
+  $SEED_CMD
 fi
 
 step "Build"
-npm run build
+$BUILD_CMD
 
 step "Khởi động lại app"
 if pm2 describe "$APP_NAME" >/dev/null 2>&1; then
   pm2 restart "$APP_NAME" --update-env
 else
+  # Script "start" trong package.json phải là `next start` (nhận -p và -H).
   pm2 start npm --name "$APP_NAME" -- start -- -p "$PORT" -H 127.0.0.1
   pm2 save
-  echo "Lần đầu: chạy 'pm2 startup' và lệnh nó in ra để app tự bật khi server khởi động lại."
 fi
 
 step "Kiểm tra"
 for _ in $(seq 1 30); do
-  code="$(curl -s -o /dev/null -w '%{http_code}' "http://127.0.0.1:$PORT/" || true)"
+  code="$(curl -s -o /dev/null -w '%{http_code}' "http://127.0.0.1:$PORT$HEALTH_PATH" || true)"
   if [ "$code" = 200 ]; then
     printf '\n\033[1;32m✓ Deploy xong, app trả về 200 ở cổng %s.\033[0m\n' "$PORT"
     exit 0
