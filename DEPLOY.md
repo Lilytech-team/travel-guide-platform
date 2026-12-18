@@ -7,7 +7,44 @@ mật khẩu database tự đặt.
 > Lúc build, Next.js prerender trang chủ, chuyên mục, bài viết… nên **build cần kết nối được database đã có
 > bảng**. Vì vậy build ngay trên server, sau khi đã tạo database và chạy migrate.
 
-## Tóm tắt nhanh
+## Cài bằng một lệnh (khuyên dùng)
+
+`scripts/install.sh` làm thay toàn bộ phần *Làm một lần khi cài server mới* bên dưới: cài phần mềm, thêm swap
+khi RAM ít, bật tường lửa, tạo database với mật khẩu ngẫu nhiên, tạo `.env.production` (hỏi email và mật khẩu
+admin đầu tiên), cấu hình nginx, xin HTTPS, build, chạy app và bật pm2 cùng server. Chạy lại nhiều lần được:
+script giữ nguyên `.env.production`, database và cấu hình nginx đã có.
+
+Trước khi cài, trỏ bản ghi `A` của `@` (và `www` nếu muốn) về IP server ([mục 1](#1-trỏ-domain-về-server)).
+
+**1. Token chỉ đọc cho repo private.** GitHub → *Settings* → *Developer settings* → *Fine-grained tokens* →
+*Generate new token*:
+
+- *Resource owner*: `Lilytech-team`.
+- *Repository access*: *Only select repositories* → `travel-guide-platform`.
+- *Permissions* → *Add permissions* → tích **Contents** → chọn **Read-only**.
+
+Thay cho token, có thể dùng deploy key ([mục 0](#0-chuẩn-bị)).
+
+**2. Trên server**, đăng nhập bằng root (SSH hoặc Web Console của nhà cung cấp), thay `<TOKEN>`, tên miền và
+email rồi chạy:
+
+```bash
+apt-get update && apt-get install -y git
+git config --global credential.helper store
+printf 'https://x-access-token:%s@github.com\n' '<TOKEN>' > ~/.git-credentials && chmod 600 ~/.git-credentials
+git clone https://github.com/Lilytech-team/travel-guide-platform.git /var/www/siberia-guide
+cd /var/www/siberia-guide && bash scripts/install.sh --domain tenmien.com --email ban@example.com
+```
+
+Mất khoảng 5–15 phút. Script hỏi email và mật khẩu cho tài khoản admin đầu tiên. Nếu cửa sổ bị ngắt hoặc có
+lỗi, sửa lỗi được báo rồi chạy lại đúng lệnh cuối.
+
+**3. Cập nhật code về sau:** `cd /var/www/siberia-guide && bash scripts/deploy.sh`. Token đã lưu trong
+`~/.git-credentials` nên `git pull` không hỏi gì. Token hết hạn thì tạo token mới và ghi đè vào file đó.
+
+Muốn chuyển dữ liệu từ server cũ thì làm theo [mục này](#chuyển-dữ-liệu-từ-server-cũ) trước khi mở site.
+
+## Tóm tắt nhanh (cài tay)
 
 Chi tiết từng bước ở các mục bên dưới.
 
