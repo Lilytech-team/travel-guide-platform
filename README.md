@@ -55,8 +55,8 @@ bản dịch vào file của nhóm màn hình tương ứng.
 
 ## Deploy lên server riêng (VPS)
 
-Xem [DEPLOY.md](DEPLOY.md): cài cả server Ubuntu bằng một lệnh `bash scripts/install.sh --domain tenmien.com --email ban@example.com`, gắn domain, HTTPS. Sau đó mỗi lần cập nhật chỉ cần
-`bash scripts/deploy.sh` trên server.
+Xem [DEPLOY.md](DEPLOY.md): cài cả server Ubuntu bằng một lệnh `bash deploy/install.sh --domain tenmien.com --email ban@example.com`, gắn domain, HTTPS. Sau đó mỗi lần cập nhật chỉ cần
+`bash deploy/deploy.sh` trên server.
 
 ## Deploy lên Railway
 

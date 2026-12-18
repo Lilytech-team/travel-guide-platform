@@ -2,19 +2,19 @@
 #
 # Cài toàn bộ site lên một VPS Ubuntu / Debian mới bằng một lệnh (chạy bằng root, trong thư mục code):
 #
-#   bash scripts/install.sh --domain tenmien.com --email ban@example.com
+#   bash deploy/install.sh --domain tenmien.com --email ban@example.com
 #
 # Làm lần lượt: cài Node 24, pm2, PostgreSQL, nginx, certbot, tường lửa, swap (máy ít RAM);
 # tạo database với mật khẩu ngẫu nhiên; tạo .env.production (hỏi email + mật khẩu admin đầu tiên);
-# cấu hình nginx, xin HTTPS; rồi chạy scripts/deploy.sh --seed và bật pm2 cùng server.
+# cấu hình nginx, xin HTTPS; rồi chạy deploy/deploy.sh --seed và bật pm2 cùng server.
 #
 # Chạy lại nhiều lần được: giữ nguyên .env.production, database và cấu hình nginx đã có.
-# Các lần cập nhật code sau chỉ cần: bash scripts/deploy.sh   (xem DEPLOY.md)
+# Các lần cập nhật code sau chỉ cần: bash deploy/deploy.sh   (xem DEPLOY.md)
 
 set -Eeuo pipefail
 
 APP_NAME=siberia-guide
-PORT=3400 # trùng scripts/deploy.sh
+PORT=3400 # trùng deploy/deploy.sh
 DB_NAME=siberia_guide
 DB_USER=siberia
 DATA_DIR=/var/lib/siberia-guide
@@ -29,7 +29,7 @@ trap 'fail "Lỗi ở dòng $LINENO. Sửa lỗi phía trên rồi chạy lại 
 
 usage() {
   cat <<'USAGE'
-Dùng: bash scripts/install.sh --domain <tên-miền> --email <email> [tùy chọn]
+Dùng: bash deploy/install.sh --domain <tên-miền> --email <email> [tùy chọn]
 
   --domain <tên-miền>   Tên miền chính, vd. tenmien.com (www.tenmien.com tự thêm nếu đã trỏ DNS)
   --email <email>       Email nhận thông báo của Let's Encrypt (bắt buộc khi xin HTTPS)
@@ -154,7 +154,7 @@ DATABASE_URL=$NEW_DB_URL
 
 # Khoá ký phiên đăng nhập. Đổi khoá thì mọi người phải đăng nhập lại.
 BETTER_AUTH_SECRET=$(openssl rand -base64 32)
-# Domain thật, không có "/" ở cuối. Đổi thì phải build lại (bash scripts/deploy.sh --no-pull).
+# Domain thật, không có "/" ở cuối. Đổi thì phải build lại (bash deploy/deploy.sh --no-pull).
 BETTER_AUTH_URL=$scheme://$DOMAIN
 
 # Tài khoản admin đầu tiên, tạo bởi npm run db:seed. Đăng nhập xong nên đổi mật khẩu trong admin.
@@ -230,7 +230,7 @@ if [ -f "/etc/letsencrypt/live/$DOMAIN/fullchain.pem" ] && grep -q "^BETTER_AUTH
 fi
 
 step "Build và chạy app"
-bash scripts/deploy.sh --no-pull --seed
+bash deploy/deploy.sh --no-pull --seed
 
 # pm2 tự bật app khi server khởi động lại.
 pm2 startup systemd -u root --hp /root >/dev/null
@@ -238,4 +238,4 @@ pm2 save >/dev/null
 
 scheme=http; [ -f "/etc/letsencrypt/live/$DOMAIN/fullchain.pem" ] && scheme=https
 printf '\n\033[1;32m✓ Cài xong: %s://%s  –  quản trị: %s://%s/admin\033[0m\n' "$scheme" "$DOMAIN" "$scheme" "$DOMAIN"
-echo "Cập nhật code về sau: cd $APP_DIR && bash scripts/deploy.sh"
+echo "Cập nhật code về sau: cd $APP_DIR && bash deploy/deploy.sh"
