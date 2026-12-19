@@ -209,6 +209,7 @@ export const ru: Dictionary = {
     homeTitle: "Люди, с которыми вы поедете",
     homeText: "Каждый гид живёт в Сибири уже много лет и хорошо знает погоду, дороги и местную культуру.",
     viewAll: "Познакомиться с командой",
+    viewAllCount: "Все гиды ({count})",
     viewProfile: "Открыть профиль",
     languages: "Языки",
     regions: "Регионы",

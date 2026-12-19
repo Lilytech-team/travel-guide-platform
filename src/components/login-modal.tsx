@@ -39,6 +39,9 @@ function authError(t: Dictionary, code: string | undefined, fallback: string) {
   }
 }
 
+/** Ảnh mặc định; đổi ở Admin → Cài đặt chung → Ảnh popup đăng nhập. */
+const LOGIN_IMAGE = "/images/home/hero-baikal.jpg";
+
 type LoginModalProps = {
   open: boolean;
   onClose: () => void;
@@ -47,7 +50,7 @@ type LoginModalProps = {
 export function LoginModal({ open, onClose }: LoginModalProps) {
   const router = useRouter();
   const { t, href } = useI18n();
-  const { brandName } = useSiteBrand();
+  const { brandName, loginImage } = useSiteBrand();
   const [tab, setTab] = useState<Tab>("login");
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
@@ -113,7 +116,14 @@ export function LoginModal({ open, onClose }: LoginModalProps) {
       >
         <div className="grid w-full overflow-hidden rounded-xl rounded-tr-none bg-surface md:h-[640px] md:grid-cols-2">
           <div className="relative hidden flex-col px-10 py-[38px] md:flex">
-            <Image src="/images/home/hero-baikal.jpg" alt="" fill sizes="480px" className="object-cover" />
+            <Image
+              src={loginImage || LOGIN_IMAGE}
+              alt=""
+              fill
+              sizes="480px"
+              unoptimized={Boolean(loginImage) && !loginImage.startsWith("/images/")}
+              className="object-cover"
+            />
             <div className="absolute inset-0 bg-[linear-gradient(180deg,#fff_25%,rgba(255,255,255,0)_45%)]" />
             <h2
               id="login-modal-title"

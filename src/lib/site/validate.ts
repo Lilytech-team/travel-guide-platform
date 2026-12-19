@@ -26,6 +26,8 @@ export function fieldError(field: SiteField, value: unknown): string | null {
   // Ảnh là file tải lên (/uploads/...) hoặc ảnh trên mạng
   if (field.type === "image" && !/^\/(?!\/)/.test(text) && !isHttpUrl(text)) return `${field.label} không hợp lệ.`;
   if (field.type === "color" && !HEX_COLOR_RE.test(text)) return `${field.label} phải là mã màu dạng #RRGGBB.`;
+  if (field.type === "choice" && !field.options?.some((option) => option.value === text))
+    return `${field.label} không hợp lệ.`;
   if (field.pattern && !new RegExp(field.pattern).test(text))
     return field.patternMessage ?? `${field.label} không hợp lệ.`;
   return null;

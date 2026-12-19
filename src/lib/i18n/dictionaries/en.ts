@@ -207,6 +207,7 @@ export const en = {
     homeTitle: "The people you travel with",
     homeText: "Every guide has lived in Siberia for years and knows the weather, the roads and the local culture.",
     viewAll: "Meet the team",
+    viewAllCount: "See all {count} guides",
     viewProfile: "View profile",
     languages: "Languages",
     regions: "Regions",

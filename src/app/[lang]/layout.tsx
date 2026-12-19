@@ -68,7 +68,7 @@ export default async function RootLayout({ children, params }: LayoutProps<"/[la
     <html lang={lang} className={`${fontClassName} ${inter.variable} ${playfair.variable}`} style={siteThemeStyle(general)}>
       <body className="site-ui min-h-full flex flex-col bg-surface font-sans text-ink">
         <I18nProvider locale={lang}>
-          <SiteBrandProvider brand={{ chatLogo: general.chatLogo, brandName }}>
+          <SiteBrandProvider brand={{ chatLogo: general.chatLogo, brandName, loginImage: general.loginImage }}>
             {children}
           </SiteBrandProvider>
           {/* Chừa chỗ cho thanh điều hướng nổi, tránh che footer trên mobile */}
