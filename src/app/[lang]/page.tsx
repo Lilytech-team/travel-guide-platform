@@ -19,6 +19,8 @@ import { DEFAULT_LOGOS } from "@/lib/site/theme";
 const DEFAULT_HERO = "/images/home/hero-baikal.jpg";
 const WHY_IMAGE = "/images/home/olkhon-summer.jpg";
 const LATEST_COUNT = 5;
+/** Trang chủ hiện tối đa 40 hướng dẫn viên (10 hàng × 4 trên máy tính); còn lại xem ở /guides. */
+const GUIDES_COUNT = 40;
 
 export async function generateMetadata(): Promise<Metadata> {
   const { locale } = await getI18n();
@@ -254,12 +256,21 @@ export default async function Home() {
                 </Link>
               </div>
               <ul className={`grid grid-cols-2 gap-x-4 gap-y-10 sm:gap-x-8 sm:gap-y-14 ${guides.length >= 4 ? "lg:grid-cols-4" : "lg:grid-cols-3"}`}>
-                {guides.map((guide) => (
+                {guides.slice(0, GUIDES_COUNT).map((guide) => (
                   <li key={guide.slug}>
                     <GuideCard guide={guide} href={href(`/guides/${guide.slug}`)} years={t.guides.years} />
                   </li>
                 ))}
               </ul>
+              {guides.length > GUIDES_COUNT && (
+                <Link
+                  href={href("/guides")}
+                  className="group flex items-center justify-center gap-3 self-center border border-ink/20 px-7 py-4 text-sm font-semibold tracking-[0.08em] text-ink uppercase transition-colors hover:border-ink"
+                >
+                  {format(t.guides.viewAllCount, { count: guides.length })}
+                  <span aria-hidden="true" className="transition-transform group-hover:translate-x-1">→</span>
+                </Link>
+              )}
             </div>
           </section>
         )}

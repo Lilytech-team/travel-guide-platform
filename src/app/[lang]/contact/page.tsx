@@ -81,10 +81,11 @@ export default async function ContactPage() {
                 className="relative block h-[240px] overflow-hidden bg-[#0b1722] sm:h-[342px]"
               >
                 <Image
-                  src={MAP_IMAGE}
+                  src={contact.mapImage || MAP_IMAGE}
                   alt=""
                   fill
                   sizes="(min-width: 1024px) 50vw, 100vw"
+                  unoptimized={Boolean(contact.mapImage) && !contact.mapImage.startsWith("/images/")}
                   className="object-cover transition-transform duration-700 ease-out hover:scale-[1.04]"
                 />
               </a>

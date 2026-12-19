@@ -399,6 +399,10 @@ const en: Record<string, string> = {
   "Rất lớn": "Extra large",
   "Chiều cao logo đã tải lên, máy tính / điện thoại: Nhỏ 40/32px · Vừa 48/40px · Lớn 56/44px · Rất lớn 64/48px.": "Height of the uploaded logo, desktop / mobile: Small 40/32px · Medium 48/40px · Large 56/44px · Extra large 64/48px.",
   "Chiều cao logo đã tải lên, máy tính / điện thoại: Nhỏ 48/40px · Vừa 56/48px · Lớn 72/56px · Rất lớn 88/64px.": "Height of the uploaded logo, desktop / mobile: Small 48/40px · Medium 56/48px · Large 72/56px · Extra large 88/64px.",
+  "Ảnh khung bản đồ": "Map image",
+  "Ảnh ở mục Địa chỉ, bấm vào mở Google Maps (vd. ảnh chụp bản đồ hoặc ảnh văn phòng). Ảnh ngang, rộng từ 1200px. Để trống thì dùng ảnh mặc định.": "Image in the Address block that opens Google Maps when clicked (e.g. a map screenshot or a photo of the office). Landscape, at least 1200px wide. Leave blank to use the default image.",
+  "Ảnh popup đăng nhập": "Login popup image",
+  "Ảnh bên cạnh form trong cửa sổ đăng nhập / đăng ký của khách. Nên dùng ảnh dọc, rộng từ 960px, nén dưới 400 KB. Để trống thì dùng ảnh mặc định.": "Image next to the form in the visitor sign-in / sign-up window. Use a portrait image at least 960px wide, compressed below 400 KB. Leave blank to use the default image.",
 };
 
 export default en;

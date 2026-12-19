@@ -32,6 +32,8 @@ const GENERAL_DEFAULTS = {
   /** Rỗng thì dùng /favicon.ico mặc định. */
   favicon: "",
   chatLogo: "",
+  /** Ảnh cạnh form trong popup đăng nhập; rỗng thì dùng ảnh mặc định. */
+  loginImage: "",
   /** Icon khi cài trang quản trị thành ứng dụng (PWA). Rỗng thì dùng bộ icon mặc định trong /public/cms. */
   pwaIcon: "",
 };
@@ -100,6 +102,8 @@ const CONTACT_DEFAULTS = {
   address: "Irkutsk, Russia",
   hours: "09:00 - 21:00 (Irkutsk time, UTC+8)",
   mapUrl: "https://www.google.com/maps/search/?api=1&query=Irkutsk",
+  /** Ảnh khung bản đồ ở mục Địa chỉ; rỗng thì dùng ảnh mặc định. */
+  mapImage: "",
 };
 
 /**
@@ -369,6 +373,13 @@ export const SITE_PAGES: Record<SiteKey, SitePage> = {
         subtitle: LOGO_HINT,
         upload: true,
         fields: [{ name: "chatLogo", label: "Logo AI", type: "image", svg: true }],
+      },
+      {
+        title: "Ảnh popup đăng nhập",
+        subtitle:
+          "Ảnh bên cạnh form trong cửa sổ đăng nhập / đăng ký của khách. Nên dùng ảnh dọc, rộng từ 960px, nén dưới 400 KB. Để trống thì dùng ảnh mặc định.",
+        upload: true,
+        fields: [{ name: "loginImage", label: "Ảnh popup đăng nhập", type: "image" }],
       },
     ],
   },
@@ -642,6 +653,12 @@ export const SITE_PAGES: Record<SiteKey, SitePage> = {
             required: true,
             max: 2000,
             hint: "Mở địa chỉ trên Google Maps, bấm Chia sẻ rồi sao chép đường liên kết.",
+          },
+          {
+            name: "mapImage",
+            label: "Ảnh khung bản đồ",
+            type: "image",
+            hint: "Ảnh ở mục Địa chỉ, bấm vào mở Google Maps (vd. ảnh chụp bản đồ hoặc ảnh văn phòng). Ảnh ngang, rộng từ 1200px. Để trống thì dùng ảnh mặc định.",
           },
         ],
       },
