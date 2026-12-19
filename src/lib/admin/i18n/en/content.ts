@@ -294,7 +294,6 @@ const en: Record<string, string> = {
   "Ảnh nền": "Background image",
   "Ảnh ngang, tối thiểu 1920×1080, nên nén dưới 400 KB. Để trống thì dùng nền minh hoạ mặc định.": "Landscape image, at least 1920×1080, ideally compressed below 400 KB. Leave blank to use the default illustration.",
   "Nút chính (tới trang Hướng dẫn viên)": "Primary button (to Guides page)",
-  "Hỗ trợ PNG, JPG, SVG, tối đa 2 MB. Logo hiện cao 40–56px: nên dùng logo nằm ngang, cắt sát mép (không chừa viền trống hay nền trong suốt thừa), ảnh cao từ 120px.": "Supports PNG, JPG and SVG, max 2 MB. The logo is shown 40–56px tall: use a horizontal logo cropped tight to its edges (no empty margins or extra transparent background), at least 120px tall.",
   "Ảnh cạnh danh sách lý do, hiện theo khung dọc 4:5. Nên dùng ảnh dọc, rộng từ 1000px, nén dưới 400 KB. Để trống thì dùng ảnh mặc định.": "Image next to the list of reasons, shown in a 4:5 portrait frame. Use a portrait image at least 1000px wide, compressed below 400 KB. Leave blank to use the default image.",
   "Ảnh nền của dải “Đặt hướng dẫn viên”, dùng chung ở trang chủ, chuyên mục, bài viết và hướng dẫn viên. Ảnh ngang, rộng từ 1920px, nén dưới 400 KB. Để trống thì dùng ảnh mặc định.": "Background of the “Book a guide” band, shared by the home, destination, article and guide pages. Landscape image at least 1920px wide, compressed below 400 KB. Leave blank to use the default image.",
   "Ảnh minh hoạ": "Illustration image",
@@ -392,6 +391,14 @@ const en: Record<string, string> = {
   "{label} không đúng định dạng email.": "{label} is not a valid email address.",
   "{label} phải là đường dẫn bắt đầu bằng http:// hoặc https://.": "{label} must be a URL starting with http:// or https://.",
   "{label} phải là mã màu dạng #RRGGBB.": "{label} must be a colour code in #RRGGBB format.",
+  "Hỗ trợ PNG, JPG, SVG, tối đa 2 MB. Nên dùng logo nằm ngang, cắt sát mép (không chừa viền trống hay nền trong suốt thừa), ảnh cao từ 120px. Chọn độ to ở ô “Cỡ logo” bên dưới.": "Supports PNG, JPG and SVG, max 2 MB. Use a horizontal logo cropped tight to its edges (no empty margins or extra transparent background), at least 120px tall. Pick how big it shows in “Logo size” below.",
+  "Cỡ logo": "Logo size",
+  "Nhỏ": "Small",
+  "Vừa": "Medium",
+  "Lớn": "Large",
+  "Rất lớn": "Extra large",
+  "Chiều cao logo đã tải lên, máy tính / điện thoại: Nhỏ 40/32px · Vừa 48/40px · Lớn 56/44px · Rất lớn 64/48px.": "Height of the uploaded logo, desktop / mobile: Small 40/32px · Medium 48/40px · Large 56/44px · Extra large 64/48px.",
+  "Chiều cao logo đã tải lên, máy tính / điện thoại: Nhỏ 48/40px · Vừa 56/48px · Lớn 72/56px · Rất lớn 88/64px.": "Height of the uploaded logo, desktop / mobile: Small 48/40px · Medium 56/48px · Large 72/56px · Extra large 88/64px.",
 };
 
 export default en;

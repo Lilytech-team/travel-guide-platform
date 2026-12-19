@@ -2,12 +2,13 @@ import Image from "next/image";
 import Link from "next/link";
 import { getI18n } from "@/lib/i18n/server";
 import { getSiteContent } from "@/lib/site/store";
+import { headerLogoClass } from "@/lib/site/logo-size";
 import { DEFAULT_LOGOS } from "@/lib/site/theme";
 import { LanguageSwitcher } from "./language-switcher";
 import { LoginButton } from "./login-button";
 
 export async function Navbar() {
-  const [{ t, href }, { headerLogo }] = await Promise.all([getI18n(), getSiteContent("general")]);
+  const [{ t, href }, { headerLogo, headerLogoSize }] = await Promise.all([getI18n(), getSiteContent("general")]);
   const links = [
     { href: href("/blog"), label: t.nav.posts },
     { href: href("/#diem-den"), label: t.nav.destinations },
@@ -22,7 +23,7 @@ export async function Navbar() {
         <div className="flex items-center gap-8 xl:gap-12">
           <Link href={href("/")} aria-label={t.nav.home} className="shrink-0">
             {headerLogo ? (
-              // Logo tải lên có tỉ lệ bất kỳ: cao 40px (mobile) / 48px, chiều rộng theo ảnh. Header cao 72px.
+              // Logo tải lên có tỉ lệ bất kỳ: chiều cao theo ô "Cỡ logo", chiều rộng theo ảnh. Header cao 72px.
               <Image
                 src={headerLogo}
                 alt="Logo"
@@ -30,7 +31,7 @@ export async function Navbar() {
                 height={48}
                 priority
                 unoptimized
-                className="h-10 w-auto max-w-[180px] object-contain object-left sm:h-12 sm:max-w-[300px]"
+                className={`w-auto object-contain object-left ${headerLogoClass(headerLogoSize)}`}
               />
             ) : (
               <Image

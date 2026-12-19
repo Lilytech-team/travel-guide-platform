@@ -183,7 +183,7 @@ export function GuideModal({ guide, takenSlugs, onClose, onSave, onDelete }: Gui
         <Field label={label} htmlFor={`guide-${key}`} hint={hint}>
           {input(`guide-${key}`, key)}
         </Field>
-        <Field label={`${label} (EN)`} htmlFor={`guide-${keyRu}`}>
+        <Field label={`${label} (RU)`} htmlFor={`guide-${keyRu}`}>
           {input(`guide-${keyRu}`, keyRu, form[key].trim())}
         </Field>
       </div>

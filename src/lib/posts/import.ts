@@ -198,7 +198,7 @@ export async function readImportRow(row: PostSheetRow, ctx: ImportContext) {
   else if (content.length === 0) warnings.push("Bài chưa có nội dung.");
 
   let ru: PostRu | null = null;
-  const contentRu = readBody(value("contentRu"), warnings, "Nội dung (EN)");
+  const contentRu = readBody(value("contentRu"), warnings, "Nội dung (RU)");
   if (!contentRu) errors.push("Nội dung tiếng Anh quá dài.");
   else {
     const filled = Object.entries({

@@ -5,6 +5,7 @@
  */
 
 import { SITE_TEXT_RU } from "./defaults-text";
+import { LOGO_SIZE_OPTIONS } from "./logo-size";
 
 export const SITE_KEYS = ["general", "footer", "home", "blog", "contact", "ads", "seo", "mobileNav"] as const;
 export type SiteKey = (typeof SITE_KEYS)[number];
@@ -25,6 +26,9 @@ const GENERAL_DEFAULTS = {
   /** Ảnh rỗng thì dùng ảnh mặc định trong /public/images. */
   headerLogo: "",
   footerLogo: "",
+  /** Cỡ hiển thị của logo đã tải lên, xem `@/lib/site/logo-size`. */
+  headerLogoSize: "md",
+  footerLogoSize: "md",
   /** Rỗng thì dùng /favicon.ico mặc định. */
   favicon: "",
   chatLogo: "",
@@ -175,7 +179,7 @@ export type SiteContents = typeof SITE_DEFAULTS;
 export type SiteValue = string | boolean;
 export type SiteValues = Record<string, SiteValue>;
 
-export type SiteFieldType = "text" | "textarea" | "email" | "url" | "image" | "switch" | "color";
+export type SiteFieldType = "text" | "textarea" | "email" | "url" | "image" | "switch" | "color" | "choice";
 
 export type SiteField = {
   name: string;
@@ -192,6 +196,10 @@ export type SiteField = {
   svg?: boolean;
   /** Ảnh: giá trị mặc định, hiện nút "Khôi phục mặc định" khi đã đổi. */
   defaultValue?: string;
+  /** Ô chọn (`choice`): các lựa chọn, giá trị lưu là `value`. */
+  options?: { value: string; label: string }[];
+  /** Ô chọn cỡ logo: xem trước logo của cùng thẻ ở cỡ đang chọn. */
+  logoPreview?: "header" | "footer";
 };
 
 /** Ô chữ có bản tiếng Anh; mã (GA, xác minh… có `pattern`), email, đường dẫn, ảnh, bật/tắt dùng chung. */
@@ -211,7 +219,7 @@ export type SitePage = { title: string; sections: SiteSection[] };
 const LOGO_HINT = "Hỗ trợ định dạng PNG, JPG, SVG. Dung lượng tối đa 2 MB.";
 /** Logo header/footer hiện theo chiều cao cố định, nên viền trống quanh logo làm logo trông nhỏ đi. */
 const LOGO_BAR_HINT =
-  "Hỗ trợ PNG, JPG, SVG, tối đa 2 MB. Logo hiện cao 40–56px: nên dùng logo nằm ngang, cắt sát mép (không chừa viền trống hay nền trong suốt thừa), ảnh cao từ 120px.";
+  "Hỗ trợ PNG, JPG, SVG, tối đa 2 MB. Nên dùng logo nằm ngang, cắt sát mép (không chừa viền trống hay nền trong suốt thừa), ảnh cao từ 120px. Chọn độ to ở ô “Cỡ logo” bên dưới.";
 
 /** Các mục của thanh điều hướng dưới cùng trên mobile, theo thứ tự hiển thị. */
 export const MOBILE_NAV_ITEMS = [
@@ -313,13 +321,35 @@ export const SITE_PAGES: Record<SiteKey, SitePage> = {
         title: "Logo header",
         subtitle: LOGO_BAR_HINT,
         upload: true,
-        fields: [{ name: "headerLogo", label: "Logo header", type: "image", svg: true }],
+        fields: [
+          { name: "headerLogo", label: "Logo header", type: "image", svg: true },
+          {
+            name: "headerLogoSize",
+            label: "Cỡ logo",
+            type: "choice",
+            required: true,
+            options: LOGO_SIZE_OPTIONS,
+            logoPreview: "header",
+            hint: "Chiều cao logo đã tải lên, máy tính / điện thoại: Nhỏ 40/32px · Vừa 48/40px · Lớn 56/44px · Rất lớn 64/48px.",
+          },
+        ],
       },
       {
         title: "Logo footer",
         subtitle: LOGO_BAR_HINT,
         upload: true,
-        fields: [{ name: "footerLogo", label: "Logo footer", type: "image", svg: true }],
+        fields: [
+          { name: "footerLogo", label: "Logo footer", type: "image", svg: true },
+          {
+            name: "footerLogoSize",
+            label: "Cỡ logo",
+            type: "choice",
+            required: true,
+            options: LOGO_SIZE_OPTIONS,
+            logoPreview: "footer",
+            hint: "Chiều cao logo đã tải lên, máy tính / điện thoại: Nhỏ 48/40px · Vừa 56/48px · Lớn 72/56px · Rất lớn 88/64px.",
+          },
+        ],
       },
       {
         title: "Favicon",

@@ -3,6 +3,7 @@ import Link from "next/link";
 import { getI18n } from "@/lib/i18n/server";
 import { listVisiblePages } from "@/lib/pages/store";
 import { listPublicCategoryDetails } from "@/lib/posts/public";
+import { footerLogoClass } from "@/lib/site/logo-size";
 import { getSiteContent } from "@/lib/site/store";
 import type { FooterContent } from "@/lib/site/types";
 import { NewsletterForm } from "./newsletter-form";
@@ -16,7 +17,7 @@ const SOCIALS: { label: string; field: keyof FooterContent; icon: string; size: 
 /** Footer của site công khai; chữ, thông tin công ty và mạng xã hội sửa ở "Thương hiệu và footer". */
 export async function Footer() {
   const { locale, t, href } = await getI18n();
-  const [footer, { footerLogo }, pages, destinations] = await Promise.all([
+  const [footer, { footerLogo, footerLogoSize }, pages, destinations] = await Promise.all([
     getSiteContent("footer", locale),
     getSiteContent("general"),
     listVisiblePages(locale),
@@ -59,7 +60,7 @@ export async function Footer() {
                 width={240}
                 height={56}
                 unoptimized
-                className="h-12 w-auto max-w-[260px] object-contain object-left sm:h-14 sm:max-w-[300px]"
+                className={`w-auto object-contain object-left ${footerLogoClass(footerLogoSize)}`}
               />
             ) : (
               // Logo mặc định là chữ tối, không hợp nền footer tối: hiện tên thương hiệu
