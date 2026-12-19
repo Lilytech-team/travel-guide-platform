@@ -22,15 +22,15 @@ export async function Navbar() {
         <div className="flex items-center gap-8 xl:gap-12">
           <Link href={href("/")} aria-label={t.nav.home} className="shrink-0">
             {headerLogo ? (
-              // Logo tải lên có tỉ lệ bất kỳ: giữ chiều cao, chiều rộng theo ảnh
+              // Logo tải lên có tỉ lệ bất kỳ: cao 40px (mobile) / 48px, chiều rộng theo ảnh. Header cao 72px.
               <Image
                 src={headerLogo}
                 alt="Logo"
-                width={157}
-                height={32}
+                width={240}
+                height={48}
                 priority
                 unoptimized
-                className="h-6 w-auto max-w-40 object-contain object-left sm:h-8 sm:max-w-[220px]"
+                className="h-10 w-auto max-w-[180px] object-contain object-left sm:h-12 sm:max-w-[300px]"
               />
             ) : (
               <Image

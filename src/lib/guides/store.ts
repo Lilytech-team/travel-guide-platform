@@ -13,6 +13,7 @@ export async function listGuidesForAdmin(): Promise<Guide[]> {
       slug: tourGuide.slug,
       name: tourGuide.name,
       photo: tourGuide.photo,
+      gallery: tourGuide.gallery,
       title: tourGuide.title,
       languages: tourGuide.languages,
       regions: tourGuide.regions,

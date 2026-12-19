@@ -213,6 +213,8 @@ export const en = {
     experience: "Experience",
     years: "{count} years",
     about: "About",
+    gallery: "On tour",
+    photoOf: "Photo {index} of {name}",
     book: "Travel with {name}",
     others: "Other guides",
     empty: "Our guide profiles are coming soon.",

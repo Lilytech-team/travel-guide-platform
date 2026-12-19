@@ -29,6 +29,13 @@
       "when": 1797405601000,
       "tag": "0003_category_image",
       "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1797664885032,
+      "tag": "0004_guide_gallery",
+      "breakpoints": true
     }
   ]
 }

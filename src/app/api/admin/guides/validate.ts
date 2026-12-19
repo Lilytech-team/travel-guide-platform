@@ -2,7 +2,7 @@ import { NextResponse } from "next/server";
 import type { AdminT } from "@/lib/admin/i18n";
 import type { GuideRu } from "@/lib/i18n/content";
 import { guideSlugTaken } from "@/lib/guides/store";
-import { MAX_GUIDE_BIO, MAX_GUIDE_SUMMARY, type GuideInput } from "@/lib/guides/types";
+import { MAX_GUIDE_BIO, MAX_GUIDE_GALLERY, MAX_GUIDE_SUMMARY, type GuideInput } from "@/lib/guides/types";
 import { toSlug } from "@/lib/slug";
 
 /** Ảnh phải là file đã tải lên hoặc ảnh có sẵn của site, không nhận link ngoài lạ. */
@@ -32,6 +32,15 @@ export async function readGuide(
   const photo = text("photo", 500);
   if (!isImagePath(photo)) return fail(t("Ảnh không hợp lệ."));
 
+  const rawGallery = Array.isArray(body.gallery) ? body.gallery : [];
+  const gallery = [
+    ...new Set(rawGallery.filter((item): item is string => typeof item === "string").map((item) => item.trim().slice(0, 500))),
+  ].filter(Boolean);
+  if (gallery.length > MAX_GUIDE_GALLERY) {
+    return fail(t("Album chỉ được tối đa {count} ảnh.", { count: MAX_GUIDE_GALLERY }));
+  }
+  if (!gallery.every(isImagePath)) return fail(t("Ảnh không hợp lệ."));
+
   const years = body.experienceYears;
   const experienceYears =
     years === null || years === "" || years === undefined ? null : Math.round(Number(years));
@@ -57,6 +66,7 @@ export async function readGuide(
       slug,
       name,
       photo,
+      gallery,
       title: text("title", 120),
       languages: text("languages", 200),
       regions: text("regions", 200),

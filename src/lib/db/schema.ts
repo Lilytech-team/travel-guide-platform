@@ -352,6 +352,8 @@ export const tourGuide = pgTable("tour_guide", {
   name: text("name").notNull(),
   /** Ảnh chân dung; rỗng thì site hiện chữ cái đầu của tên. */
   photo: text("photo").notNull().default(""),
+  /** Ảnh thêm (album) hiện ở trang hồ sơ, theo thứ tự tải lên. */
+  gallery: jsonb("gallery").$type<string[]>().notNull().default([]),
   /** Chức danh ngắn, vd. "Hướng dẫn viên chính tại Irkutsk". */
   title: text("title").notNull().default(""),
   /** Ngôn ngữ dẫn tour, cách nhau bằng dấu phẩy. */

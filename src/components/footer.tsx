@@ -56,10 +56,10 @@ export async function Footer() {
               <Image
                 src={footerLogo}
                 alt={footer.brandName}
-                width={135}
-                height={32}
+                width={240}
+                height={56}
                 unoptimized
-                className="h-8 w-auto max-w-[220px] object-contain object-left"
+                className="h-12 w-auto max-w-[260px] object-contain object-left sm:h-14 sm:max-w-[300px]"
               />
             ) : (
               // Logo mặc định là chữ tối, không hợp nền footer tối: hiện tên thương hiệu

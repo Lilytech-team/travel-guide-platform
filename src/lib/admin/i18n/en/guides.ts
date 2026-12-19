@@ -49,6 +49,12 @@ const en: Record<string, string> = {
   "Ảnh không hợp lệ.": "Invalid photo.",
   "Số năm kinh nghiệm phải từ 0 đến 60.": "Years of experience must be between 0 and 60.",
   "Hướng dẫn viên không còn tồn tại.": "This tour guide no longer exists.",
+  "Album chỉ được tối đa {count} ảnh.": "The album can hold at most {count} photos.",
+  "Album ảnh ({count}/{max})": "Photo album ({count}/{max})",
+  "Ảnh dẫn tour, ảnh với khách… hiện ở trang hồ sơ. Chọn được nhiều ảnh một lần; dùng mũi tên để đổi thứ tự.": "Tour photos, photos with guests… shown on the profile page. You can pick several photos at once; use the arrows to reorder.",
+  "Đưa lên trước": "Move earlier",
+  "Đưa ra sau": "Move later",
+  "Thêm ảnh": "Add photos",
 };
 
 export default en;

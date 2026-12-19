@@ -215,6 +215,8 @@ export const ru: Dictionary = {
     experience: "Опыт",
     years: "{count} лет",
     about: "О гиде",
+    gallery: "В поездках",
+    photoOf: "Фото {index}: {name}",
     book: "Поехать с гидом: {name}",
     others: "Другие гиды",
     empty: "Профили наших гидов скоро появятся.",
