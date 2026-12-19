@@ -49,6 +49,12 @@ const ru: Record<string, string> = {
   "Ảnh không hợp lệ.": "Недопустимое фото.",
   "Số năm kinh nghiệm phải từ 0 đến 60.": "Стаж должен быть от 0 до 60 лет.",
   "Hướng dẫn viên không còn tồn tại.": "Этот гид больше не существует.",
+  "Album chỉ được tối đa {count} ảnh.": "В альбоме может быть не больше {count} фото.",
+  "Album ảnh ({count}/{max})": "Фотоальбом ({count}/{max})",
+  "Ảnh dẫn tour, ảnh với khách… hiện ở trang hồ sơ. Chọn được nhiều ảnh một lần; dùng mũi tên để đổi thứ tự.": "Фото с туров, с гостями… показываются на странице профиля. Можно выбрать сразу несколько фото; порядок меняется стрелками.",
+  "Đưa lên trước": "Переместить раньше",
+  "Đưa ra sau": "Переместить позже",
+  "Thêm ảnh": "Добавить фото",
 };
 
 export default ru;

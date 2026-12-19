@@ -2,6 +2,8 @@ import type { GuideRu } from "@/lib/i18n/content";
 
 export const MAX_GUIDE_SUMMARY = 400;
 export const MAX_GUIDE_BIO = 6000;
+/** Số ảnh tối đa trong album của một hướng dẫn viên. */
+export const MAX_GUIDE_GALLERY = 30;
 
 /** Các trường chữ có bản tiếng Anh. */
 export const GUIDE_TEXT_FIELDS = ["title", "languages", "regions", "summary", "bio"] as const;
@@ -11,6 +13,8 @@ export type GuideInput = {
   slug: string;
   name: string;
   photo: string;
+  /** Ảnh thêm hiện ở trang hồ sơ. */
+  gallery: string[];
   title: string;
   languages: string;
   regions: string;
@@ -37,6 +41,7 @@ export type PublicGuide = {
   slug: string;
   name: string;
   photo: string;
+  gallery: string[];
   title: string;
   languages: string[];
   regions: string[];

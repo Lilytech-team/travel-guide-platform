@@ -22,6 +22,7 @@ function toPublic(row: GuideRow, locale: Locale): PublicGuide {
     slug: row.slug,
     name: row.name,
     photo: row.photo,
+    gallery: row.gallery ?? [],
     title: text.title,
     languages: splitList(text.languages),
     regions: splitList(text.regions),

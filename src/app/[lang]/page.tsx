@@ -19,7 +19,6 @@ import { DEFAULT_LOGOS } from "@/lib/site/theme";
 const DEFAULT_HERO = "/images/home/hero-baikal.jpg";
 const WHY_IMAGE = "/images/home/olkhon-summer.jpg";
 const LATEST_COUNT = 5;
-const GUIDES_COUNT = 4;
 
 export async function generateMetadata(): Promise<Metadata> {
   const { locale } = await getI18n();
@@ -44,6 +43,7 @@ export default async function Home() {
   const [lead, ...more] = latest;
   // Ảnh hero cũ (hình vẽ SVG) thay bằng ảnh thật; ảnh tải lên ở trang quản trị vẫn được dùng
   const heroImage = home.heroImage && !home.heroImage.endsWith(".svg") ? home.heroImage : DEFAULT_HERO;
+  const whyImage = home.whyImage || WHY_IMAGE;
   const highlights = t.home.highlights.split("|");
   const reasons = [
     { title: home.why1Title, text: home.why1Text },
@@ -254,7 +254,7 @@ export default async function Home() {
                 </Link>
               </div>
               <ul className={`grid grid-cols-2 gap-x-4 gap-y-10 sm:gap-x-8 sm:gap-y-14 ${guides.length >= 4 ? "lg:grid-cols-4" : "lg:grid-cols-3"}`}>
-                {guides.slice(0, GUIDES_COUNT).map((guide) => (
+                {guides.map((guide) => (
                   <li key={guide.slug}>
                     <GuideCard guide={guide} href={href(`/guides/${guide.slug}`)} years={t.guides.years} />
                   </li>
@@ -268,7 +268,14 @@ export default async function Home() {
           <section aria-labelledby="why-title" className="bg-[#f6f3ee]">
             <div className="mx-auto grid max-w-[1320px] items-center gap-12 px-5 py-20 lg:grid-cols-12 lg:gap-16 lg:px-10 lg:py-28">
               <div className="relative aspect-[4/5] overflow-hidden lg:col-span-5">
-                <Image src={WHY_IMAGE} alt="" fill sizes="(min-width: 1024px) 40vw, 100vw" className="object-cover" />
+                <Image
+                  src={whyImage}
+                  alt=""
+                  fill
+                  sizes="(min-width: 1024px) 40vw, 100vw"
+                  unoptimized={!whyImage.startsWith("/images/")}
+                  className="object-cover"
+                />
               </div>
               <div className="flex flex-col gap-10 lg:col-span-7">
                 <SectionHeading id="why-title" eyebrow={t.home.whyEyebrow} title={home.whyTitle} />

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { BookingBand } from "@/components/booking-band";
@@ -146,6 +147,30 @@ export default async function GuidePage({ params }: PageProps<"/[lang]/guides/[s
                     {paragraph}
                   </p>
                 ))}
+              </section>
+            )}
+
+            {guide.gallery.length > 0 && (
+              <section aria-labelledby="guide-gallery" className="flex flex-col gap-5">
+                <h2 id="guide-gallery" className="font-display text-3xl font-medium text-ink">
+                  {t.guides.gallery}
+                </h2>
+                <ul className="grid grid-cols-2 gap-2 sm:grid-cols-3 sm:gap-3">
+                  {guide.gallery.map((src, i) => (
+                    <li key={src} className="relative aspect-square overflow-hidden bg-[#0b1722]">
+                      <a href={src} target="_blank" rel="noopener" className="group block size-full">
+                        <Image
+                          src={src}
+                          alt={format(t.guides.photoOf, { index: i + 1, name: guide.name })}
+                          fill
+                          sizes="(min-width: 1024px) 20vw, (min-width: 640px) 33vw, 50vw"
+                          unoptimized={!src.startsWith("/images/")}
+                          className="object-cover transition-transform duration-500 group-hover:scale-105"
+                        />
+                      </a>
+                    </li>
+                  ))}
+                </ul>
               </section>
             )}
 

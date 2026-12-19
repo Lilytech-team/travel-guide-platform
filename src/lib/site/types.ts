@@ -68,9 +68,13 @@ const HOME_DEFAULTS = {
   why2Text: "Planned around the season, your pace and budget, and adjusted when the weather changes.",
   why3Title: "We know Siberia's seasons",
   why3Text: "When Baikal ice is thick enough, which roads are open, and what to wear at −30°C.",
+  /** Rỗng thì dùng ảnh mặc định trong /public/images/home. */
+  whyImage: "",
   ctaTitle: "Planning a trip to Siberia?",
   ctaDescription: "Tell us your dates and group size and we will send a suggested itinerary within 24 hours.",
   ctaButton: "Get free advice",
+  /** Ảnh nền dải "Đặt hướng dẫn viên" (dùng chung mọi trang). Rỗng thì dùng ảnh mặc định. */
+  ctaImage: "",
 };
 
 const BLOG_DEFAULTS = {
@@ -205,6 +209,9 @@ export type SiteSection = {
 export type SitePage = { title: string; sections: SiteSection[] };
 
 const LOGO_HINT = "Hỗ trợ định dạng PNG, JPG, SVG. Dung lượng tối đa 2 MB.";
+/** Logo header/footer hiện theo chiều cao cố định, nên viền trống quanh logo làm logo trông nhỏ đi. */
+const LOGO_BAR_HINT =
+  "Hỗ trợ PNG, JPG, SVG, tối đa 2 MB. Logo hiện cao 40–56px: nên dùng logo nằm ngang, cắt sát mép (không chừa viền trống hay nền trong suốt thừa), ảnh cao từ 120px.";
 
 /** Các mục của thanh điều hướng dưới cùng trên mobile, theo thứ tự hiển thị. */
 export const MOBILE_NAV_ITEMS = [
@@ -304,13 +311,13 @@ export const SITE_PAGES: Record<SiteKey, SitePage> = {
       },
       {
         title: "Logo header",
-        subtitle: LOGO_HINT,
+        subtitle: LOGO_BAR_HINT,
         upload: true,
         fields: [{ name: "headerLogo", label: "Logo header", type: "image", svg: true }],
       },
       {
         title: "Logo footer",
-        subtitle: LOGO_HINT,
+        subtitle: LOGO_BAR_HINT,
         upload: true,
         fields: [{ name: "footerLogo", label: "Logo footer", type: "image", svg: true }],
       },
@@ -482,6 +489,12 @@ export const SITE_PAGES: Record<SiteKey, SitePage> = {
           { name: "why2Text", label: "Lý do 2: nội dung", type: "textarea", max: 240, required: true },
           { name: "why3Title", label: "Lý do 3: tiêu đề", type: "text", max: 80, required: true },
           { name: "why3Text", label: "Lý do 3: nội dung", type: "textarea", max: 240, required: true },
+          {
+            name: "whyImage",
+            label: "Ảnh minh hoạ",
+            type: "image",
+            hint: "Ảnh cạnh danh sách lý do, hiện theo khung dọc 4:5. Nên dùng ảnh dọc, rộng từ 1000px, nén dưới 400 KB. Để trống thì dùng ảnh mặc định.",
+          },
         ],
       },
       {
@@ -490,6 +503,12 @@ export const SITE_PAGES: Record<SiteKey, SitePage> = {
           { name: "ctaTitle", label: "Tiêu đề", type: "text", max: 120, required: true },
           { name: "ctaDescription", label: "Mô tả", type: "textarea", max: 300, required: true },
           { name: "ctaButton", label: "Chữ trên nút", type: "text", max: 40, required: true },
+          {
+            name: "ctaImage",
+            label: "Ảnh nền",
+            type: "image",
+            hint: "Ảnh nền của dải “Đặt hướng dẫn viên”, dùng chung ở trang chủ, chuyên mục, bài viết và hướng dẫn viên. Ảnh ngang, rộng từ 1920px, nén dưới 400 KB. Để trống thì dùng ảnh mặc định.",
+          },
         ],
       },
     ],
