@@ -21,7 +21,7 @@ const header = (value: string) => ({ value, fontWeight: "bold" as const });
 const VI = adminTranslator("en");
 
 /** Giá trị một ô thành chữ. Ô ngày của Excel thành yyyy-mm-dd. */
-function cellText(value: unknown): string {
+export function cellText(value: unknown): string {
   if (value === null || value === undefined) return "";
   if (value instanceof Date) return Number.isNaN(value.getTime()) ? "" : value.toISOString().slice(0, 10);
   return String(value).trim();
@@ -59,7 +59,7 @@ export async function readPostSheet(file: File, t: AdminT): Promise<PostSheetRow
   return rows;
 }
 
-function download(blob: Blob, name: string) {
+export function download(blob: Blob, name: string) {
   const url = URL.createObjectURL(blob);
   const link = document.createElement("a");
   link.href = url;
@@ -70,7 +70,7 @@ function download(blob: Blob, name: string) {
   setTimeout(() => URL.revokeObjectURL(url), 1000);
 }
 
-const stamp = () => new Date().toLocaleDateString("sv-SE").replaceAll("-", "");
+export const stamp = () => new Date().toLocaleDateString("sv-SE").replaceAll("-", "");
 
 const EXAMPLES: Partial<Record<PostSheetKey, string>>[] = [
   {
