@@ -94,6 +94,10 @@ const ru: Record<string, string> = {
   "Tải file mẫu, điền mỗi hướng dẫn viên một dòng rồi chọn file để nhập. File xuất từ trang này cũng nhập lại được: dòng có Đường dẫn trùng hồ sơ đã có sẽ cập nhật hồ sơ đó.": "Скачайте шаблон, заполните по одному гиду в строке и выберите файл для импорта. Файл, выгруженный с этой страницы, тоже можно импортировать: строка с адресом существующего профиля обновит этот профиль.",
   "Nhập {n} hồ sơ": "Импортировать профили: {n}",
   "Nhập Excel": "Импорт из Excel",
+  "Số có mã quốc gia hoặc link wa.me. Để trống cả hai ô thì dùng liên hệ chung.": "Номер с кодом страны или ссылка wa.me. Если оба поля чатов пусты, используются общие контакты.",
+  "@tên_người_dùng hoặc link t.me. Để trống cả hai ô thì dùng liên hệ chung.": "@username или ссылка t.me. Если оба поля чатов пусты, используются общие контакты.",
+  "Số có mã quốc gia (vd. +7 914 123 45 67) hoặc link https://wa.me/…. Bỏ trống thì hồ sơ mới dùng liên hệ chung, hồ sơ đã có giữ như cũ.": "Номер с кодом страны (например, +7 914 123 45 67) или ссылка https://wa.me/…. Если пусто: новые профили используют общие контакты, у существующих значение не меняется.",
+  "@tên_người_dùng, link https://t.me/… hoặc số có mã quốc gia. Bỏ trống thì hồ sơ mới dùng liên hệ chung, hồ sơ đã có giữ như cũ.": "@username, ссылка https://t.me/… или номер с кодом страны. Если пусто: новые профили используют общие контакты, у существующих значение не меняется.",
 };
 
 export default ru;

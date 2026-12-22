@@ -19,6 +19,9 @@ export type GuideInput = {
   languages: string;
   regions: string;
   experienceYears: number | null;
+  /** Số / tên người dùng / link chat riêng, đúng như quản trị nhập. */
+  whatsapp: string;
+  telegram: string;
   summary: string;
   bio: string;
   ru: GuideRu | null;
@@ -46,6 +49,9 @@ export type PublicGuide = {
   languages: string[];
   regions: string[];
   experienceYears: number | null;
+  /** Số / tên người dùng / link chat riêng, đúng như quản trị nhập. */
+  whatsapp: string;
+  telegram: string;
   summary: string;
   /** Các đoạn giới thiệu. */
   bio: string[];

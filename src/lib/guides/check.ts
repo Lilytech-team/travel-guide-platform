@@ -1,4 +1,5 @@
 import type { AdminT } from "@/lib/admin/i18n";
+import { TELEGRAM_ERROR, telegramHref, WHATSAPP_ERROR, whatsappHref } from "@/lib/contact-links";
 import type { GuideRu } from "@/lib/i18n/content";
 import { toSlug } from "@/lib/slug";
 import { MAX_GUIDE_BIO, MAX_GUIDE_GALLERY, MAX_GUIDE_SUMMARY, type GuideInput } from "./types";
@@ -38,6 +39,11 @@ export function checkGuide(body: Record<string, unknown>, t: AdminT): { guide: G
     return { error: t("Số năm kinh nghiệm phải từ 0 đến 60.") };
   }
 
+  const whatsapp = text("whatsapp", 200);
+  if (whatsapp && !whatsappHref(whatsapp)) return { error: t(WHATSAPP_ERROR) };
+  const telegram = text("telegram", 200);
+  if (telegram && !telegramHref(telegram)) return { error: t(TELEGRAM_ERROR) };
+
   const ru: GuideRu = {};
   const ruFields: [keyof GuideRu, string, number][] = [
     ["title", "titleRu", 120],
@@ -61,6 +67,8 @@ export function checkGuide(body: Record<string, unknown>, t: AdminT): { guide: G
       languages: text("languages", 200),
       regions: text("regions", 200),
       experienceYears,
+      whatsapp,
+      telegram,
       summary: text("summary", MAX_GUIDE_SUMMARY),
       bio: text("bio", MAX_GUIDE_BIO),
       ru: Object.keys(ru).length ? ru : null,

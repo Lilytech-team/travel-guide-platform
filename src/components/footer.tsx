@@ -17,9 +17,10 @@ const SOCIALS: { label: string; field: keyof FooterContent; icon: string; size: 
 /** Footer của site công khai; chữ, thông tin công ty và mạng xã hội sửa ở "Thương hiệu và footer". */
 export async function Footer() {
   const { locale, t, href } = await getI18n();
-  const [footer, { footerLogo, footerLogoSize }, pages, destinations] = await Promise.all([
+  const [footer, { footerLogo, footerLogoSize }, menu, pages, destinations] = await Promise.all([
     getSiteContent("footer", locale),
     getSiteContent("general"),
+    getSiteContent("headerNav", locale),
     listVisiblePages(locale),
     listPublicCategoryDetails(locale),
   ]);
@@ -29,12 +30,12 @@ export async function Footer() {
       title: f.explore,
       links: [
         { label: t.nav.home, href: href("/") },
-        { label: t.nav.posts, href: href("/blog") },
-        { label: t.nav.contact, href: href("/contact") },
+        { label: menu.postsLabel, href: href("/blog") },
+        { label: menu.contactLabel, href: href("/contact") },
       ],
     },
     {
-      title: t.nav.destinations,
+      title: menu.destinationsLabel,
       links: destinations.map((place) => ({ label: place.name, href: href(`/category/${place.slug}`) })),
     },
     { title: f.info, links: pages.map((page) => ({ label: page.title, href: href(`/${page.slug}`) })) },

@@ -55,7 +55,7 @@ export async function generateMetadata({ params }: PageProps<"/[lang]/blog/[slug
 export default async function BlogDetailPage({ params }: PageProps<"/[lang]/blog/[slug]">) {
   const { slug } = await params;
   const { locale, t, href } = await getI18n();
-  const [post, comments, allPosts, seo, footer, general, home] = await Promise.all([
+  const [post, comments, allPosts, seo, footer, general, home, menu, blog] = await Promise.all([
     getPublishedPost(slug, locale),
     listPostComments(slug),
     listPublishedPosts(locale),
@@ -63,6 +63,8 @@ export default async function BlogDetailPage({ params }: PageProps<"/[lang]/blog
     getSiteContent("footer", locale),
     getSiteContent("general"),
     getSiteContent("home", locale),
+    getSiteContent("headerNav", locale),
+    getSiteContent("blog", locale),
   ]);
   if (!post) notFound();
 
@@ -76,7 +78,7 @@ export default async function BlogDetailPage({ params }: PageProps<"/[lang]/blog
   ].slice(0, RELATED_COUNT);
   const crumbs: [string, string][] = [
     [t.nav.home, "/"],
-    [t.nav.posts, "/blog"],
+    [menu.postsLabel, "/blog"],
     ...(post.category ? [[post.category.name, `/category/${post.category.slug}`] as [string, string]] : []),
     [post.title, path],
   ];
@@ -121,11 +123,11 @@ export default async function BlogDetailPage({ params }: PageProps<"/[lang]/blog
           </ol>
         </nav>
         <PostArticle post={post} locale={locale} reviewedBy={t.blog.reviewedBy} />
-        <BookingBand eyebrow={t.home.ctaEyebrow} title={t.blog.bookCtaTitle} text={t.blog.bookCtaText} button={home.ctaButton} href={href("/contact")} />
+        <BookingBand title={blog.ctaTitle} text={blog.ctaText} button={home.ctaButton} href={href("/contact")} />
         {related.length > 0 && (
           <section aria-labelledby="related-title" className="mx-auto max-w-[1320px] px-5 py-20 lg:px-10 lg:py-24">
             <h2 id="related-title" className="pb-10 font-display text-4xl font-medium text-ink md:text-5xl">
-              {t.blog.related}
+              {blog.relatedTitle}
             </h2>
             <ul className="grid grid-cols-1 gap-x-8 gap-y-14 sm:grid-cols-2 lg:grid-cols-3">
               {related.map((item) => (

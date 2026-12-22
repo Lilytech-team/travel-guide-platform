@@ -94,6 +94,10 @@ const en: Record<string, string> = {
   "Tải file mẫu, điền mỗi hướng dẫn viên một dòng rồi chọn file để nhập. File xuất từ trang này cũng nhập lại được: dòng có Đường dẫn trùng hồ sơ đã có sẽ cập nhật hồ sơ đó.": "Download the template, fill in one tour guide per row, then choose the file to import. Files exported from this page can be imported back: a row whose address matches an existing profile updates that profile.",
   "Nhập {n} hồ sơ": "Import profiles ({n})",
   "Nhập Excel": "Import from Excel",
+  "Số có mã quốc gia hoặc link wa.me. Để trống cả hai ô thì dùng liên hệ chung.": "Number with country code or a wa.me link. If both chat fields are blank, the shared contacts are used.",
+  "@tên_người_dùng hoặc link t.me. Để trống cả hai ô thì dùng liên hệ chung.": "@username or a t.me link. If both chat fields are blank, the shared contacts are used.",
+  "Số có mã quốc gia (vd. +7 914 123 45 67) hoặc link https://wa.me/…. Bỏ trống thì hồ sơ mới dùng liên hệ chung, hồ sơ đã có giữ như cũ.": "Number with country code (e.g. +7 914 123 45 67) or a https://wa.me/… link. Blank: new profiles use the shared contacts, existing profiles keep their current value.",
+  "@tên_người_dùng, link https://t.me/… hoặc số có mã quốc gia. Bỏ trống thì hồ sơ mới dùng liên hệ chung, hồ sơ đã có giữ như cũ.": "@username, a https://t.me/… link or a number with country code. Blank: new profiles use the shared contacts, existing profiles keep their current value.",
 };
 
 export default en;

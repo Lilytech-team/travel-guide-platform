@@ -361,6 +361,10 @@ export const tourGuide = pgTable("tour_guide", {
   /** Khu vực dẫn tour, cách nhau bằng dấu phẩy. */
   regions: text("regions").notNull().default(""),
   experienceYears: integer("experience_years"),
+  /** Số hoặc link WhatsApp; rỗng thì trang hồ sơ dùng liên hệ chung (xem `@/lib/contact-links`). */
+  whatsapp: text("whatsapp").notNull().default(""),
+  /** @username hoặc link Telegram; rỗng như trên. */
+  telegram: text("telegram").notNull().default(""),
   /** Một hai câu giới thiệu trên thẻ hồ sơ, cũng làm mô tả SEO. */
   summary: text("summary").notNull().default(""),
   /** Giới thiệu đầy đủ; các đoạn cách nhau bằng một dòng trống. */

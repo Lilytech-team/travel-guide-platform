@@ -32,6 +32,8 @@ const EMPTY: GuideForm = {
   languages: "",
   regions: "",
   experienceYears: null,
+  whatsapp: "",
+  telegram: "",
   summary: "",
   bio: "",
   visible: true,
@@ -278,6 +280,37 @@ export function GuideModal({ guide, takenSlugs, onClose, onSave, onDelete }: Gui
                 />
               </div>
             </div>
+          </div>
+
+          <div className="grid gap-4 sm:grid-cols-2">
+            <Field
+              label="WhatsApp"
+              htmlFor="guide-whatsapp"
+              hint={t("Số có mã quốc gia hoặc link wa.me. Để trống cả hai ô thì dùng liên hệ chung.")}
+            >
+              <input
+                id="guide-whatsapp"
+                value={form.whatsapp}
+                maxLength={200}
+                onChange={set("whatsapp")}
+                placeholder="+7 914 123 45 67"
+                className={fieldClass}
+              />
+            </Field>
+            <Field
+              label="Telegram"
+              htmlFor="guide-telegram"
+              hint={t("@tên_người_dùng hoặc link t.me. Để trống cả hai ô thì dùng liên hệ chung.")}
+            >
+              <input
+                id="guide-telegram"
+                value={form.telegram}
+                maxLength={200}
+                onChange={set("telegram")}
+                placeholder="@username"
+                className={fieldClass}
+              />
+            </Field>
           </div>
 
           <Field

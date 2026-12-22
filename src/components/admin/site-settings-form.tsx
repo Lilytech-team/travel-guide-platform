@@ -86,7 +86,7 @@ export function SiteSettingsForm({ settingKey, page, initial, translation }: Sit
 
     setBusy(true);
     setError("");
-    const response = await fetch(`/api/admin/site/${settingKey}${english ? "?locale=en" : ""}`, {
+    const response = await fetch(`/api/admin/site/${settingKey}?locale=${locale}`, {
       method: "PUT",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(values),

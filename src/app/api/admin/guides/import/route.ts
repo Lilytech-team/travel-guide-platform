@@ -84,9 +84,11 @@ export async function POST(request: Request) {
     const checked = checkGuide(
       {
         ...row,
-        // Cập nhật mà để trống ảnh thì giữ ảnh đang có
+        // Cập nhật mà để trống ảnh, link chat thì giữ cái đang có (file cũ chưa có các cột này)
         photo: row.photo?.trim() || match?.photo || "",
         gallery: gallery.length ? gallery : (match?.gallery ?? []),
+        whatsapp: row.whatsapp?.trim() || match?.whatsapp || "",
+        telegram: row.telegram?.trim() || match?.telegram || "",
         experienceYears: row.experienceYears?.trim() ?? "",
         visible: visible ?? true,
       },

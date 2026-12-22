@@ -149,6 +149,12 @@ export const NAV_GROUPS: NavGroup[] = [
         access: "site.pages",
       },
       {
+        label: "Chỉnh sửa trang hướng dẫn viên",
+        icon: "identification-card",
+        href: "/admin/site/guides",
+        access: "site.pages",
+      },
+      {
         label: "Chỉnh sửa liên hệ",
         icon: "phone",
         href: "/admin/site/contact",
@@ -158,6 +164,12 @@ export const NAV_GROUPS: NavGroup[] = [
         label: "Banner quảng cáo",
         icon: "fmt-image",
         href: "/admin/site/ads",
+        access: "site.pages",
+      },
+      {
+        label: "Menu đầu trang",
+        icon: "list-checks",
+        href: "/admin/site/headerNav",
         access: "site.pages",
       },
       {
