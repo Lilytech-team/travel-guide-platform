@@ -36,6 +36,13 @@
       "when": 1797664885032,
       "tag": "0004_guide_gallery",
       "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "7",
+      "when": 1797907653976,
+      "tag": "0005_guide_chat_links",
+      "breakpoints": true
     }
   ]
 }

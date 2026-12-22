@@ -46,7 +46,7 @@ export default async function Home() {
   // Ảnh hero cũ (hình vẽ SVG) thay bằng ảnh thật; ảnh tải lên ở trang quản trị vẫn được dùng
   const heroImage = home.heroImage && !home.heroImage.endsWith(".svg") ? home.heroImage : DEFAULT_HERO;
   const whyImage = home.whyImage || WHY_IMAGE;
-  const highlights = t.home.highlights.split("|");
+  const highlights = [home.highlight1, home.highlight2, home.highlight3];
   const reasons = [
     { title: home.why1Title, text: home.why1Text },
     { title: home.why2Title, text: home.why2Text },
@@ -101,7 +101,7 @@ export default async function Home() {
             <div className="flex max-w-[760px] flex-col gap-6 text-white">
               <p className="flex items-center gap-3 text-xs font-semibold tracking-[0.22em] text-white/80 uppercase">
                 <span aria-hidden="true" className="h-px w-10 bg-accent" />
-                {t.home.heroEyebrow}
+                {home.heroEyebrow}
               </p>
               <h1 className="font-display text-[44px] leading-[1.05] font-medium tracking-[-0.01em] text-balance md:text-7xl">
                 {home.heroTitle}
@@ -125,7 +125,7 @@ export default async function Home() {
             </div>
             <ul className="mt-14 grid grid-cols-1 border-t border-white/20 text-white sm:grid-cols-3 lg:mt-20">
               {highlights.map((item, i) => (
-                <li key={item} className="flex items-center gap-4 py-5 sm:pr-6 sm:[&:not(:first-child)]:border-l sm:[&:not(:first-child)]:border-white/20 sm:[&:not(:first-child)]:pl-6">
+                <li key={i} className="flex items-center gap-4 py-5 sm:pr-6 sm:[&:not(:first-child)]:border-l sm:[&:not(:first-child)]:border-white/20 sm:[&:not(:first-child)]:pl-6">
                   <span className="font-display text-2xl text-accent italic">0{i + 1}</span>
                   <span className="text-sm leading-snug text-white/85">{item}</span>
                 </li>
@@ -139,7 +139,7 @@ export default async function Home() {
             <div className="mx-auto flex max-w-[1320px] flex-col gap-12 px-5 py-20 lg:px-10 lg:py-28">
               <SectionHeading
                 id="destinations-title"
-                eyebrow={t.home.destinationsEyebrow}
+                eyebrow={home.destinationsEyebrow}
                 title={home.destinationsTitle}
                 text={home.destinationsDescription}
               />
@@ -166,7 +166,7 @@ export default async function Home() {
                         </span>
                         <span className="font-display text-[32px] leading-[1.1]">{place.name}</span>
                         <span className="flex items-center gap-2 text-xs font-semibold tracking-[0.14em] text-accent uppercase">
-                          {t.home.explore}
+                          {home.destinationsButton}
                           <span aria-hidden="true" className="transition-transform group-hover:translate-x-1">→</span>
                         </span>
                       </span>
@@ -182,12 +182,12 @@ export default async function Home() {
           <section aria-labelledby="latest-title" className="bg-white">
             <div className="mx-auto flex max-w-[1320px] flex-col gap-12 px-5 py-20 lg:px-10 lg:py-28">
               <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
-                <SectionHeading id="latest-title" eyebrow={t.home.latestEyebrow} title={home.latestTitle} text={home.latestDescription} />
+                <SectionHeading id="latest-title" eyebrow={home.latestEyebrow} title={home.latestTitle} text={home.latestDescription} />
                 <Link
                   href={href("/blog")}
                   className="shrink-0 border-b border-ink/30 pb-1 text-xs font-semibold tracking-[0.14em] text-ink uppercase transition-colors hover:border-ink"
                 >
-                  {t.home.viewAll} →
+                  {home.latestButton} →
                 </Link>
               </div>
               <div className="grid gap-10 lg:grid-cols-12 lg:gap-12">
@@ -247,12 +247,12 @@ export default async function Home() {
           <section aria-labelledby="guides-title" className="border-t border-ink/8 bg-white">
             <div className="mx-auto flex max-w-[1320px] flex-col gap-12 px-5 py-20 lg:px-10 lg:py-28">
               <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
-                <SectionHeading id="guides-title" eyebrow={t.guides.eyebrow} title={t.guides.homeTitle} text={t.guides.homeText} />
+                <SectionHeading id="guides-title" eyebrow={home.guidesEyebrow} title={home.guidesTitle} text={home.guidesDescription} />
                 <Link
                   href={href("/guides")}
                   className="shrink-0 border-b border-ink/30 pb-1 text-xs font-semibold tracking-[0.14em] text-ink uppercase transition-colors hover:border-ink"
                 >
-                  {t.guides.viewAll} →
+                  {home.guidesButton} →
                 </Link>
               </div>
               <ul className={`grid grid-cols-2 gap-x-4 gap-y-10 sm:gap-x-8 sm:gap-y-14 ${guides.length >= 4 ? "lg:grid-cols-4" : "lg:grid-cols-3"}`}>
@@ -289,7 +289,7 @@ export default async function Home() {
                 />
               </div>
               <div className="flex flex-col gap-10 lg:col-span-7">
-                <SectionHeading id="why-title" eyebrow={t.home.whyEyebrow} title={home.whyTitle} />
+                <SectionHeading id="why-title" eyebrow={home.whyEyebrow} title={home.whyTitle} />
                 <ol className="flex flex-col">
                   {reasons.map((reason, i) => (
                     <li key={reason.title} className="grid grid-cols-[56px_1fr] gap-x-4 border-t border-ink/12 py-7 last:border-b">
@@ -307,7 +307,6 @@ export default async function Home() {
         )}
 
         <BookingBand
-          eyebrow={t.home.ctaEyebrow}
           title={home.ctaTitle}
           text={home.ctaDescription}
           button={home.ctaButton}

@@ -3,6 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { BookingBand } from "@/components/booking-band";
+import { ChatButtons, type ChatLink } from "@/components/chat-buttons";
 import { Footer } from "@/components/footer";
 import { GuideCard, GuidePortrait } from "@/components/guide-card";
 import { MascotButton } from "@/components/mascot-button";
@@ -10,6 +11,7 @@ import { Navbar } from "@/components/navbar";
 import { getPublicGuide, listPublicGuides } from "@/lib/guides/public";
 import { format, OG_LOCALE } from "@/lib/i18n/config";
 import { alternates, getI18n, getLocale } from "@/lib/i18n/server";
+import { telegramHref, whatsappHref } from "@/lib/contact-links";
 import { absoluteImage, absoluteUrl, breadcrumbLd, inLanguage, JsonLd } from "@/lib/seo/json-ld";
 import { siteOrigin } from "@/lib/site/seo";
 import { getSiteContent } from "@/lib/site/store";
@@ -45,21 +47,32 @@ export async function generateMetadata({ params }: PageProps<"/[lang]/guides/[sl
 export default async function GuidePage({ params }: PageProps<"/[lang]/guides/[slug]">) {
   const { slug } = await params;
   const { locale, t, href } = await getI18n();
-  const [guide, guides, seo, footer] = await Promise.all([
+  const [guide, guides, seo, footer, guidesPage] = await Promise.all([
     getPublicGuide(slug, locale),
     listPublicGuides(locale),
     getSiteContent("seo", locale),
     getSiteContent("footer", locale),
+    getSiteContent("guides", locale),
   ]);
   if (!guide) notFound();
 
   const origin = siteOrigin(seo);
   const path = `/guides/${guide.slug}`;
   const others = guides.filter((other) => other.slug !== guide.slug).slice(0, OTHERS_COUNT);
+  const withName = (text: string) => format(text, { name: guide.name });
+  // Link riêng của hướng dẫn viên; chưa có link nào thì dùng liên hệ chung trong trang quản trị
+  const contact = guide.whatsapp || guide.telegram ? guide : guidesPage;
+  const message = withName(guidesPage.chatMessage);
+  const whatsapp = whatsappHref(contact.whatsapp, message);
+  const telegram = telegramHref(contact.telegram, message);
+  const chats: ChatLink[] = [
+    ...(whatsapp ? [{ app: "whatsapp" as const, href: whatsapp, label: guidesPage.whatsappButton }] : []),
+    ...(telegram ? [{ app: "telegram" as const, href: telegram, label: guidesPage.telegramButton }] : []),
+  ];
   const facts = [
-    guide.experienceYears !== null && { label: t.guides.experience, value: format(t.guides.years, { count: guide.experienceYears }) },
-    guide.languages.length > 0 && { label: t.guides.languages, value: guide.languages.join(", ") },
-    guide.regions.length > 0 && { label: t.guides.regions, value: guide.regions.join(", ") },
+    guide.experienceYears !== null && { label: guidesPage.experienceLabel, value: format(t.guides.years, { count: guide.experienceYears }) },
+    guide.languages.length > 0 && { label: guidesPage.languagesLabel, value: guide.languages.join(", ") },
+    guide.regions.length > 0 && { label: guidesPage.regionsLabel, value: guide.regions.join(", ") },
   ].filter((fact): fact is { label: string; value: string } => Boolean(fact));
 
   return (
@@ -68,7 +81,7 @@ export default async function GuidePage({ params }: PageProps<"/[lang]/guides/[s
         data={[
           breadcrumbLd(origin, locale, [
             [t.nav.home, "/"],
-            [t.guides.title, "/guides"],
+            [guidesPage.title, "/guides"],
             [guide.name, path],
           ]),
           {
@@ -104,7 +117,7 @@ export default async function GuidePage({ params }: PageProps<"/[lang]/guides/[s
                 <li aria-hidden>/</li>
                 <li>
                   <Link href={href("/guides")} className="hover:text-ink">
-                    {t.guides.title}
+                    {guidesPage.title}
                   </Link>
                 </li>
               </ol>
@@ -140,7 +153,7 @@ export default async function GuidePage({ params }: PageProps<"/[lang]/guides/[s
             {guide.bio.length > 0 && (
               <section aria-labelledby="guide-about" className="flex flex-col gap-5">
                 <h2 id="guide-about" className="font-display text-3xl font-medium text-ink">
-                  {t.guides.about}
+                  {guidesPage.aboutTitle}
                 </h2>
                 {guide.bio.map((paragraph, i) => (
                   <p key={i} className="text-[17px] leading-[1.8] whitespace-pre-line text-ink/85">
@@ -153,7 +166,7 @@ export default async function GuidePage({ params }: PageProps<"/[lang]/guides/[s
             {guide.gallery.length > 0 && (
               <section aria-labelledby="guide-gallery" className="flex flex-col gap-5">
                 <h2 id="guide-gallery" className="font-display text-3xl font-medium text-ink">
-                  {t.guides.gallery}
+                  {guidesPage.galleryTitle}
                 </h2>
                 <ul className="grid grid-cols-2 gap-2 sm:grid-cols-3 sm:gap-3">
                   {guide.gallery.map((src, i) => (
@@ -174,19 +187,24 @@ export default async function GuidePage({ params }: PageProps<"/[lang]/guides/[s
               </section>
             )}
 
-            <div className="flex flex-col gap-3 pt-2 sm:flex-row">
-              <Link
-                href={href("/contact")}
-                className="group flex items-center justify-center gap-3 bg-[#0b1722] px-7 py-4 text-sm font-semibold tracking-[0.08em] text-white uppercase transition-colors hover:bg-primary"
-              >
-                {format(t.guides.book, { name: guide.name })}
-                <span aria-hidden="true" className="transition-transform group-hover:translate-x-1">→</span>
-              </Link>
+            {chats.length > 0 && <p className="-mb-4 font-display text-2xl text-ink">{withName(guidesPage.contactTitle)}</p>}
+            <div className="flex flex-col gap-3 pt-2 sm:flex-row sm:flex-wrap">
+              {chats.length > 0 ? (
+                <ChatButtons links={chats} />
+              ) : (
+                <Link
+                  href={href("/contact")}
+                  className="group flex items-center justify-center gap-3 bg-[#0b1722] px-7 py-4 text-sm font-semibold tracking-[0.08em] text-white uppercase transition-colors hover:bg-primary"
+                >
+                  {withName(guidesPage.contactTitle)}
+                  <span aria-hidden="true" className="transition-transform group-hover:translate-x-1">→</span>
+                </Link>
+              )}
               <Link
                 href={href("/guides")}
                 className="flex items-center justify-center border border-ink/20 px-7 py-4 text-sm font-semibold tracking-[0.08em] text-ink uppercase transition-colors hover:border-ink"
               >
-                {t.guides.others}
+                {guidesPage.othersTitle}
               </Link>
             </div>
           </article>
@@ -196,7 +214,7 @@ export default async function GuidePage({ params }: PageProps<"/[lang]/guides/[s
           <section aria-labelledby="other-guides" className="border-t border-ink/10 bg-[#f6f3ee]">
             <div className="mx-auto max-w-[1320px] px-5 py-20 lg:px-10 lg:py-24">
               <h2 id="other-guides" className="pb-10 font-display text-4xl font-medium text-ink md:text-5xl">
-                {t.guides.others}
+                {guidesPage.othersTitle}
               </h2>
               <ul className={`grid grid-cols-2 gap-x-4 gap-y-10 sm:gap-x-8 sm:gap-y-14 ${others.length >= 4 ? "lg:grid-cols-4" : "lg:grid-cols-3"}`}>
                 {others.map((other) => (
@@ -210,10 +228,10 @@ export default async function GuidePage({ params }: PageProps<"/[lang]/guides/[s
         )}
 
         <BookingBand
-          eyebrow={t.home.ctaEyebrow}
-          title={format(t.guides.ctaTitle, { name: guide.name })}
-          text={t.guides.ctaText}
-          button={format(t.guides.book, { name: guide.name })}
+          title={withName(guidesPage.ctaTitle)}
+          text={guidesPage.ctaText}
+          button={withName(guidesPage.contactTitle)}
+          chats={chats}
           href={href("/contact")}
         />
       </main>

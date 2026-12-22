@@ -66,6 +66,8 @@ const EXAMPLES: Partial<Record<GuideSheetKey, string>>[] = [
     languagesRu: "Русский, английский",
     regionsRu: "Байкал, Иркутск, Ольхон",
     summaryRu: "Иван родился на берегу Байкала и больше десяти лет водит зимние туры по льду.",
+    whatsapp: "+7 900 000 00 00",
+    telegram: "@username",
     visible: "Có",
   },
   {

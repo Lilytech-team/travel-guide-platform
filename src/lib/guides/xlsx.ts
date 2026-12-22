@@ -20,6 +20,8 @@ export type GuideSheetKey =
   | "regionsRu"
   | "summaryRu"
   | "bioRu"
+  | "whatsapp"
+  | "telegram"
   | "photo"
   | "gallery"
   | "visible";
@@ -64,6 +66,18 @@ export const GUIDE_SHEET_COLUMNS: GuideSheetColumn[] = [
   { key: "regionsRu", label: "Khu vực dẫn tour", ru: true, width: 30, note: RU_NOTE },
   { key: "summaryRu", label: "Giới thiệu ngắn", ru: true, width: 40, note: RU_NOTE },
   { key: "bioRu", label: "Giới thiệu chi tiết", ru: true, width: 60, note: RU_NOTE },
+  {
+    key: "whatsapp",
+    label: "WhatsApp",
+    width: 24,
+    note: "Số có mã quốc gia (vd. +7 914 123 45 67) hoặc link https://wa.me/…. Bỏ trống thì hồ sơ mới dùng liên hệ chung, hồ sơ đã có giữ như cũ.",
+  },
+  {
+    key: "telegram",
+    label: "Telegram",
+    width: 24,
+    note: "@tên_người_dùng, link https://t.me/… hoặc số có mã quốc gia. Bỏ trống thì hồ sơ mới dùng liên hệ chung, hồ sơ đã có giữ như cũ.",
+  },
   {
     key: "photo",
     label: "Ảnh chân dung",

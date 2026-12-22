@@ -4,18 +4,21 @@ import { getI18n } from "@/lib/i18n/server";
 import { getSiteContent } from "@/lib/site/store";
 import { headerLogoClass } from "@/lib/site/logo-size";
 import { DEFAULT_LOGOS } from "@/lib/site/theme";
+import { HEADER_NAV_ITEMS } from "@/lib/site/types";
 import { LanguageSwitcher } from "./language-switcher";
 import { LoginButton } from "./login-button";
 
 export async function Navbar() {
-  const [{ t, href }, { headerLogo, headerLogoSize }] = await Promise.all([getI18n(), getSiteContent("general")]);
-  const links = [
-    { href: href("/blog"), label: t.nav.posts },
-    { href: href("/#diem-den"), label: t.nav.destinations },
-    { href: href("/guides"), label: t.nav.guides },
-    { href: href("/about"), label: t.nav.about },
-    { href: href("/contact"), label: t.nav.contact },
-  ];
+  const { locale, t, href } = await getI18n();
+  const [{ headerLogo, headerLogoSize }, menu] = await Promise.all([
+    getSiteContent("general"),
+    getSiteContent("headerNav", locale),
+  ]);
+  // Tên và ẩn/hiện từng mục sửa ở Admin → Menu đầu trang; nút đặt hướng dẫn viên nằm riêng bên phải
+  const links = HEADER_NAV_ITEMS.filter((item) => item.id !== "book" && menu[`${item.id}Show`]).map((item) => ({
+    href: href(item.href),
+    label: menu[`${item.id}Label`],
+  }));
 
   return (
     <header className="fixed inset-x-0 top-0 z-50 border-b border-ink/8 bg-white/92 backdrop-blur-md">
@@ -61,12 +64,14 @@ export async function Navbar() {
           <LanguageSwitcher />
           <span aria-hidden="true" className="h-5 w-px bg-ink/12" />
           <LoginButton />
-          <Link
-            href={href("/contact")}
-            className="ml-2 hidden bg-[#0b1722] px-5 py-3 text-xs font-semibold tracking-[0.12em] whitespace-nowrap text-white uppercase transition-colors hover:bg-primary xl:block"
-          >
-            {t.nav.bookGuide}
-          </Link>
+          {menu.bookShow && (
+            <Link
+              href={href("/contact")}
+              className="ml-2 hidden bg-[#0b1722] px-5 py-3 text-xs font-semibold tracking-[0.12em] whitespace-nowrap text-white uppercase transition-colors hover:bg-primary xl:block"
+            >
+              {menu.bookLabel}
+            </Link>
+          )}
         </div>
       </div>
     </header>

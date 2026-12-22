@@ -52,10 +52,11 @@ export default async function CategoryPage({ params }: PageProps<"/[lang]/catego
   const { slug } = await params;
   const [{ locale, categories, category }, { t, href }] = await Promise.all([findCategory(slug), getI18n()]);
   if (!category) notFound();
-  const [allPosts, seo, home] = await Promise.all([
+  const [allPosts, seo, home, menu] = await Promise.all([
     listPublishedPosts(locale),
     getSiteContent("seo", locale),
     getSiteContent("home", locale),
+    getSiteContent("headerNav", locale),
   ]);
   const posts = allPosts.filter(
     (post) => post.category?.slug === category.slug && (locale !== "ru" || post.translated),
@@ -70,7 +71,7 @@ export default async function CategoryPage({ params }: PageProps<"/[lang]/catego
         data={[
           breadcrumbLd(origin, locale, [
             [t.nav.home, "/"],
-            [t.nav.posts, "/blog"],
+            [menu.postsLabel, "/blog"],
             [category.name, path],
           ]),
           {
@@ -116,7 +117,7 @@ export default async function CategoryPage({ params }: PageProps<"/[lang]/catego
                 <li aria-hidden>/</li>
                 <li>
                   <Link href={href("/blog")} className="hover:text-white">
-                    {t.nav.posts}
+                    {menu.postsLabel}
                   </Link>
                 </li>
                 <li aria-hidden>/</li>
@@ -173,7 +174,7 @@ export default async function CategoryPage({ params }: PageProps<"/[lang]/catego
           </nav>
         )}
 
-        <BookingBand eyebrow={t.home.ctaEyebrow} title={home.ctaTitle} text={home.ctaDescription} button={home.ctaButton} href={href("/contact")} />
+        <BookingBand title={home.ctaTitle} text={home.ctaDescription} button={home.ctaButton} href={href("/contact")} />
       </main>
       <Footer />
       <MascotButton />
