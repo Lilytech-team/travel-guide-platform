@@ -106,6 +106,7 @@ export const ru: Dictionary = {
     submit: "Опубликовать комментарий",
   },
   contact: {
+    email: "Email",
     title: "Контакты",
     formTitle: "Свяжитесь с нами",
     address: "Адрес",

@@ -4,10 +4,9 @@ import { getI18n } from "@/lib/i18n/server";
 import { listVisiblePages } from "@/lib/pages/store";
 import { listPublicCategoryDetails } from "@/lib/posts/public";
 import { getSiteContent } from "@/lib/site/store";
-import type { FooterContent } from "@/lib/site/types";
 import { NewsletterForm } from "./newsletter-form";
 
-const SOCIALS: { label: string; field: keyof FooterContent; icon: string; size: number; className: string }[] = [
+const SOCIALS: { label: string; field: "facebookUrl" | "youtubeUrl" | "tiktokUrl"; icon: string; size: number; className: string }[] = [
   { label: "Facebook", field: "facebookUrl", icon: "/images/icon-facebook.svg", size: 16, className: "bg-[#1877F2]" },
   { label: "YouTube", field: "youtubeUrl", icon: "/images/icon-youtube.svg", size: 16, className: "bg-[#FF0000]" },
   { label: "TikTok", field: "tiktokUrl", icon: "/images/icon-tiktok.svg", size: 14, className: "bg-black/90" },
@@ -25,6 +24,7 @@ export async function Footer() {
   const f = t.footer;
   const linkGroups = [
     {
+      show: footer.exploreShow,
       title: f.explore,
       links: [
         { label: t.nav.home, href: href("/") },
@@ -33,11 +33,16 @@ export async function Footer() {
       ],
     },
     {
+      show: footer.destinationsShow,
       title: t.nav.destinations,
       links: destinations.map((place) => ({ label: place.name, href: href(`/category/${place.slug}`) })),
     },
-    { title: f.info, links: pages.map((page) => ({ label: page.title, href: href(`/${page.slug}`) })) },
-  ].filter((group) => group.links.length > 0);
+    {
+      show: footer.infoShow,
+      title: f.info,
+      links: pages.map((page) => ({ label: page.title, href: href(`/${page.slug}`) })),
+    },
+  ].filter((group) => group.show && group.links.length > 0);
   // Ô nào để trống trong trang quản trị thì ẩn dòng đó
   const contacts = [
     { icon: "/images/icon-map-pin.svg", text: footer.address },
@@ -48,7 +53,7 @@ export async function Footer() {
   const socials = SOCIALS.filter((social) => footer[social.field]);
 
   return (
-    <footer className="bg-[#0b1722] text-white">
+    <footer className="bg-dark text-white">
       <div className="mx-auto flex max-w-[1320px] flex-col gap-14 px-5 pt-20 pb-28 lg:px-10">
         <div className="grid grid-cols-1 gap-10 sm:grid-cols-2 lg:grid-cols-12">
           <div className="flex flex-col gap-2 sm:col-span-2 lg:col-span-3 lg:pr-8">
@@ -89,11 +94,13 @@ export async function Footer() {
             </nav>
           ))}
 
+          {footer.newsletterShow && (
           <div className="flex flex-col gap-4 sm:col-span-2 lg:col-span-3 lg:pl-4">
             <h2 className="text-[11px] font-semibold tracking-[0.2em] text-white/45 uppercase">{f.newsletter}</h2>
             <p className="text-sm leading-[1.6] text-white/60">{f.newsletterText}</p>
             <NewsletterForm />
           </div>
+          )}
         </div>
 
         <hr className="border-white/12" />

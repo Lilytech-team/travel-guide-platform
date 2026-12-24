@@ -11,6 +11,10 @@
   --site-surface: #ffffff;
   --site-text: #000000;
   --site-border: #e0e0e0;
+  --site-dark: #0b1722;
+  --site-soft: #f6f3ee;
+  --site-heading-font: var(--font-playfair);
+  --site-body-font: var(--font-inter);
 }
 
 @theme inline {
@@ -32,9 +36,11 @@
   --color-surface: var(--site-surface);
   --color-ink: var(--site-text);
   --color-line: var(--site-border);
+  --color-dark: var(--site-dark);
+  --color-soft: var(--site-soft);
   --font-sans: var(--font-google-sans), sans-serif;
   --font-roboto: var(--font-roboto-src), sans-serif;
-  --font-display: var(--font-playfair), Georgia, "Times New Roman", serif;
+  --font-display: var(--site-heading-font), Georgia, "Times New Roman", serif;
 }
 
 body {
@@ -49,10 +55,10 @@ body {
   }
 }
 
-/* Trang công khai: chữ thường Inter, tiêu đề Playfair Display (xem utility font-display) */
+/* Trang công khai: phông chữ chọn ở "Cấu hình chung", mặc định Inter và Playfair Display */
 .site-ui {
-  --font-google-sans: var(--font-inter);
-  --font-roboto-src: var(--font-inter);
+  --font-google-sans: var(--site-body-font);
+  --font-roboto-src: var(--site-body-font);
   font-feature-settings: "cv11";
 }
 

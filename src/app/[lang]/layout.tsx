@@ -6,9 +6,9 @@ import { SiteAnalytics } from "@/components/site-analytics";
 import { MobileBottomNav } from "@/components/mobile-bottom-nav";
 import { SiteBrandProvider } from "@/components/site-brand";
 import { isLocale, LOCALES, OG_LOCALE } from "@/lib/i18n/config";
-import { getLocale } from "@/lib/i18n/server";
+import { getLocale, getTextOverrides } from "@/lib/i18n/server";
 import { siteOrigin } from "@/lib/site/seo";
-import { getSiteContent } from "@/lib/site/store";
+import { getEnabledLocales, getSiteContent } from "@/lib/site/store";
 import { siteThemeStyle } from "@/lib/site/theme";
 import { fontClassName, inter, playfair } from "../fonts";
 import "../globals.css";
@@ -20,7 +20,11 @@ export function generateStaticParams() {
 // Thẻ SEO mặc định lấy từ trang quản trị "Quản lý SEO"; trang con chỉ đặt phần đầu tiêu đề
 export async function generateMetadata(): Promise<Metadata> {
   const locale = await getLocale();
-  const [seo, { favicon }] = await Promise.all([getSiteContent("seo", locale), getSiteContent("general")]);
+  const [seo, { favicon }, locales] = await Promise.all([
+    getSiteContent("seo", locale),
+    getSiteContent("general"),
+    getEnabledLocales(),
+  ]);
   const keywords = seo.keywords
     .split(",")
     .map((keyword) => keyword.trim())
@@ -36,7 +40,7 @@ export async function generateMetadata(): Promise<Metadata> {
     openGraph: {
       type: "website",
       locale: OG_LOCALE[locale],
-      alternateLocale: LOCALES.filter((l) => l !== locale).map((l) => OG_LOCALE[l]),
+      alternateLocale: locales.filter((l) => l !== locale).map((l) => OG_LOCALE[l]),
       siteName: seo.siteName,
       title: seo.title,
       description: seo.description,
@@ -58,17 +62,20 @@ export default async function RootLayout({ children, params }: LayoutProps<"/[la
   if (!isLocale(lang)) notFound();
   // Màu và logo chọn ở "Cấu hình chung", tên thương hiệu ở "Thương hiệu và footer"
   // Tên và icon menu dưới cùng (mobile) ở "Menu dưới cùng (mobile)"
-  const [general, { brandName }, mobileNav] = await Promise.all([
+  const [general, { brandName }, mobileNav, texts] = await Promise.all([
     getSiteContent("general"),
     getSiteContent("footer", lang),
     getSiteContent("mobileNav", lang),
+    getTextOverrides(lang),
   ]);
+  // Tắt tiếng Nga ở "Cấu hình chung" thì mọi URL /ru trả về 404
+  if (lang === "ru" && !general.russianEnabled) notFound();
 
   return (
     <html lang={lang} className={`${fontClassName} ${inter.variable} ${playfair.variable}`} style={siteThemeStyle(general)}>
       <body className="site-ui min-h-full flex flex-col bg-surface font-sans text-ink">
-        <I18nProvider locale={lang}>
-          <SiteBrandProvider brand={{ chatLogo: general.chatLogo, brandName }}>
+        <I18nProvider locale={lang} texts={texts}>
+          <SiteBrandProvider brand={{ chatLogo: general.chatLogo, brandName, loginImage: general.loginImage, timeZone: general.timeZone }}>
             {children}
           </SiteBrandProvider>
           {/* Chừa chỗ cho thanh điều hướng nổi, tránh che footer trên mobile */}

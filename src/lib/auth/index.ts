@@ -24,7 +24,7 @@ function cleanProfile<T extends { country?: unknown; image?: unknown }>(data: T)
  * đổi vai trò sẽ có hiệu lực khi bản sao đó hết hạn.
  */
 export const auth = betterAuth({
-  appName: "Siberia Guide Admin",
+  appName: "Admin",
   database: drizzleAdapter(db, {
     provider: "pg",
     schema: {

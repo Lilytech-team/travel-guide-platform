@@ -19,7 +19,7 @@ export function PostCard({ post, locale, href, priority = false, headingLevel = 
   const Heading = headingLevel;
   return (
     <article className="group relative flex flex-col gap-5">
-      <div className="relative aspect-[3/2] overflow-hidden bg-[#0b1722]">
+      <div className="relative aspect-[3/2] overflow-hidden bg-dark">
         <Image
           src={post.image}
           alt=""

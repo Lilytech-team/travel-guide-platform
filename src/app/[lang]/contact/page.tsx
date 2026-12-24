@@ -4,16 +4,15 @@ import { ContactForm } from "@/components/contact-form";
 import { Footer } from "@/components/footer";
 import { MascotButton } from "@/components/mascot-button";
 import { Navbar } from "@/components/navbar";
-import { alternates, getI18n } from "@/lib/i18n/server";
+import { pageMetadata, getI18n } from "@/lib/i18n/server";
 import { getSiteContent } from "@/lib/site/store";
 
 const FALLBACK_HERO = "/images/home/olkhon-summer.jpg";
-const MAP_IMAGE = "/images/home/altai-valley.jpg";
 
 export async function generateMetadata(): Promise<Metadata> {
   const { locale, t } = await getI18n();
   const { title, description } = await getSiteContent("contact", locale);
-  return { title: title || t.contact.title, description, alternates: alternates(locale, "/contact") };
+  return pageMetadata(locale, "/contact", { title: title || t.contact.title, description });
 }
 
 export default async function ContactPage() {
@@ -25,7 +24,7 @@ export default async function ContactPage() {
     <>
       <Navbar />
       <main className="flex-1 bg-surface pt-[72px]">
-        <div className="relative h-[280px] bg-[#0b1722] sm:h-[400px] lg:h-[560px]">
+        <div className="relative h-[280px] bg-dark sm:h-[400px] lg:h-[560px]">
           <Image
             src={heroImage}
             alt=""
@@ -63,7 +62,9 @@ export default async function ContactPage() {
               >
                 {t.contact.formTitle}
               </h2>
-              <ContactForm />
+              <ContactForm
+                show={{ phone: contact.phoneShow, travelDate: contact.travelDateShow, groupSize: contact.groupSizeShow }}
+              />
             </section>
 
             <section aria-labelledby="contact-address-title" className="flex flex-col">
@@ -73,21 +74,24 @@ export default async function ContactPage() {
               >
                 {t.contact.address}
               </h2>
+              {contact.mapShow && contact.mapImage && (
               <a
                 href={contact.mapUrl}
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label={t.contact.mapLabel}
-                className="relative block h-[240px] overflow-hidden bg-[#0b1722] sm:h-[342px]"
+                className="relative block h-[240px] overflow-hidden bg-dark sm:h-[342px]"
               >
                 <Image
-                  src={MAP_IMAGE}
+                  src={contact.mapImage}
+                  unoptimized={!contact.mapImage.startsWith("/images/")}
                   alt=""
                   fill
                   sizes="(min-width: 1024px) 50vw, 100vw"
                   className="object-cover transition-transform duration-700 ease-out hover:scale-[1.04]"
                 />
               </a>
+              )}
               <address className="flex flex-col gap-2 py-6 not-italic">
                 <p className="text-lg leading-[1.5] text-ink/90 lg:text-xl">{contact.address}</p>
                 <p className="text-lg leading-[1.5] font-medium text-ink/90 lg:text-xl">{contact.hours}</p>

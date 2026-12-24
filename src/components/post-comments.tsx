@@ -7,6 +7,7 @@ import { authClient } from "@/lib/auth/client";
 import { format, LOCALE_TAG } from "@/lib/i18n/config";
 import { MAX_COMMENT, type PublicComment } from "@/lib/comments/types";
 import { useI18n } from "./i18n-provider";
+import { useSiteBrand } from "./site-brand";
 
 const DATE_OPTIONS: Intl.DateTimeFormatOptions = {
   day: "2-digit",
@@ -14,13 +15,13 @@ const DATE_OPTIONS: Intl.DateTimeFormatOptions = {
   year: "numeric",
   hour: "2-digit",
   minute: "2-digit",
-  timeZone: "Asia/Irkutsk",
 };
 
 /** Bình luận đã duyệt dưới bài viết, kèm ô viết bình luận cho người dùng đã đăng nhập. */
 export function PostComments({ postSlug, comments }: { postSlug: string; comments: PublicComment[] }) {
   const { locale, t } = useI18n();
-  const dateFormat = new Intl.DateTimeFormat(LOCALE_TAG[locale], DATE_OPTIONS);
+  const { timeZone } = useSiteBrand();
+  const dateFormat = new Intl.DateTimeFormat(LOCALE_TAG[locale], { ...DATE_OPTIONS, timeZone });
   return (
     <section
       id="binh-luan"

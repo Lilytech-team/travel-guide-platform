@@ -6,6 +6,7 @@
  */
 import { generateJson } from "@/lib/ai/openai";
 import type { Usage } from "@/lib/ai/pricing";
+import { getSiteContent } from "@/lib/site/store";
 import { MAX_LINKS, type LinkParagraph, type LinkSuggestion } from "./ai-types";
 import { embeddingText, findRelated, linkedSlugs, syncEmbeddings, type Related } from "./embeddings";
 import { htmlToPlainText } from "./html";
@@ -40,8 +41,7 @@ const SCHEMA = {
   },
 };
 
-const INSTRUCTIONS = `You are the SEO editor of a Siberia (Russia) travel-guide website, run by a private guiding service with English- and Russian-speaking local guides, and you add internal links to its English blog posts.
-You receive the numbered paragraphs of the post being written and a list of published posts it can link to.
+const RULES = `You receive the numbered paragraphs of the post being written and a list of published posts it can link to.
 Choose at most ${MAX_LINKS} links. Rules:
 - "anchor" must be a phrase that appears VERBATIM in that paragraph (exact same letters, punctuation and capitalisation), 2–8 words long, natural, and accurately describing the target post. Never use "here", "click here", "read more" or "this article".
 - Do not use the "…" parts (that text is already linked).
@@ -109,7 +109,7 @@ export async function chooseAnchors(input: {
   }>({
     name: "internal_links",
     schema: SCHEMA,
-    instructions: INSTRUCTIONS,
+    instructions: `${(await getSiteContent("ai")).linkRole}\n${RULES}`,
     input: [
       `Post being written: ${title}`,
       "",

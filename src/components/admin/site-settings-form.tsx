@@ -9,8 +9,9 @@ import { isTranslatable, type SiteField, type SiteKey, type SitePage, type SiteV
 import { fieldError, HEX_COLOR_RE, siteFields } from "@/lib/site/validate";
 import { AdminButton, AdminHeader } from "./admin-header";
 import { useAdminT } from "./admin-locale";
-import { Card, Field, fieldClass, Switch } from "./admin-ui";
+import { Card, Field, fieldClass, SearchInput, Switch } from "./admin-ui";
 import { ImageUpload } from "./image-upload";
+import { LinkTextarea } from "./link-textarea";
 
 type SiteSettingsFormProps = {
   settingKey: SiteKey;
@@ -32,6 +33,13 @@ const LOGO_MAX_BYTES = 2 * 1024 * 1024;
 const SAVE_BUTTON_MOBILE =
   "max-lg:h-auto max-lg:bg-transparent max-lg:px-1 max-lg:text-[#005bd3] max-lg:hover:bg-transparent max-lg:[&>img]:hidden";
 
+/** Nhãn của ô: khoá dịch, hoặc chính chữ của website khi `literal`. */
+const fieldLabel = (field: SiteField, t: AdminT) => (field.literal ? field.label : t(field.label));
+
+/** Bỏ dấu, chữ thường để tìm "lien he" vẫn ra "Liên hệ". */
+const fold = (text: string) =>
+  text.normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/đ/gi, "d").toLowerCase();
+
 /**
  * Lỗi của ô theo ngôn ngữ quản trị. `fieldError` (dùng chung với API) trả câu tiếng Việt
  * đã ghép nhãn; gọi nó với nhãn `{label}` để lấy mẫu câu làm khoá dịch rồi điền nhãn đã dịch.
@@ -40,7 +48,7 @@ function localFieldError(field: SiteField, value: unknown, t: AdminT) {
   const template = fieldError({ ...field, label: "{label}" }, value);
   if (!template) return null;
   const key = field.max ? template.replace(` ${field.max} `, " {max} ") : template;
-  const label = t(field.label);
+  const label = fieldLabel(field, t);
   return t(key, { label: key.startsWith("Hãy nhập") ? label.toLowerCase() : label, max: field.max ?? "" });
 }
 
@@ -65,6 +73,21 @@ export function SiteSettingsForm({ settingKey, page, initial, translation }: Sit
         .map((section) => ({ ...section, fields: section.fields.filter(isTranslatable) }))
         .filter((section) => section.fields.length)
     : page.sections;
+  // Lọc chỉ để hiển thị; lúc lưu vẫn kiểm tra và gửi mọi ô
+  const [keyword, setKeyword] = useState("");
+  const wanted = fold(keyword.trim());
+  const shown = wanted
+    ? sections
+        .map((section) => ({
+          ...section,
+          fields: section.fields.filter((field) =>
+            [fieldLabel(field, t), String(viValues[field.name] ?? ""), String(values[field.name] ?? "")].some((text) =>
+              fold(text).includes(wanted),
+            ),
+          ),
+        }))
+        .filter((section) => section.fields.length)
+    : sections;
   const [busy, setBusy] = useState(false);
   const [uploading, setUploading] = useState(false);
   const [error, setError] = useState("");
@@ -85,7 +108,7 @@ export function SiteSettingsForm({ settingKey, page, initial, translation }: Sit
 
     setBusy(true);
     setError("");
-    const response = await fetch(`/api/admin/site/${settingKey}${english ? "?locale=en" : ""}`, {
+    const response = await fetch(`/api/admin/site/${settingKey}${english ? "?locale=ru" : ""}`, {
       method: "PUT",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(values),
@@ -167,7 +190,19 @@ export function SiteSettingsForm({ settingKey, page, initial, translation }: Sit
           </div>
         )}
 
-        {sections.map((section) => {
+        {page.searchable && (
+          <SearchInput
+            value={keyword}
+            onChange={(e) => setKeyword(e.target.value)}
+            placeholder={t("Tìm theo chữ đang hiện trên website")}
+            aria-label={t("Tìm theo chữ đang hiện trên website")}
+          />
+        )}
+        {shown.length === 0 && (
+          <p className="py-10 text-center text-sm text-[#616161]">{t("Không tìm thấy chữ phù hợp")}</p>
+        )}
+
+        {shown.map((section) => {
           if (section.upload) {
             return (
               <Card key={section.title} title={t(section.title)} subtitle={section.subtitle && t(section.subtitle)}>
@@ -240,6 +275,25 @@ export function SiteSettingsForm({ settingKey, page, initial, translation }: Sit
               );
             }
 
+            if (field.type === "select") {
+              return (
+                <Field key={field.name} label={t(field.label)} htmlFor={id} hint={field.hint && t(field.hint)}>
+                  <select
+                    id={id}
+                    value={text}
+                    onChange={(e) => set(field.name, e.target.value)}
+                    className={`${fieldClass} h-14`}
+                  >
+                    {field.options?.map((option) => (
+                      <option key={option.value} value={option.value}>
+                        {t(option.label)}
+                      </option>
+                    ))}
+                  </select>
+                </Field>
+              );
+            }
+
             const common = {
               id,
               value: text,
@@ -255,12 +309,20 @@ export function SiteSettingsForm({ settingKey, page, initial, translation }: Sit
             return (
               <Field
                 key={field.name}
-                label={t(field.label)}
+                label={fieldLabel(field, t)}
                 htmlFor={id}
                 required={field.required && !english}
                 hint={field.hint && t(field.hint)}
               >
-                {field.type === "textarea" ? (
+                {field.links ? (
+                  <LinkTextarea
+                    id={id}
+                    value={text}
+                    maxLength={field.max}
+                    placeholder={common.placeholder}
+                    onValueChange={(value) => set(field.name, value)}
+                  />
+                ) : field.type === "textarea" ? (
                   <textarea {...common} rows={3} className={`${fieldClass} h-auto min-h-[104px] resize-y py-3.5`} />
                 ) : (
                   <input

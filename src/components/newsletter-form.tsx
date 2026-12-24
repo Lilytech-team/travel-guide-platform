@@ -53,7 +53,7 @@ export function NewsletterForm() {
         <button
           type="submit"
           disabled={status.kind === "busy"}
-          className="h-11 shrink-0 bg-accent px-4 text-xs font-semibold tracking-[0.1em] text-[#0b1722] uppercase transition-colors hover:bg-white disabled:opacity-60"
+          className="h-11 shrink-0 bg-accent px-4 text-xs font-semibold tracking-[0.1em] text-dark uppercase transition-colors hover:bg-white disabled:opacity-60"
         >
           {f.subscribe}
         </button>

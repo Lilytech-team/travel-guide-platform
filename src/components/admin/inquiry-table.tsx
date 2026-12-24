@@ -7,6 +7,7 @@ import { PAGE_SIZES } from "@/lib/admin/table";
 import type { InquiryRow } from "@/lib/inquiries/store";
 import { AdminHeader } from "./admin-header";
 import { useAdminIntlLocale, useAdminT } from "./admin-locale";
+import { useAdminSite } from "./admin-site";
 import { SearchInput, Switch } from "./admin-ui";
 import { useCan } from "./admin-user";
 import { askConfirm } from "./confirm-dialog";
@@ -18,7 +19,6 @@ const DATE_OPTIONS: Intl.DateTimeFormatOptions = {
   year: "numeric",
   hour: "2-digit",
   minute: "2-digit",
-  timeZone: "Asia/Irkutsk",
 };
 
 const LOCALE_LABEL: Record<string, string> = { en: "Tiếng Việt", ru: "Tiếng Anh" };
@@ -34,7 +34,8 @@ const FILTERS: { value: Filter; label: string }[] = [
 export function InquiryTable({ inquiries }: { inquiries: InquiryRow[] }) {
   const t = useAdminT();
   const intlLocale = useAdminIntlLocale();
-  const dateFormat = useMemo(() => new Intl.DateTimeFormat(intlLocale, DATE_OPTIONS), [intlLocale]);
+  const { timeZone } = useAdminSite();
+  const dateFormat = useMemo(() => new Intl.DateTimeFormat(intlLocale, { ...DATE_OPTIONS, timeZone }), [intlLocale, timeZone]);
   const router = useRouter();
   const canHandle = useCan("inquiry.handle");
   const canDelete = useCan("inquiry.delete");

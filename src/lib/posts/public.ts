@@ -58,6 +58,11 @@ const { post, postCategory, user } = schema;
  * Tên hiện khi bài chưa chọn tác giả: "Tên thương hiệu" trong "Thương hiệu và footer".
  * Cache của trang cấu hình lồng bên trong nên đổi tên thương hiệu là bài viết cập nhật theo.
  */
+/** Ảnh dùng cho bài chưa có ảnh bìa, chọn ở "Cấu hình chung". */
+async function fallbackCover() {
+  return (await getSiteContent("general")).defaultCover || FALLBACK_COVER;
+}
+
 async function siteAuthor(locale: Locale) {
   const { brandName } = await getSiteContent("footer", locale);
   return brandName;
@@ -112,6 +117,7 @@ export async function listPublicCategoryDetails(locale: Locale = "en"): Promise<
       .orderBy(asc(postCategory.position), asc(postCategory.name)),
     listPublishedPosts(locale),
   ]);
+  const noCover = await fallbackCover();
   return categories.flatMap((row) => {
     const inCategory = posts.filter((p) => p.category?.slug === row.slug);
     if (inCategory.length === 0) return [];
@@ -119,7 +125,7 @@ export async function listPublicCategoryDetails(locale: Locale = "en"): Promise<
     const text = translate(locale, { name: row.name, description: row.description }, row.ru);
     const description = locale === "en" || row.ru?.description ? text.description : "";
     // Ảnh chọn trong trang quản trị đứng trước, không có thì lấy ảnh bìa bài mới nhất
-    const cover = row.image || (inCategory.find((p) => p.image !== FALLBACK_COVER)?.image ?? FALLBACK_COVER);
+    const cover = row.image || (inCategory.find((p) => p.image !== noCover)?.image ?? noCover);
     return [{ slug: row.slug, name: text.name, description, postCount: inCategory.length, image: cover }];
   });
 }
@@ -150,12 +156,12 @@ export async function listPublishedPosts(locale: Locale = "en"): Promise<PublicP
     .leftJoin(user, eq(user.id, post.authorId))
     .where(published)
     .orderBy(desc(post.publishedAt), desc(post.createdAt));
-  const fallbackAuthor = await siteAuthor(locale);
+  const [fallbackAuthor, noCover] = await Promise.all([siteAuthor(locale), fallbackCover()]);
 
   return rows.map((row) => ({
     slug: row.slug,
     ...translate(locale, { title: row.title, excerpt: row.excerpt }, row.ru),
-    image: row.cover || FALLBACK_COVER,
+    image: row.cover || noCover,
     category: category(locale, row.categorySlug, row.categoryName, row.categoryRu),
     date: row.date,
     updated: row.updatedAt.toISOString(),
@@ -197,7 +203,7 @@ export async function getPublishedPost(slug: string, locale: Locale = "en"): Pro
   return {
     slug: row.post.slug,
     title: text.title,
-    image: row.post.cover || FALLBACK_COVER,
+    image: row.post.cover || (await fallbackCover()),
     coverAlt: text.coverAlt || text.title,
     category: category(locale, row.categorySlug, row.categoryName, row.categoryRu),
     date: row.post.publishedAt,

@@ -8,6 +8,7 @@ import type { AdminT } from "@/lib/admin/i18n";
 import type { SubscriberRow } from "@/lib/newsletter/store";
 import { AdminButton, AdminHeader } from "./admin-header";
 import { useAdminIntlLocale, useAdminT } from "./admin-locale";
+import { useAdminSite } from "./admin-site";
 import { Checkbox, SearchInput } from "./admin-ui";
 import { useCan } from "./admin-user";
 import { PageNav, PageSizeSelect } from "./table-pagination";
@@ -22,7 +23,6 @@ const DATE_OPTIONS: Intl.DateTimeFormatOptions = {
   year: "numeric",
   hour: "2-digit",
   minute: "2-digit",
-  timeZone: "Asia/Irkutsk",
 };
 
 const LOCALE_LABEL: Record<string, string> = { en: "Tiếng Việt", ru: "Tiếng Anh" };
@@ -31,7 +31,7 @@ const LOCALE_LABEL: Record<string, string> = { en: "Tiếng Việt", ru: "Tiến
 const csvSafe = (cell: string) => (/^[=+\-@\t\r]/.test(cell) ? `'${cell}` : cell);
 
 /** Tải danh sách đang lọc thành CSV (tiêu đề cột theo ngôn ngữ quản trị); có BOM để Excel đọc đúng tiếng Việt. */
-function downloadCsv(rows: SubscriberRow[], t: AdminT, dateFormat: Intl.DateTimeFormat) {
+function downloadCsv(rows: SubscriberRow[], t: AdminT, dateFormat: Intl.DateTimeFormat, timeZone: string) {
   const lines = [
     [t("Email"), t("Ngôn ngữ"), t("Thời gian đăng ký")],
     ...rows.map((row) => [
@@ -43,7 +43,7 @@ function downloadCsv(rows: SubscriberRow[], t: AdminT, dateFormat: Intl.DateTime
   const url = URL.createObjectURL(new Blob(["\uFEFF" + lines.join("\r\n")], { type: "text/csv;charset=utf-8" }));
   const link = document.createElement("a");
   link.href = url;
-  link.download = `newsletter-${new Date().toLocaleDateString("en-CA", { timeZone: "Asia/Irkutsk" })}.csv`;
+  link.download = `newsletter-${new Date().toLocaleDateString("en-CA", { timeZone })}.csv`;
   link.click();
   URL.revokeObjectURL(url);
 }
@@ -52,7 +52,8 @@ function downloadCsv(rows: SubscriberRow[], t: AdminT, dateFormat: Intl.DateTime
 export function NewsletterTable({ subscribers }: { subscribers: SubscriberRow[] }) {
   const t = useAdminT();
   const intlLocale = useAdminIntlLocale();
-  const dateFormat = useMemo(() => new Intl.DateTimeFormat(intlLocale, DATE_OPTIONS), [intlLocale]);
+  const { timeZone } = useAdminSite();
+  const dateFormat = useMemo(() => new Intl.DateTimeFormat(intlLocale, { ...DATE_OPTIONS, timeZone }), [intlLocale, timeZone]);
   const router = useRouter();
   const canDelete = useCan("newsletter.delete");
   const [keyword, setKeyword] = useState("");
@@ -110,7 +111,7 @@ export function NewsletterTable({ subscribers }: { subscribers: SubscriberRow[] 
           variant="neutral"
           icon="/images/admin/download.svg"
           disabled={filtered.length === 0}
-          onClick={() => downloadCsv(filtered, t, dateFormat)}
+          onClick={() => downloadCsv(filtered, t, dateFormat, timeZone)}
         >
           {t("Tải CSV")}
         </AdminButton>

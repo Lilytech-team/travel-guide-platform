@@ -5,7 +5,7 @@ import { GuideCard } from "@/components/guide-card";
 import { MascotButton } from "@/components/mascot-button";
 import { Navbar } from "@/components/navbar";
 import { listPublicGuides } from "@/lib/guides/public";
-import { alternates, getI18n } from "@/lib/i18n/server";
+import { pageMetadata, getI18n } from "@/lib/i18n/server";
 import { absoluteUrl, breadcrumbLd, inLanguage, JsonLd } from "@/lib/seo/json-ld";
 import { siteOrigin } from "@/lib/site/seo";
 import { getSiteContent } from "@/lib/site/store";
@@ -14,12 +14,11 @@ const PATH = "/guides";
 
 export async function generateMetadata(): Promise<Metadata> {
   const { locale, t } = await getI18n();
-  return {
+  return pageMetadata(locale, PATH, {
     title: t.guides.title,
     description: t.guides.intro,
-    alternates: alternates(locale, PATH),
     openGraph: { type: "website", title: t.guides.title, description: t.guides.intro },
-  };
+  });
 }
 
 export default async function GuidesPage() {
@@ -59,7 +58,7 @@ export default async function GuidesPage() {
       />
       <Navbar />
       <main className="flex-1 bg-surface pt-[72px]">
-        <section className="border-b border-ink/8 bg-[#f6f3ee]">
+        <section className="border-b border-ink/8 bg-soft">
           <div className="mx-auto flex max-w-[1320px] flex-col gap-4 px-5 pt-16 pb-12 lg:px-10 lg:pt-24 lg:pb-16">
             <p className="flex items-center gap-3 text-xs font-semibold tracking-[0.22em] text-ink/55 uppercase">
               <span aria-hidden="true" className="h-px w-10 bg-accent" />
@@ -91,7 +90,6 @@ export default async function GuidesPage() {
           title={home.ctaTitle}
           text={home.ctaDescription}
           button={home.ctaButton}
-          href={href("/contact")}
         />
       </main>
       <Footer />

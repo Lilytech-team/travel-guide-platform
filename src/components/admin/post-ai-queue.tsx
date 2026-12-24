@@ -20,6 +20,7 @@ import {
 import { MAX_ILLUSTRATIONS } from "@/lib/posts/ai-types";
 import { AdminButton, AdminHeader } from "./admin-header";
 import { useAdminIntlLocale, useAdminT } from "./admin-locale";
+import { useAdminSite } from "./admin-site";
 import { Checkbox, Switch } from "./admin-ui";
 import { downloadAiTemplate, readAiSheet } from "./post-ai-xlsx";
 import { internalLinkPosts } from "./post-ai";
@@ -220,7 +221,6 @@ const clock = (ms: number) => {
 };
 
 const TIME_FORMAT: Intl.DateTimeFormatOptions = {
-  timeZone: "Asia/Irkutsk",
   hour: "2-digit",
   minute: "2-digit",
   day: "2-digit",
@@ -263,9 +263,10 @@ export function PostAiQueue({
 }: Props) {
   const t = useAdminT();
   const intlLocale = useAdminIntlLocale();
+  const { timeZone } = useAdminSite();
   const timeFormat = useMemo(
-    () => new Intl.DateTimeFormat(intlLocale, TIME_FORMAT),
-    [intlLocale],
+    () => new Intl.DateTimeFormat(intlLocale, { ...TIME_FORMAT, timeZone }),
+    [intlLocale, timeZone],
   );
   const [jobs, setJobs] = useState(initialJobs);
   const [options, setOptions] = useState<AiJobOptions>(DEFAULT_AI_OPTIONS);

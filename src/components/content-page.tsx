@@ -5,10 +5,11 @@ import { MascotButton } from "@/components/mascot-button";
 import { Navbar } from "@/components/navbar";
 import { PostBlock } from "@/components/post-article";
 import { format, formatDay } from "@/lib/i18n/config";
-import { alternates, getI18n } from "@/lib/i18n/server";
+import { getI18n, pageMetadata } from "@/lib/i18n/server";
 import { getContentPage } from "@/lib/pages/store";
 import type { PageSlug } from "@/lib/pages/types";
 import { htmlToPlainText } from "@/lib/posts/html";
+import { getTimeZone } from "@/lib/site/time";
 
 /** Mô tả SEO lấy từ đoạn chữ đầu tiên của trang. */
 function describe(content: Awaited<ReturnType<typeof getContentPage>>["content"]) {
@@ -21,7 +22,7 @@ export async function contentPageMetadata(slug: PageSlug): Promise<Metadata> {
   const { locale } = await getI18n();
   const page = await getContentPage(slug, locale);
   if (!page.visible) return {};
-  return { title: page.title, description: describe(page.content), alternates: alternates(locale, `/${slug}`) };
+  return pageMetadata(locale, `/${slug}`, { title: page.title, description: describe(page.content) });
 }
 
 /** Trang thông tin ở footer (Giới thiệu, Chính sách bảo mật, Điều khoản sử dụng); tắt hiển thị thì 404. */
@@ -30,7 +31,7 @@ export async function ContentPageView({ slug }: { slug: PageSlug }) {
   const page = await getContentPage(slug, locale);
   if (!page.visible) notFound();
   const updated = page.updatedAt
-    ? new Date(page.updatedAt).toLocaleDateString("en-CA", { timeZone: "Asia/Irkutsk" })
+    ? new Date(page.updatedAt).toLocaleDateString("en-CA", { timeZone: await getTimeZone() })
     : null;
 
   return (

@@ -4,14 +4,14 @@ import { Footer } from "@/components/footer";
 import { MascotButton } from "@/components/mascot-button";
 import { Navbar } from "@/components/navbar";
 import Link from "next/link";
-import { alternates, getI18n, getLocale } from "@/lib/i18n/server";
+import { pageMetadata, getI18n, getLocale } from "@/lib/i18n/server";
 import { listPublicPostCategories, listPublishedPosts } from "@/lib/posts/public";
 import { getSiteContent } from "@/lib/site/store";
 
 export async function generateMetadata(): Promise<Metadata> {
   const locale = await getLocale();
   const { title, description } = await getSiteContent("blog", locale);
-  return { title, description, alternates: alternates(locale, "/blog") };
+  return pageMetadata(locale, "/blog", { title, description });
 }
 
 export default async function BlogPage() {
@@ -26,7 +26,7 @@ export default async function BlogPage() {
     <>
       <Navbar />
       <main className="flex-1 bg-surface pt-[72px]">
-        <section className="border-b border-ink/8 bg-[#f6f3ee]">
+        <section className="border-b border-ink/8 bg-soft">
           <div className="mx-auto grid max-w-[1320px] grid-cols-1 px-5 pt-16 pb-12 lg:grid-cols-12 lg:px-10 lg:pt-24 lg:pb-16">
             <div className="flex flex-col gap-4 lg:col-span-8">
               <p className="flex items-center gap-3 text-xs font-semibold tracking-[0.22em] text-ink/55 uppercase">

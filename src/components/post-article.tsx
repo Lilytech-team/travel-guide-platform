@@ -57,7 +57,7 @@ export function PostArticle({ post, locale, reviewedBy }: PostArticleProps) {
             )}
           </div>
         </div>
-        <div className="relative -mx-5 aspect-[16/9] overflow-hidden bg-[#0b1722] sm:mx-0 xl:aspect-[21/9]">
+        <div className="relative -mx-5 aspect-[16/9] overflow-hidden bg-dark sm:mx-0 xl:aspect-[21/9]">
           <Image
             src={post.image}
             alt={post.coverAlt}

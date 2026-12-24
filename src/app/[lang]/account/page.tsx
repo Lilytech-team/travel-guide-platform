@@ -11,6 +11,7 @@ import { getViewer } from "@/lib/auth/viewer";
 import { LOCALE_TAG } from "@/lib/i18n/config";
 import { getI18n } from "@/lib/i18n/server";
 import { commentCounts } from "@/lib/users/store";
+import { getTimeZone } from "@/lib/site/time";
 
 export async function generateMetadata(): Promise<Metadata> {
   const { t } = await getI18n();
@@ -40,7 +41,7 @@ async function Profile() {
   const dateFormat = new Intl.DateTimeFormat(LOCALE_TAG[locale], {
     month: "2-digit",
     year: "numeric",
-    timeZone: "Asia/Irkutsk",
+    timeZone: await getTimeZone(),
   });
   const comments = (await commentCounts([user.id])).get(user.id) ?? 0;
 

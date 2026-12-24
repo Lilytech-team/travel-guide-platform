@@ -4,7 +4,7 @@ import { getAdminT } from "@/lib/admin/i18n/server";
 import { generateJson } from "@/lib/ai/openai";
 import { addCost, NO_COST, type Cost, type Usage } from "@/lib/ai/pricing";
 import { MAX_ILLUSTRATIONS, type PostIdea } from "@/lib/posts/ai-types";
-import { AI_AUTHOR, planIllustrations, translateFields, writeDraft } from "@/lib/posts/ai-writer";
+import { planIllustrations, translateFields, writeDraft } from "@/lib/posts/ai-writer";
 import { htmlToPlainText } from "@/lib/posts/html";
 import { getSiteContent } from "@/lib/site/store";
 import { toSlug } from "@/lib/slug";
@@ -98,7 +98,7 @@ export async function POST(request: Request) {
         name: "post_ideas",
         schema: IDEAS_SCHEMA,
         meter,
-        instructions: `${AI_AUTHOR}\nSuggest exactly 5 different English blog post ideas for the given keyword. Each idea has: title (SEO title in English, containing the keyword, at most 70 characters), slug (lowercase ASCII letters and digits joined by hyphens, at most 60 characters), angle (one sentence in English describing what the post will cover).`,
+        instructions: `${(await getSiteContent("ai")).writerRole}\nSuggest exactly 5 different English blog post ideas for the given keyword. Each idea has: title (SEO title in English, containing the keyword, at most 70 characters), slug (lowercase ASCII letters and digits joined by hyphens, at most 60 characters), angle (one sentence in English describing what the post will cover).`,
         input: `Keyword: ${keyword}`,
       });
       return NextResponse.json({

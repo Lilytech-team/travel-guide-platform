@@ -2,22 +2,20 @@ import { randomUUID } from "node:crypto";
 import { and, asc, count, desc, eq, inArray, ne } from "drizzle-orm";
 import { db, schema } from "@/lib/db";
 import { USER_ROLE } from "@/lib/auth/permissions";
+import { getTimeZone } from "@/lib/site/time";
 import { toSlug } from "@/lib/slug";
 import type { Post, PostCategory, PostCategoryInput, PostInput, PostOption, PostRow } from "./types";
 
 const { post, postCategory, user } = schema;
 
-const dateFormat = new Intl.DateTimeFormat("en-GB", {
-  timeZone: "Asia/Irkutsk",
+const DATE_OPTIONS: Intl.DateTimeFormatOptions = {
   day: "2-digit",
   month: "2-digit",
   year: "numeric",
   hour: "2-digit",
   minute: "2-digit",
   hour12: false,
-});
-
-const formatDate = (date: Date) => dateFormat.format(date).replace(",", "");
+};
 
 /** Mọi bài viết, mới sửa trước. Bảng quản trị lọc và phân trang ở trình duyệt. */
 export async function listPosts(): Promise<PostRow[]> {
@@ -33,6 +31,8 @@ export async function listPosts(): Promise<PostRow[]> {
     .from(post)
     .leftJoin(postCategory, eq(postCategory.id, post.categoryId))
     .orderBy(desc(post.updatedAt), asc(post.id));
+  const dateFormat = new Intl.DateTimeFormat("en-GB", { ...DATE_OPTIONS, timeZone: await getTimeZone() });
+  const formatDate = (date: Date) => dateFormat.format(date).replace(",", "");
   return rows.map((row) => ({ ...row, category: row.category ?? "", updatedAt: formatDate(row.updatedAt) }));
 }
 

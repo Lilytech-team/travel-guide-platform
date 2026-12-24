@@ -3,6 +3,7 @@ import { Suspense } from "react";
 import { AdminMobileBottom, AdminMobileTop } from "@/components/admin/admin-mobile-nav";
 import { AdminLocaleProvider } from "@/components/admin/admin-locale";
 import { AdminSidebar } from "@/components/admin/admin-sidebar";
+import { AdminSiteProvider } from "@/components/admin/admin-site";
 import { AdminTopBar } from "@/components/admin/admin-topbar";
 import { AdminUserProvider } from "@/components/admin/admin-user";
 import { ConfirmHost } from "@/components/admin/confirm-dialog";
@@ -11,6 +12,7 @@ import { PwaRegister } from "@/components/admin/pwa-register";
 import { getAdminSession, toAdminUser } from "@/lib/admin/auth";
 import { getAdminLocale } from "@/lib/admin/i18n/server";
 import { getSiteContent } from "@/lib/site/store";
+import { DEFAULT_LOGOS } from "@/lib/site/theme";
 import { isStoredMediaUrl } from "@/lib/storage";
 import { fontClassName, inter } from "../fonts";
 import "../globals.css";
@@ -18,11 +20,12 @@ import "../globals.css";
 // Icon tab và icon màn hình chính (iOS) lấy ảnh quản trị tải lên ở "Cấu hình chung";
 // chưa đặt thì dùng bộ icon mặc định trong /public/cms. Android lấy icon từ /cms/manifest.
 export async function generateMetadata(): Promise<Metadata> {
-  const { pwaIcon } = await getSiteContent("general");
+  const { pwaIcon, adminName } = await getSiteContent("general");
   const icon = pwaIcon && isStoredMediaUrl(pwaIcon) ? pwaIcon : null;
+  const name = `${adminName} CMS`;
   return {
-    title: { default: "Siberia Guide CMS", template: "%s · Siberia Guide CMS" },
-    applicationName: "Siberia Guide CMS",
+    title: { default: name, template: `%s · ${name}` },
+    applicationName: name,
     robots: { index: false, follow: false },
     manifest: "/cms/manifest",
     icons: {
@@ -34,7 +37,7 @@ export async function generateMetadata(): Promise<Metadata> {
           ],
       apple: icon ? { url: icon } : { url: "/cms/apple-touch-icon.png", sizes: "180x180" },
     },
-    appleWebApp: { capable: true, title: "Siberia Guide CMS", statusBarStyle: "default" },
+    appleWebApp: { capable: true, title: name, statusBarStyle: "default" },
     formatDetection: { telephone: false },
   };
 }
@@ -61,10 +64,24 @@ export default function AdminLayout({ children }: LayoutProps<"/admin">) {
 }
 
 async function AdminGate({ children }: { children: React.ReactNode }) {
-  const [session, locale] = await Promise.all([getAdminSession(), getAdminLocale()]);
+  const [session, locale, general, ai] = await Promise.all([
+    getAdminSession(),
+    getAdminLocale(),
+    getSiteContent("general"),
+    getSiteContent("ai"),
+  ]);
+  const site = {
+    name: general.adminName,
+    logo: general.headerLogo || DEFAULT_LOGOS.header,
+    timeZone: general.timeZone,
+    coverStyle: ai.coverStyle,
+    defaultCover: general.defaultCover,
+  };
   return (
     <AdminLocaleProvider locale={locale}>
-      {session ? <AdminShell session={session}>{children}</AdminShell> : <LoginForm />}
+      <AdminSiteProvider site={site}>
+        {session ? <AdminShell session={session}>{children}</AdminShell> : <LoginForm />}
+      </AdminSiteProvider>
     </AdminLocaleProvider>
   );
 }

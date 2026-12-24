@@ -161,6 +161,12 @@ export const NAV_GROUPS: NavGroup[] = [
         access: "site.pages",
       },
       {
+        label: "Menu trên cùng (header)",
+        icon: "list-checks",
+        href: "/admin/site/headerNav",
+        access: "site.pages",
+      },
+      {
         label: "Menu dưới cùng (mobile)",
         icon: "list-checks",
         href: "/admin/site/mobileNav",
@@ -173,9 +179,27 @@ export const NAV_GROUPS: NavGroup[] = [
         access: "site.pages",
       },
       {
+        label: "Chữ trên giao diện",
+        icon: "file-text",
+        href: "/admin/site/texts",
+        access: "site.pages",
+      },
+      {
+        label: "Vai trò của AI",
+        icon: "chats",
+        href: "/admin/site/ai",
+        access: "site.pages",
+      },
+      {
         label: "Quản lý SEO",
         icon: "globe",
         href: "/admin/site/seo",
+        access: "site.seo",
+      },
+      {
+        label: "SEO từng trang",
+        icon: "globe",
+        href: "/admin/site/seo-pages",
         access: "site.seo",
       },
     ],

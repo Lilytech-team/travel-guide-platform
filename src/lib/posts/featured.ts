@@ -88,12 +88,15 @@ export async function listFeaturedPosts(locale: Locale = "en"): Promise<Featured
 
   if (!rows.length) return [];
 
-  const { brandName } = await getSiteContent("footer", locale);
+  const [{ brandName }, { defaultCover }] = await Promise.all([
+    getSiteContent("footer", locale),
+    getSiteContent("general"),
+  ]);
   return rows.map((row) => ({
     key: row.id,
     title: translate(locale, { title: row.title }, row.ru).title,
     author: row.author ?? brandName,
-    image: row.cover || FALLBACK_COVER,
+    image: row.cover || defaultCover || FALLBACK_COVER,
     href: postHref(row.slug),
   }));
 }

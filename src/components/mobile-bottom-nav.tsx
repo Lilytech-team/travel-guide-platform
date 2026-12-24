@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import type { ReactNode } from "react";
+import { splitLocale } from "@/lib/i18n/config";
 import type { MobileNavSettings } from "@/lib/site/types";
 import { useI18n } from "./i18n-provider";
 
@@ -26,11 +27,18 @@ const PATHS = {
     "M222.37,158.46l-47.11-21.11-.13-.06a16,16,0,0,0-15.17,1.4,8.12,8.12,0,0,0-.75.56L134.87,160c-15.42-7.49-31.34-23.29-38.83-38.51l20.78-24.71c.2-.25.39-.5.57-.77a16,16,0,0,0,1.32-15.06l0-.12L97.54,33.64a16,16,0,0,0-16.62-9.52A56.26,56.26,0,0,0,32,80c0,79.4,64.6,144,144,144a56.26,56.26,0,0,0,55.88-48.92A16,16,0,0,0,222.37,158.46ZM176,208A128.14,128.14,0,0,1,48,80,40.2,40.2,0,0,1,82.87,40a.61.61,0,0,0,0,.12l21,47L83.2,111.86a6.13,6.13,0,0,0-.57.77,16,16,0,0,0-1,15.7c9.06,18.53,27.73,37.06,46.46,46.11a16,16,0,0,0,15.75-1.14,8.44,8.44,0,0,0,.74-.56L168.89,152l47,21.05h0s.08,0,.11,0A40.21,40.21,0,0,1,176,208Z",
 } as const;
 
-type Item = { href: string; label: string; icon: ReactNode; active: (p: string) => boolean };
+type Item = { id: string; show: boolean; path: string; label: string; icon: ReactNode };
+
+/** Mục trỏ tới `path` có phải trang đang xem; trang chủ gồm cả các trang chuyên mục. */
+function isActive(path: string, current: string) {
+  const target = path.split(/[?#]/)[0];
+  if (target === "/") return path === "/" && (current === "/" || current.startsWith("/category/"));
+  return target !== "" && (current === target || current.startsWith(`${target}/`));
+}
 
 /**
  * Thanh điều hướng dưới cùng cho mobile (ẩn từ md trở lên, nơi header đã có menu).
- * Năm mục (Trang chủ, Cẩm nang, Giới thiệu, Liên hệ, Người dùng) dạng viên thuốc theo thiết kế Figma; mục đang xem tô nền xanh nhạt.
+ * Tối đa năm mục (Trang chủ, Cẩm nang, Giới thiệu, Liên hệ, Người dùng) dạng viên thuốc theo thiết kế Figma; mục đang xem tô nền xanh nhạt.
  */
 export function MobileBottomNav({ settings }: { settings: MobileNavSettings }) {
   const { t, href } = useI18n();
@@ -41,29 +49,31 @@ export function MobileBottomNav({ settings }: { settings: MobileNavSettings }) {
     // eslint-disable-next-line @next/next/no-img-element
     uploaded && !uploaded.startsWith("/images/nav/") ? <img src={uploaded} alt="" width={20} height={20} className="size-5 object-contain" /> : <Icon path={path} />;
   const pathname = usePathname();
-  // Bỏ tiền tố locale ("/en") để so khớp mục đang xem
-  const rel = pathname.replace(/^\/en(?=\/|$)/, "") || "/";
+  // Bỏ tiền tố ngôn ngữ ("/ru") để so khớp mục đang xem
+  const rel = splitLocale(pathname).path;
 
-  const items: Item[] = [
-    { href: href("/"), label: settings.homeLabel || t.nav.home, icon: icon(settings.homeIcon, PATHS.house), active: (p) => p === "/" || p.startsWith("/category") },
-    { href: href("/blog"), label: settings.postsLabel || t.nav.posts, icon: icon(settings.postsIcon, PATHS.newspaper), active: (p) => p === "/blog" || p.startsWith("/blog/") },
-    { href: href("/about"), label: settings.aboutLabel || t.nav.about, icon: icon(settings.aboutIcon, PATHS.fileText), active: (p) => p.startsWith("/about") },
-    { href: href("/contact"), label: settings.contactLabel || t.nav.contact, icon: icon(settings.contactIcon, PATHS.phone), active: (p) => p.startsWith("/contact") },
-    { href: href("/account"), label: settings.accountLabel || t.nav.account, icon: icon(settings.accountIcon, PATHS.user), active: (p) => p.startsWith("/account") },
+  const allItems: Item[] = [
+    { id: "home", show: settings.homeShow, path: settings.homeHref, label: settings.homeLabel || t.nav.home, icon: icon(settings.homeIcon, PATHS.house) },
+    { id: "posts", show: settings.postsShow, path: settings.postsHref, label: settings.postsLabel || t.nav.posts, icon: icon(settings.postsIcon, PATHS.newspaper) },
+    { id: "about", show: settings.aboutShow, path: settings.aboutHref, label: settings.aboutLabel || t.nav.about, icon: icon(settings.aboutIcon, PATHS.fileText) },
+    { id: "contact", show: settings.contactShow, path: settings.contactHref, label: settings.contactLabel || t.nav.contact, icon: icon(settings.contactIcon, PATHS.phone) },
+    { id: "account", show: settings.accountShow, path: settings.accountHref, label: settings.accountLabel || t.nav.account, icon: icon(settings.accountIcon, PATHS.user) },
   ];
+  const items = allItems.filter((item) => item.show);
+  if (items.length === 0) return null;
 
   return (
-    <div className="fixed inset-x-0 bottom-0 z-40 border-t border-ink/10 bg-white/95 pb-[env(safe-area-inset-bottom)] backdrop-blur-md md:hidden">
+    <div className="fixed inset-x-0 bottom-0 z-40 border-t border-ink/10 bg-surface/95 pb-[env(safe-area-inset-bottom)] backdrop-blur-md md:hidden">
       <nav
         aria-label={t.nav.menu}
-        className="mx-auto grid max-w-[480px] grid-cols-5 px-2"
+        className="mx-auto grid max-w-[480px] auto-cols-fr grid-flow-col px-2"
       >
         {items.map((item) => {
-          const active = item.active(rel);
+          const active = isActive(item.path, rel);
           return (
             <Link
-              key={item.href}
-              href={item.href}
+              key={item.id}
+              href={href(item.path)}
               aria-current={active ? "page" : undefined}
               className={`flex min-w-0 flex-col items-center justify-center gap-1 border-t-2 px-0.5 pt-2 pb-2.5 transition-colors duration-200 ${
                 active

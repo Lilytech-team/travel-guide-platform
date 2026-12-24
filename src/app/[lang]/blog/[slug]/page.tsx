@@ -1,3 +1,4 @@
+import { getEnabledLocales } from "@/lib/site/store";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -9,8 +10,8 @@ import { PostArticle } from "@/components/post-article";
 import { PostCard } from "@/components/post-card";
 import { PostComments } from "@/components/post-comments";
 import { listPostComments } from "@/lib/comments/public";
-import { localePath, LOCALES, OG_LOCALE } from "@/lib/i18n/config";
-import { alternates, getI18n, getLocale } from "@/lib/i18n/server";
+import { localePath, OG_LOCALE } from "@/lib/i18n/config";
+import { pageMetadata, getI18n, getLocale } from "@/lib/i18n/server";
 import { getPublishedPost, listPublishedPosts } from "@/lib/posts/public";
 import { postHref } from "@/lib/posts/types";
 import { absoluteImage, absoluteUrl, breadcrumbLd, inLanguage, JsonLd } from "@/lib/seo/json-ld";
@@ -33,15 +34,15 @@ export async function generateMetadata({ params }: PageProps<"/[lang]/blog/[slug
   const path = postHref(post.slug);
   // Bài chưa dịch: /en chỉ hiện lại tiếng Việt → không index, canonical về bản tiếng Việt
   const untranslated = locale !== "en" && !post.translated;
-  return {
+  return pageMetadata(locale, path, {
     title: post.title,
     description: post.excerpt,
-    alternates: post.translated ? alternates(locale, path) : { canonical: path },
+    alternates: post.translated ? undefined : { canonical: path },
     robots: untranslated ? { index: false, follow: true } : undefined,
     openGraph: {
       type: "article",
       locale: OG_LOCALE[locale],
-      alternateLocale: post.translated ? LOCALES.filter((l) => l !== locale).map((l) => OG_LOCALE[l]) : undefined,
+      alternateLocale: post.translated ? (await getEnabledLocales()).filter((l) => l !== locale).map((l) => OG_LOCALE[l]) : undefined,
       title: post.title,
       description: post.excerpt,
       images: [post.image],
@@ -49,7 +50,7 @@ export async function generateMetadata({ params }: PageProps<"/[lang]/blog/[slug
       modifiedTime: post.updated,
       section: post.category?.name,
     },
-  };
+  });
 }
 
 export default async function BlogDetailPage({ params }: PageProps<"/[lang]/blog/[slug]">) {
@@ -121,7 +122,7 @@ export default async function BlogDetailPage({ params }: PageProps<"/[lang]/blog
           </ol>
         </nav>
         <PostArticle post={post} locale={locale} reviewedBy={t.blog.reviewedBy} />
-        <BookingBand eyebrow={t.home.ctaEyebrow} title={t.blog.bookCtaTitle} text={t.blog.bookCtaText} button={home.ctaButton} href={href("/contact")} />
+        <BookingBand eyebrow={t.home.ctaEyebrow} title={t.blog.bookCtaTitle} text={t.blog.bookCtaText} button={home.ctaButton} />
         {related.length > 0 && (
           <section aria-labelledby="related-title" className="mx-auto max-w-[1320px] px-5 py-20 lg:px-10 lg:py-24">
             <h2 id="related-title" className="pb-10 font-display text-4xl font-medium text-ink md:text-5xl">

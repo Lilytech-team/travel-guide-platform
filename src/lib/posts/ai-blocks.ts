@@ -9,8 +9,8 @@ import type { PostContentBlock } from "./types";
 type ImageBlock = Extract<PostContentBlock, { type: "image" }>;
 
 /** Prompt ảnh bìa mặc định khi người soạn chưa viết prompt. */
-export const coverPrompt = (title: string) =>
-  `Blog cover image for the article "${title}". Modern, professional travel photography, cool blue tones, landscape orientation, no text, logos or branding on the image.`;
+export const coverPrompt = (title: string, style: string) =>
+  `Blog cover image for the article "${title}". ${style}, landscape orientation, no text, logos or branding on the image.`;
 
 const plain = (html: string) =>
   html

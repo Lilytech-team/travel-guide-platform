@@ -5,8 +5,9 @@ import { BookingBand } from "@/components/booking-band";
 import { Footer } from "@/components/footer";
 import { MascotButton } from "@/components/mascot-button";
 import { Navbar } from "@/components/navbar";
+import { RichText } from "@/components/rich-text";
 import { format, formatDay, type Locale } from "@/lib/i18n/config";
-import { alternates, getI18n } from "@/lib/i18n/server";
+import { getI18n, getLocale, pageMetadata } from "@/lib/i18n/server";
 import { GuideCard } from "@/components/guide-card";
 import { listPublicGuides } from "@/lib/guides/public";
 import { listPublicCategoryDetails, listPublishedPosts, type PublicPostCard } from "@/lib/posts/public";
@@ -17,13 +18,11 @@ import { getSiteContent } from "@/lib/site/store";
 import { DEFAULT_LOGOS } from "@/lib/site/theme";
 
 const DEFAULT_HERO = "/images/home/hero-baikal.jpg";
-const WHY_IMAGE = "/images/home/olkhon-summer.jpg";
 const LATEST_COUNT = 5;
 const GUIDES_COUNT = 4;
 
 export async function generateMetadata(): Promise<Metadata> {
-  const { locale } = await getI18n();
-  return { alternates: alternates(locale, "/") };
+  return pageMetadata(await getLocale(), "/");
 }
 
 export default async function Home() {
@@ -44,7 +43,7 @@ export default async function Home() {
   const [lead, ...more] = latest;
   // Ảnh hero cũ (hình vẽ SVG) thay bằng ảnh thật; ảnh tải lên ở trang quản trị vẫn được dùng
   const heroImage = home.heroImage && !home.heroImage.endsWith(".svg") ? home.heroImage : DEFAULT_HERO;
-  const highlights = t.home.highlights.split("|");
+  const highlights = home.highlightsShow ? t.home.highlights.split("|").filter((item) => item.trim()) : [];
   const reasons = [
     { title: home.why1Title, text: home.why1Text },
     { title: home.why2Title, text: home.why2Text },
@@ -65,7 +64,7 @@ export default async function Home() {
             publisher: { "@id": `${origin}/#org` },
           },
           {
-            "@type": "TravelAgency",
+            "@type": seo.schemaType,
             "@id": `${origin}/#org`,
             name: footer.brandName,
             url: absoluteUrl(origin, locale, "/"),
@@ -75,16 +74,17 @@ export default async function Home() {
             email: contact.email || undefined,
             telephone: contact.phone || undefined,
             address: contact.address ? { "@type": "PostalAddress", streetAddress: contact.address } : undefined,
-            areaServed: { "@type": "Place", name: "Siberia" },
-            knowsLanguage: ["en", "ru"],
+            areaServed: seo.areaServed ? { "@type": "Place", name: seo.areaServed } : undefined,
+            knowsLanguage: general.russianEnabled ? ["en", "ru"] : ["en"],
             sameAs: sameAs.length ? sameAs : undefined,
           },
         ]}
       />
       <Navbar />
-      <main className="flex-1">
+      <main className={home.heroShow ? "flex-1" : "flex-1 pt-[72px]"}>
         {/* Hero toàn màn hình bằng ảnh thật, chữ tiêu đề có chân như tạp chí du lịch */}
-        <section className="relative isolate flex min-h-[640px] items-end overflow-hidden bg-[#0b1722] lg:min-h-[calc(100vh-72px)] lg:max-h-[920px]">
+        {home.heroShow && (
+        <section className="relative isolate flex min-h-[640px] items-end overflow-hidden bg-dark lg:min-h-[calc(100vh-72px)] lg:max-h-[920px]">
           <Image
             src={heroImage}
             alt=""
@@ -94,7 +94,7 @@ export default async function Home() {
             unoptimized={!heroImage.startsWith("/images/")}
             className="-z-10 object-cover"
           />
-          <div className="absolute inset-0 -z-10 bg-[linear-gradient(90deg,rgba(8,16,24,0.78)_0%,rgba(8,16,24,0.35)_55%,rgba(8,16,24,0.1)_100%),linear-gradient(0deg,rgba(8,16,24,0.7)_0%,rgba(8,16,24,0)_45%)]" />
+          <div className="absolute inset-0 -z-10 bg-[linear-gradient(90deg,color-mix(in_srgb,var(--site-dark)_78%,transparent)_0%,color-mix(in_srgb,var(--site-dark)_35%,transparent)_55%,color-mix(in_srgb,var(--site-dark)_10%,transparent)_100%),linear-gradient(0deg,color-mix(in_srgb,var(--site-dark)_70%,transparent)_0%,transparent_45%)]" />
           <div className="mx-auto w-full max-w-[1320px] px-5 pt-32 pb-10 lg:px-10 lg:pb-14">
             <div className="flex max-w-[760px] flex-col gap-6 text-white">
               <p className="flex items-center gap-3 text-xs font-semibold tracking-[0.22em] text-white/80 uppercase">
@@ -104,23 +104,26 @@ export default async function Home() {
               <h1 className="font-display text-[44px] leading-[1.05] font-medium tracking-[-0.01em] text-balance md:text-7xl">
                 {home.heroTitle}
               </h1>
-              <p className="max-w-[600px] text-base leading-[1.7] text-white/80 md:text-lg">{home.heroDescription}</p>
+              <p className="max-w-[600px] text-base leading-[1.7] text-white/80 md:text-lg">
+                <RichText text={home.heroDescription} href={href} />
+              </p>
               <div className="flex flex-col gap-3 pt-3 sm:flex-row">
                 <Link
-                  href={href("/guides")}
-                  className="group flex items-center justify-center gap-3 bg-accent px-7 py-4 text-sm font-semibold tracking-[0.08em] text-[#0b1722] uppercase transition-colors hover:bg-white"
+                  href={href(home.heroPrimaryHref)}
+                  className="group flex items-center justify-center gap-3 bg-accent px-7 py-4 text-sm font-semibold tracking-[0.08em] text-dark uppercase transition-colors hover:bg-white"
                 >
                   {home.heroPrimaryCta}
                   <span aria-hidden="true" className="transition-transform group-hover:translate-x-1">→</span>
                 </Link>
                 <Link
-                  href={href("/blog")}
+                  href={href(home.heroSecondaryHref)}
                   className="flex items-center justify-center border border-white/50 px-7 py-4 text-sm font-semibold tracking-[0.08em] text-white uppercase transition-colors hover:border-white hover:bg-white/10"
                 >
                   {home.heroSecondaryCta}
                 </Link>
               </div>
             </div>
+            {highlights.length > 0 && (
             <ul className="mt-14 grid grid-cols-1 border-t border-white/20 text-white sm:grid-cols-3 lg:mt-20">
               {highlights.map((item, i) => (
                 <li key={item} className="flex items-center gap-4 py-5 sm:pr-6 sm:[&:not(:first-child)]:border-l sm:[&:not(:first-child)]:border-white/20 sm:[&:not(:first-child)]:pl-6">
@@ -129,24 +132,26 @@ export default async function Home() {
                 </li>
               ))}
             </ul>
+            )}
           </div>
         </section>
+        )}
 
-        {destinations.length > 0 && (
-          <section id="diem-den" aria-labelledby="destinations-title" className="scroll-mt-24 bg-[#f6f3ee]">
+        {home.destinationsShow && destinations.length > 0 && (
+          <section id="diem-den" aria-labelledby="destinations-title" className="scroll-mt-24 bg-soft">
             <div className="mx-auto flex max-w-[1320px] flex-col gap-12 px-5 py-20 lg:px-10 lg:py-28">
               <SectionHeading
                 id="destinations-title"
                 eyebrow={t.home.destinationsEyebrow}
                 title={home.destinationsTitle}
-                text={home.destinationsDescription}
+                text={<RichText text={home.destinationsDescription} href={href} />}
               />
               <ul className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
                 {destinations.map((place, i) => (
                   <li key={place.slug}>
                     <Link
                       href={href(`/category/${place.slug}`)}
-                      className="group relative flex aspect-[4/3] flex-col justify-end sm:aspect-[4/5] overflow-hidden bg-[#0b1722] p-7 text-white"
+                      className="group relative flex aspect-[4/3] flex-col justify-end sm:aspect-[4/5] overflow-hidden bg-dark p-7 text-white"
                     >
                       <Image
                         src={place.image}
@@ -157,7 +162,7 @@ export default async function Home() {
                         sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
                         className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04]"
                       />
-                      <span className="absolute inset-0 bg-[linear-gradient(180deg,rgba(8,16,24,0)_40%,rgba(8,16,24,0.82)_100%)]" />
+                      <span className="absolute inset-0 bg-[linear-gradient(180deg,transparent_40%,color-mix(in_srgb,var(--site-dark)_82%,transparent)_100%)]" />
                       <span className="relative flex flex-col gap-3">
                         <span className="text-[11px] font-semibold tracking-[0.2em] text-white/70 uppercase">
                           {format(t.home.postsCount, { count: place.postCount })}
@@ -176,11 +181,11 @@ export default async function Home() {
           </section>
         )}
 
-        {lead && (
-          <section aria-labelledby="latest-title" className="bg-white">
+        {home.latestShow && lead && (
+          <section aria-labelledby="latest-title" className="bg-surface">
             <div className="mx-auto flex max-w-[1320px] flex-col gap-12 px-5 py-20 lg:px-10 lg:py-28">
               <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
-                <SectionHeading id="latest-title" eyebrow={t.home.latestEyebrow} title={home.latestTitle} text={home.latestDescription} />
+                <SectionHeading id="latest-title" eyebrow={t.home.latestEyebrow} title={home.latestTitle} text={<RichText text={home.latestDescription} href={href} />} />
                 <Link
                   href={href("/blog")}
                   className="shrink-0 border-b border-ink/30 pb-1 text-xs font-semibold tracking-[0.14em] text-ink uppercase transition-colors hover:border-ink"
@@ -190,7 +195,7 @@ export default async function Home() {
               </div>
               <div className="grid gap-10 lg:grid-cols-12 lg:gap-12">
                 <article className="group relative flex flex-col gap-6 lg:col-span-7">
-                  <div className="relative aspect-[16/10] overflow-hidden bg-[#0b1722]">
+                  <div className="relative aspect-[16/10] overflow-hidden bg-dark">
                     <Image
                       src={lead.image}
                       alt=""
@@ -214,7 +219,7 @@ export default async function Home() {
                   {more.map((post) => (
                     <li key={post.slug}>
                       <article className="group relative flex gap-5 py-5">
-                        <div className="relative aspect-[4/3] w-32 shrink-0 overflow-hidden bg-[#0b1722] sm:w-40">
+                        <div className="relative aspect-[4/3] w-32 shrink-0 overflow-hidden bg-dark sm:w-40">
                           <Image
                             src={post.image}
                             alt=""
@@ -241,8 +246,8 @@ export default async function Home() {
           </section>
         )}
 
-        {guides.length > 0 && (
-          <section aria-labelledby="guides-title" className="border-t border-ink/8 bg-white">
+        {home.guidesShow && guides.length > 0 && (
+          <section aria-labelledby="guides-title" className="border-t border-ink/8 bg-surface">
             <div className="mx-auto flex max-w-[1320px] flex-col gap-12 px-5 py-20 lg:px-10 lg:py-28">
               <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
                 <SectionHeading id="guides-title" eyebrow={t.guides.eyebrow} title={t.guides.homeTitle} text={t.guides.homeText} />
@@ -264,13 +269,22 @@ export default async function Home() {
           </section>
         )}
 
-        {reasons.length > 0 && (
-          <section aria-labelledby="why-title" className="bg-[#f6f3ee]">
+        {home.whyShow && reasons.length > 0 && (
+          <section aria-labelledby="why-title" className="bg-soft">
             <div className="mx-auto grid max-w-[1320px] items-center gap-12 px-5 py-20 lg:grid-cols-12 lg:gap-16 lg:px-10 lg:py-28">
-              <div className="relative aspect-[4/5] overflow-hidden lg:col-span-5">
-                <Image src={WHY_IMAGE} alt="" fill sizes="(min-width: 1024px) 40vw, 100vw" className="object-cover" />
-              </div>
-              <div className="flex flex-col gap-10 lg:col-span-7">
+              {home.whyImage && (
+                <div className="relative aspect-[4/5] overflow-hidden lg:col-span-5">
+                  <Image
+                    src={home.whyImage}
+                    alt=""
+                    fill
+                    sizes="(min-width: 1024px) 40vw, 100vw"
+                    unoptimized={!home.whyImage.startsWith("/images/")}
+                    className="object-cover"
+                  />
+                </div>
+              )}
+              <div className={`flex flex-col gap-10 ${home.whyImage ? "lg:col-span-7" : "lg:col-span-12"}`}>
                 <SectionHeading id="why-title" eyebrow={t.home.whyEyebrow} title={home.whyTitle} />
                 <ol className="flex flex-col">
                   {reasons.map((reason, i) => (
@@ -278,7 +292,9 @@ export default async function Home() {
                       <span className="font-display text-3xl text-primary italic">0{i + 1}</span>
                       <div className="flex flex-col gap-2">
                         <h3 className="font-display text-2xl leading-[1.25] text-ink">{reason.title}</h3>
-                        <p className="max-w-[560px] text-base leading-[1.7] text-ink/60">{reason.text}</p>
+                        <p className="max-w-[560px] text-base leading-[1.7] text-ink/60">
+                          <RichText text={reason.text} href={href} />
+                        </p>
                       </div>
                     </li>
                   ))}
@@ -288,13 +304,14 @@ export default async function Home() {
           </section>
         )}
 
-        <BookingBand
-          eyebrow={t.home.ctaEyebrow}
-          title={home.ctaTitle}
-          text={home.ctaDescription}
-          button={home.ctaButton}
-          href={href("/contact")}
-        />
+        {home.ctaShow && (
+          <BookingBand
+            eyebrow={t.home.ctaEyebrow}
+            title={home.ctaTitle}
+            text={home.ctaDescription}
+            button={home.ctaButton}
+          />
+        )}
       </main>
       <Footer />
       <MascotButton />
@@ -302,7 +319,7 @@ export default async function Home() {
   );
 }
 
-function SectionHeading({ id, eyebrow, title, text, dark }: { id: string; eyebrow?: string; title: string; text?: string; dark?: boolean }) {
+function SectionHeading({ id, eyebrow, title, text, dark }: { id: string; eyebrow?: string; title: string; text?: React.ReactNode; dark?: boolean }) {
   return (
     <div className="flex max-w-[720px] flex-col gap-4">
       {eyebrow && (
