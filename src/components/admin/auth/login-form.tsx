@@ -6,10 +6,12 @@ import { authClient } from "@/lib/auth/client";
 import { authErrorMessage } from "@/lib/auth/errors";
 import { adminButtonClass } from "../admin-header";
 import { AdminLangSwitch, useAdminT } from "../admin-locale";
+import { useAdminSite } from "../admin-site";
 import { Field, fieldClass } from "../admin-ui";
 
 export function LoginForm() {
   const t = useAdminT();
+  const { name, logo } = useAdminSite();
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [busy, setBusy] = useState(false);
@@ -32,7 +34,7 @@ export function LoginForm() {
     <div className="flex min-h-screen flex-1 items-center justify-center bg-[#f7f7f7] px-4 py-10">
       <div className="flex w-full max-w-[420px] flex-col gap-6">
         <div className="flex items-center justify-between">
-          <Image src="/images/logo.svg" alt="Siberia Guide" width={157} height={32} priority />
+          <Image src={logo} alt={name} width={157} height={32} priority unoptimized className="h-8 w-auto max-w-[200px] object-contain" />
           <AdminLangSwitch />
         </div>
         <form onSubmit={submit} className="flex flex-col gap-5 rounded-xl bg-white shadow-card p-6">

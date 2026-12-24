@@ -99,6 +99,7 @@ export const en = {
     submit: "Post comment",
   },
   contact: {
+    email: "Email",
     title: "Contact",
     formTitle: "Get in touch",
     address: "Address",

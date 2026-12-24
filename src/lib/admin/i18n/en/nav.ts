@@ -13,6 +13,7 @@ const en: Record<string, string> = {
   "Chỉnh sửa trang bài viết": "Edit blog page",
   "Chỉnh sửa liên hệ": "Edit contact page",
   "Banner quảng cáo": "Ad banners",
+  "Menu trên cùng (header)": "Top menu (header)",
   "Menu dưới cùng (mobile)": "Bottom menu (mobile)",
   "Trang thông tin": "Info pages",
   "Quản lý SEO": "SEO",

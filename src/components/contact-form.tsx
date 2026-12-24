@@ -24,7 +24,8 @@ const FIELD_CLASS =
 
 type Status = { kind: "idle" | "sent" | "error"; text?: string };
 
-export function ContactForm() {
+/** `show`: các ô không bắt buộc, bật/tắt ở "Trang liên hệ" trong quản trị. */
+export function ContactForm({ show }: { show: { phone: boolean; travelDate: boolean; groupSize: boolean } }) {
   const { locale, t } = useI18n();
   const [errors, setErrors] = useState<Errors>({});
   const [status, setStatus] = useState<Status>({ kind: "idle" });
@@ -75,23 +76,31 @@ export function ContactForm() {
     <form noValidate onSubmit={handleSubmit} className="flex flex-col gap-6">
       <TextField label={t.contact.name} name="name" autoComplete="name" error={errors.name} onInput={clearError} />
       <div className="grid grid-cols-1 gap-6 sm:grid-cols-2">
-        <TextField label="Email" name="email" type="email" autoComplete="email" error={errors.email} onInput={clearError} />
-        <OptionalField label={t.contact.phone} optional={t.contact.optional} name="phone" type="tel" autoComplete="tel" />
+        <TextField label={t.contact.email} name="email" type="email" autoComplete="email" error={errors.email} onInput={clearError} />
+        {show.phone && (
+          <OptionalField label={t.contact.phone} optional={t.contact.optional} name="phone" type="tel" autoComplete="tel" />
+        )}
       </div>
-      <div className="grid grid-cols-1 gap-6 sm:grid-cols-2">
-        <OptionalField
-          label={t.contact.travelDate}
-          optional={t.contact.optional}
-          name="travelDate"
-          placeholder={t.contact.travelDatePlaceholder}
-        />
-        <OptionalField
-          label={t.contact.groupSize}
-          optional={t.contact.optional}
-          name="groupSize"
-          placeholder={t.contact.groupSizePlaceholder}
-        />
-      </div>
+      {(show.travelDate || show.groupSize) && (
+        <div className="grid grid-cols-1 gap-6 sm:grid-cols-2">
+          {show.travelDate && (
+            <OptionalField
+              label={t.contact.travelDate}
+              optional={t.contact.optional}
+              name="travelDate"
+              placeholder={t.contact.travelDatePlaceholder}
+            />
+          )}
+          {show.groupSize && (
+            <OptionalField
+              label={t.contact.groupSize}
+              optional={t.contact.optional}
+              name="groupSize"
+              placeholder={t.contact.groupSizePlaceholder}
+            />
+          )}
+        </div>
+      )}
       {/* Ô bẫy cho bot: người thật không thấy nên để trống */}
       <div aria-hidden="true" className="absolute -left-[9999px] h-0 w-0 overflow-hidden">
         <label htmlFor="contact-website">Website</label>

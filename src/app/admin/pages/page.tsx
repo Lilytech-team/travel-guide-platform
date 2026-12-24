@@ -7,6 +7,7 @@ import { ADMIN_INTL_LOCALE, adminTranslator } from "@/lib/admin/i18n";
 import { getAdminLocale } from "@/lib/admin/i18n/server";
 import { listPagesForAdmin } from "@/lib/pages/store";
 import { PAGE_ADMIN } from "@/lib/pages/types";
+import { getTimeZone } from "@/lib/site/time";
 
 const th = "px-4 text-left text-xs font-medium text-[#616161]";
 const td = "border-r border-[#e3e3e3] px-4 last:border-r-0";
@@ -17,7 +18,6 @@ const DATE_OPTIONS: Intl.DateTimeFormatOptions = {
   year: "numeric",
   hour: "2-digit",
   minute: "2-digit",
-  timeZone: "Asia/Irkutsk",
 };
 
 const badge = "rounded-full border px-2 py-0.5 text-xs leading-[17px]";
@@ -31,7 +31,7 @@ export default async function AdminPagesPage() {
   const t = adminTranslator(locale);
   if (!sessionCan(session, "site.pages")) return <NoAccess>{t("Bạn không có quyền chỉnh sửa cấu hình này.")}</NoAccess>;
   const pages = await listPagesForAdmin();
-  const dateFormat = new Intl.DateTimeFormat(ADMIN_INTL_LOCALE[locale], DATE_OPTIONS);
+  const dateFormat = new Intl.DateTimeFormat(ADMIN_INTL_LOCALE[locale], { ...DATE_OPTIONS, timeZone: await getTimeZone() });
 
   return (
     <>

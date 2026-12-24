@@ -1,3 +1,4 @@
+import { getEnabledLocales } from "@/lib/site/store";
 import Image from "next/image";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -7,8 +8,8 @@ import { Footer } from "@/components/footer";
 import { MascotButton } from "@/components/mascot-button";
 import { Navbar } from "@/components/navbar";
 import { PostCard } from "@/components/post-card";
-import { format, LOCALES, OG_LOCALE } from "@/lib/i18n/config";
-import { alternates, getI18n, getLocale } from "@/lib/i18n/server";
+import { format, OG_LOCALE } from "@/lib/i18n/config";
+import { pageMetadata, getI18n, getLocale } from "@/lib/i18n/server";
 import { listPublicCategoryDetails, listPublishedPosts } from "@/lib/posts/public";
 import { postHref } from "@/lib/posts/types";
 import { absoluteUrl, breadcrumbLd, inLanguage, JsonLd } from "@/lib/seo/json-ld";
@@ -33,19 +34,18 @@ export async function generateMetadata({ params }: PageProps<"/[lang]/category/[
   if (!category) return {};
   const { t } = await getI18n();
   const description = category.description || format(t.category.postsIn, { count: category.postCount, name: category.name });
-  return {
+  return pageMetadata(locale, `/category/${category.slug}`, {
     title: category.name,
     description: description.slice(0, 300),
-    alternates: alternates(locale, `/category/${category.slug}`),
     openGraph: {
       type: "website",
       locale: OG_LOCALE[locale],
-      alternateLocale: LOCALES.filter((l) => l !== locale).map((l) => OG_LOCALE[l]),
+      alternateLocale: (await getEnabledLocales()).filter((l) => l !== locale).map((l) => OG_LOCALE[l]),
       title: category.name,
       description,
       images: [category.image],
     },
-  };
+  });
 }
 
 export default async function CategoryPage({ params }: PageProps<"/[lang]/category/[slug]">) {
@@ -95,7 +95,7 @@ export default async function CategoryPage({ params }: PageProps<"/[lang]/catego
       <Navbar />
       <main className="flex-1 bg-surface pt-[72px]">
         {/* Hero chuyên mục bằng ảnh đại diện điểm đến */}
-        <section className="relative isolate flex min-h-[460px] items-end overflow-hidden bg-[#0b1722] text-white lg:min-h-[560px]">
+        <section className="relative isolate flex min-h-[460px] items-end overflow-hidden bg-dark text-white lg:min-h-[560px]">
           <Image
             src={category.image}
             alt=""
@@ -105,7 +105,7 @@ export default async function CategoryPage({ params }: PageProps<"/[lang]/catego
             unoptimized={!category.image.startsWith("/images/")}
             className="-z-10 object-cover"
           />
-          <div className="absolute inset-0 -z-10 bg-[linear-gradient(0deg,rgba(8,16,24,0.85)_0%,rgba(8,16,24,0.35)_55%,rgba(8,16,24,0.2)_100%)]" />
+          <div className="absolute inset-0 -z-10 bg-[linear-gradient(0deg,color-mix(in_srgb,var(--site-dark)_85%,transparent)_0%,color-mix(in_srgb,var(--site-dark)_35%,transparent)_55%,color-mix(in_srgb,var(--site-dark)_20%,transparent)_100%)]" />
           <div className="mx-auto flex w-full max-w-[1320px] flex-col gap-5 px-5 pt-24 pb-12 lg:px-10 lg:pb-16">
             <nav aria-label={t.blog.breadcrumb}>
               <ol className="flex flex-wrap items-center gap-2 text-[11px] font-semibold tracking-[0.16em] text-white/65 uppercase">
@@ -174,7 +174,7 @@ export default async function CategoryPage({ params }: PageProps<"/[lang]/catego
           </nav>
         )}
 
-        <BookingBand title={home.ctaTitle} text={home.ctaDescription} button={home.ctaButton} href={href("/contact")} />
+        <BookingBand title={home.ctaTitle} text={home.ctaDescription} button={home.ctaButton} />
       </main>
       <Footer />
       <MascotButton />

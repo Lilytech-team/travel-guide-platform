@@ -7,6 +7,7 @@ import type { ChatSession } from "@/lib/chat/types";
 import { toSlug } from "@/lib/slug";
 import { AdminHeader } from "./admin-header";
 import { useAdminIntlLocale, useAdminT } from "./admin-locale";
+import { useAdminSite } from "./admin-site";
 import { SearchInput } from "./admin-ui";
 import { useCan } from "./admin-user";
 import { askConfirm } from "./confirm-dialog";
@@ -25,16 +26,16 @@ const DATE_OPTIONS: Intl.DateTimeFormatOptions = {
   day: "2-digit",
   month: "2-digit",
   year: "numeric",
-  timeZone: "Asia/Irkutsk",
 };
 
 /** "08:31 19/10/2026" như Figma; bỏ dấu phẩy Intl có thể chèn giữa giờ và ngày. */
 function useWhen() {
   const intlLocale = useAdminIntlLocale();
+  const { timeZone } = useAdminSite();
   return useMemo(() => {
-    const format = new Intl.DateTimeFormat(intlLocale, DATE_OPTIONS);
+    const format = new Intl.DateTimeFormat(intlLocale, { ...DATE_OPTIONS, timeZone });
     return (iso: string) => format.format(new Date(iso)).replace(",", "");
-  }, [intlLocale]);
+  }, [intlLocale, timeZone]);
 }
 
 const errorOf = async (response: Response | null, fallback: string) => {

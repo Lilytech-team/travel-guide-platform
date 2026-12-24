@@ -1,5 +1,6 @@
 import { randomUUID } from "node:crypto";
 import { generateImage, generateJson, type Meter } from "@/lib/ai/openai";
+import { getSiteContent } from "@/lib/site/store";
 import { saveUpload } from "@/lib/storage";
 import type { AiPostLength } from "./ai-queue-types";
 import type { IllustrationPlan } from "./ai-types";
@@ -10,10 +11,8 @@ import { htmlHeadings, htmlToPlainText, sanitizeRichText } from "./html";
  * viết bài chạy nền. Chỉ gọi OpenAI và lưu ảnh, không lưu bài.
  */
 
-/** Vai trò chung của mọi prompt viết bài. */
-const AUTHOR = `You are the SEO content editor of a Siberia (Russia) travel-guide website run by a private guiding service with English- and Russian-speaking local guides who live in Siberia. Topics include Lake Baikal, Irkutsk, Listvyanka, Olkhon Island, Altai, Novosibirsk, Krasnoyarsk, the Trans-Siberian Railway, deep-winter travel, visas, weather, clothing, food, getting around and itineraries. Write in natural British/international English for travellers: practical, friendly and first-hand, like someone who has done the trip and lives there; accurate and genuinely useful for a reader who is preparing a trip. Never invent specific figures (ticket prices, tour prices, visa rules, train timetables, opening hours, dates) when you are not sure; for information that changes often, say so and advise the reader to check the official source (embassy, government portal, transport operator) before travelling. Use the standard English spelling of place names (Lake Baikal, Olkhon Island, Irkutsk, Listvyanka, Altai, Trans-Siberian Railway...); you may add the Russian name in brackets on first mention.`;
-
-export const AI_AUTHOR = AUTHOR;
+/** Vai trò và phong cách sửa được ở "Vai trò của AI". */
+const getRoles = () => getSiteContent("ai");
 
 const POST_SCHEMA = {
   type: "object",
@@ -84,14 +83,14 @@ export async function writeDraft({
   // Bắt buộc có tên thương hiệu để lúc đi internal link có chữ gắn link về trang chủ.
   // Nêu rõ đây là tên website và cho ví dụ cách lồng vào câu để LLM viết tự nhiên, đúng ngữ cảnh.
   const brandRule = brand
-    ? `\n- This article is published on the "${brand}" website. You MUST mention the brand name "${brand}" at least once in the body (ideally in the introduction or the conclusion), written EXACTLY as "${brand}": same capitalisation and spacing, not translated, not split, no added punctuation. Work it into a sentence naturally, in context, as a source of local experience or travel advice, for example: "In the experience of ${brand}'s guides, ...", "${brand} recommends ...", "The ${brand} team usually ...". Do not make it read like an obvious advert and do not create a separate <h2>/<h3> section for the brand.`
+    ? `\n- This article is published on the "${brand}" website. You MUST mention the brand name "${brand}" at least once in the body (ideally in the introduction or the conclusion), written EXACTLY as "${brand}": same capitalisation and spacing, not translated, not split, no added punctuation. Work it into a sentence naturally, in context, as a source of local experience or advice, for example: "In the experience of ${brand}'s guides, ...", "${brand} recommends ...", "The ${brand} team usually ...". Do not make it read like an obvious advert and do not create a separate <h2>/<h3> section for the brand.`
     : "";
   const post = await generateJson<PostDraft>({
     name: "post",
     schema: POST_SCHEMA,
     meter,
     timeout,
-    instructions: `${AUTHOR}
+    instructions: `${(await getRoles()).writerRole}
 Write a complete blog post of about ${words} words in English, SEO-optimised for the main keyword.
 - html: use only the tags <h2>, <h3>, <p>, <ul>, <ol>, <li>, <strong>, <em>, <blockquote>. Do not repeat the post title at the top, no <h1>, no images, no links.
 - Open with 1–2 <p> paragraphs, then ${sections} <h2> sections (they may contain <h3>), and finish with a concluding <h2> section that sums up the key advice for the reader.
@@ -121,10 +120,10 @@ export async function planIllustrations({
     schema: ILLUSTRATE_SCHEMA,
     meter,
     timeout,
-    instructions: `${AUTHOR}
+    instructions: `${(await getRoles()).writerRole}
 You are the photo director. Read the article and plan exactly ${count} illustrations to insert into the body, each for a different <h2> section (prefer the main content sections, not the conclusion). Return an images array; each item has:
 - heading: copy VERBATIM the title of the <h2> section the image goes into, taken from the list of sections given.
-- prompt: an English description of the image, 40–80 words, specific about subject, setting, camera angle and light; realistic, professional travel photography of Siberian landscapes, towns, people and seasons (Lake Baikal, the taiga, the Altai Mountains, old Irkutsk, the Trans-Siberian Railway, winter ice and snow, green summers), natural light, true-to-life colours, landscape orientation. Absolutely no text, logos, readable signs, watermarks or interfaces with text in the image. All ${count} prompts must share the same style so the article looks consistent.
+- prompt: an English description of the image, 40–80 words, specific about subject, setting, camera angle and light; ${(await getRoles()).imageStyle}, landscape orientation. Absolutely no text, logos, readable signs, watermarks or interfaces with text in the image. All ${count} prompts must share the same style so the article looks consistent.
 - alt: SEO alt text in English, 60–125 characters, describing what the image shows naturally and containing the article's main keyword; not starting with "Image of", "Picture of" or "Photo of".
 - caption: the caption shown under the image, in English, one sentence of 60–160 characters that adds to that section and contains the main keyword or a related keyword.`,
     input: `Title: ${title}${keyword ? `\nMain keyword: ${keyword}` : ""}
@@ -159,12 +158,13 @@ export async function translateFields({
   timeout,
   from = "en",
 }: Call & Translation & { from?: "en" | "ru" }): Promise<Translation> {
+  const { translateToEn, translateToRu } = await getRoles();
   const result = await generateJson<Translation>({
     name: "post_translation",
     schema: TRANSLATE_SCHEMA,
     meter,
     timeout,
-    instructions: from === "ru" ? RU_TO_EN_INSTRUCTIONS : `You translate English articles from a Siberia (Russia) travel-guide website, run by a private guiding service with English- and Russian-speaking local guides, into natural, fluent Russian (Cyrillic) for Russian-speaking travellers. Write as a native Russian travel editor would, not word for word: keep the meaning, practical tone and SEO intent, and adapt keywords to how Russian speakers actually search. Keep brand names unchanged (do not transliterate them). Use the standard Russian names of places (Байкал, остров Ольхон, Иркутск, Листвянка, Алтай, Новосибирск, Красноярск, Транссибирская магистраль...). Keep numbers, currencies, temperatures and dates accurate, using Russian conventions (e.g. 15 февраля, −30 °C, 1 500 ₽).
+    instructions: `${from === "ru" ? translateToEn : translateToRu}
 - Translate title, excerpt and coverAlt. If a field is empty, return an empty string.
 - texts is an array of segments: translate each one and return an array with EXACTLY the same number of items, in the same order. Empty segments stay empty.
 - Segments containing HTML: keep every tag and attribute (including href) exactly as is, translate only the text between tags.`,
@@ -181,12 +181,6 @@ export async function translateFields({
     }),
   };
 }
-
-/** Chiều ngược lại: bài viết bằng tiếng Nga (ở tab Русский) dịch thành bản gốc tiếng Anh. */
-const RU_TO_EN_INSTRUCTIONS = `You translate Russian articles from a Siberia (Russia) travel-guide website, run by a private guiding service with English- and Russian-speaking local guides, into natural, fluent English for international travellers. Write as a native English travel editor would, not word for word: keep the meaning, practical tone and SEO intent, and adapt keywords to how English speakers actually search. Keep brand names unchanged. Use the standard English names of places (Lake Baikal, Olkhon Island, Irkutsk, Listvyanka, Altai, Novosibirsk, Krasnoyarsk, Trans-Siberian Railway...). Keep numbers, currencies, temperatures and dates accurate, using English conventions (e.g. 15 February, −30 °C, 1,500 ₽).
-- Translate title, excerpt and coverAlt. If a field is empty, return an empty string.
-- texts is an array of segments: translate each one and return an array with EXACTLY the same number of items, in the same order. Empty segments stay empty.
-- Segments containing HTML: keep every tag and attribute (including href) exactly as is, translate only the text between tags.`;
 
 /** Vẽ một ảnh từ prompt và lưu như ảnh tải lên; trả về URL. */
 export async function drawImage(prompt: string, { meter, timeout }: Call = {}): Promise<string> {

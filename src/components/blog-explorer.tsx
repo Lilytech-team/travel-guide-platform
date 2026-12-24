@@ -98,7 +98,7 @@ export function BlogExplorer({ posts, categories, searchPlaceholder }: BlogExplo
           <form
             role="search"
             onSubmit={(e) => e.preventDefault()}
-            className="flex items-center gap-2 border border-ink/15 bg-white py-1.5 pr-1.5 pl-4 focus-within:border-ink sm:w-[360px]"
+            className="flex items-center gap-2 border border-ink/15 bg-surface py-1.5 pr-1.5 pl-4 focus-within:border-ink sm:w-[360px]"
           >
             <input
               type="search"
@@ -114,7 +114,7 @@ export function BlogExplorer({ posts, categories, searchPlaceholder }: BlogExplo
             <button
               type="submit"
               aria-label={t.common.search}
-              className="flex size-8 shrink-0 items-center justify-center bg-[#0b1722] transition-colors hover:bg-primary"
+              className="flex size-8 shrink-0 items-center justify-center bg-dark transition-colors hover:bg-primary"
             >
               <Image src="/images/icon-search.svg" alt="" width={20} height={20} />
             </button>
@@ -168,7 +168,7 @@ function PostCard({ post, priority }: { post: PublicPostCard; priority: boolean 
   const { locale, href } = useI18n();
   return (
     <article className="group relative flex cursor-pointer flex-col gap-5">
-      <div className="relative aspect-[3/2] overflow-hidden bg-[#0b1722]">
+      <div className="relative aspect-[3/2] overflow-hidden bg-dark">
         <Image
           src={post.image}
           alt=""

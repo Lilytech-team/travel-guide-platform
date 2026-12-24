@@ -26,7 +26,7 @@ const DEFAULT_ICONS = [
 ];
 
 export async function GET() {
-  const { pwaIcon } = await getSiteContent("general");
+  const { pwaIcon, adminName } = await getSiteContent("general");
   const custom = pwaIcon && isStoredMediaUrl(pwaIcon) ? pwaIcon : null;
   const type = custom ? iconType(custom) : undefined;
   const icons = custom
@@ -38,9 +38,9 @@ export async function GET() {
 
   const manifest = {
     id: "/admin",
-    name: "Siberia Guide CMS",
-    short_name: "Siberia Guide CMS",
-    description: "Siberia Guide content admin",
+    name: `${adminName} CMS`,
+    short_name: `${adminName} CMS`,
+    description: `${adminName} content admin`,
     lang: "en",
     start_url: "/admin",
     scope: "/admin",

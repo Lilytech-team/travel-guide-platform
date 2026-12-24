@@ -2,6 +2,7 @@ import { asc, eq, inArray, ne } from "drizzle-orm";
 import { db, schema } from "@/lib/db";
 import { USER_ROLE } from "@/lib/auth/permissions";
 import type { PostRu } from "@/lib/i18n/content";
+import { getTimeZone, siteToday } from "@/lib/site/time";
 import { isStoredMediaUrl } from "@/lib/storage";
 import { readContent, str } from "./content";
 import { uniquePostSlug } from "./store";
@@ -89,8 +90,6 @@ function readDate(value: string) {
   return date.toISOString().slice(0, 10);
 }
 
-const todayVn = () => new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Irkutsk" }).format(new Date());
-
 type ImportStatus = PostImportPreview["status"];
 
 const STATUS_WORDS: Record<string, ImportStatus> = {
@@ -174,7 +173,7 @@ export async function readImportRow(row: PostSheetRow, ctx: ImportContext) {
     warnings.push("Tài khoản không có quyền xuất bản, bài sẽ được gửi duyệt.");
   }
 
-  let publishedAt = todayVn();
+  let publishedAt = await siteToday();
   if (value("publishedAt")) {
     const date = readDate(value("publishedAt"));
     if (date) publishedAt = date;
@@ -260,15 +259,14 @@ function bodyToHtml(blocks: PostContentBlock[] | undefined) {
     .join("\n");
 }
 
-const updatedFormat = new Intl.DateTimeFormat("en-GB", {
-  timeZone: "Asia/Irkutsk",
+const UPDATED_OPTIONS: Intl.DateTimeFormatOptions = {
   day: "2-digit",
   month: "2-digit",
   year: "numeric",
   hour: "2-digit",
   minute: "2-digit",
   hour12: false,
-});
+};
 
 const STATUS_TEXT = { draft: "Bản nháp", pending: "Chờ duyệt", published: "Đã xuất bản", rejected: "Bị từ chối" } as const;
 
@@ -296,6 +294,7 @@ export async function exportPosts(ids: string[], origin: string): Promise<PostEx
     .leftJoin(user, eq(user.id, post.authorId))
     .where(inArray(post.id, ids));
   const byId = new Map(rows.map((row) => [row.id, row]));
+  const updatedFormat = new Intl.DateTimeFormat("en-GB", { ...UPDATED_OPTIONS, timeZone: await getTimeZone() });
   const cell = (value: string) => value.slice(0, MAX_CELL);
 
   return ids.flatMap((id) => {

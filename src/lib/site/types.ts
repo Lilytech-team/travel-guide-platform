@@ -4,16 +4,53 @@
  * chung cho form (nhãn, kiểu ô nhập) và cho API (kiểm tra dữ liệu gửi lên).
  */
 
+import { AI_DEFAULTS, AI_PAGE } from "./ai-prompts";
 import { SITE_TEXT_RU } from "./defaults-text";
 import { TELEGRAM_ERROR, TELEGRAM_PATTERN, WHATSAPP_ERROR, WHATSAPP_PATTERN } from "@/lib/contact-links";
 import { LOGO_SIZE_OPTIONS } from "./logo-size";
+import { TEXT_DEFAULTS, TEXT_DEFAULTS_RU, TEXTS_PAGE } from "./texts";
 
-export const SITE_KEYS = ["general", "footer", "home", "blog", "contact", "ads", "seo", "mobileNav", "headerNav", "guides"] as const;
+export const SITE_KEYS = [
+  "general",
+  "footer",
+  "home",
+  "blog",
+  "contact",
+  "ads",
+  "seo",
+  "headerNav",
+  "mobileNav",
+  "guides",
+  "texts",
+  "ai",
+] as const;
 export type SiteKey = (typeof SITE_KEYS)[number];
 
 export function isSiteKey(value: unknown): value is SiteKey {
   return SITE_KEYS.includes(value as SiteKey);
 }
+
+/** Phông có sẵn trong `app/fonts.ts`, đều có chữ Latin và Cyrillic. */
+const FONT_OPTIONS = [
+  { value: "playfair", label: "Playfair Display" },
+  { value: "inter", label: "Inter" },
+  { value: "roboto", label: "Roboto" },
+  { value: "googleSans", label: "Google Sans" },
+];
+
+const SCHEMA_TYPES = [
+  { value: "TravelAgency", label: "Công ty du lịch (TravelAgency)" },
+  { value: "EducationalOrganization", label: "Tổ chức giáo dục (EducationalOrganization)" },
+  { value: "School", label: "Trường học (School)" },
+  { value: "CollegeOrUniversity", label: "Cao đẳng, đại học (CollegeOrUniversity)" },
+  { value: "LocalBusiness", label: "Doanh nghiệp địa phương (LocalBusiness)" },
+  { value: "ProfessionalService", label: "Dịch vụ chuyên môn (ProfessionalService)" },
+  { value: "MedicalOrganization", label: "Tổ chức y tế (MedicalOrganization)" },
+  { value: "Restaurant", label: "Nhà hàng (Restaurant)" },
+  { value: "Store", label: "Cửa hàng (Store)" },
+  { value: "NGO", label: "Tổ chức phi lợi nhuận (NGO)" },
+  { value: "Organization", label: "Tổ chức khác (Organization)" },
+];
 
 /** Màu mặc định là màu website đang dùng, nên chưa lưu cấu hình thì giao diện không đổi. */
 const GENERAL_DEFAULTS = {
@@ -24,6 +61,10 @@ const GENERAL_DEFAULTS = {
   surfaceColor: "#FFFFFF",
   textColor: "#000000",
   borderColor: "#E0E0E0",
+  darkColor: "#0B1722",
+  softColor: "#F6F3EE",
+  headingFont: "playfair",
+  bodyFont: "inter",
   /** Ảnh rỗng thì dùng ảnh mặc định trong /public/images. */
   headerLogo: "",
   footerLogo: "",
@@ -37,6 +78,11 @@ const GENERAL_DEFAULTS = {
   loginImage: "",
   /** Icon khi cài trang quản trị thành ứng dụng (PWA). Rỗng thì dùng bộ icon mặc định trong /public/cms. */
   pwaIcon: "",
+  defaultCover: "/images/cover-siberia.svg",
+  /** Tắt thì trang /ru trả 404 và không còn trong sitemap, hreflang. */
+  russianEnabled: true,
+  adminName: "Siberia Guide",
+  timeZone: "Asia/Irkutsk",
 };
 
 const FOOTER_DEFAULTS = {
@@ -54,9 +100,23 @@ const FOOTER_DEFAULTS = {
   facebookUrl: "",
   youtubeUrl: "",
   tiktokUrl: "",
+  exploreShow: true,
+  destinationsShow: true,
+  infoShow: true,
+  newsletterShow: true,
 };
 
 const HOME_DEFAULTS = {
+  heroShow: true,
+  highlightsShow: true,
+  heroPrimaryHref: "/guides",
+  heroSecondaryHref: "/blog",
+  destinationsShow: true,
+  latestShow: true,
+  guidesShow: true,
+  whyShow: true,
+  ctaShow: true,
+  ctaHref: "/contact",
   heroEyebrow: "Siberia with a local guide",
   heroTitle: "Explore Siberia with a local guide",
   heroDescription:
@@ -146,24 +206,66 @@ const CONTACT_DEFAULTS = {
   address: "Irkutsk, Russia",
   hours: "09:00 - 21:00 (Irkutsk time, UTC+8)",
   mapUrl: "https://www.google.com/maps/search/?api=1&query=Irkutsk",
+  mapShow: true,
   /** Ảnh khung bản đồ ở mục Địa chỉ; rỗng thì dùng ảnh mặc định. */
   mapImage: "",
+  phoneShow: true,
+  travelDateShow: true,
+  groupSizeShow: true,
+};
+
+/** Menu trên cùng (header): bật/tắt và chữ của từng phần tử. */
+const HEADER_NAV_DEFAULTS = {
+  logoShow: true,
+  postsShow: true,
+  postsLabel: "Travel guide",
+  postsHref: "/blog",
+  destinationsShow: true,
+  destinationsLabel: "Destinations",
+  destinationsHref: "/#diem-den",
+  guidesShow: true,
+  guidesLabel: "Our guides",
+  guidesHref: "/guides",
+  aboutShow: true,
+  aboutLabel: "About",
+  aboutHref: "/about",
+  contactShow: true,
+  contactLabel: "Contact",
+  contactHref: "/contact",
+  languageShow: true,
+  languageEnLabel: "EN",
+  languageRuLabel: "RU",
+  accountShow: true,
+  loginLabel: "Log in",
+  bookShow: true,
+  bookLabel: "Book a guide",
+  bookHref: "/contact",
 };
 
 /**
- * Thanh điều hướng dưới cùng trên mobile: tên và icon của 5 mục. Icon rỗng thì
+ * Thanh điều hướng dưới cùng trên mobile: bật/tắt, tên và icon của 5 mục. Icon rỗng thì
  * dùng icon mặc định; icon tải lên được tô theo màu chữ (mục đang chọn màu xanh).
  */
 const MOBILE_NAV_DEFAULTS = {
+  homeShow: true,
   homeLabel: "Home",
+  homeHref: "/",
   homeIcon: "/images/nav/home.svg",
+  postsShow: true,
   postsLabel: "Blog",
+  postsHref: "/blog",
   postsIcon: "/images/nav/posts.svg",
+  aboutShow: true,
   aboutLabel: "About",
+  aboutHref: "/about",
   aboutIcon: "/images/nav/about.svg",
+  contactShow: true,
   contactLabel: "Contact",
+  contactHref: "/contact",
   contactIcon: "/images/nav/contact.svg",
+  accountShow: true,
   accountLabel: "Account",
+  accountHref: "/account",
   accountIcon: "/images/nav/account.svg",
 };
 
@@ -177,6 +279,9 @@ const SEO_DEFAULTS = {
   keywords: "Siberia travel, Lake Baikal tour, Irkutsk guide, English-speaking guide Russia, Olkhon island, Altai, Trans-Siberian railway",
   ogImage: "",
   allowIndexing: true,
+  schemaType: "TravelAgency",
+  personSchema: true,
+  areaServed: "Siberia",
   gaId: "",
   gtmId: "",
   googleVerification: "",
@@ -188,22 +293,6 @@ const SEO_DEFAULTS = {
  * cấu hình thì giao diện không đổi; để trống ô ảnh thì ẩn banner đó. Link rỗng thì
  * banner không bấm được.
  */
-/** Menu trên đầu trang (màn hình từ 1024px): tên và ẩn/hiện từng mục. */
-const HEADER_NAV_DEFAULTS = {
-  postsLabel: "Travel guide",
-  postsShow: true,
-  destinationsLabel: "Destinations",
-  destinationsShow: true,
-  guidesLabel: "Our guides",
-  guidesShow: true,
-  aboutLabel: "About",
-  aboutShow: true,
-  contactLabel: "Contact",
-  contactShow: true,
-  bookLabel: "Book a guide",
-  bookShow: true,
-};
-
 const ADS_DEFAULTS = {
   ad1Image: "",
   ad1Href: "",
@@ -219,10 +308,15 @@ export const SITE_DEFAULTS = {
   contact: CONTACT_DEFAULTS,
   ads: ADS_DEFAULTS,
   seo: SEO_DEFAULTS,
-  mobileNav: MOBILE_NAV_DEFAULTS,
   headerNav: HEADER_NAV_DEFAULTS,
+  mobileNav: MOBILE_NAV_DEFAULTS,
   guides: GUIDES_DEFAULTS,
+  texts: TEXT_DEFAULTS,
+  ai: AI_DEFAULTS,
 };
+
+/** Trang mà ô chữ để trống nghĩa là "dùng lại mặc định", vì trống thì giao diện hoặc AI hỏng. */
+export const BLANK_IS_DEFAULT: readonly SiteKey[] = ["texts", "ai"];
 
 /**
  * Chữ tiếng Nga mặc định cho trang /ru khi quản trị chưa nhập bản dịch; cũng
@@ -230,7 +324,7 @@ export const SITE_DEFAULTS = {
  */
 export const SITE_DEFAULTS_RU: {
   [K in SiteKey]: Partial<Record<keyof SiteContents[K], string>>;
-} = SITE_TEXT_RU;
+} = { ...SITE_TEXT_RU, texts: TEXT_DEFAULTS_RU, ai: {} };
 
 export type GeneralSettings = typeof GENERAL_DEFAULTS;
 export type FooterContent = typeof FOOTER_DEFAULTS;
@@ -239,13 +333,24 @@ export type BlogContent = typeof BLOG_DEFAULTS;
 export type ContactContent = typeof CONTACT_DEFAULTS;
 export type AdsContent = typeof ADS_DEFAULTS;
 export type SeoSettings = typeof SEO_DEFAULTS;
+export type HeaderNavSettings = typeof HEADER_NAV_DEFAULTS;
 export type MobileNavSettings = typeof MOBILE_NAV_DEFAULTS;
 export type SiteContents = typeof SITE_DEFAULTS;
 
 export type SiteValue = string | boolean;
 export type SiteValues = Record<string, SiteValue>;
 
-export type SiteFieldType = "text" | "textarea" | "email" | "url" | "image" | "switch" | "color" | "choice";
+export type SiteFieldType =
+  | "text"
+  | "textarea"
+  | "email"
+  | "url"
+  | "image"
+  | "switch"
+  | "color"
+  | "link"
+  | "select"
+  | "choice";
 
 export type SiteField = {
   name: string;
@@ -258,19 +363,27 @@ export type SiteField = {
   /** Regex (dạng chuỗi để truyền được sang trình duyệt) mà giá trị khác rỗng phải khớp. */
   pattern?: string;
   patternMessage?: string;
+  /** Ô chữ dùng chung mọi ngôn ngữ, không có bản dịch (vd. prompt AI). */
+  shared?: boolean;
+  /** Nhãn là chữ của website, không phải khoá dịch của trang quản trị. */
+  literal?: boolean;
+  /** Ô `textarea` cho chèn liên kết dạng `[chữ](liên kết)`. */
+  links?: boolean;
   /** Ảnh: cho tải lên file SVG (logo). */
   svg?: boolean;
   /** Ảnh: giá trị mặc định, hiện nút "Khôi phục mặc định" khi đã đổi. */
   defaultValue?: string;
-  /** Ô chọn (`choice`): các lựa chọn, giá trị lưu là `value`. */
+  /** Ô chọn (`select`, `choice`): các lựa chọn, giá trị lưu là `value`. */
   options?: { value: string; label: string }[];
   /** Ô chọn cỡ logo: xem trước logo của cùng thẻ ở cỡ đang chọn. */
   logoPreview?: "header" | "footer";
 };
 
+const TEXT_LINK_HINT = "Bôi đen chữ rồi bấm “Chèn liên kết”, hoặc gõ [chữ](/blog).";
+
 /** Ô chữ có bản tiếng Anh; mã (GA, xác minh… có `pattern`), email, đường dẫn, ảnh, bật/tắt dùng chung. */
 export const isTranslatable = (field: SiteField) =>
-  (field.type === "text" || field.type === "textarea") && !field.pattern;
+  (field.type === "text" || field.type === "textarea") && !field.pattern && !field.shared;
 
 export type SiteSection = {
   title: string;
@@ -280,39 +393,107 @@ export type SiteSection = {
   upload?: boolean;
 };
 
-export type SitePage = { title: string; sections: SiteSection[] };
+export type SitePage = {
+  title: string;
+  sections: SiteSection[];
+  /** Trang nhiều ô: hiện ô tìm kiếm để lọc theo chữ. */
+  searchable?: boolean;
+};
 
 const LOGO_HINT = "Hỗ trợ định dạng PNG, JPG, SVG. Dung lượng tối đa 2 MB.";
 /** Logo header/footer hiện theo chiều cao cố định, nên viền trống quanh logo làm logo trông nhỏ đi. */
 const LOGO_BAR_HINT =
   "Hỗ trợ PNG, JPG, SVG, tối đa 2 MB. Nên dùng logo nằm ngang, cắt sát mép (không chừa viền trống hay nền trong suốt thừa), ảnh cao từ 120px. Chọn độ to ở ô “Cỡ logo” bên dưới.";
 
-/** Các mục của thanh điều hướng dưới cùng trên mobile, theo thứ tự hiển thị. */
-export const MOBILE_NAV_ITEMS = [
-  { id: "home", label: "Trang chủ", href: "/" },
-  { id: "posts", label: "Cẩm nang", href: "/blog" },
-  { id: "about", label: "Giới thiệu", href: "/about" },
-  { id: "contact", label: "Liên hệ", href: "/contact" },
-  { id: "account", label: "Người dùng", href: "/account" },
+const showField = (id: string): SiteField => ({ name: `${id}Show`, label: "Hiển thị trên website", type: "switch" });
+
+const headerText = (name: string, label = "Tên mục", max = 30): SiteField => ({
+  name,
+  label,
+  type: "text",
+  required: true,
+  max,
+});
+
+const LINK_HINT = "Đường dẫn trong website (vd. /blog, /guides, /about) hoặc link đầy đủ https://…";
+
+const linkField = (name: string, label = "Liên kết tới"): SiteField => ({
+  name,
+  label,
+  type: "link",
+  required: true,
+  max: 300,
+  hint: LINK_HINT,
+});
+
+const imageField = (name: string, label: string, defaultValue: string, hint?: string): SiteField => ({
+  name,
+  label,
+  type: "image",
+  defaultValue,
+  hint,
+});
+
+/** Các link của menu trên cùng, theo thứ tự hiển thị. */
+export const HEADER_NAV_LINKS = [
+  { id: "posts", label: "Cẩm nang" },
+  { id: "destinations", label: "Điểm đến" },
+  { id: "guides", label: "Hướng dẫn viên" },
+  { id: "about", label: "Giới thiệu" },
+  { id: "contact", label: "Liên hệ" },
 ] as const;
 
-/** Các mục của menu đầu trang, theo thứ tự hiển thị; "book" là nút đậm bên phải. */
-export const HEADER_NAV_ITEMS = [
-  { id: "posts", href: "/blog", title: "Mục 1: Cẩm nang", note: "Dẫn tới trang bài viết. Tên này cũng dùng ở footer và đường dẫn phía trên bài viết." },
-  { id: "destinations", href: "/#diem-den", title: "Mục 2: Điểm đến", note: "Dẫn tới khu điểm đến ở trang chủ. Tên này cũng dùng ở footer." },
-  { id: "guides", href: "/guides", title: "Mục 3: Hướng dẫn viên", note: "Dẫn tới trang danh sách hướng dẫn viên." },
-  { id: "about", href: "/about", title: "Mục 4: Giới thiệu", note: "Dẫn tới trang giới thiệu." },
-  { id: "contact", href: "/contact", title: "Mục 5: Liên hệ", note: "Dẫn tới trang liên hệ. Tên này cũng dùng ở footer." },
-  { id: "book", href: "/contact", title: "Nút đặt hướng dẫn viên", note: "Nút đậm bên phải menu, dẫn tới trang liên hệ. Chỉ hiện trên màn hình rộng từ 1280px." },
+const HEADER_NAV_PAGE: SitePage = {
+  title: "Menu đầu trang",
+  sections: [
+    {
+      title: "Logo",
+      subtitle: "Đổi ảnh logo ở trang Cấu hình chung.",
+      fields: [showField("logo")],
+    },
+    ...HEADER_NAV_LINKS.map((item) => ({
+      title: `Mục ${item.label}`,
+      subtitle: "Một mục trên menu trên cùng (màn hình máy tính).",
+      fields: [showField(item.id), headerText(`${item.id}Label`), linkField(`${item.id}Href`)],
+    })),
+    {
+      title: "Nút đổi ngôn ngữ",
+      fields: [
+        showField("language"),
+        headerText("languageEnLabel", "Chữ cho tiếng Anh", 12),
+        headerText("languageRuLabel", "Chữ cho tiếng Nga", 12),
+      ],
+    },
+    {
+      title: "Đăng nhập / tài khoản",
+      subtitle: "Khách chưa đăng nhập thấy nút đăng nhập, đã đăng nhập thì thấy ảnh đại diện và tên.",
+      fields: [showField("account"), headerText("loginLabel", "Chữ nút đăng nhập")],
+    },
+    {
+      title: "Nút kêu gọi trên menu",
+      subtitle: "Nút nền tối ở góc phải (chỉ hiện trên màn hình rộng).",
+      fields: [showField("book"), headerText("bookLabel", "Chữ trên nút"), linkField("bookHref")],
+    },
+  ],
+};
+
+/** Các mục của thanh điều hướng dưới cùng trên mobile, theo thứ tự hiển thị. */
+export const MOBILE_NAV_ITEMS = [
+  { id: "home", label: "Trang chủ" },
+  { id: "posts", label: "Cẩm nang" },
+  { id: "about", label: "Giới thiệu" },
+  { id: "contact", label: "Liên hệ" },
+  { id: "account", label: "Người dùng" },
 ] as const;
 
 const MOBILE_NAV_PAGE: SitePage = {
   title: "Menu dưới cùng (mobile)",
-  // Mỗi mục một khung: tên + icon
+  // Mỗi mục một khung: bật/tắt + tên + icon
   sections: MOBILE_NAV_ITEMS.map((item) => ({
     title: `Mục ${item.label}`,
-    subtitle: `Mục dẫn tới ${item.href} trên thanh điều hướng dưới cùng của điện thoại.`,
+    subtitle: "Một mục trên thanh điều hướng dưới cùng của điện thoại.",
     fields: [
+      showField(item.id),
       {
         name: `${item.id}Label`,
         label: "Tên mục",
@@ -321,6 +502,7 @@ const MOBILE_NAV_PAGE: SitePage = {
         max: 20,
         hint: "Chữ dưới icon, nên ngắn (dưới 12 ký tự).",
       },
+      linkField(`${item.id}Href`),
       {
         name: `${item.id}Icon`,
         label: "Icon",
@@ -329,18 +511,6 @@ const MOBILE_NAV_PAGE: SitePage = {
         defaultValue: MOBILE_NAV_DEFAULTS[`${item.id}Icon`],
         hint: "SVG hoặc PNG nền trong suốt, hình vuông, hiển thị cỡ 20×20. Icon tải lên giữ nguyên màu của file (mục chưa chọn bị làm mờ).",
       },
-    ],
-  })),
-};
-
-const HEADER_NAV_PAGE: SitePage = {
-  title: "Menu đầu trang",
-  sections: HEADER_NAV_ITEMS.map((item) => ({
-    title: item.title,
-    subtitle: item.note,
-    fields: [
-      { name: `${item.id}Label`, label: "Tên hiển thị", type: "text" as const, required: true, max: 24, hint: "Nên ngắn để menu nằm gọn trên một dòng." },
-      { name: `${item.id}Show`, label: "Hiện trên menu", type: "switch" as const },
     ],
   })),
 };
@@ -355,8 +525,8 @@ const EYEBROW = (name: string): SiteField => ({
 });
 
 export const SITE_PAGES: Record<SiteKey, SitePage> = {
-  mobileNav: MOBILE_NAV_PAGE,
   headerNav: HEADER_NAV_PAGE,
+  mobileNav: MOBILE_NAV_PAGE,
   guides: {
     title: "Chỉnh sửa trang hướng dẫn viên",
     sections: [
@@ -417,6 +587,8 @@ export const SITE_PAGES: Record<SiteKey, SitePage> = {
       },
     ],
   },
+  texts: TEXTS_PAGE,
+  ai: AI_PAGE,
   general: {
     title: "Cấu hình chung",
     sections: [
@@ -472,6 +644,38 @@ export const SITE_PAGES: Record<SiteKey, SitePage> = {
             type: "color",
             required: true,
             hint: "Sử dụng cho đường phân cách, đường viền và khung nhập liệu.",
+          },
+          {
+            name: "darkColor",
+            label: "Màu nền tối (Dark Color)",
+            type: "color",
+            required: true,
+            hint: "Nền footer, nút trên menu, lớp phủ trên ảnh và các khối nền tối.",
+          },
+          {
+            name: "softColor",
+            label: "Màu nền phụ (Soft Color)",
+            type: "color",
+            required: true,
+            hint: "Nền xen kẽ giữa các khu vực của trang chủ, trang bài viết và trang hướng dẫn viên.",
+          },
+        ],
+      },
+      {
+        title: "Phông chữ",
+        fields: [
+          { name: "headingFont", label: "Phông tiêu đề", type: "select", required: true, options: FONT_OPTIONS },
+          { name: "bodyFont", label: "Phông nội dung", type: "select", required: true, options: FONT_OPTIONS },
+        ],
+      },
+      {
+        title: "Ngôn ngữ của website",
+        fields: [
+          {
+            name: "russianEnabled",
+            label: "Bật trang tiếng Nga (/ru)",
+            type: "switch",
+            hint: "Tắt thì ẩn nút đổi ngôn ngữ, các trang /ru báo không tìm thấy và không còn trong sitemap.",
           },
         ],
       },
@@ -534,6 +738,34 @@ export const SITE_PAGES: Record<SiteKey, SitePage> = {
           "Ảnh bên cạnh form trong cửa sổ đăng nhập / đăng ký của khách. Nên dùng ảnh dọc, rộng từ 960px, nén dưới 400 KB. Để trống thì dùng ảnh mặc định.",
         upload: true,
         fields: [{ name: "loginImage", label: "Ảnh popup đăng nhập", type: "image" }],
+      },
+      {
+        title: "Ảnh bìa mặc định",
+        fields: [imageField("defaultCover", "Ảnh bìa khi bài viết chưa có ảnh", GENERAL_DEFAULTS.defaultCover)],
+      },
+      {
+        title: "Trang quản trị",
+        fields: [
+          {
+            name: "adminName",
+            label: "Tên trang quản trị",
+            type: "text",
+            shared: true,
+            required: true,
+            max: 40,
+            hint: "Hiện ở màn đăng nhập, thanh trên cùng và tên ứng dụng (PWA).",
+          },
+          {
+            name: "timeZone",
+            label: "Múi giờ",
+            type: "text",
+            shared: true,
+            required: true,
+            max: 60,
+            placeholder: "Asia/Ho_Chi_Minh",
+            hint: "Mã múi giờ IANA dùng để hiện ngày giờ, vd. Asia/Ho_Chi_Minh, Asia/Irkutsk, Europe/Moscow.",
+          },
+        ],
       },
     ],
   },
@@ -638,6 +870,16 @@ export const SITE_PAGES: Record<SiteKey, SitePage> = {
           },
         ],
       },
+      {
+        title: "Các cột của footer",
+        subtitle: "Tiêu đề và chữ trong các cột sửa ở trang Chữ trên giao diện.",
+        fields: [
+          { name: "exploreShow", label: "Cột khám phá", type: "switch" },
+          { name: "destinationsShow", label: "Cột chuyên mục", type: "switch" },
+          { name: "infoShow", label: "Cột trang thông tin", type: "switch" },
+          { name: "newsletterShow", label: "Form đăng ký nhận tin", type: "switch" },
+        ],
+      },
     ],
   },
   home: {
@@ -647,17 +889,21 @@ export const SITE_PAGES: Record<SiteKey, SitePage> = {
         title: "Khu vực giới thiệu chính",
         subtitle: "Tiêu đề ở đây là thẻ H1 của trang chủ: nên có từ khoá chính (vd. “du lịch Siberia”, “hướng dẫn viên”).",
         fields: [
+          showField("hero"),
           EYEBROW("heroEyebrow"),
           { name: "heroTitle", label: "Tiêu đề", type: "text", max: 120, required: true },
-          { name: "heroDescription", label: "Mô tả", type: "textarea", max: 300, required: true },
+          { name: "heroDescription", label: "Mô tả", type: "textarea", max: 600, required: true, links: true, hint: TEXT_LINK_HINT },
           {
             name: "heroImage",
             label: "Ảnh nền",
             type: "image",
             hint: "Ảnh ngang, tối thiểu 1920×1080, nên nén dưới 400 KB. Để trống thì dùng nền minh hoạ mặc định.",
           },
-          { name: "heroPrimaryCta", label: "Nút chính (tới trang Hướng dẫn viên)", type: "text", max: 40, required: true },
-          { name: "heroSecondaryCta", label: "Nút phụ (tới Cẩm nang)", type: "text", max: 40, required: true },
+          { name: "heroPrimaryCta", label: "Chữ nút chính", type: "text", max: 40, required: true },
+          linkField("heroPrimaryHref", "Liên kết nút chính"),
+          { name: "heroSecondaryCta", label: "Chữ nút phụ", type: "text", max: 40, required: true },
+          linkField("heroSecondaryHref", "Liên kết nút phụ"),
+          { name: "highlightsShow", label: "Hàng điểm nổi bật dưới tiêu đề", type: "switch" },
           { name: "highlight1", label: "Ý nổi bật 1", type: "text", max: 80, required: true, hint: "Ba ý đánh số 01–03 ở cuối ảnh đầu trang." },
           { name: "highlight2", label: "Ý nổi bật 2", type: "text", max: 80, required: true },
           { name: "highlight3", label: "Ý nổi bật 3", type: "text", max: 80, required: true },
@@ -667,18 +913,20 @@ export const SITE_PAGES: Record<SiteKey, SitePage> = {
         title: "Khu vực điểm đến",
         subtitle: "Mỗi chuyên mục có bài đã xuất bản hiện thành một thẻ điểm đến.",
         fields: [
+          showField("destinations"),
           EYEBROW("destinationsEyebrow"),
           { name: "destinationsTitle", label: "Tiêu đề", type: "text", max: 120, required: true },
-          { name: "destinationsDescription", label: "Mô tả", type: "textarea", max: 300, required: true },
+          { name: "destinationsDescription", label: "Mô tả", type: "textarea", max: 600, required: true, links: true, hint: TEXT_LINK_HINT },
           { name: "destinationsButton", label: "Chữ trên thẻ điểm đến", type: "text", max: 40, required: true },
         ],
       },
       {
         title: "Khu vực bài viết mới",
         fields: [
+          showField("latest"),
           EYEBROW("latestEyebrow"),
           { name: "latestTitle", label: "Tiêu đề", type: "text", max: 120, required: true },
-          { name: "latestDescription", label: "Mô tả", type: "textarea", max: 300, required: true },
+          { name: "latestDescription", label: "Mô tả", type: "textarea", max: 600, required: true, links: true, hint: TEXT_LINK_HINT },
           { name: "latestButton", label: "Chữ trên nút", type: "text", max: 40, required: true },
         ],
       },
@@ -686,23 +934,25 @@ export const SITE_PAGES: Record<SiteKey, SitePage> = {
         title: "Khu vực hướng dẫn viên",
         subtitle: "Danh sách hồ sơ sửa ở mục Hướng dẫn viên; ở đây chỉ sửa phần chữ.",
         fields: [
+          showField("guides"),
           EYEBROW("guidesEyebrow"),
           { name: "guidesTitle", label: "Tiêu đề", type: "text", max: 120, required: true },
-          { name: "guidesDescription", label: "Mô tả", type: "textarea", max: 300, required: true },
+          { name: "guidesDescription", label: "Mô tả", type: "textarea", max: 600, required: true, links: true, hint: TEXT_LINK_HINT },
           { name: "guidesButton", label: "Chữ trên nút", type: "text", max: 40, required: true },
         ],
       },
       {
         title: "Khu vực “Vì sao chọn chúng tôi”",
         fields: [
+          showField("why"),
           EYEBROW("whyEyebrow"),
           { name: "whyTitle", label: "Tiêu đề", type: "text", max: 120, required: true },
           { name: "why1Title", label: "Lý do 1: tiêu đề", type: "text", max: 80, required: true },
-          { name: "why1Text", label: "Lý do 1: nội dung", type: "textarea", max: 240, required: true },
+          { name: "why1Text", label: "Lý do 1: nội dung", type: "textarea", max: 600, required: true, links: true, hint: TEXT_LINK_HINT },
           { name: "why2Title", label: "Lý do 2: tiêu đề", type: "text", max: 80, required: true },
-          { name: "why2Text", label: "Lý do 2: nội dung", type: "textarea", max: 240, required: true },
+          { name: "why2Text", label: "Lý do 2: nội dung", type: "textarea", max: 600, required: true, links: true, hint: TEXT_LINK_HINT },
           { name: "why3Title", label: "Lý do 3: tiêu đề", type: "text", max: 80, required: true },
-          { name: "why3Text", label: "Lý do 3: nội dung", type: "textarea", max: 240, required: true },
+          { name: "why3Text", label: "Lý do 3: nội dung", type: "textarea", max: 600, required: true, links: true, hint: TEXT_LINK_HINT },
           {
             name: "whyImage",
             label: "Ảnh minh hoạ",
@@ -714,10 +964,12 @@ export const SITE_PAGES: Record<SiteKey, SitePage> = {
       {
         title: "Khu vực kêu gọi liên hệ",
         fields: [
+          showField("cta"),
           EYEBROW("ctaEyebrow"),
           { name: "ctaTitle", label: "Tiêu đề", type: "text", max: 120, required: true },
-          { name: "ctaDescription", label: "Mô tả", type: "textarea", max: 300, required: true },
+          { name: "ctaDescription", label: "Mô tả", type: "textarea", max: 600, required: true, links: true, hint: TEXT_LINK_HINT },
           { name: "ctaButton", label: "Chữ trên nút", type: "text", max: 40, required: true },
+          linkField("ctaHref"),
           {
             name: "ctaImage",
             label: "Ảnh nền",
@@ -837,12 +1089,22 @@ export const SITE_PAGES: Record<SiteKey, SitePage> = {
             max: 2000,
             hint: "Mở địa chỉ trên Google Maps, bấm Chia sẻ rồi sao chép đường liên kết.",
           },
+          { name: "mapShow", label: "Hiện ảnh bản đồ", type: "switch" },
           {
             name: "mapImage",
             label: "Ảnh khung bản đồ",
             type: "image",
             hint: "Ảnh ở mục Địa chỉ, bấm vào mở Google Maps (vd. ảnh chụp bản đồ hoặc ảnh văn phòng). Ảnh ngang, rộng từ 1200px. Để trống thì dùng ảnh mặc định.",
           },
+        ],
+      },
+      {
+        title: "Các ô của form liên hệ",
+        subtitle: "Họ tên, email và nội dung luôn có. Tên từng ô sửa ở trang Chữ trên giao diện.",
+        fields: [
+          { name: "phoneShow", label: "Ô số điện thoại", type: "switch" },
+          { name: "travelDateShow", label: "Ô thời gian dự kiến", type: "switch" },
+          { name: "groupSizeShow", label: "Ô số người", type: "switch" },
         ],
       },
     ],
@@ -950,6 +1212,32 @@ export const SITE_PAGES: Record<SiteKey, SitePage> = {
             label: "Cho phép Google lập chỉ mục",
             type: "switch",
             hint: "Tắt khi website đang thử nghiệm để không hiện trên kết quả tìm kiếm.",
+          },
+        ],
+      },
+      {
+        title: "Dữ liệu có cấu trúc cho Google",
+        subtitle: "Cho công cụ tìm kiếm biết website là của tổ chức nào.",
+        fields: [
+          {
+            name: "schemaType",
+            label: "Loại tổ chức",
+            type: "select",
+            required: true,
+            options: SCHEMA_TYPES,
+          },
+          {
+            name: "areaServed",
+            label: "Khu vực phục vụ",
+            type: "text",
+            max: 120,
+            hint: "Tỉnh, thành phố hoặc quốc gia. Để trống thì không khai báo.",
+          },
+          {
+            name: "personSchema",
+            label: "Khai báo hồ sơ hướng dẫn viên",
+            type: "switch",
+            hint: "Gắn dữ liệu Person vào trang hồ sơ từng người.",
           },
         ],
       },

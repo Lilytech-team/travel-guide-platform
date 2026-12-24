@@ -7,6 +7,7 @@ import { useEffect, useId, useMemo, useRef, useState } from "react";
 import { MaskIcon } from "@/components/mask-icon";
 import { AccountAvatar } from "./account-avatar";
 import { AdminLangSwitch, useAdminT } from "./admin-locale";
+import { useAdminSite } from "./admin-site";
 import { useAdminNav } from "./admin-nav";
 import { useSignOut } from "./admin-sidebar";
 
@@ -20,11 +21,12 @@ const fold = (text: string) =>
  */
 export function AdminTopBar() {
   const t = useAdminT();
+  const { name } = useAdminSite();
   return (
     <header className="sticky top-0 z-40 hidden h-14 shrink-0 items-center gap-4 bg-[#1a1a1a] px-4 text-white lg:flex">
       <Link href="/admin" className="flex w-[216px] shrink-0 items-center gap-2 rounded-lg px-1 py-1 hover:bg-white/8">
         <Image src="/cms/icon.svg" alt="" width={28} height={28} className="rounded-md" />
-        <span className="text-sm leading-5 font-semibold tracking-[-0.01em]">Siberia Guide</span>
+        <span className="text-sm truncate leading-5 font-semibold tracking-[-0.01em]">{name}</span>
       </Link>
       <div className="flex flex-1 justify-center">
         <QuickSearch />

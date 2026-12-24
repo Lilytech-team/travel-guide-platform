@@ -7,7 +7,56 @@ mật khẩu database tự đặt.
 > Lúc build, Next.js prerender trang chủ, chuyên mục, bài viết… nên **build cần kết nối được database đã có
 > bảng**. Vì vậy build ngay trên server, sau khi đã tạo database và chạy migrate.
 
-## Tóm tắt nhanh
+## Cài bằng một lệnh (khuyên dùng)
+
+`deploy/install.sh` làm thay toàn bộ phần *Làm một lần khi cài server mới* bên dưới: cài phần mềm, thêm swap
+khi RAM ít, bật tường lửa, tạo database với mật khẩu ngẫu nhiên, tạo `.env.production` (hỏi email và mật khẩu
+admin đầu tiên), cấu hình nginx, xin HTTPS, build, chạy app và bật pm2 cùng server. Chạy lại nhiều lần được:
+script giữ nguyên `.env.production`, database và cấu hình nginx đã có.
+
+Trước khi cài, trỏ bản ghi `A` của `@` (và `www` nếu muốn) về IP server ([mục 1](#1-trỏ-domain-về-server)).
+
+**1. Token chỉ đọc cho repo private.** GitHub → *Settings* → *Developer settings* → *Fine-grained tokens* →
+*Generate new token*:
+
+- *Resource owner*: `Lilytech-team`.
+- *Repository access*: *Only select repositories* → `travel-guide-platform`.
+- *Permissions* → *Add permissions* → tích **Contents** → chọn **Read-only**.
+
+Thay cho token, có thể dùng deploy key ([mục 0](#0-chuẩn-bị)).
+
+**2. Trên server**, đăng nhập bằng root (SSH hoặc Web Console của nhà cung cấp), thay `<TOKEN>`, tên miền và
+email rồi chạy:
+
+```bash
+apt-get update && apt-get install -y git
+git config --global credential.helper store
+printf 'https://x-access-token:%s@github.com\n' '<TOKEN>' > ~/.git-credentials && chmod 600 ~/.git-credentials
+git clone https://github.com/Lilytech-team/travel-guide-platform.git /var/www/siberia-guide
+cd /var/www/siberia-guide && bash deploy/install.sh --domain tenmien.com --email ban@example.com
+```
+
+Mất khoảng 5–15 phút. Script hỏi email và mật khẩu cho tài khoản admin đầu tiên. Nếu cửa sổ bị ngắt hoặc có
+lỗi, sửa lỗi được báo rồi chạy lại đúng lệnh cuối.
+
+**3. Cập nhật code về sau:** `cd /var/www/siberia-guide && bash deploy/deploy.sh`. Token đã lưu trong
+`~/.git-credentials` nên `git pull` không hỏi gì. Token hết hạn thì tạo token mới và ghi đè vào file đó.
+
+Muốn chuyển dữ liệu từ server cũ thì làm theo [mục này](#chuyển-dữ-liệu-từ-server-cũ) trước khi mở site.
+
+### Thư mục `deploy/` (bộ khung dùng chung của team)
+
+| File | Vai trò |
+| --- | --- |
+| `deploy/install.sh` | Cài server lần đầu. **Dùng chung, không sửa theo project** |
+| `deploy/deploy.sh` | Cập nhật code: pull, cài thư viện, migrate, build, restart pm2. **Dùng chung** |
+| `deploy/app.conf` | Riêng project: tên app, cổng, database, lệnh migrate / seed |
+| `deploy/env.template` | Riêng project: khung `.env.production`; `install.sh` điền `{{DATABASE_URL}}`, `{{SECRET}}`, `{{SITE_URL}}`, `{{DOMAIN}}`, `{{ADMIN_EMAIL}}`, `{{ADMIN_PASSWORD}}`, `{{DATA_DIR}}`, `{{APP_NAME}}`, `{{PORT}}` |
+
+Nhiều project chạy chung một server được, miễn mỗi project có `APP_NAME`, `PORT`, `DB_NAME` và tên miền riêng.
+Sửa `install.sh` hoặc `deploy.sh` thì chép bản mới sang các project khác để giữ đồng bộ.
+
+## Tóm tắt nhanh (cài tay)
 
 Chi tiết từng bước ở các mục bên dưới.
 
@@ -45,7 +94,7 @@ Chi tiết từng bước ở các mục bên dưới.
 6. **Deploy lần đầu:**
 
    ```bash
-   cd /var/www/siberia-guide && bash scripts/deploy.sh --seed
+   cd /var/www/siberia-guide && bash deploy/deploy.sh --seed
    pm2 startup            # chạy đúng lệnh nó in ra để app tự bật khi server khởi động lại
    ```
 
@@ -61,7 +110,7 @@ Chi tiết từng bước ở các mục bên dưới.
 ### Các lần cập nhật code sau
 
 ```bash
-cd /var/www/siberia-guide && bash scripts/deploy.sh
+cd /var/www/siberia-guide && bash deploy/deploy.sh
 ```
 
 Script tự `git pull`, `npm install`, migrate, build, restart pm2 và kiểm tra app trả về 200. Không cần chạy
@@ -70,7 +119,7 @@ Script tự `git pull`, `npm install`, migrate, build, restart pm2 và kiểm tr
 ### Nếu chuyển dữ liệu từ server cũ
 
 Muốn giữ bài viết, tài khoản và ảnh đang có thì chuyển database và ảnh sang **trước bước 6**. Khi đó ở bước 6
-chạy `bash scripts/deploy.sh` **không có** `--seed` ([chi tiết](#chuyển-dữ-liệu-từ-server-cũ)).
+chạy `bash deploy/deploy.sh` **không có** `--seed` ([chi tiết](#chuyển-dữ-liệu-từ-server-cũ)).
 
 ## 0. Chuẩn bị
 
@@ -165,11 +214,11 @@ Các script (`db:migrate`, `db:seed`…) tự đọc `.env.production` khi trên
 
 ```bash
 cd /var/www/siberia-guide
-bash scripts/deploy.sh --seed
+bash deploy/deploy.sh --seed
 pm2 startup            # in ra một lệnh: chạy đúng lệnh đó để pm2 tự bật app khi server khởi động lại
 ```
 
-`scripts/deploy.sh` làm lần lượt:
+`deploy/deploy.sh` làm lần lượt:
 
 1. `git pull` lấy code mới.
 2. `npm install`. Script không dùng `npm ci` vì lockfile đang lệch; build và seed cần cả devDependencies.
@@ -192,11 +241,11 @@ Dữ liệu mẫu (`npm run db:seed-demo`, `npm run db:seed-guides`) chỉ dùng
 Code mới đã merge vào `main` thì trên server chỉ cần:
 
 ```bash
-cd /var/www/siberia-guide && bash scripts/deploy.sh
+cd /var/www/siberia-guide && bash deploy/deploy.sh
 ```
 
 Chỉ sửa `.env.production` (vd. thêm `OPENAI_API_KEY`) mà không có code mới thì chạy
-`bash scripts/deploy.sh --no-pull`. Riêng thêm hoặc đổi key, `pm2 restart siberia-guide --update-env` là đủ,
+`bash deploy/deploy.sh --no-pull`. Riêng thêm hoặc đổi key, `pm2 restart siberia-guide --update-env` là đủ,
 nhưng đổi `BETTER_AUTH_URL` thì phải build lại.
 
 Trong lúc build (vài phút), site có thể chập chờn vì thư mục `.next` đang được thay. Nên deploy lúc ít khách.
@@ -242,7 +291,7 @@ Dùng Cloudflare: sau khi certbot chạy xong có thể bật lại đám mây m
 ## Chuyển dữ liệu từ server cũ
 
 Muốn giữ bài viết, tài khoản và ảnh đang có thì làm phần này **trước** bước 6, và ở bước 6 chạy
-`bash scripts/deploy.sh` **không có** `--seed`:
+`bash deploy/deploy.sh` **không có** `--seed`:
 
 ```bash
 # Trên server cũ

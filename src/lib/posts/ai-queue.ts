@@ -6,6 +6,7 @@ import { and, desc, eq, inArray, lt, ne, sql } from "drizzle-orm";
 import { db, schema } from "@/lib/db";
 import { addCost, NO_COST, type Cost, type Usage } from "@/lib/ai/pricing";
 import { getSiteContent } from "@/lib/site/store";
+import { siteToday } from "@/lib/site/time";
 import { coverPrompt, placeIllustrations, textsOf, withTexts } from "./ai-blocks";
 import type { AiJobOptions, AiJobRow, AiJobStatus } from "./ai-queue-types";
 import type { IllustrationPlan } from "./ai-types";
@@ -30,8 +31,6 @@ const CONCURRENCY = 2;
 const AI_TIMEOUT = 180_000;
 /** Bài "đang viết" mà quá lâu không có bước mới coi như đã chết. */
 const STALE_MS = 10 * 60_000;
-
-const todayVn = () => new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Irkutsk" }).format(new Date());
 
 const iso = (date: Date | null) => (date ? date.toISOString() : null);
 
@@ -226,7 +225,7 @@ async function processJob(job: Job) {
 
     let content: PostContentBlock[] = [{ type: "text", html: draft.html }];
     let cover: string | null = null;
-    const coverText = coverPrompt(job.title);
+    const coverText = coverPrompt(job.title, (await getSiteContent("ai")).coverStyle);
 
     if (options.cover || options.images > 0) {
       const drawing = [options.cover && "ảnh bìa", options.images > 0 && `${options.images} ảnh minh hoạ`];
@@ -273,7 +272,7 @@ async function processJob(job: Job) {
         slug: await uniquePostSlug(keyword),
         categoryId: job.categoryId,
         status: options.status,
-        publishedAt: todayVn(),
+        publishedAt: await siteToday(),
         cover,
         coverAlt: cover ? draft.coverAlt : "",
         coverPrompt: cover ? coverText : "",

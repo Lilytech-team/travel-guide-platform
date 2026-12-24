@@ -2,50 +2,47 @@
 
 import { usePathname, useSearchParams } from "next/navigation";
 import { Suspense } from "react";
-import { localePath, splitLocale, type Locale } from "@/lib/i18n/config";
+import { LOCALES, localePath, splitLocale, type Locale } from "@/lib/i18n/config";
 import { useI18n } from "./i18n-provider";
 
-const OPTIONS: { locale: Locale; label: string }[] = [
-  { locale: "en", label: "EN" },
-  { locale: "ru", label: "RU" },
-];
+type Labels = Record<Locale, string>;
 
 /**
  * Đổi ngôn ngữ, giữ trang đang xem. Dùng thẻ <a> (tải lại toàn trang) vì mỗi
  * ngôn ngữ là một root layout riêng (`<html lang>` khác nhau).
  */
-export function LanguageSwitcher() {
+export function LanguageSwitcher({ labels }: { labels: Labels }) {
   return (
-    <Suspense fallback={<Links search="" />}>
-      <LanguageLinks />
+    <Suspense fallback={<Links search="" labels={labels} />}>
+      <LanguageLinks labels={labels} />
     </Suspense>
   );
 }
 
-function LanguageLinks() {
+function LanguageLinks({ labels }: { labels: Labels }) {
   const search = useSearchParams().toString();
-  return <Links search={search ? `?${search}` : ""} />;
+  return <Links search={search ? `?${search}` : ""} labels={labels} />;
 }
 
-function Links({ search }: { search: string }) {
+function Links({ search, labels }: { search: string; labels: Labels }) {
   const { locale, t } = useI18n();
   const { path } = splitLocale(usePathname());
 
   return (
     <nav aria-label={t.nav.language} className="flex items-center text-xs font-semibold tracking-[0.12em]">
-      {OPTIONS.map((option, i) => {
-        const current = option.locale === locale;
+      {LOCALES.map((option, i) => {
+        const current = option === locale;
         return (
-          <span key={option.locale} className="flex items-center">
+          <span key={option} className="flex items-center">
             {i > 0 && <span aria-hidden className="text-ink/25">/</span>}
             <a
-              href={`${localePath(option.locale, path)}${search}`}
-              hrefLang={option.locale}
-              lang={option.locale}
+              href={`${localePath(option, path)}${search}`}
+              hrefLang={option}
+              lang={option}
               aria-current={current ? "true" : undefined}
               className={`px-1.5 py-2 transition-colors ${current ? "text-ink" : "text-ink/40 hover:text-ink/80"}`}
             >
-              {option.label}
+              {labels[option]}
             </a>
           </span>
         );

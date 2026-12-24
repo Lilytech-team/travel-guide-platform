@@ -7,6 +7,7 @@ import { getAdminSession, sessionCan } from "@/lib/admin/auth";
 import { getDashboardData } from "@/lib/admin/dashboard";
 import { ADMIN_INTL_LOCALE, type AdminT } from "@/lib/admin/i18n";
 import { getAdminLocale, getAdminT } from "@/lib/admin/i18n/server";
+import { getTimeZone } from "@/lib/site/time";
 
 /** Trang Tổng quan: số liệu chính và việc cần làm, kiểu trang Home của Shopify. */
 export default async function AdminDashboardPage() {
@@ -15,10 +16,15 @@ export default async function AdminDashboardPage() {
   if (!session) return null;
   if (!sessionCan(session, "post.view")) return <NoAccess />;
 
-  const [data, t, locale] = await Promise.all([getDashboardData(), getAdminT(), getAdminLocale()]);
+  const [data, t, locale, timeZone] = await Promise.all([
+    getDashboardData(),
+    getAdminT(),
+    getAdminLocale(),
+    getTimeZone(),
+  ]);
   const number = new Intl.NumberFormat(ADMIN_INTL_LOCALE[locale]);
   const date = new Intl.DateTimeFormat(ADMIN_INTL_LOCALE[locale], {
-    timeZone: "Asia/Irkutsk",
+    timeZone,
     day: "2-digit",
     month: "2-digit",
     hour: "2-digit",

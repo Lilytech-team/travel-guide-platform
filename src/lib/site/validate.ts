@@ -1,4 +1,5 @@
 import type { Locale } from "@/lib/i18n/config";
+import { parseLinks } from "./rich-text";
 import { isTranslatable, SITE_PAGES, type SiteField, type SiteKey, type SiteValues } from "./types";
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -8,6 +9,18 @@ function isHttpUrl(value: string) {
   try {
     const url = new URL(value);
     return url.protocol === "http:" || url.protocol === "https:";
+  } catch {
+    return false;
+  }
+}
+
+/** Đường dẫn trong website, link http(s), gọi điện hoặc gửi email. */
+export const isLink = (value: string) => /^\/(?![/\\])\S*$/.test(value) || /^(mailto|tel):\S+$/.test(value) || isHttpUrl(value);
+
+function isTimeZone(value: string) {
+  try {
+    new Intl.DateTimeFormat("en", { timeZone: value });
+    return true;
   } catch {
     return false;
   }
@@ -25,6 +38,12 @@ export function fieldError(field: SiteField, value: unknown): string | null {
     return `${field.label} phải là đường dẫn bắt đầu bằng http:// hoặc https://.`;
   // Ảnh là file tải lên (/uploads/...) hoặc ảnh trên mạng
   if (field.type === "image" && !/^\/(?!\/)/.test(text) && !isHttpUrl(text)) return `${field.label} không hợp lệ.`;
+  if (field.type === "link" && !isLink(text))
+    return `${field.label} phải bắt đầu bằng / hoặc https://.`;
+  if (field.links && parseLinks(text).some((part) => part.href !== undefined && !isLink(part.href)))
+    return `${field.label} có liên kết không hợp lệ, liên kết phải bắt đầu bằng / hoặc https://.`;
+  if (field.type === "select" && !field.options?.some((option) => option.value === text)) return `${field.label} không hợp lệ.`;
+  if (field.name === "timeZone" && !isTimeZone(text)) return `${field.label} không hợp lệ.`;
   if (field.type === "color" && !HEX_COLOR_RE.test(text)) return `${field.label} phải là mã màu dạng #RRGGBB.`;
   if (field.type === "choice" && !field.options?.some((option) => option.value === text))
     return `${field.label} không hợp lệ.`;

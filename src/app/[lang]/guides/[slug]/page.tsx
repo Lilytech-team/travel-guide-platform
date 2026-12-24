@@ -10,7 +10,7 @@ import { MascotButton } from "@/components/mascot-button";
 import { Navbar } from "@/components/navbar";
 import { getPublicGuide, listPublicGuides } from "@/lib/guides/public";
 import { format, OG_LOCALE } from "@/lib/i18n/config";
-import { alternates, getI18n, getLocale } from "@/lib/i18n/server";
+import { pageMetadata, getI18n, getLocale } from "@/lib/i18n/server";
 import { telegramHref, whatsappHref } from "@/lib/contact-links";
 import { absoluteImage, absoluteUrl, breadcrumbLd, inLanguage, JsonLd } from "@/lib/seo/json-ld";
 import { siteOrigin } from "@/lib/site/seo";
@@ -30,10 +30,9 @@ export async function generateMetadata({ params }: PageProps<"/[lang]/guides/[sl
   const guide = await getPublicGuide(slug, locale);
   if (!guide) return {};
   const description = (guide.summary || guide.bio[0] || guide.title).slice(0, 300);
-  return {
+  return pageMetadata(locale, `/guides/${guide.slug}`, {
     title: guide.title ? `${guide.name} – ${guide.title}` : guide.name,
     description,
-    alternates: alternates(locale, `/guides/${guide.slug}`),
     openGraph: {
       type: "profile",
       locale: OG_LOCALE[locale],
@@ -41,7 +40,7 @@ export async function generateMetadata({ params }: PageProps<"/[lang]/guides/[sl
       description,
       images: guide.photo ? [guide.photo] : undefined,
     },
-  };
+  });
 }
 
 export default async function GuidePage({ params }: PageProps<"/[lang]/guides/[slug]">) {
@@ -84,7 +83,7 @@ export default async function GuidePage({ params }: PageProps<"/[lang]/guides/[s
             [guidesPage.title, "/guides"],
             [guide.name, path],
           ]),
-          {
+          seo.personSchema && {
             "@type": "Person",
             name: guide.name,
             jobTitle: guide.title || undefined,
@@ -92,16 +91,16 @@ export default async function GuidePage({ params }: PageProps<"/[lang]/guides/[s
             image: guide.photo ? absoluteImage(origin, guide.photo) : undefined,
             knowsLanguage: guide.languages.length ? guide.languages : undefined,
             url: absoluteUrl(origin, locale, path),
-            worksFor: { "@type": "TravelAgency", name: footer.brandName },
+            worksFor: { "@type": seo.schemaType, name: footer.brandName },
             inLanguage: inLanguage(locale),
           },
-        ]}
+        ].filter((item) => !!item)}
       />
       <Navbar />
       <main className="flex-1 bg-surface pt-[72px]">
         <div className="mx-auto grid max-w-[1320px] gap-10 px-5 pt-10 pb-16 lg:grid-cols-12 lg:gap-16 lg:px-10 lg:pt-16 lg:pb-24">
           <div className="lg:col-span-5">
-            <div className="relative aspect-[4/5] overflow-hidden bg-[#0b1722] lg:sticky lg:top-28">
+            <div className="relative aspect-[4/5] overflow-hidden bg-dark lg:sticky lg:top-28">
               <GuidePortrait guide={guide} priority sizes="(min-width: 1024px) 40vw, 100vw" />
             </div>
           </div>
@@ -170,7 +169,7 @@ export default async function GuidePage({ params }: PageProps<"/[lang]/guides/[s
                 </h2>
                 <ul className="grid grid-cols-2 gap-2 sm:grid-cols-3 sm:gap-3">
                   {guide.gallery.map((src, i) => (
-                    <li key={src} className="relative aspect-square overflow-hidden bg-[#0b1722]">
+                    <li key={src} className="relative aspect-square overflow-hidden bg-dark">
                       <a href={src} target="_blank" rel="noopener" className="group block size-full">
                         <Image
                           src={src}
@@ -194,7 +193,7 @@ export default async function GuidePage({ params }: PageProps<"/[lang]/guides/[s
               ) : (
                 <Link
                   href={href("/contact")}
-                  className="group flex items-center justify-center gap-3 bg-[#0b1722] px-7 py-4 text-sm font-semibold tracking-[0.08em] text-white uppercase transition-colors hover:bg-primary"
+                  className="group flex items-center justify-center gap-3 bg-dark px-7 py-4 text-sm font-semibold tracking-[0.08em] text-white uppercase transition-colors hover:bg-primary"
                 >
                   {withName(guidesPage.contactTitle)}
                   <span aria-hidden="true" className="transition-transform group-hover:translate-x-1">→</span>
@@ -211,7 +210,7 @@ export default async function GuidePage({ params }: PageProps<"/[lang]/guides/[s
         </div>
 
         {others.length > 0 && (
-          <section aria-labelledby="other-guides" className="border-t border-ink/10 bg-[#f6f3ee]">
+          <section aria-labelledby="other-guides" className="border-t border-ink/10 bg-soft">
             <div className="mx-auto max-w-[1320px] px-5 py-20 lg:px-10 lg:py-24">
               <h2 id="other-guides" className="pb-10 font-display text-4xl font-medium text-ink md:text-5xl">
                 {guidesPage.othersTitle}
@@ -232,7 +231,6 @@ export default async function GuidePage({ params }: PageProps<"/[lang]/guides/[s
           text={guidesPage.ctaText}
           button={withName(guidesPage.contactTitle)}
           chats={chats}
-          href={href("/contact")}
         />
       </main>
       <Footer />

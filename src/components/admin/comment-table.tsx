@@ -8,6 +8,7 @@ import type { CommentRow } from "@/lib/comments/types";
 import { postHref } from "@/lib/posts/types";
 import { AdminButton, AdminHeader } from "./admin-header";
 import { useAdminIntlLocale, useAdminT } from "./admin-locale";
+import { useAdminSite } from "./admin-site";
 import { Checkbox, SearchInput } from "./admin-ui";
 import { useCan } from "./admin-user";
 import { ApproveButtons, CheckIcon, ModerationBadge, StatusTabs, XIcon, type StatusFilter } from "./moderation-ui";
@@ -24,7 +25,6 @@ const DATE_OPTIONS: Intl.DateTimeFormatOptions = {
   year: "numeric",
   hour: "2-digit",
   minute: "2-digit",
-  timeZone: "Asia/Irkutsk",
 };
 
 const errorOf = async (response: Response | null, fallback: string) => {
@@ -41,7 +41,8 @@ type Change = { status: "approved" | "rejected" } | { hidden: boolean };
 export function CommentTable({ comments }: { comments: CommentRow[] }) {
   const t = useAdminT();
   const intlLocale = useAdminIntlLocale();
-  const dateFormat = useMemo(() => new Intl.DateTimeFormat(intlLocale, DATE_OPTIONS), [intlLocale]);
+  const { timeZone } = useAdminSite();
+  const dateFormat = useMemo(() => new Intl.DateTimeFormat(intlLocale, { ...DATE_OPTIONS, timeZone }), [intlLocale, timeZone]);
   const router = useRouter();
   const canApprove = useCan("comment.approve");
   const canHide = useCan("comment.hide");

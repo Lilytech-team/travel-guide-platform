@@ -9,7 +9,6 @@ import { addCost, formatCost, NO_COST } from "@/lib/ai/pricing";
 import { MAX_ILLUSTRATIONS, type LinkSuggestion, type PostIdea } from "@/lib/posts/ai-types";
 import { PREVIEW_PATH, PREVIEW_STORAGE_KEY, type PostPreview } from "@/lib/posts/preview";
 import {
-  FALLBACK_COVER,
   MAX_REVIEW_NOTE,
   type Post,
   type PostInput,
@@ -27,6 +26,7 @@ import { PostStatusBadge } from "./post-table";
 import { PostEditor, withKeys, withoutKeys, type EditorBlock } from "./post-editor";
 import { askConfirm, askText } from "./confirm-dialog";
 import { useAdminIntlLocale, useAdminT } from "./admin-locale";
+import { useAdminSite } from "./admin-site";
 
 const textareaClass = `${fieldClass} h-[113px] resize-none py-2`;
 
@@ -164,7 +164,8 @@ export function PostForm({ mode, initial, categories, people, currentUserId, can
   const [chosen, setChosen] = useState<string[]>([]);
   const [linkNote, setLinkNote] = useState("");
 
-  const today = new Date().toLocaleDateString("en-CA", { timeZone: "Asia/Irkutsk" });
+  const site = useAdminSite();
+  const today = new Date().toLocaleDateString("en-CA", { timeZone: site.timeZone });
   const imageCountOptions = Array.from({ length: MAX_ILLUSTRATIONS + 1 }, (_, n) => ({
     value: String(n),
     label: n ? t("{n} ảnh", { n }) : t("Không tạo ảnh"),
@@ -273,13 +274,13 @@ export function PostForm({ mode, initial, categories, people, currentUserId, can
     const post: PostPreview = {
       slug: toSlug(slug || title),
       title: title.trim() || "(Chưa có tiêu đề)",
-      image: cover || FALLBACK_COVER,
+      image: cover || site.defaultCover,
       coverAlt: coverAlt || title,
       category: input.categoryId ? { slug: "", name: labelOf(categories, input.categoryId) ?? "" } : null,
       date: input.publishedAt,
       updated: new Date().toISOString(),
       translated: false,
-      author: labelOf(people, input.authorId) ?? "Siberia Guide",
+      author: labelOf(people, input.authorId) ?? site.name,
       reviewer: labelOf(people, input.editorId) ?? "",
       content: input.content,
     };
@@ -341,7 +342,7 @@ export function PostForm({ mode, initial, categories, people, currentUserId, can
       // Chữ đã nằm trong form, ảnh có lỗi cũng không mất bài
       setBusy("images");
       setProgress(t("Đang tạo ảnh bìa… (khoảng 15 giây)"));
-      const coverText = coverPrompt(idea.title);
+      const coverText = coverPrompt(idea.title, site.coverStyle);
       const count = Number(imageCount);
       const [coverResult, body] = await Promise.allSettled([
         generateAiImage(coverText, t),
@@ -382,7 +383,7 @@ export function PostForm({ mode, initial, categories, people, currentUserId, can
 
   /** Vẽ ảnh bìa theo prompt, bỏ trống thì vẽ theo tiêu đề */
   const drawCover = async () => {
-    const text = prompt.trim() || (title.trim() ? coverPrompt(title.trim()) : "");
+    const text = prompt.trim() || (title.trim() ? coverPrompt(title.trim(), site.coverStyle) : "");
     if (!text || busy) return;
     setBusy("cover");
     setError("");

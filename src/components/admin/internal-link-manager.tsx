@@ -16,6 +16,7 @@ import {
 } from "@/lib/internal-links/types";
 import { AdminButton } from "./admin-header";
 import { useAdminIntlLocale, useAdminT } from "./admin-locale";
+import { useAdminSite } from "./admin-site";
 import { Card, Checkbox, Field, fieldClass, SearchInput, Switch } from "./admin-ui";
 import { askConfirm } from "./confirm-dialog";
 import { InternalLinkModal } from "./internal-link-modal";
@@ -40,7 +41,6 @@ const DATE_OPTIONS: Intl.DateTimeFormatOptions = {
   year: "numeric",
   hour: "2-digit",
   minute: "2-digit",
-  timeZone: "Asia/Irkutsk",
 };
 
 const QUEUE_STATUS_LABEL: Record<QueueItem["status"], string> = {
@@ -84,7 +84,8 @@ type Props = {
 export function InternalLinkManager({ rows, settings, canRun, canSettings }: Props) {
   const t = useAdminT();
   const intlLocale = useAdminIntlLocale();
-  const dateFormat = useMemo(() => new Intl.DateTimeFormat(intlLocale, DATE_OPTIONS), [intlLocale]);
+  const { timeZone } = useAdminSite();
+  const dateFormat = useMemo(() => new Intl.DateTimeFormat(intlLocale, { ...DATE_OPTIONS, timeZone }), [intlLocale, timeZone]);
   const router = useRouter();
   const [keyword, setKeyword] = useState("");
   const [view, setView] = useState<View>("");

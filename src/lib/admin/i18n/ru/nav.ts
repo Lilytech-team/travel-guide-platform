@@ -13,6 +13,7 @@ const ru: Record<string, string> = {
   "Chỉnh sửa trang bài viết": "Редактировать страницу блога",
   "Chỉnh sửa liên hệ": "Редактировать страницу контактов",
   "Banner quảng cáo": "Рекламные баннеры",
+  "Menu trên cùng (header)": "Верхнее меню (шапка)",
   "Menu dưới cùng (mobile)": "Нижнее меню (мобильное)",
   "Trang thông tin": "Информационные страницы",
   "Quản lý SEO": "SEO",

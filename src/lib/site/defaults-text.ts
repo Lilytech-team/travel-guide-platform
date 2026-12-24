@@ -1,6 +1,7 @@
 import type { SiteContents, SiteKey } from "./types";
 
-type SiteText = { [K in SiteKey]: Partial<Record<keyof SiteContents[K], string>> };
+/** Chữ của "texts" lấy từ từ điển, prompt AI không dịch. */
+type SiteText = { [K in Exclude<SiteKey, "texts" | "ai">]: Partial<Record<keyof SiteContents[K], string>> };
 
 /** English defaults for every human-language text field. */
 export const SITE_TEXT_EN: SiteText = {
@@ -65,20 +66,23 @@ export const SITE_TEXT_EN: SiteText = {
     hours: "09:00 - 21:00 (Irkutsk time, UTC+8)",
   },
   ads: {},
-  mobileNav: {
-    homeLabel: "Home",
-    postsLabel: "Blog",
-    aboutLabel: "About",
-    contactLabel: "Contact",
-    accountLabel: "Account",
-  },
   headerNav: {
     postsLabel: "Travel guide",
     destinationsLabel: "Destinations",
     guidesLabel: "Our guides",
     aboutLabel: "About",
     contactLabel: "Contact",
+    languageEnLabel: "EN",
+    languageRuLabel: "RU",
+    loginLabel: "Log in",
     bookLabel: "Book a guide",
+  },
+  mobileNav: {
+    homeLabel: "Home",
+    postsLabel: "Blog",
+    aboutLabel: "About",
+    contactLabel: "Contact",
+    accountLabel: "Account",
   },
   guides: {
     eyebrow: "Tour guides",
@@ -171,20 +175,23 @@ export const SITE_TEXT_RU: SiteText = {
     hours: "09:00 - 21:00 (иркутское время, UTC+8)",
   },
   ads: {},
-  mobileNav: {
-    homeLabel: "Главная",
-    postsLabel: "Блог",
-    aboutLabel: "О нас",
-    contactLabel: "Контакты",
-    accountLabel: "Аккаунт",
-  },
   headerNav: {
     postsLabel: "Путеводитель",
     destinationsLabel: "Направления",
     guidesLabel: "Наши гиды",
     aboutLabel: "О нас",
     contactLabel: "Контакты",
+    languageEnLabel: "EN",
+    languageRuLabel: "RU",
+    loginLabel: "Войти",
     bookLabel: "Заказать гида",
+  },
+  mobileNav: {
+    homeLabel: "Главная",
+    postsLabel: "Блог",
+    aboutLabel: "О нас",
+    contactLabel: "Контакты",
+    accountLabel: "Аккаунт",
   },
   guides: {
     eyebrow: "Гиды",
