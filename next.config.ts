@@ -4,6 +4,8 @@ import type { NextConfig } from "next";
 const nextConfig: NextConfig = {
   /* config options here */
   cacheComponents: true,
+  // deploy/install.sh build bản gọn để giữ nhiều release trên server; Railway và `next start` dùng bản thường.
+  output: process.env.NEXT_STANDALONE ? "standalone" : undefined,
   partialPrefetching: true,
   // Có hai root layout (`[lang]` và `admin`) nên 404 chung nằm ở app/global-not-found.tsx
   experimental: { globalNotFound: true },
