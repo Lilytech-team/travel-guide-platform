@@ -7,8 +7,7 @@
 #   bash deploy/deploy.sh --seed     # thêm bước tạo dữ liệu ban đầu (SEED_CMD trong app.conf)
 #   bash deploy/deploy.sh --no-pull  # build lại code đang có (vd. sau khi sửa file env)
 #
-# Script DÙNG CHUNG cho các project của team: không sửa file này theo project, sửa deploy/app.conf.
-# Cài server lần đầu: bash deploy/install.sh (xem DEPLOY.md).
+# CHỈ dành cho server đã cài kiểu cũ bằng pm2. Server mới: ./install.sh root@<IP> (xem DEPLOY.md).
 
 set -euo pipefail
 
@@ -30,6 +29,8 @@ fail() { printf '\n\033[1;31m✗ %s\033[0m\n' "$*" >&2; exit 1; }
 [ -f deploy/app.conf ] || fail "Thiếu deploy/app.conf"
 # shellcheck source=/dev/null
 . deploy/app.conf
+# Server cài bằng deploy/install.sh bản mới (systemd) thì cập nhật bằng update.sh.
+if [ -f "/etc/$APP_NAME.env" ]; then exec bash deploy/update.sh; fi
 INSTALL_CMD="${INSTALL_CMD:-npm install --no-audit --no-fund}"
 BUILD_CMD="${BUILD_CMD:-npm run build}"
 HEALTH_PATH="${HEALTH_PATH:-/}"

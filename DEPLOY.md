@@ -1,324 +1,121 @@
-# Deploy lên server trắng (Ubuntu) và gắn domain
+# Đưa web lên server
 
-Hướng dẫn cho một VPS mới cài Ubuntu 24.04: Postgres, Node, pm2 và nginx chạy chung một máy, HTTPS miễn phí
-bằng Let's Encrypt. Trong các lệnh bên dưới, thay `tenmien.com` bằng domain thật và `MAT_KHAU_DB` bằng
-mật khẩu database tự đặt.
+Một lệnh chạy ở máy của bạn (Mac, Linux) cài trọn web lên server Ubuntu / Debian: PostgreSQL, nginx, HTTPS,
+app chạy nền và backup mỗi đêm. Cập nhật về sau cũng dùng đúng lệnh đó.
 
-> Lúc build, Next.js prerender trang chủ, chuyên mục, bài viết… nên **build cần kết nối được database đã có
-> bảng**. Vì vậy build ngay trên server, sau khi đã tạo database và chạy migrate.
+## Chuẩn bị
 
-## Cài bằng một lệnh (khuyên dùng)
-
-`deploy/install.sh` làm thay toàn bộ phần *Làm một lần khi cài server mới* bên dưới: cài phần mềm, thêm swap
-khi RAM ít, bật tường lửa, tạo database với mật khẩu ngẫu nhiên, tạo `.env.production` (hỏi email và mật khẩu
-admin đầu tiên), cấu hình nginx, xin HTTPS, build, chạy app và bật pm2 cùng server. Chạy lại nhiều lần được:
-script giữ nguyên `.env.production`, database và cấu hình nginx đã có.
-
-Trước khi cài, trỏ bản ghi `A` của `@` (và `www` nếu muốn) về IP server ([mục 1](#1-trỏ-domain-về-server)).
-
-**1. Token chỉ đọc cho repo private.** GitHub → *Settings* → *Developer settings* → *Fine-grained tokens* →
-*Generate new token*:
-
-- *Resource owner*: `Lilytech-team`.
-- *Repository access*: *Only select repositories* → `travel-guide-platform`.
-- *Permissions* → *Add permissions* → tích **Contents** → chọn **Read-only**.
-
-Thay cho token, có thể dùng deploy key ([mục 0](#0-chuẩn-bị)).
-
-**2. Trên server**, đăng nhập bằng root (SSH hoặc Web Console của nhà cung cấp), thay `<TOKEN>`, tên miền và
-email rồi chạy:
-
-```bash
-apt-get update && apt-get install -y git
-git config --global credential.helper store
-printf 'https://x-access-token:%s@github.com\n' '<TOKEN>' > ~/.git-credentials && chmod 600 ~/.git-credentials
-git clone https://github.com/Lilytech-team/travel-guide-platform.git /var/www/siberia-guide
-cd /var/www/siberia-guide && bash deploy/install.sh --domain tenmien.com --email ban@example.com
-```
-
-Mất khoảng 5–15 phút. Script hỏi email và mật khẩu cho tài khoản admin đầu tiên. Nếu cửa sổ bị ngắt hoặc có
-lỗi, sửa lỗi được báo rồi chạy lại đúng lệnh cuối.
-
-**3. Cập nhật code về sau:** `cd /var/www/siberia-guide && bash deploy/deploy.sh`. Token đã lưu trong
-`~/.git-credentials` nên `git pull` không hỏi gì. Token hết hạn thì tạo token mới và ghi đè vào file đó.
-
-Muốn chuyển dữ liệu từ server cũ thì làm theo [mục này](#chuyển-dữ-liệu-từ-server-cũ) trước khi mở site.
-
-### Thư mục `deploy/` (bộ khung dùng chung của team)
-
-| File | Vai trò |
+| Cần có | Ghi chú |
 | --- | --- |
-| `deploy/install.sh` | Cài server lần đầu. **Dùng chung, không sửa theo project** |
-| `deploy/deploy.sh` | Cập nhật code: pull, cài thư viện, migrate, build, restart pm2. **Dùng chung** |
-| `deploy/app.conf` | Riêng project: tên app, cổng, database, lệnh migrate / seed |
-| `deploy/env.template` | Riêng project: khung `.env.production`; `install.sh` điền `{{DATABASE_URL}}`, `{{SECRET}}`, `{{SITE_URL}}`, `{{DOMAIN}}`, `{{ADMIN_EMAIL}}`, `{{ADMIN_PASSWORD}}`, `{{DATA_DIR}}`, `{{APP_NAME}}`, `{{PORT}}` |
+| Server Ubuntu 24.04, quyền root | Nên từ 2 GB RAM (thiếu thì script tự thêm 2 GB swap), trống ít nhất 4 GB ổ đĩa. Đang chạy web khác bằng nginx cũng được. Không hỗ trợ aaPanel |
+| Tên miền | Bản ghi `A` trỏ về IP server **trước khi cài**. Kiểm tra: `dig +short tenmien.com` phải ra IP server |
+| Cổng 80, 443 mở | Nhà cung cấp có tường lửa riêng (DigitalOcean Cloud Firewall…) thì mở cả ở đó |
 
-Nhiều project chạy chung một server được, miễn mỗi project có `APP_NAME`, `PORT`, `DB_NAME` và tên miền riêng.
-Sửa `install.sh` hoặc `deploy.sh` thì chép bản mới sang các project khác để giữ đồng bộ.
+Chưa có tên miền thì dùng tạm `<tên>.<IP viết bằng dấu gạch ngang>.sslip.io`, ví dụ `siberia.1-2-3-4.sslip.io`.
+Dùng Cloudflare thì để đám mây **màu xám** cho tới khi có HTTPS, sau đó bật lại với chế độ **Full (strict)**.
 
-## Tóm tắt nhanh (cài tay)
+**Server chỉ nhận SSH key** (báo `Permission denied (publickey)`): lấy key của máy bạn bằng
+`cat ~/.ssh/id_ed25519.pub`, mở Web Console của nhà cung cấp rồi thêm dòng đó vào `/root/.ssh/authorized_keys`.
 
-Chi tiết từng bước ở các mục bên dưới.
+## Cài và cập nhật
 
-### Làm một lần khi cài server mới
-
-1. **Trỏ domain về server:** thêm bản ghi `A` cho `@` và `www`, cả hai trỏ về IP server. Làm trước vì DNS cần
-   thời gian để có hiệu lực ([mục 1](#1-trỏ-domain-về-server)).
-2. **Cài phần mềm:**
-
-   ```bash
-   apt update && apt upgrade -y && apt install -y nginx postgresql git curl ufw certbot python3-certbot-nginx
-   curl -fsSL https://deb.nodesource.com/setup_24.x | bash - && apt install -y nodejs && npm install -g pm2
-   ufw allow OpenSSH && ufw allow 'Nginx Full' && ufw enable
-   ```
-
-   Server chỉ có 2 GB RAM thì thêm swap ([mục 2](#2-cài-phần-mềm)).
-3. **Tạo database:**
-
-   ```bash
-   sudo -u postgres psql -c "CREATE USER siberia WITH PASSWORD 'MAT_KHAU_DB';" -c "CREATE DATABASE siberia_guide OWNER siberia;"
-   ```
-
-4. **Clone code và tạo thư mục ảnh.** Repo private nên server cần deploy key hoặc token chỉ đọc.
-
-   ```bash
-   git clone git@github.com:Lilytech-team/travel-guide-platform.git /var/www/siberia-guide
-   mkdir -p /var/lib/siberia-guide
-   ```
-
-5. **Tạo `/var/www/siberia-guide/.env.production`:**
-   - Điền `DATABASE_URL`, `BETTER_AUTH_SECRET`, `BETTER_AUTH_URL=https://tenmien.com`, `ADMIN_EMAIL`,
-     `ADMIN_PASSWORD` và `TOPLIST_DATA_DIR=/var/lib/siberia-guide`.
-   - `OPENAI_API_KEY` thì có key mới điền.
-   - Rồi chạy `chmod 600` cho file ([mục 5](#5-tạo-varwwwsiberia-guideenvproduction)).
-6. **Deploy lần đầu:**
-
-   ```bash
-   cd /var/www/siberia-guide && bash deploy/deploy.sh --seed
-   pm2 startup            # chạy đúng lệnh nó in ra để app tự bật khi server khởi động lại
-   ```
-
-7. **nginx và HTTPS:** tạo `/etc/nginx/sites-available/siberia-guide` theo mẫu ở [mục 8](#8-nginx-và-https), rồi:
-
-   ```bash
-   ln -s /etc/nginx/sites-available/siberia-guide /etc/nginx/sites-enabled/ && nginx -t && systemctl reload nginx
-   certbot --nginx -d tenmien.com -d www.tenmien.com
-   ```
-
-8. **Kiểm tra:** mở `https://tenmien.com`, vào `/admin` đăng nhập rồi đổi mật khẩu admin ngay.
-
-### Các lần cập nhật code sau
+Trong thư mục code ở máy của bạn:
 
 ```bash
-cd /var/www/siberia-guide && bash deploy/deploy.sh
+./install.sh root@1.2.3.4
 ```
 
-Script tự `git pull`, `npm install`, migrate, build, restart pm2 và kiểm tra app trả về 200. Không cần chạy
-`git pull` hay `npm install` trước.
+Script hỏi tên miền, email xin HTTPS, và ở lần đầu là email với mật khẩu của tài khoản admin. Mất khoảng 5–15 phút.
 
-### Nếu chuyển dữ liệu từ server cũ
+- **Cập nhật bản mới, hoặc bị dừng giữa chừng:** chạy lại đúng lệnh đó. Database, ảnh và cấu hình được giữ nguyên.
+- **Code được đẩy lên là code đang có trên máy**, kể cả phần chưa commit. Muốn đúng bản trên GitHub thì
+  `git switch main && git pull` trước. File `.env*` và `.data` không bị gửi đi.
+- Tuỳ chọn `--domain`, `--email`, `--port`, `--no-ssl`, `--no-firewall`: xem `./install.sh --help`.
 
-Muốn giữ bài viết, tài khoản và ảnh đang có thì chuyển database và ảnh sang **trước bước 6**. Khi đó ở bước 6
-chạy `bash deploy/deploy.sh` **không có** `--seed` ([chi tiết](#chuyển-dữ-liệu-từ-server-cũ)).
+Mỗi lần cập nhật: backup database → build ở thư mục riêng (web cũ vẫn chạy) → chuyển sang bản mới → gọi thử trang
+chủ. Bản mới không trả về 200 thì tự quay về bản trước. Migration database chỉ chạy tiến, không tự hoàn tác.
 
-## 0. Chuẩn bị
-
-- **VPS** Ubuntu 24.04, RAM **tối thiểu 2 GB** (khuyên 4 GB): `npm run build` dùng tới khoảng 2 GB RAM.
-  Máy 2 GB thì thêm swap ở bước 2.
-- **Domain** và quyền sửa DNS của nó.
-- **Quyền đọc repo** trên server: repo private nên cần deploy key (GitHub → repo → Settings → Deploy keys)
-  hoặc token chỉ đọc.
-
-## 1. Trỏ domain về server
-
-Làm trước tiên vì DNS cần thời gian để có hiệu lực. Ở trang quản lý DNS, thêm:
-
-| Loại | Tên   | Giá trị        |
-| ---- | ----- | -------------- |
-| A    | `@`   | IP của server  |
-| A    | `www` | IP của server  |
-
-Dùng Cloudflare thì để đám mây **màu xám** (DNS only) cho tới khi lấy xong chứng chỉ ở bước 8.
-Kiểm tra: `dig +short tenmien.com` phải ra đúng IP server.
-
-## 2. Cài phần mềm
+### Cài thẳng trên server bằng git
 
 ```bash
-apt update && apt upgrade -y
-apt install -y nginx postgresql git curl ufw certbot python3-certbot-nginx
-curl -fsSL https://deb.nodesource.com/setup_24.x | bash - && apt install -y nodejs
-npm install -g pm2
-
-# Tường lửa: chỉ mở SSH và web
-ufw allow OpenSSH && ufw allow 'Nginx Full' && ufw enable
+git clone https://github.com/Lilytech-team/travel-guide-platform.git /opt/siberia-guide
+cd /opt/siberia-guide && bash deploy/install.sh --domain tenmien.com --email ban@example.com
 ```
 
-Server chỉ có 2 GB RAM thì thêm 2 GB swap để build không bị thiếu bộ nhớ:
+Cập nhật: `bash /opt/siberia-guide/deploy/update.sh` (thêm `--force` để build lại khi không có code mới).
+
+## Có gì trên server
+
+| Thành phần | Ở đâu |
+| --- | --- |
+| App | Service `siberia-guide`, user riêng `siberia-guide`, chỉ nghe `127.0.0.1:3400`, giới hạn 1 GB RAM |
+| Các bản đã cài | `/var/www/siberia-guide/releases/` (giữ 5 bản), đang chạy: `/var/www/siberia-guide/current` |
+| Node 24 | `/var/www/siberia-guide/.node`, tách khỏi Node của hệ thống |
+| Cấu hình, mật khẩu | `/etc/siberia-guide.env` (chỉ root đọc được). Cất một bản ở nơi an toàn |
+| Ảnh tải lên | `/var/lib/siberia-guide/` |
+| Database | `siberia_guide`, user `siberia` |
+| nginx | `/etc/nginx/sites-available/siberia-guide` |
+| Backup database | `/var/backups/siberia-guide/`, 19:30 mỗi ngày theo giờ server, giữ 7 bản |
+
+Với web khác trên cùng server, script chỉ cài gói còn thiếu và dừng lại nếu trùng cổng, tên miền hay database.
+Tường lửa `ufw` đang tắt mà server có web khác thì script không tự bật.
+
+Tên app, cổng, database nằm ở `deploy/app.conf`; mẫu file env, service, nginx ở `deploy/env.template` và
+`deploy/templates/`.
+
+## Vận hành
+
+| Việc | Lệnh trên server |
+| --- | --- |
+| Xem log | `journalctl -u siberia-guide -f` |
+| Khởi động lại (sau khi sửa file env, vd. thêm `OPENAI_API_KEY`) | `systemctl restart siberia-guide` |
+| Quay về bản cũ | `ln -sfn /var/www/siberia-guide/releases/<bản> /var/www/siberia-guide/current && systemctl restart siberia-guide` |
+| Backup ngay | `siberia-guide-backup` |
+
+### Đổi tên miền
+
+Trỏ DNS của tên miền mới về server, rồi chạy trên server:
 
 ```bash
-fallocate -l 2G /swapfile && chmod 600 /swapfile && mkswap /swapfile && swapon /swapfile
-echo '/swapfile none swap sw 0 0' >> /etc/fstab
+sed -i 's#^BETTER_AUTH_URL=.*#BETTER_AUTH_URL=https://tenmienmoi.com#' /etc/siberia-guide.env
+rm /etc/nginx/sites-enabled/siberia-guide /etc/nginx/sites-available/siberia-guide
 ```
 
-## 3. Tạo database
+Sau đó chạy lại `./install.sh root@<IP>` ở máy của bạn để xin HTTPS mới và build lại. Nếu đã điền
+**Admin → Quản lý SEO → Địa chỉ website** thì sửa cả ô đó, vì ô này được ưu tiên hơn.
+
+### Sao lưu và khôi phục
+
+Backup nằm **cùng server** và **không gồm ảnh**. Nên định kỳ chép `/var/backups/siberia-guide/` và
+`/var/lib/siberia-guide/` sang nơi khác.
+
+Khôi phục **ghi đè dữ liệu hiện tại**, nên chạy `siberia-guide-backup` trước:
 
 ```bash
-sudo -u postgres psql -c "CREATE USER siberia WITH PASSWORD 'MAT_KHAU_DB';" \
-  -c "CREATE DATABASE siberia_guide OWNER siberia;"
+systemctl stop siberia-guide
+sudo -u postgres pg_restore --clean --if-exists -d siberia_guide < /var/backups/siberia-guide/<file>.dump
+systemctl start siberia-guide
 ```
 
-Không cần cài thêm extension nào.
+### Chuyển từ bản cài pm2
 
-## 4. Lấy code
+Dành cho server đã cài kiểu cũ, code nằm ở `/var/www/siberia-guide` và chạy bằng pm2. Web sẽ ngừng tới khi cài
+xong. Nên backup database trước.
 
 ```bash
-git clone git@github.com:Lilytech-team/travel-guide-platform.git /var/www/siberia-guide
-
-# Ảnh tải lên từ admin (khi chưa cấu hình R2). Nằm ngoài thư mục code để deploy lại không mất ảnh.
-mkdir -p /var/lib/siberia-guide
+install -m 600 /var/www/siberia-guide/.env.production /etc/siberia-guide.env
+pm2 delete siberia-guide && pm2 save
+mv /var/www/siberia-guide /var/www/siberia-guide-cu
 ```
 
-## 5. Tạo `/var/www/siberia-guide/.env.production`
+Sau đó chạy `./install.sh root@<IP>` ở máy của bạn. Database, ảnh và cấu hình nginx cũ được dùng tiếp. Ổn rồi thì
+xoá `/var/www/siberia-guide-cu`. Chưa chuyển thì vẫn cập nhật bằng `bash deploy/deploy.sh` như trước.
 
-```dotenv
-DATABASE_URL=postgres://siberia:MAT_KHAU_DB@127.0.0.1:5432/siberia_guide
+## Lỗi thường gặp
 
-# Khoá ký phiên đăng nhập: openssl rand -base64 32
-BETTER_AUTH_SECRET=
-# Domain thật, có https://, không có "/" ở cuối
-BETTER_AUTH_URL=https://tenmien.com
-
-# Tài khoản admin đầu tiên, tạo bởi `npm run db:seed`. Mật khẩu ít nhất 8 ký tự.
-ADMIN_EMAIL=
-ADMIN_PASSWORD=
-ADMIN_NAME="Siberia Guide team"
-
-TOPLIST_DATA_DIR=/var/lib/siberia-guide
-
-# Tuỳ chọn. Để trống thì viết bài bằng AI, nút dịch và Chat AI báo lỗi; phần còn lại chạy bình thường.
-OPENAI_API_KEY=
-```
-
-```bash
-chmod 600 /var/www/siberia-guide/.env.production
-```
-
-**`BETTER_AUTH_URL` phải đúng domain thật ngay từ đầu.** Đăng nhập, canonical, sitemap và JSON-LD đều lấy
-domain từ đây. Đổi domain thì phải **build lại**, restart không đủ. Nếu đã điền **Admin → Quản lý SEO → Địa chỉ
-website** thì ô đó được ưu tiên hơn biến này, nên sửa cả ô đó.
-
-Các script (`db:migrate`, `db:seed`…) tự đọc `.env.production` khi trên máy không có `.env.local` hay
-`.env.development`.
-
-## 6. Deploy lần đầu (một lệnh)
-
-```bash
-cd /var/www/siberia-guide
-bash deploy/deploy.sh --seed
-pm2 startup            # in ra một lệnh: chạy đúng lệnh đó để pm2 tự bật app khi server khởi động lại
-```
-
-`deploy/deploy.sh` làm lần lượt:
-
-1. `git pull` lấy code mới.
-2. `npm install`. Script không dùng `npm ci` vì lockfile đang lệch; build và seed cần cả devDependencies.
-3. `npm run db:migrate`.
-4. `npm run db:seed`, chỉ khi có `--seed`: tạo vai trò có sẵn, admin đầu tiên và chuyên mục mặc định.
-   Chạy lại cũng không sao.
-5. `npm run build`.
-6. Khởi động lại app bằng pm2. Lần đầu thì tạo tiến trình `siberia-guide` ở `127.0.0.1:3400`.
-7. Gọi thử app, báo ✓ khi trả về 200.
-
-Có bước nào lỗi thì script dừng ngay và không restart app.
-
-Nếu có migration mới, sau khi deploy nên kiểm tra cột hoặc bảng mới đã có thật trong database. drizzle bỏ qua
-im lặng một migration có `when` trong `drizzle/meta/_journal.json` không lớn hơn migration trước đó.
-
-Dữ liệu mẫu (`npm run db:seed-demo`, `npm run db:seed-guides`) chỉ dùng để demo, site thật thì bỏ qua.
-
-## 7. Cập nhật code về sau
-
-Code mới đã merge vào `main` thì trên server chỉ cần:
-
-```bash
-cd /var/www/siberia-guide && bash deploy/deploy.sh
-```
-
-Chỉ sửa `.env.production` (vd. thêm `OPENAI_API_KEY`) mà không có code mới thì chạy
-`bash deploy/deploy.sh --no-pull`. Riêng thêm hoặc đổi key, `pm2 restart siberia-guide --update-env` là đủ,
-nhưng đổi `BETTER_AUTH_URL` thì phải build lại.
-
-Trong lúc build (vài phút), site có thể chập chờn vì thư mục `.next` đang được thay. Nên deploy lúc ít khách.
-
-## 8. nginx và HTTPS
-
-Tạo `/etc/nginx/sites-available/siberia-guide`:
-
-```nginx
-server {
-    listen 80;
-    server_name tenmien.com www.tenmien.com;
-    client_max_body_size 20m;   # upload ảnh trong admin
-
-    location / {
-        proxy_pass http://127.0.0.1:3400;
-        proxy_set_header Host $host;
-        proxy_set_header X-Real-IP $remote_addr;
-        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
-        proxy_set_header X-Forwarded-Proto $scheme;
-    }
-}
-```
-
-```bash
-ln -s /etc/nginx/sites-available/siberia-guide /etc/nginx/sites-enabled/
-nginx -t && systemctl reload nginx
-certbot --nginx -d tenmien.com -d www.tenmien.com   # chứng chỉ HTTPS, certbot tự gia hạn
-```
-
-Bắt buộc có `X-Real-IP`. Thiếu nó, app thấy mọi request đến từ nginx, nên giới hạn đăng nhập sai và giới hạn
-tin nhắn Chat AI bị tính chung cho tất cả mọi người.
-
-Dùng Cloudflare: sau khi certbot chạy xong có thể bật lại đám mây màu cam, và đặt SSL/TLS là **Full (strict)**.
-
-## 9. Kiểm tra
-
-- `https://tenmien.com` và `https://tenmien.com/ru` mở được.
-- `https://tenmien.com/admin`: đăng nhập bằng `ADMIN_EMAIL` / `ADMIN_PASSWORD`, rồi đổi mật khẩu.
-- Upload thử một ảnh trong admin.
-- Lỗi thì xem `pm2 logs siberia-guide`.
-
-## Chuyển dữ liệu từ server cũ
-
-Muốn giữ bài viết, tài khoản và ảnh đang có thì làm phần này **trước** bước 6, và ở bước 6 chạy
-`bash deploy/deploy.sh` **không có** `--seed`:
-
-```bash
-# Trên server cũ
-pg_dump -Fc -U <user> -d <database> > siberia.dump
-# Chép siberia.dump và thư mục ảnh upload (TOPLIST_DATA_DIR/uploads, mặc định .data/uploads) sang server mới
-
-# Trên server mới, sau bước 3
-pg_restore --no-owner --role=siberia -h 127.0.0.1 -U siberia -d siberia_guide siberia.dump
-# Đặt ảnh vào /var/lib/siberia-guide/uploads
-```
-
-Sau khi deploy, kiểm tra lại **Admin → Quản lý SEO → Địa chỉ website**:
-nếu ô này còn domain cũ thì sửa thành domain mới.
-
-## Sao lưu
-
-Ảnh nằm trên ổ đĩa server khi chưa cấu hình R2. Nên backup hằng ngày cả database và thư mục ảnh, ví dụ bằng cron:
-
-```bash
-pg_dump -Fc -h 127.0.0.1 -U siberia siberia_guide > /root/backup/siberia-$(date +%F).dump
-tar czf /root/backup/uploads-$(date +%F).tgz -C /var/lib/siberia-guide uploads
-```
-
-Mật khẩu database cho cron đặt trong `~/.pgpass` (quyền 600). Nên chép bản backup ra một nơi khác ngoài server.
-
-## Bảo mật
-
-- Không commit `.env.production`.
-- Đổi mật khẩu admin ngay sau lần đăng nhập đầu.
-- Chỉ mở cổng 22, 80, 443. Postgres chỉ nghe `127.0.0.1` (mặc định của Ubuntu).
+| Hiện tượng | Cách xử lý |
+| --- | --- |
+| Chưa xin được HTTPS | Kiểm tra DNS và cổng 80 rồi chạy lại lệnh cũ. Let's Encrypt giới hạn số lần thử sai. Địa chỉ `sslip.io` dùng chung hạn mức với nhiều người nên đôi khi hết lượt |
+| Build dừng với `Killed` hoặc `heap out of memory` | Server thiếu RAM: nâng RAM rồi chạy lại |
+| `502 Bad Gateway` | App không chạy: `systemctl status siberia-guide`, `journalctl -u siberia-guide -n 100` |
+| Bảng hoặc cột mới không có sau khi cập nhật | drizzle bỏ qua migration có `when` trong `drizzle/meta/_journal.json` không lớn hơn migration trước đó |
