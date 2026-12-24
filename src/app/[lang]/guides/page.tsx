@@ -13,20 +13,18 @@ import { getSiteContent } from "@/lib/site/store";
 const PATH = "/guides";
 
 export async function generateMetadata(): Promise<Metadata> {
-  const { locale, t } = await getI18n();
-  return pageMetadata(locale, PATH, {
-    title: t.guides.title,
-    description: t.guides.intro,
-    openGraph: { type: "website", title: t.guides.title, description: t.guides.intro },
-  });
+  const { locale } = await getI18n();
+  const { title, description } = await getSiteContent("guides", locale);
+  return pageMetadata(locale, PATH, { title, description, openGraph: { type: "website", title, description } });
 }
 
 export default async function GuidesPage() {
   const { locale, t, href } = await getI18n();
-  const [guides, seo, home] = await Promise.all([
+  const [guides, seo, home, content] = await Promise.all([
     listPublicGuides(locale),
     getSiteContent("seo", locale),
     getSiteContent("home", locale),
+    getSiteContent("guides", locale),
   ]);
   const origin = siteOrigin(seo);
 
@@ -36,12 +34,12 @@ export default async function GuidesPage() {
         data={[
           breadcrumbLd(origin, locale, [
             [t.nav.home, "/"],
-            [t.guides.title, PATH],
+            [content.title, PATH],
           ]),
           {
             "@type": "CollectionPage",
-            name: t.guides.title,
-            description: t.guides.intro,
+            name: content.title,
+            description: content.description,
             url: absoluteUrl(origin, locale, PATH),
             inLanguage: inLanguage(locale),
             mainEntity: {
@@ -62,12 +60,12 @@ export default async function GuidesPage() {
           <div className="mx-auto flex max-w-[1320px] flex-col gap-4 px-5 pt-16 pb-12 lg:px-10 lg:pt-24 lg:pb-16">
             <p className="flex items-center gap-3 text-xs font-semibold tracking-[0.22em] text-ink/55 uppercase">
               <span aria-hidden="true" className="h-px w-10 bg-accent" />
-              {t.guides.eyebrow}
+              {content.eyebrow}
             </p>
             <h1 className="font-display text-5xl leading-[1.05] font-medium tracking-[-0.01em] text-ink md:text-7xl">
-              {t.guides.title}
+              {content.title}
             </h1>
-            <p className="max-w-[680px] text-base leading-[1.7] text-ink/60 md:text-lg">{t.guides.intro}</p>
+            <p className="max-w-[680px] text-base leading-[1.7] text-ink/60 md:text-lg">{content.description}</p>
           </div>
         </section>
 
@@ -86,7 +84,6 @@ export default async function GuidesPage() {
         </section>
 
         <BookingBand
-          eyebrow={t.home.ctaEyebrow}
           title={home.ctaTitle}
           text={home.ctaDescription}
           button={home.ctaButton}

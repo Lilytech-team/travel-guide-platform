@@ -13,10 +13,13 @@ export async function listGuidesForAdmin(): Promise<Guide[]> {
       slug: tourGuide.slug,
       name: tourGuide.name,
       photo: tourGuide.photo,
+      gallery: tourGuide.gallery,
       title: tourGuide.title,
       languages: tourGuide.languages,
       regions: tourGuide.regions,
       experienceYears: tourGuide.experienceYears,
+      whatsapp: tourGuide.whatsapp,
+      telegram: tourGuide.telegram,
       summary: tourGuide.summary,
       bio: tourGuide.bio,
       ru: tourGuide.ru,
@@ -32,6 +35,21 @@ export async function listGuidesForAdmin(): Promise<Guide[]> {
     summaryRu: ru?.summary ?? "",
     bioRu: ru?.bio ?? "",
   }));
+}
+
+/** Hồ sơ hiện có theo đường dẫn, để file Excel biết dòng nào là cập nhật. */
+export async function guidesBySlug() {
+  const rows = await db
+    .select({
+      id: tourGuide.id,
+      slug: tourGuide.slug,
+      photo: tourGuide.photo,
+      gallery: tourGuide.gallery,
+      whatsapp: tourGuide.whatsapp,
+      telegram: tourGuide.telegram,
+    })
+    .from(tourGuide);
+  return new Map(rows.map((row) => [row.slug, row]));
 }
 
 export async function guideSlugTaken(slug: string, except?: string) {

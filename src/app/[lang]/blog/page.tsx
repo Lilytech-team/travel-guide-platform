@@ -31,7 +31,7 @@ export default async function BlogPage() {
             <div className="flex flex-col gap-4 lg:col-span-8">
               <p className="flex items-center gap-3 text-xs font-semibold tracking-[0.22em] text-ink/55 uppercase">
                 <span aria-hidden="true" className="h-px w-10 bg-accent" />
-                {t.home.latestEyebrow}
+                {content.eyebrow}
               </p>
               <h1 className="font-display text-5xl leading-[1.05] font-medium tracking-[-0.01em] text-ink md:text-7xl">{content.title}</h1>
               <p className="max-w-[640px] text-base leading-[1.7] text-ink/60 md:text-lg">{content.description}</p>

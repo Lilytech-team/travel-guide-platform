@@ -2,14 +2,15 @@ import Image from "next/image";
 import Link from "next/link";
 import { getI18n } from "@/lib/i18n/server";
 import { getSiteContent } from "@/lib/site/store";
+import { headerLogoClass } from "@/lib/site/logo-size";
 import { DEFAULT_LOGOS } from "@/lib/site/theme";
 import { HEADER_NAV_LINKS } from "@/lib/site/types";
 import { LanguageSwitcher } from "./language-switcher";
 import { LoginButton } from "./login-button";
 
 export async function Navbar() {
-  const [{ t, href, locale }, { headerLogo, russianEnabled }] = await Promise.all([getI18n(), getSiteContent("general")]);
-  // Chữ và bật/tắt từng phần tử sửa ở "Menu trên cùng (header)" trong quản trị
+  const [{ t, href, locale }, { headerLogo, headerLogoSize, russianEnabled }] = await Promise.all([getI18n(), getSiteContent("general")]);
+  // Chữ và bật/tắt từng phần tử sửa ở "Menu đầu trang" trong quản trị
   const nav = await getSiteContent("headerNav", locale);
   const showLanguage = nav.languageShow && russianEnabled;
   const links = HEADER_NAV_LINKS.filter((link) => nav[`${link.id}Show`]).map((link) => ({
@@ -25,15 +26,15 @@ export async function Navbar() {
           {nav.logoShow && (
             <Link href={href("/")} aria-label={t.nav.home} className="shrink-0">
               {headerLogo ? (
-                // Logo tải lên có tỉ lệ bất kỳ: giữ chiều cao, chiều rộng theo ảnh
+                // Logo tải lên có tỉ lệ bất kỳ: chiều cao theo ô "Cỡ logo", chiều rộng theo ảnh. Header cao 72px.
                 <Image
                   src={headerLogo}
                   alt="Logo"
-                  width={157}
-                  height={32}
+                  width={240}
+                  height={48}
                   priority
                   unoptimized
-                  className="h-6 w-auto max-w-40 object-contain object-left sm:h-8 sm:max-w-[220px]"
+                  className={`w-auto object-contain object-left ${headerLogoClass(headerLogoSize)}`}
                 />
               ) : (
                 <Image
@@ -64,12 +65,12 @@ export async function Navbar() {
           {showLanguage && <LanguageSwitcher labels={{ en: nav.languageEnLabel, ru: nav.languageRuLabel }} />}
           {showLanguage && nav.accountShow && <span aria-hidden="true" className="h-5 w-px bg-ink/12" />}
           {nav.accountShow && <LoginButton label={nav.loginLabel} />}
-          {nav.ctaShow && (
+          {nav.bookShow && (
             <Link
-              href={href(nav.ctaHref)}
+              href={href(nav.bookHref)}
               className="ml-2 hidden bg-dark px-5 py-3 text-xs font-semibold tracking-[0.12em] whitespace-nowrap text-white uppercase transition-colors hover:bg-primary xl:block"
             >
-              {nav.ctaLabel}
+              {nav.bookLabel}
             </Link>
           )}
         </div>

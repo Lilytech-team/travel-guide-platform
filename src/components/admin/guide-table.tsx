@@ -8,7 +8,9 @@ import { AdminButton, AdminHeader, adminButtonClass } from "./admin-header";
 import { useAdminT } from "./admin-locale";
 import { Badge, SearchInput } from "./admin-ui";
 import { askConfirm } from "./confirm-dialog";
+import { GuideImport } from "./guide-import";
 import { GuideModal } from "./guide-modal";
+import { exportGuidesXlsx } from "./guide-xlsx";
 
 const th = "px-4 text-left text-xs font-medium text-[#616161]";
 const td = "px-4";
@@ -28,6 +30,8 @@ export function GuideTable({ guides }: { guides: Guide[] }) {
   const [keyword, setKeyword] = useState("");
   const [editing, setEditing] = useState<Editing>(null);
   const [moving, setMoving] = useState(false);
+  const [importing, setImporting] = useState(false);
+  const [exporting, setExporting] = useState(false);
 
   const query = keyword.trim().toLowerCase();
   const visible = query
@@ -67,6 +71,14 @@ export function GuideTable({ guides }: { guides: Guide[] }) {
     return null;
   };
 
+  const exportAll = async () => {
+    if (exporting) return;
+    setExporting(true);
+    setError("");
+    await exportGuidesXlsx(guides, t).catch(() => setError(t("Không xuất được file. Vui lòng thử lại.")));
+    setExporting(false);
+  };
+
   /** Đổi chỗ với hồ sơ liền trên (-1) hoặc liền dưới (+1). */
   const move = async (index: number, step: -1 | 1) => {
     const target = index + step;
@@ -100,13 +112,28 @@ export function GuideTable({ guides }: { guides: Guide[] }) {
       </AdminHeader>
 
       <div className="flex flex-col gap-4 p-4">
-        <SearchInput
-          aria-label={t("Tìm hướng dẫn viên")}
-          placeholder={t("Tìm theo tên hoặc khu vực")}
-          value={keyword}
-          onChange={(e) => setKeyword(e.target.value)}
-          wrapperClassName="w-full sm:w-[360px]"
-        />
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <SearchInput
+            aria-label={t("Tìm hướng dẫn viên")}
+            placeholder={t("Tìm theo tên hoặc khu vực")}
+            value={keyword}
+            onChange={(e) => setKeyword(e.target.value)}
+            wrapperClassName="w-full sm:w-[360px]"
+          />
+          <div className="flex gap-2 max-sm:w-full max-sm:[&>*]:flex-1">
+            <AdminButton variant="neutral" icon="/images/admin/file-plus.svg" onClick={() => setImporting(true)}>
+              {t("Nhập Excel")}
+            </AdminButton>
+            <AdminButton
+              variant="neutral"
+              icon="/images/admin/download.svg"
+              onClick={exportAll}
+              disabled={exporting || guides.length === 0}
+            >
+              {t("Xuất Excel")}
+            </AdminButton>
+          </div>
+        </div>
 
         {error && (
           <p role="alert" className="rounded-lg border border-[#c70a24]/30 bg-[#c70a24]/8 px-4 py-2.5 text-sm text-[#c70a24]">
@@ -224,6 +251,8 @@ export function GuideTable({ guides }: { guides: Guide[] }) {
           </div>
         </div>
       </div>
+
+      {importing && <GuideImport onClose={() => setImporting(false)} onDone={() => router.refresh()} />}
 
       {editing && (
         <GuideModal

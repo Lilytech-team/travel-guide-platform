@@ -3,6 +3,7 @@ import Link from "next/link";
 import { getI18n } from "@/lib/i18n/server";
 import { listVisiblePages } from "@/lib/pages/store";
 import { listPublicCategoryDetails } from "@/lib/posts/public";
+import { footerLogoClass } from "@/lib/site/logo-size";
 import { getSiteContent } from "@/lib/site/store";
 import { NewsletterForm } from "./newsletter-form";
 
@@ -15,9 +16,10 @@ const SOCIALS: { label: string; field: "facebookUrl" | "youtubeUrl" | "tiktokUrl
 /** Footer của site công khai; chữ, thông tin công ty và mạng xã hội sửa ở "Thương hiệu và footer". */
 export async function Footer() {
   const { locale, t, href } = await getI18n();
-  const [footer, { footerLogo }, pages, destinations] = await Promise.all([
+  const [footer, { footerLogo, footerLogoSize }, menu, pages, destinations] = await Promise.all([
     getSiteContent("footer", locale),
     getSiteContent("general"),
+    getSiteContent("headerNav", locale),
     listVisiblePages(locale),
     listPublicCategoryDetails(locale),
   ]);
@@ -28,13 +30,13 @@ export async function Footer() {
       title: f.explore,
       links: [
         { label: t.nav.home, href: href("/") },
-        { label: t.nav.posts, href: href("/blog") },
-        { label: t.nav.contact, href: href("/contact") },
+        { label: menu.postsLabel, href: href("/blog") },
+        { label: menu.contactLabel, href: href("/contact") },
       ],
     },
     {
       show: footer.destinationsShow,
-      title: t.nav.destinations,
+      title: menu.destinationsLabel,
       links: destinations.map((place) => ({ label: place.name, href: href(`/category/${place.slug}`) })),
     },
     {
@@ -61,10 +63,10 @@ export async function Footer() {
               <Image
                 src={footerLogo}
                 alt={footer.brandName}
-                width={135}
-                height={32}
+                width={240}
+                height={56}
                 unoptimized
-                className="h-8 w-auto max-w-[220px] object-contain object-left"
+                className={`w-auto object-contain object-left ${footerLogoClass(footerLogoSize)}`}
               />
             ) : (
               // Logo mặc định là chữ tối, không hợp nền footer tối: hiện tên thương hiệu

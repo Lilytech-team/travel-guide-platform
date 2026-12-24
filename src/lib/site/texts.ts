@@ -74,12 +74,7 @@ export const TEXTS_PAGE: SitePage = {
         literal: true,
         type: text.length > 90 ? ("textarea" as const) : ("text" as const),
         max: 500,
-        hint:
-          name === "home.highlights"
-            ? "Các ý ngăn cách bằng dấu |."
-            : /\{\w+\}/.test(text)
-              ? "Giữ nguyên phần trong ngoặc nhọn {…}, website tự điền vào đó."
-              : undefined,
+        hint: /\{\w+\}/.test(text) ? "Giữ nguyên phần trong ngoặc nhọn {…}, website tự điền vào đó." : undefined,
       })),
   })),
 };

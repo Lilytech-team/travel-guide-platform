@@ -7,6 +7,7 @@ import { Navbar } from "@/components/navbar";
 import { pageMetadata, getI18n } from "@/lib/i18n/server";
 import { getSiteContent } from "@/lib/site/store";
 
+const MAP_IMAGE = "/images/home/altai-valley.jpg";
 const FALLBACK_HERO = "/images/home/olkhon-summer.jpg";
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -74,7 +75,7 @@ export default async function ContactPage() {
               >
                 {t.contact.address}
               </h2>
-              {contact.mapShow && contact.mapImage && (
+              {contact.mapShow && (
               <a
                 href={contact.mapUrl}
                 target="_blank"
@@ -83,11 +84,11 @@ export default async function ContactPage() {
                 className="relative block h-[240px] overflow-hidden bg-dark sm:h-[342px]"
               >
                 <Image
-                  src={contact.mapImage}
-                  unoptimized={!contact.mapImage.startsWith("/images/")}
+                  src={contact.mapImage || MAP_IMAGE}
                   alt=""
                   fill
                   sizes="(min-width: 1024px) 50vw, 100vw"
+                  unoptimized={Boolean(contact.mapImage) && !contact.mapImage.startsWith("/images/")}
                   className="object-cover transition-transform duration-700 ease-out hover:scale-[1.04]"
                 />
               </a>

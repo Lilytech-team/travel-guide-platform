@@ -45,6 +45,8 @@ export function fieldError(field: SiteField, value: unknown): string | null {
   if (field.type === "select" && !field.options?.some((option) => option.value === text)) return `${field.label} không hợp lệ.`;
   if (field.name === "timeZone" && !isTimeZone(text)) return `${field.label} không hợp lệ.`;
   if (field.type === "color" && !HEX_COLOR_RE.test(text)) return `${field.label} phải là mã màu dạng #RRGGBB.`;
+  if (field.type === "choice" && !field.options?.some((option) => option.value === text))
+    return `${field.label} không hợp lệ.`;
   if (field.pattern && !new RegExp(field.pattern).test(text))
     return field.patternMessage ?? `${field.label} không hợp lệ.`;
   return null;

@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import { useId, useState } from "react";
 import type { AdminT } from "@/lib/admin/i18n";
 import type { Locale } from "@/lib/i18n/config";
+import { footerLogoClass, headerLogoClass } from "@/lib/site/logo-size";
 import { isTranslatable, type SiteField, type SiteKey, type SitePage, type SiteValues } from "@/lib/site/types";
 import { fieldError, HEX_COLOR_RE, siteFields } from "@/lib/site/validate";
 import { AdminButton, AdminHeader } from "./admin-header";
@@ -108,7 +109,7 @@ export function SiteSettingsForm({ settingKey, page, initial, translation }: Sit
 
     setBusy(true);
     setError("");
-    const response = await fetch(`/api/admin/site/${settingKey}${english ? "?locale=ru" : ""}`, {
+    const response = await fetch(`/api/admin/site/${settingKey}?locale=${locale}`, {
       method: "PUT",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(values),
@@ -206,19 +207,30 @@ export function SiteSettingsForm({ settingKey, page, initial, translation }: Sit
           if (section.upload) {
             return (
               <Card key={section.title} title={t(section.title)} subtitle={section.subtitle && t(section.subtitle)}>
-                {section.fields.map((field) => (
-                  <ImageUpload
-                    key={field.name}
-                    value={String(values[field.name] ?? "") || null}
-                    onChange={(url) => set(field.name, url ?? "")}
-                    onUploading={setUploading}
-                    onError={setError}
-                    alt={t(field.label)}
-                    svg={field.svg}
-                    maxBytes={field.svg ? LOGO_MAX_BYTES : undefined}
-                    className="min-h-[212px] bg-[#f7f7f7] px-4 py-6"
-                  />
-                ))}
+                {section.fields.map((field) =>
+                  field.type === "choice" ? (
+                    <ChoiceField
+                      key={field.name}
+                      field={field}
+                      value={String(values[field.name] ?? "")}
+                      onChange={(v) => set(field.name, v)}
+                      // Ảnh của cùng thẻ, để xem trước logo ở cỡ đang chọn
+                      image={String(values[section.fields.find((f) => f.type === "image")?.name ?? ""] ?? "")}
+                    />
+                  ) : (
+                    <ImageUpload
+                      key={field.name}
+                      value={String(values[field.name] ?? "") || null}
+                      onChange={(url) => set(field.name, url ?? "")}
+                      onUploading={setUploading}
+                      onError={setError}
+                      alt={t(field.label)}
+                      svg={field.svg}
+                      maxBytes={field.svg ? LOGO_MAX_BYTES : undefined}
+                      className="min-h-[212px] bg-[#f7f7f7] px-4 py-6"
+                    />
+                  ),
+                )}
               </Card>
             );
           }
@@ -240,6 +252,9 @@ export function SiteSettingsForm({ settingKey, page, initial, translation }: Sit
             }
 
             const text = typeof value === "string" ? value : "";
+            if (field.type === "choice") {
+              return <ChoiceField key={field.name} field={field} value={text} onChange={(v) => set(field.name, v)} />;
+            }
             if (field.type === "color") {
               return (
                 <ColorField key={field.name} id={id} field={field} value={text} onChange={(v) => set(field.name, v)} />
@@ -347,6 +362,59 @@ export function SiteSettingsForm({ settingKey, page, initial, translation }: Sit
         })}
       </form>
     </>
+  );
+}
+
+type ChoiceFieldProps = {
+  field: SiteField;
+  value: string;
+  onChange: (value: string) => void;
+  /** Ô cỡ logo: ảnh logo đang chọn, để xem trước. */
+  image?: string;
+};
+
+/** Ô chọn một trong vài giá trị, dạng hàng nút; ô cỡ logo có thêm khung xem trước. */
+function ChoiceField({ field, value, onChange, image }: ChoiceFieldProps) {
+  const t = useAdminT();
+  const preview = field.logoPreview;
+  return (
+    <Field label={t(field.label)} hint={field.hint && t(field.hint)}>
+      <div role="radiogroup" aria-label={t(field.label)} className="flex flex-wrap gap-2">
+        {field.options?.map((option) => {
+          const active = option.value === value;
+          return (
+            <button
+              key={option.value}
+              type="button"
+              role="radio"
+              aria-checked={active}
+              onClick={() => onChange(option.value)}
+              className={`h-9 rounded-lg border px-4 text-sm leading-5 font-medium transition-colors ${
+                active
+                  ? "border-[#303030] bg-[#303030] text-white"
+                  : "border-[#d0d0d0] bg-white text-[#303030] hover:bg-[#f1f1f1]"
+              }`}
+            >
+              {t(option.label)}
+            </button>
+          );
+        })}
+      </div>
+      {preview && image && (
+        <div
+          className={`mt-2 flex items-center rounded-lg border border-[#e3e3e3] px-5 ${
+            preview === "header" ? "h-[72px] bg-white" : "min-h-[104px] bg-[#0b1722] py-4"
+          }`}
+        >
+          {/* eslint-disable-next-line @next/next/no-img-element -- chỉ xem trước logo ở cỡ đang chọn */}
+          <img
+            src={image}
+            alt={t("Xem trước")}
+            className={`w-auto object-contain object-left ${preview === "header" ? headerLogoClass(value) : footerLogoClass(value)}`}
+          />
+        </div>
+      )}
+    </Field>
   );
 }
 

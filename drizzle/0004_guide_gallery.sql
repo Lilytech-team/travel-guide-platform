@@ -1,0 +1,1 @@
+ALTER TABLE "tour_guide" ADD COLUMN "gallery" jsonb DEFAULT '[]'::jsonb NOT NULL;

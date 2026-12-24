@@ -64,11 +64,12 @@ export function BlogExplorer({ posts, categories, searchPlaceholder }: BlogExplo
 
   return (
     <div id="danh-sach-bai-viet" className="flex scroll-mt-24 flex-col">
-      <div className="mb-12 flex flex-col gap-4 border-b border-ink/10 pt-8 xl:flex-row xl:items-end xl:gap-6">
+      <div className="mb-12 flex flex-col gap-6 pt-8">
+        {/* Hàng riêng cho chuyên mục: máy tính tự xuống dòng khi nhiều, điện thoại vuốt ngang (mép phải mờ dần) */}
         <div
           role="group"
           aria-label={t.blog.categories}
-          className="-mb-px flex max-w-full gap-7 overflow-x-auto [scrollbar-width:none]"
+          className="flex gap-x-7 overflow-x-auto border-b border-ink/10 [scrollbar-width:none] max-md:-mr-5 max-md:pr-10 max-md:[mask-image:linear-gradient(90deg,#000_calc(100%-48px),transparent)] md:flex-wrap md:overflow-visible"
         >
           {tabs.map((item) => {
             const active = item.value === category;
@@ -77,11 +78,13 @@ export function BlogExplorer({ posts, categories, searchPlaceholder }: BlogExplo
                 key={item.value}
                 type="button"
                 aria-pressed={active}
-                onClick={() => {
+                onClick={(e) => {
                   setCategory(item.value);
                   setPage(1);
+                  // Điện thoại: đưa tab vừa chọn vào giữa để thấy trọn tên
+                  e.currentTarget.scrollIntoView({ behavior: "smooth", block: "nearest", inline: "center" });
                 }}
-                className={`shrink-0 border-b-2 py-4 text-xs font-semibold tracking-[0.14em] whitespace-nowrap uppercase transition-colors ${
+                className={`-mb-px shrink-0 border-b-2 py-4 text-xs font-semibold tracking-[0.14em] whitespace-nowrap uppercase transition-colors ${
                   active ? "border-ink text-ink" : "border-transparent text-ink/50 hover:text-ink"
                 }`}
               >
@@ -91,11 +94,11 @@ export function BlogExplorer({ posts, categories, searchPlaceholder }: BlogExplo
           })}
         </div>
 
-        <div className="flex flex-col gap-4 pb-3 sm:flex-row xl:flex-1 xl:justify-end">
+        <div className="flex flex-col gap-4 sm:flex-row sm:justify-between">
           <form
             role="search"
             onSubmit={(e) => e.preventDefault()}
-            className="flex items-center gap-2 border border-ink/15 bg-surface py-1.5 pr-1.5 pl-4 focus-within:border-ink sm:w-[300px]"
+            className="flex items-center gap-2 border border-ink/15 bg-surface py-1.5 pr-1.5 pl-4 focus-within:border-ink sm:w-[360px]"
           >
             <input
               type="search"

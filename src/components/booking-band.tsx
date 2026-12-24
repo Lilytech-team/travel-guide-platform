@@ -3,33 +3,39 @@ import Link from "next/link";
 import { RichText } from "@/components/rich-text";
 import { getI18n } from "@/lib/i18n/server";
 import { getSiteContent } from "@/lib/site/store";
+import { ChatButtons, type ChatLink } from "./chat-buttons";
 
-/** Dải kêu gọi đặt hướng dẫn viên trên nền ảnh, dùng ở trang chủ, chuyên mục và cuối bài viết. Ảnh và link nút sửa trong quản trị. */
+const BAND_IMAGE = "/images/home/altai-valley.jpg";
+
+/**
+ * Dải kêu gọi đặt hướng dẫn viên trên nền ảnh, dùng ở trang chủ, chuyên mục, bài viết và hướng dẫn viên.
+ * Ảnh nền, dòng chữ nhỏ và liên kết của nút đổi ở Admin → Trang chủ → Khu vực kêu gọi liên hệ.
+ */
 export async function BookingBand({
-  eyebrow,
   title,
   text,
   button,
+  chats,
 }: {
-  eyebrow?: string;
   title: string;
   text: string;
   button: string;
+  /** Có thì hiện nút WhatsApp / Telegram thay cho nút `button`. */
+  chats?: ChatLink[];
 }) {
   const { locale, href } = await getI18n();
-  const [{ bandImage }, { ctaHref }] = await Promise.all([getSiteContent("general"), getSiteContent("home", locale)]);
+  const { ctaImage, ctaEyebrow: eyebrow, ctaHref } = await getSiteContent("home", locale);
+  const image = ctaImage || BAND_IMAGE;
   return (
     <section className="relative isolate overflow-hidden bg-dark text-white">
-      {bandImage && (
-        <Image
-          src={bandImage}
-          alt=""
-          fill
-          sizes="100vw"
-          unoptimized={!bandImage.startsWith("/images/")}
-          className="-z-10 object-cover"
-        />
-      )}
+      <Image
+        src={image}
+        alt=""
+        fill
+        sizes="100vw"
+        unoptimized={!image.startsWith("/images/")}
+        className="-z-10 object-cover"
+      />
       <div className="absolute inset-0 -z-10 bg-[linear-gradient(90deg,color-mix(in_srgb,var(--site-dark)_85%,transparent)_0%,color-mix(in_srgb,var(--site-dark)_55%,transparent)_60%,color-mix(in_srgb,var(--site-dark)_35%,transparent)_100%)]" />
       <div className="mx-auto flex max-w-[1320px] flex-col items-start gap-8 px-5 py-20 lg:px-10 lg:py-28">
         <div className="flex max-w-[680px] flex-col gap-4">
@@ -44,13 +50,19 @@ export async function BookingBand({
             <RichText text={text} href={href} />
           </p>
         </div>
-        <Link
-          href={href(ctaHref)}
-          className="group flex items-center gap-3 bg-accent px-7 py-4 text-sm font-semibold tracking-[0.08em] text-dark uppercase transition-colors hover:bg-white"
-        >
-          {button}
-          <span aria-hidden="true" className="transition-transform group-hover:translate-x-1">→</span>
-        </Link>
+        {chats?.length ? (
+          <div className="flex flex-col gap-3 self-stretch sm:flex-row sm:flex-wrap">
+            <ChatButtons links={chats} />
+          </div>
+        ) : (
+          <Link
+            href={href(ctaHref)}
+            className="group flex items-center gap-3 bg-accent px-7 py-4 text-sm font-semibold tracking-[0.08em] text-dark uppercase transition-colors hover:bg-white"
+          >
+            {button}
+            <span aria-hidden="true" className="transition-transform group-hover:translate-x-1">→</span>
+          </Link>
+        )}
       </div>
     </section>
   );

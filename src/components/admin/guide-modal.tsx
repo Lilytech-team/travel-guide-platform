@@ -1,9 +1,9 @@
 "use client";
 
 import Image from "next/image";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
-import { MAX_GUIDE_BIO, MAX_GUIDE_SUMMARY, type Guide, type GuideForm } from "@/lib/guides/types";
+import { MAX_GUIDE_BIO, MAX_GUIDE_GALLERY, MAX_GUIDE_SUMMARY, type Guide, type GuideForm } from "@/lib/guides/types";
 import { toSlug } from "@/lib/slug";
 import { AdminButton } from "./admin-header";
 import { useAdminT } from "./admin-locale";
@@ -27,10 +27,13 @@ const EMPTY: GuideForm = {
   slug: "",
   name: "",
   photo: "",
+  gallery: [],
   title: "",
   languages: "",
   regions: "",
   experienceYears: null,
+  whatsapp: "",
+  telegram: "",
   summary: "",
   bio: "",
   visible: true,
@@ -41,7 +44,7 @@ const EMPTY: GuideForm = {
   bioRu: "",
 };
 
-type TextKey = Exclude<keyof GuideForm, "experienceYears" | "visible">;
+type TextKey = Exclude<keyof GuideForm, "experienceYears" | "visible" | "gallery">;
 
 /** Modal tạo / sửa hồ sơ hướng dẫn viên; cột trái tiếng Việt, cột phải tiếng Anh. */
 export function GuideModal({ guide, takenSlugs, onClose, onSave, onDelete }: GuideModalProps) {
@@ -51,6 +54,8 @@ export function GuideModal({ guide, takenSlugs, onClose, onSave, onDelete }: Gui
   const [form, setForm] = useState<GuideForm>(() => ({ ...EMPTY, ...guide }));
   const [years, setYears] = useState(guide?.experienceYears?.toString() ?? "");
   const [uploading, setUploading] = useState(false);
+  const [galleryUploading, setGalleryUploading] = useState(false);
+  const galleryInput = useRef<HTMLInputElement>(null);
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
 
@@ -78,9 +83,43 @@ export function GuideModal({ guide, takenSlugs, onClose, onSave, onDelete }: Gui
     }
   };
 
+  /** Tải lần lượt các ảnh đã chọn vào album; ảnh lỗi thì dừng và báo, ảnh đã tải vẫn giữ. */
+  const addGallery = async (files: File[]) => {
+    const room = MAX_GUIDE_GALLERY - form.gallery.length;
+    if (room <= 0) {
+      setError(t("Album chỉ được tối đa {count} ảnh.", { count: MAX_GUIDE_GALLERY }));
+      return;
+    }
+    setGalleryUploading(true);
+    setError(null);
+    try {
+      for (const file of files.slice(0, room)) {
+        const url = await uploadMedia(file, t);
+        setForm((current) => ({ ...current, gallery: [...current.gallery, url] }));
+      }
+      if (files.length > room) setError(t("Album chỉ được tối đa {count} ảnh.", { count: MAX_GUIDE_GALLERY }));
+    } catch (e) {
+      setError(e instanceof Error ? e.message : t("Không tải được ảnh lên."));
+    } finally {
+      setGalleryUploading(false);
+    }
+  };
+
+  const moveGallery = (index: number, step: -1 | 1) =>
+    setForm((current) => {
+      const next = [...current.gallery];
+      const target = index + step;
+      if (target < 0 || target >= next.length) return current;
+      [next[index], next[target]] = [next[target], next[index]];
+      return { ...current, gallery: next };
+    });
+
+  const removeGallery = (index: number) =>
+    setForm((current) => ({ ...current, gallery: current.gallery.filter((_, i) => i !== index) }));
+
   const submit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (busy || uploading) return;
+    if (busy || uploading || galleryUploading) return;
     if (!form.name.trim()) {
       setError(t("Hướng dẫn viên cần có tên."));
       return;
@@ -146,7 +185,7 @@ export function GuideModal({ guide, takenSlugs, onClose, onSave, onDelete }: Gui
         <Field label={label} htmlFor={`guide-${key}`} hint={hint}>
           {input(`guide-${key}`, key)}
         </Field>
-        <Field label={`${label} (EN)`} htmlFor={`guide-${keyRu}`}>
+        <Field label={`${label} (RU)`} htmlFor={`guide-${keyRu}`}>
           {input(`guide-${keyRu}`, keyRu, form[key].trim())}
         </Field>
       </div>
@@ -243,6 +282,102 @@ export function GuideModal({ guide, takenSlugs, onClose, onSave, onDelete }: Gui
             </div>
           </div>
 
+          <div className="grid gap-4 sm:grid-cols-2">
+            <Field
+              label="WhatsApp"
+              htmlFor="guide-whatsapp"
+              hint={t("Số có mã quốc gia hoặc link wa.me. Để trống cả hai ô thì dùng liên hệ chung.")}
+            >
+              <input
+                id="guide-whatsapp"
+                value={form.whatsapp}
+                maxLength={200}
+                onChange={set("whatsapp")}
+                placeholder="+7 914 123 45 67"
+                className={fieldClass}
+              />
+            </Field>
+            <Field
+              label="Telegram"
+              htmlFor="guide-telegram"
+              hint={t("@tên_người_dùng hoặc link t.me. Để trống cả hai ô thì dùng liên hệ chung.")}
+            >
+              <input
+                id="guide-telegram"
+                value={form.telegram}
+                maxLength={200}
+                onChange={set("telegram")}
+                placeholder="@username"
+                className={fieldClass}
+              />
+            </Field>
+          </div>
+
+          <Field
+            label={t("Album ảnh ({count}/{max})", { count: form.gallery.length, max: MAX_GUIDE_GALLERY })}
+            hint={t("Ảnh dẫn tour, ảnh với khách… hiện ở trang hồ sơ. Chọn được nhiều ảnh một lần; dùng mũi tên để đổi thứ tự.")}
+          >
+            <div className="grid grid-cols-3 gap-3 sm:grid-cols-5">
+              {form.gallery.map((src, i) => (
+                <div key={src} className="group relative aspect-square overflow-hidden rounded-lg bg-[#f1f1f1]">
+                  {/* eslint-disable-next-line @next/next/no-img-element -- ảnh vừa tải lên, chỉ xem trước */}
+                  <img src={src} alt="" className="size-full object-cover" />
+                  <div className="absolute inset-x-0 bottom-0 flex items-center justify-between gap-1 bg-black/55 p-1">
+                    <button
+                      type="button"
+                      aria-label={t("Đưa lên trước")}
+                      disabled={i === 0}
+                      onClick={() => moveGallery(i, -1)}
+                      className="flex size-7 items-center justify-center rounded text-sm text-white hover:bg-white/20 disabled:opacity-30"
+                    >
+                      ←
+                    </button>
+                    <button
+                      type="button"
+                      aria-label={t("Xóa ảnh")}
+                      onClick={() => removeGallery(i)}
+                      className="flex size-7 items-center justify-center rounded text-sm text-white hover:bg-[#c70a24]"
+                    >
+                      ✕
+                    </button>
+                    <button
+                      type="button"
+                      aria-label={t("Đưa ra sau")}
+                      disabled={i === form.gallery.length - 1}
+                      onClick={() => moveGallery(i, 1)}
+                      className="flex size-7 items-center justify-center rounded text-sm text-white hover:bg-white/20 disabled:opacity-30"
+                    >
+                      →
+                    </button>
+                  </div>
+                </div>
+              ))}
+              {form.gallery.length < MAX_GUIDE_GALLERY && (
+                <button
+                  type="button"
+                  disabled={galleryUploading}
+                  onClick={() => galleryInput.current?.click()}
+                  className="flex aspect-square flex-col items-center justify-center gap-1 rounded-lg border border-dashed border-[#303030] text-sm text-[#303030] transition-colors hover:bg-[#f1f1f1] disabled:opacity-60"
+                >
+                  <span aria-hidden="true" className="text-2xl leading-none">+</span>
+                  {galleryUploading ? t("Đang tải…") : t("Thêm ảnh")}
+                </button>
+              )}
+            </div>
+            <input
+              ref={galleryInput}
+              type="file"
+              accept="image/*"
+              multiple
+              hidden
+              onChange={(e) => {
+                const files = Array.from(e.target.files ?? []);
+                e.target.value = "";
+                if (files.length) void addGallery(files);
+              }}
+            />
+          </Field>
+
           <hr className="border-[#e3e3e3]" />
 
           <p className="text-xs text-[#616161]">
@@ -302,7 +437,7 @@ export function GuideModal({ guide, takenSlugs, onClose, onSave, onDelete }: Gui
             )}
             <AdminButton
               type="submit"
-              disabled={busy || uploading}
+              disabled={busy || uploading || galleryUploading}
               icon={editing ? "/images/admin/floppy.svg" : "/images/admin/plus.svg"}
             >
               {editing ? t("Lưu lại") : t("Thêm")}
