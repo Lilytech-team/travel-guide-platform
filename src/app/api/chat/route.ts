@@ -114,7 +114,7 @@ export async function POST(request: Request) {
       instructions: instructions(guide, articles, ai, {
         name,
         brand: brandName,
-        language: locale === "ru" ? "Russian" : "English",
+        language: locale === "sr" ? "Serbian (Latin script)" : "English",
       }),
       input: turns.slice(-MAX_TURNS).map(({ role, content }) => ({ role, content })),
     });

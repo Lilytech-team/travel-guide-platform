@@ -16,9 +16,9 @@ export type PostSheetKey =
   | "content"
   | "cover"
   | "coverAlt"
-  | "titleRu"
-  | "excerptRu"
-  | "contentRu";
+  | "titleSr"
+  | "excerptSr"
+  | "contentSr";
 
 type PostSheetColumn = {
   key: PostSheetKey;
@@ -84,24 +84,24 @@ export const POST_SHEET_COLUMNS: PostSheetColumn[] = [
   },
   { key: "coverAlt", header: "Mô tả ảnh bìa", aliases: ["cover alt", "alt"], width: 30, note: "Văn bản thay thế của ảnh bìa." },
   {
-    key: "titleRu",
-    header: "Tiêu đề (RU)",
+    key: "titleSr",
+    header: "Tiêu đề (SR)",
     // Tên cột "(EN)" của file mẫu cũ vẫn được nhận, để file đã tải về trước đây nhập lại được
-    aliases: ["title ru", "tieu de tieng nga", "tieu de en", "title en", "tieu de tieng anh"],
+    aliases: ["title sr", "tieu de tieng serbia", "tieu de en", "title en", "tieu de tieng anh"],
     width: 40,
     note: "Bản tiếng Anh, không bắt buộc.",
   },
   {
-    key: "excerptRu",
-    header: "Mô tả ngắn (RU)",
-    aliases: ["excerpt ru", "mo ta ngan tieng nga", "mo ta ngan en", "excerpt en", "mo ta ngan tieng anh"],
+    key: "excerptSr",
+    header: "Mô tả ngắn (SR)",
+    aliases: ["excerpt sr", "mo ta ngan tieng serbia", "mo ta ngan en", "excerpt en", "mo ta ngan tieng anh"],
     width: 40,
     note: "Bản tiếng Anh, không bắt buộc.",
   },
   {
-    key: "contentRu",
-    header: "Nội dung (RU)",
-    aliases: ["content ru", "noi dung tieng nga", "noi dung en", "content en", "noi dung tieng anh"],
+    key: "contentSr",
+    header: "Nội dung (SR)",
+    aliases: ["content sr", "noi dung tieng serbia", "noi dung en", "content en", "noi dung tieng anh"],
     width: 60,
     note: "Bản tiếng Anh, cùng định dạng với cột Nội dung.",
   },
@@ -153,7 +153,7 @@ export type PostImportPreview = {
   excerpt: string;
   cover: string | null;
   content: PostContentBlock[];
-  hasRu: boolean;
+  hasSr: boolean;
   /** Lỗi chặn việc tạo bài */
   errors: string[];
   /** Điểm đã được tự sửa, vẫn tạo được */

@@ -42,37 +42,37 @@ export const PART_4: DemoPost[] = [
         ]),
       ],
     },
-    ru: {
-      title: "Русская баня в Сибири: полное руководство для новичков",
-      excerpt: "Баня — неотъемлемая часть русской культуры. Как правильно париться, пользоваться веником и обтираться снегом, если вы впервые в бане.",
-      coverAlt: "Деревянная баня, засыпанная снегом, на опушке сибирского леса",
+    sr: {
+      title: "Ruska banja u Sibiru: kompletan vodič",
+      excerpt: "Banja je neizostavan deo ruske kulture. Kako se pravilno pariti, koristiti venik i valjati u snegu ako vam je prvi put.",
+      coverAlt: "Drvena banja pod snegom na ivici sibirske šume",
       sections: [
-        sec("Что такое баня?", [
-          "Баня — это традиционная русская парная, которую обычно строят из дерева и топят дровяной печью. Она нужна не только для того, чтобы помыться: это место, где отдыхают, разговаривают и собираются с друзьями и семьёй.",
-          "В Сибири у многих гостевых домов на берегу Байкала и на Алтае есть собственная баня для гостей. После долгого дня на морозе это отличный способ согреться и лучше выспаться.",
+        sec("Šta je banja?", [
+          "Banja je tradicionalno rusko parno kupatilo, obično sagrađeno od drveta i zagrevano pećju na drva. Ne služi samo za kupanje, već i za opuštanje, razgovor i druženje s prijateljima i porodicom.",
+          "U Sibiru mnogi pansioni oko Bajkala i na Altaju imaju sopstvenu banju za goste. Posle dugog dana na hladnoći, to je divan način da se zagrejete i bolje spavate.",
         ]),
-        sec("Как ходить в баню", [
-          "Сначала быстро ополоснитесь и проведите несколько минут в горячей парной, чтобы тело привыкло. Затем выйдите в комнату отдыха и выпейте воды или травяного чая, прежде чем зайти снова.",
-          "Самое необычное — веник из берёзовых или дубовых веток: им слегка похлёстывают тело, чтобы улучшить кровообращение. Местные обычно повторяют несколько заходов, чередуя пар и охлаждение.",
+        sec("Kako se koristi banja", [
+          "Najpre se na brzinu istuširajte i provedite nekoliko minuta u vreloj parnoj sobi da se telo privikne. Zatim izađite u prostoriju za odmor i popijte vodu ili biljni čaj pre nego što se vratite unutra.",
+          "Najosobeniji deo je venik, svežanj brezovih ili hrastovih grana kojim se telo lagano šiba da bi se podstakla cirkulacija. Meštani obično ponove nekoliko krugova parenja i hlađenja.",
         ], [
-          "Ополоснуться и привыкнуть к жару",
-          "Попариться несколько минут и выйти отдохнуть",
-          "Использовать веник как массаж",
-          "Охладиться холодной водой, в озере или снегом",
-          "Повторить несколько заходов — по самочувствию",
+          "Istuširajte se i priviknite na toplotu",
+          "Parite se nekoliko minuta, pa se odmorite",
+          "Koristite venik kao masažu",
+          "Rashladite se hladnom vodom, u jezeru ili u snegu",
+          "Ponovite nekoliko krugova, prema tome kako se osećate",
         ]),
-        sec("Снег и холодная купель", [
-          "Зимой многие выбегают из бани, чтобы поваляться в снегу или быстро окунуться в прорубь. Температурный контраст сильный, а ощущение бодрости потом трудно передать словами.",
-          "Это совершенно необязательно: пробуйте только если вы здоровы и рядом есть опытный человек. Если не готовы, вполне достаточно облиться прохладной водой.",
+        sec("Valjanje u snegu i ledeno kupanje", [
+          "Zimi mnogi istrče iz banje da se uvaljaju u sneg ili nakratko urone u rupu u ledu. Temperaturni šok je snažan, ali osećaj posle toga teško je opisati.",
+          "To uopšte nije obavezno i treba probati samo ako ste zdravi i imate nekoga ko će vas voditi. Ako niste spremni, dovoljno je da se poprskate hladnom vodom.",
         ]),
-        sec("О здоровье", [
-          "Тем, у кого проблемы с сердцем или давлением, а также беременным женщинам перед парной стоит посоветоваться с врачом. Не пейте алкоголь до бани и во время неё.",
-          "Пейте больше воды, прислушивайтесь к себе и сразу выходите, если закружилась голова. Войлочная шапка в парной защитит голову от чрезмерного жара.",
+        sec("Zdravstvene napomene", [
+          "Ako imate problema sa srcem ili krvnim pritiskom, ili ste trudni, posavetujte se s lekarom pre ulaska u parnu sobu. Ne pijte alkohol pre banje ni tokom nje.",
+          "Pijte dosta vode, slušajte svoje telo i izađite čim osetite vrtoglavicu. Kapa od filca u parnoj sobi pomaže da zaštitite glavu od velike vreline.",
         ], [
-          "Посоветуйтесь с врачом при хронических заболеваниях",
-          "Не употребляйте алкоголь в бане",
-          "Пейте достаточно воды между заходами",
-          "Надевайте войлочную шапку, чтобы защитить голову",
+          "Posavetujte se s lekarom ako imate zdravstvenih problema",
+          "Bez alkohola u banji",
+          "Pijte dovoljno vode između krugova",
+          "Nosite kapu od filca da zaštitite glavu",
         ]),
       ],
     },
@@ -118,37 +118,37 @@ export const PART_4: DemoPost[] = [
         ]),
       ],
     },
-    ru: {
-      title: "Стоит ли заказывать частного гида на английском или русском языке в Сибири?",
-      excerpt: "Языковой барьер, суровая погода и огромные расстояния делают самостоятельные поездки по Сибири непростыми. Чем полезен частный гид и как правильно его заказать.",
-      coverAlt: "Гид показывает пейзаж тайги группе тепло одетых путешественников",
+    sr: {
+      title: "Da li u Sibiru treba rezervisati privatnog vodiča koji govori engleski ili ruski?",
+      excerpt: "Zbog jezičke barijere, surovog vremena i ogromnih razdaljina samostalno putovanje po Sibiru je izazov. Koje su prednosti privatnog vodiča i kako ga dobro izabrati.",
+      coverAlt: "Vodič pokazuje predeo tajge grupi toplo obučenih putnika",
       sections: [
-        sec("Трудности самостоятельных поездок", [
-          "В Сибири английский язык мало распространён за пределами крупных отелей и некоторых туристических мест. Указатели, меню и расписания в основном только на русском.",
-          "К тому же расстояния огромные, а зимняя погода может резко меняться. Самостоятельное планирование занимает много времени и связано с большим риском.",
+        sec("Izazovi samostalnog putovanja", [
+          "U Sibiru se engleski malo govori izvan velikih hotela i pojedinih turističkih mesta. Natpisi, jelovnici i redovi vožnje uglavnom su samo na ruskom.",
+          "Uz to, razdaljine su ogromne, a zimi vreme može naglo da se promeni. Kada sve planirate sami, treba vam mnogo vremena, a i rizik je veći.",
         ]),
-        sec("Чем полезен частный гид", [
-          "Частный гид, говорящий по-английски или по-русски, помогает по-настоящему понять историю, культуру и истории каждого места без языкового барьера. Он также выручает, когда нужно поговорить с местными жителями.",
-          "Что ещё важнее, он знает реальную обстановку: лёд на озере, горные перевалы, расписание поездов — и вовремя корректирует планы. Если возникнут проблемы со здоровьем или документами, рядом будет тот, кто сразу поможет.",
+        sec("Zašto je privatni vodič od pomoći", [
+          "Uz privatnog vodiča koji govori engleski ili ruski zaista ćete razumeti istoriju, kulturu i priče svakog mesta, bez jezičke barijere. Vodič je i posrednik kada treba da razgovarate s meštanima.",
+          "Još važnije, vodiči poznaju stvarno stanje na terenu, od leda na jezeru i planinskih prevoja do reda vožnje, i mogu na vreme da prilagode plan. Ako iskrsne problem sa zdravljem ili dokumentima, odmah imate nekoga ko će pomoći.",
         ], [
-          "Рассказ о культуре и истории на удобном для вас языке",
-          "Помощь в общении, заказе блюд и покупках",
-          "Корректировка плана с учётом реальной погоды",
-          "Поддержка в непредвиденных ситуациях",
+          "Kultura i istorija objašnjene na jeziku koji razumete",
+          "Pomoć u sporazumevanju, naručivanju i kupovini",
+          "Plan prilagođen stvarnim vremenskim uslovima",
+          "Podrška kada iskrsnu problemi",
         ]),
-        sec("Как правильно заказать", [
-          "Свяжитесь заранее, особенно если планируете ледовый сезон в феврале–марте или пик лета. Сообщите размер группы, возраст, интересы и физическую подготовку, а также укажите, на каком языке — английском или русском — вы хотели бы общаться с гидом, чтобы маршрут вам подошёл.",
-          "Не стесняйтесь спрашивать, что входит в программу, на чём вы будете передвигаться и какой запасной план на случай плохой погоды. Подробный разговор перед поездкой сделает всё намного проще.",
+        sec("Kako dobro obaviti rezervaciju", [
+          "Javite se rano, naročito za sezonu leda u februaru i martu ili za letnje mesece, kada je najveća gužva. Navedite veličinu grupe, uzrast, interesovanja i fizičku spremnost, kao i da li više volite vodiča koji govori engleski ili ruski, da bi plan puta bio po vašoj meri.",
+          "Slobodno pitajte šta je sve uključeno, kako ćete se kretati i koji je rezervni plan za loše vreme. Uz detaljan razgovor pre polaska sve teče lakše.",
         ], [
-          "Размер группы и возраст участников",
-          "Даты поездки и желаемые места",
-          "Предпочтительный язык гида: английский или русский",
-          "Интересы: фотография, гастрономия, походы",
-          "Особые требования к здоровью и питанию",
+          "Veličina grupe i uzrast",
+          "Datumi puta i željena odredišta",
+          "Željeni jezik vodiča: engleski ili ruski",
+          "Interesovanja: fotografija, hrana, planinarenje",
+          "Posebne zdravstvene potrebe ili ishrana",
         ]),
-        sec("Сочетание самостоятельных и сопровождаемых поездок", [
-          "Гид нужен не обязательно на всём маршруте. Многие путешественники сами гуляют по городам и заказывают гида только на сложные участки, например на Ольхон в ледовый сезон или на Алтай.",
-          "Такое сочетание гибко и безопасно там, где важен местный опыт. Обсудите с организатором, какой вариант подойдёт вам лучше всего.",
+        sec("Kombinacija samostalnog puta i puta s vodičem", [
+          "Vodič vam nije potreban tokom celog putovanja. Mnogi putnici sami obilaze gradove, a vodiča rezervišu samo za zahtevnije delove, kao što su Oljhon u sezoni leda ili Altaj.",
+          "Takva kombinacija je fleksibilna, a vi ste bezbedni tamo gde je lokalno iskustvo najvažnije. Razgovarajte s organizatorom da pronađete meru koja vam najviše odgovara.",
         ]),
       ],
     },
@@ -191,34 +191,34 @@ export const PART_4: DemoPost[] = [
         ]),
       ],
     },
-    ru: {
-      title: "Когда лучше ехать в Сибирь? Сравнение четырёх сезонов",
-      excerpt: "У каждого сезона в Сибири своя красота: от голубого льда зимой до золотых лесов осенью. Плюсы и минусы, которые помогут выбрать подходящее время.",
-      coverAlt: "Ночное небо сибирской зимы с зелёным сиянием над заснеженным лесом",
+    sr: {
+      title: "Koje je godišnje doba najbolje za Sibir? Poređenje sva četiri",
+      excerpt: "Svako godišnje doba u Sibiru ima svoju lepotu, od plavog leda zimi do zlatnih šuma u jesen. Prednosti i mane koje će vam pomoći da izaberete pravo vreme.",
+      coverAlt: "Zimsko noćno nebo u Sibiru sa zelenim sjajem iznad snežne šume",
       sections: [
-        sec("Зима: голубой лёд и белый снег", [
-          "С декабря по март стоит настоящая зима с белым снегом и очень низкими температурами. Февраль и март — лучшее время, чтобы увидеть голубой лёд Байкала.",
-          "Зима требует продуманной одежды и гибкого графика. Взамен вы получите впечатления, которых больше нигде не найти: прогулки по замёрзшему озеру или баню с последующим купанием в снегу.",
+        sec("Zima: plavi led i beli sneg", [
+          "Od decembra do marta traje prava zima, s belim snegom i veoma niskim temperaturama. Februar i mart su najbolje vreme da vidite plavi led na Bajkalu.",
+          "Zimi su potrebni pažljivo odabrana odeća i fleksibilan raspored. Zauzvrat dobijate doživljaje kojih nema drugde, kao što su šetnja po zaleđenom jezeru ili banja i valjanje u snegu.",
         ], [
-          "Плюсы: голубой лёд, снежные пейзажи, уникальные впечатления",
-          "Минусы: сильный мороз, короткий день",
-          "Подходит: любителям приключений и фотографам",
+          "Prednosti: plavi led, snežni predeli, jedinstveni doživljaji",
+          "Mane: velika hladnoća, kratki dani",
+          "Najbolje za: istraživače i fotografe",
         ]),
-        sec("Весна: тихое межсезонье", [
-          "Апрель и май — время таяния льда, погода переменчива, а часть услуг приостановлена. Поездка на остров Ольхон может сорваться, когда лёд уже небезопасен, а паромы ещё не ходят.",
-          "Зато туристов мало, а услуги часто обходятся дешевле. Весна подойдёт тем, кто любит тишину и хочет в основном осмотреть города.",
+        sec("Proleće: mirno prelazno doba", [
+          "U aprilu i maju se led topi, vreme je nepredvidivo, a deo usluga nije dostupan. Put do ostrva Oljhon može biti otežan kada led više nije bezbedan, a trajekti još ne saobraćaju.",
+          "S druge strane, posetilaca je malo, a usluge su često povoljnije. Proleće odgovara onima koji vole mir i pre svega žele da vide gradove.",
         ]),
-        sec("Лето: зелень, прохлада и масса занятий", [
-          "С июня по август — высокий сезон с приятной погодой и длинными днями. Можно ходить в походы, плавать на байдарках, кататься на лодках по Байкалу или проехать весь Чуйский тракт на Алтае.",
-          "Из-за наплыва туристов жильё и билеты на поезд лучше бронировать заранее. Возьмите средство от насекомых и лёгкую куртку на вечер.",
+        sec("Leto: zelenilo, svežina i mnogo aktivnosti", [
+          "Od juna do avgusta traje glavna sezona, s prijatnim vremenom i dugim danima. Možete da pešačite, vozite kajak, plovite Bajkalom ili prođete ceo Čujski trakt na Altaju.",
+          "Pošto je gužva, smeštaj i karte za voz rezervišite rano. Ponesite sredstvo protiv insekata i laganu jaknu za večeri.",
         ], [
-          "Плюсы: отличная погода, много активного отдыха",
-          "Минусы: много туристов, нужно бронировать заранее",
-          "Подходит: семьям и любителям треккинга",
+          "Prednosti: odlično vreme, mnogo aktivnosti na otvorenom",
+          "Mane: gužve, potrebna rana rezervacija",
+          "Najbolje za: porodice i ljubitelje pešačenja",
         ]),
-        sec("Осень: яркое золото", [
-          "В сентябре леса на Алтае и вокруг Байкала становятся золотыми от лиственниц. Небо ясное, воздух свежий, а туристов заметно меньше.",
-          "В конце октября быстро холодает, возможен ранний снег. Если вы любите фотографировать и хотите избежать толп, осень может оказаться идеальным выбором.",
+        sec("Jesen: raskošno zlato", [
+          "Septembar donosi zlatne šume ariša na Altaju i oko Bajkala. Nebo je vedro, vazduh svež, a broj posetilaca naglo opada.",
+          "Krajem oktobra brzo zahladni i može da padne prvi sneg. Ako volite fotografiju i želite da izbegnete gužve, jesen je možda idealan izbor.",
         ]),
       ],
     },
@@ -262,35 +262,35 @@ export const PART_4: DemoPost[] = [
         ]),
       ],
     },
-    ru: {
-      title: "Маршрут на 5 дней: Иркутск и Байкал для тех, кто едет впервые",
-      excerpt: "Пяти дней достаточно, чтобы без спешки осмотреть Иркутск, Листвянку и остров Ольхон. Подробный план по дням с практическими советами.",
-      coverAlt: "Путешественник стоит на скале над голубой водой Байкала",
+    sr: {
+      title: "Irkutsk i Bajkal za 5 dana: plan puta za prvi dolazak",
+      excerpt: "Pet dana je dovoljno da bez žurbe obiđete Irkutsk, Listvjanku i ostrvo Oljhon. Plan iz dana u dan s praktičnim savetima.",
+      coverAlt: "Putnik stoji na litici iznad plave vode Bajkalskog jezera",
       sections: [
-        sec("День 1: прилёт в Иркутск и прогулка по городу", [
-          "После прилёта в Иркутск заселитесь в отель и отдохните с дороги. После обеда прогуляйтесь по набережной Ангары и площади Кирова, а закончите прогулку в 130-м квартале.",
-          "На первый ужин попробуйте буузы и омуля, чтобы познакомиться с местной кухней. Ложитесь пораньше: утром вас ждёт озеро.",
+        sec("1. dan: dolazak u Irkutsk i šetnja gradom", [
+          "Po dolasku u Irkutsk prijavite se u smeštaj i odmorite od leta. Po podne prošetajte kejom Angare i Trgom Kirova, a šetnju završite u 130. kvartu.",
+          "Za prvu večeru probajte buuze i omulja da osetite ukus lokalne kuhinje. Lezite rano da biste sutra ujutru bili spremni za jezero.",
         ]),
-        sec("День 2: Талицы и Листвянка", [
-          "Утром загляните в музей деревянного зодчества «Тальцы», чтобы узнать о быте старой Сибири. После обеда отправляйтесь в Листвянку, посетите Байкальский музей и поднимитесь на камень Черского, откуда виден исток Ангары.",
-          "Можно остаться на ночь в Листвянке, чтобы встретить рассвет над озером, или вернуться в Иркутск. Не забудьте купить копчёного омуля на прибрежном рынке.",
+        sec("2. dan: Taljci i Listvjanka", [
+          "Pre podne posetite Taljce, muzej drvene arhitekture, i upoznajte život u starom Sibiru. Po podne krenite u Listvjanku, posetite Bajkalski muzej i popnite se na Kamen Čerskog, odakle se vidi mesto gde Angara ističe iz jezera.",
+          "Možete prenoćiti u Listvjanki i dočekati izlazak sunca nad jezerom ili se vratiti u Irkutsk. Ne zaboravite da kupite dimljenog omulja na pijaci pored jezera.",
         ], [
-          "Музей «Тальцы»",
-          "Байкальский музей и нерпы",
-          "Камень Черского",
-          "Рыбный рынок в Листвянке",
+          "Muzej Taljci",
+          "Bajkalski muzej i foke nerpe",
+          "Kamen Čerskog",
+          "Riblja pijaca u Listvjanki",
         ]),
-        sec("Дни 3–4: остров Ольхон", [
-          "Выезжайте на Ольхон пораньше: летом переправа идёт на пароме, в разгар зимы — по ледовой дороге. После обеда встречайте закат у скалы Шаманка — священного символа Байкала.",
-          "Четвёртый день посвятите поездке на север острова к мысу Хобой, с обедом из ухи, приготовленной на открытом воздухе. Вечером расслабьтесь в бане при вашем гостевом доме.",
+        sec("3. i 4. dan: ostrvo Oljhon", [
+          "Rano krenite na Oljhon, leti trajektom, a usred zime ledenim putem. Predveče gledajte zalazak sunca kod Šamanske stene, svetog simbola Bajkala.",
+          "Četvrti dan provedite na turi po severu ostrva do rta Hoboj, uz riblju čorbu skuvanu na otvorenom za ručak. Uveče se opustite u banji u svom pansionu.",
         ], [
-          "Скала Шаманка на закате",
-          "Поездка на север к мысу Хобой",
-          "Вечерняя баня",
+          "Šamanska stena u zalazak sunca",
+          "Tura po severu do rta Hoboj",
+          "Večernja banja",
         ]),
-        sec("День 5: возвращение в Иркутск", [
-          "Утром возвращайтесь с Ольхона в Иркутск, по пути остановитесь полюбоваться Тажеранской степью. Если останется время, зайдите на центральный рынок за подарками: кедровыми орехами, мёдом, травяным чаем.",
-          "План может меняться в зависимости от сезона и расписания паромов, поэтому перед выездом уточните его у гида. Для групп с пожилыми путешественниками стоит добавить ещё один день на Ольхоне.",
+        sec("5. dan: povratak u Irkutsk", [
+          "Ujutru se vratite s Oljhona u Irkutsk i usput zastanite da uživate u pogledu na Tažeransku stepu. Ako ostane vremena, svratite na centralnu pijacu po poklone kao što su pinjole, med i biljni čaj.",
+          "Plan može da se menja u zavisnosti od sezone i reda plovidbe trajekta, pa ga pre polaska potvrdite s vodičem. Ako u grupi ima starijih putnika, razmislite o još jednom danu na Oljhonu.",
         ]),
       ],
     },
@@ -334,35 +334,35 @@ export const PART_4: DemoPost[] = [
         ]),
       ],
     },
-    ru: {
-      title: "Маршрут на 7 дней: зимний Байкал и погоня за голубым льдом",
-      excerpt: "Семь зимних дней, чтобы увидеть голубой лёд, побывать в ледяных гротах Ольхона и почувствовать настоящую сибирскую зиму. Подробный план для февраля и марта.",
-      coverAlt: "Внедорожник едет по замёрзшей поверхности Байкала среди глыб голубого льда",
+    sr: {
+      title: "Bajkal zimi za 7 dana: u potrazi za plavim ledom",
+      excerpt: "Sedam zimskih dana za plavi led, ledene pećine Oljhona i pravu sibirsku zimu. Detaljan plan za februar i mart.",
+      coverAlt: "Terenski kombi vozi po zaleđenom Bajkalu između ploča plavog leda",
       sections: [
-        sec("Дни 1–2: Иркутск и привыкание к холоду", [
-          "В первый день прилетайте в Иркутск, отдохните и вечером прогуляйтесь по 130-му кварталу в огнях. Заодно проверьте экипировку и при необходимости купите ледоступы или перчатки.",
-          "На второй день поезжайте в Листвянку, пройдитесь по льду у берега и загляните в заснеженный музей «Тальцы». Организм постепенно привыкнет к холоду, прежде чем вы отправитесь в более дикие места.",
+        sec("1. i 2. dan: Irkutsk i privikavanje na hladnoću", [
+          "Prvog dana stižete u Irkutsk, odmarate se i uveče šetate osvetljenim 130. kvartom. To je i prilika da proverite opremu i po potrebi kupite dereze ili rukavice.",
+          "Drugog dana idite u Listvjanku, prošetajte po ledu blizu obale i posetite muzej Taljci pod snegom. Telo će se postepeno privići na hladnoću pre nego što krenete u divljije predele.",
         ], [
-          "130-й квартал в вечерних огнях",
-          "Прибрежный лёд в Листвянке",
-          "Музей «Тальцы» в снегу",
+          "130. kvart po mraku",
+          "Led uz obalu u Listvjanki",
+          "Muzej Taljci pod snegom",
         ]),
-        sec("Дни 3–5: Ольхон и голубой лёд", [
-          "Езжайте на Ольхон, переправляясь по официальной ледовой дороге, если условия позволяют. Три дня на острове дадут время изучить и юг, и север — с ледяными гротами и скалами, увешанными сосульками.",
-          "Один день отведите на поездку на север к мысу Хобой, другой — на Малое Море с его небольшими островами. Остальное время — для отдыха, бани и съёмки заката у Шаманки.",
+        sec("Od 3. do 5. dana: Oljhon i plavi led", [
+          "Vozite se do Oljhona, a na ostrvo prelazite zvaničnim ledenim putem kada uslovi dozvoljavaju. Tri dana na ostrvu dovoljna su da obiđete i jug i sever, s ledenim pećinama i liticama okićenim ledenicama.",
+          "Jedan dan odvojite za turu po severu do rta Hoboj, a drugi za moreuz Malo more i njegova ostrvca. Ostatak vremena iskoristite za odmor, banju i fotografisanje zalaska sunca kod Šamanke.",
         ], [
-          "Ледяные гроты и сосульки на скалах",
-          "Мыс Хобой",
-          "Пролив Малое Море",
-          "Закат у Шаманки",
+          "Ledene pećine i ledenice na liticama",
+          "Rt Hoboj",
+          "Moreuz Malo more",
+          "Zalazak sunca kod Šamanke",
         ]),
-        sec("День 6: возвращение в Иркутск", [
-          "Выезжайте с Ольхона утром, чтобы добраться до Иркутска до темноты. Вторая половина дня свободна для покупки сувениров или отдыха в отеле.",
-          "Для прощального ужина выберите уютный ресторан с сибирской и бурятской кухней. Это прекрасный повод для всей группы вспомнить лучшие моменты поездки.",
+        sec("6. dan: povratak u Irkutsk", [
+          "Krenite s Oljhona ujutru da biste u Irkutsk stigli pre mraka. Popodne je slobodno za kupovinu suvenira ili odmor u hotelu.",
+          "Za oproštajnu večeru izaberite prijatan restoran sa sibirskim i burjatskim jelima. To je odlična prilika da se cela grupa priseti najlepših trenutaka.",
         ]),
-        sec("День 7 и важные замечания", [
-          "Последний день отведён на дорогу в аэропорт или продолжение путешествия. Если есть время, добавьте поездку на поезде Иркутск — Улан-Удэ, чтобы увидеть замёрзшее озеро из окна.",
-          "Состояние льда и ледовых дорог меняется из года в год, а иногда и от недели к неделе. Сохраняйте гибкость в плане и следуйте советам местного гида по безопасности.",
+        sec("7. dan i važne napomene", [
+          "Poslednji dan je predviđen za odlazak na aerodrom ili nastavak puta. Ako imate više vremena, dodajte vožnju vozom Irkutsk–Ulan-Ude i pogledajte zaleđeno jezero s prozora.",
+          "Stanje leda i ledenih puteva razlikuje se od godine do godine, pa i od sedmice do sedmice. Neka plan puta bude fleksibilan i pridržavajte se bezbednosnih saveta lokalnog vodiča.",
         ]),
       ],
     },
@@ -406,35 +406,35 @@ export const PART_4: DemoPost[] = [
         ]),
       ],
     },
-    ru: {
-      title: "Маршрут на 10 дней: Байкал и Алтай — две жемчужины Сибири",
-      excerpt: "Десять дней, в которые уместились Байкал и горы Алтая — два самых красивых региона Сибири. План для лета и осени с перелётом между ними.",
-      coverAlt: "Алтайская долина с извилистой рекой и заснеженными вершинами вдали",
+    sr: {
+      title: "Bajkal i Altaj za 10 dana: dva dragulja Sibira",
+      excerpt: "Deset dana koji spajaju Bajkalsko jezero i planine Altaja, dva najlepša kraja Sibira. Plan za leto i jesen, s letom avionom između njih.",
+      coverAlt: "Dolina na Altaju s krivudavom rekom i snežnim vrhovima u daljini",
       sections: [
-        sec("Дни 1–4: Иркутск и Байкал", [
-          "Начните с прогулки по Иркутску, затем отправляйтесь в Листвянку и на остров Ольхон. Первые четыре дня дадут время на скалу Шаманка, поездку на север острова и отдых у озера.",
-          "Летом можно кататься на лодках или ходить по тропам вдоль берега. Осенью сама по себе заслуживает внимания смена красок в лесах вокруг озера.",
+        sec("Od 1. do 4. dana: Irkutsk i Bajkalsko jezero", [
+          "Počnite šetnjom po Irkutsku, a zatim krenite u Listvjanku i na ostrvo Oljhon. Prva četiri dana dovoljna su za Šamansku stenu, turu po severu ostrva i odmor pored jezera.",
+          "Leti možete da plovite brodom ili pešačite stazama uz jezero. U jesen su šume koje menjaju boje oko jezera prizor za sebe.",
         ], [
-          "Иркутск и 130-й квартал",
-          "Листвянка",
-          "Остров Ольхон и скала Шаманка",
+          "Irkutsk i 130. kvart",
+          "Listvjanka",
+          "Ostrvo Oljhon i Šamanska stena",
         ]),
-        sec("День 5: переезд на Алтай", [
-          "Регионы находятся далеко друг от друга, поэтому разумнее всего лететь из Иркутска в город-ворота, например в Новосибирск, Барнаул или Горно-Алтайск. Расписание рейсов и стыковки меняются по сезонам, так что проверьте их заранее.",
-          "Не планируйте на этот день ничего сложного и переночуйте в городе-воротах или в районе Чемала. Это приятная передышка между двумя частями поездки.",
+        sec("5. dan: put na Altaj", [
+          "Ova dva kraja su veoma udaljena, pa je najrazumnije da iz Irkutska letite do jednog od polaznih gradova za Altaj, kao što su Novosibirsk, Barnaul ili Gorno-Altajsk. Red letenja i veze zavise od sezone, pa ih proverite unapred.",
+          "Neka ovaj dan bude lagan, a prenoćite u polaznom gradu ili u okolini Čemala. To je dobrodošao predah između dve polovine putovanja.",
         ]),
-        sec("Дни 6–9: знакомство с Алтаем", [
-          "Проедьте по Чуйскому тракту через перевалы Семинский и Чике-Таман к слиянию Катуни и Чуи. Если позволит время, продолжайте путь к Курайской степи и разноцветным холмам Кызыл-Чин.",
-          "На обратном пути остановитесь в Чемале, чтобы увидеть бирюзовую Катунь и остров Патмос. Ночуйте в придорожных домиках, чтобы прочувствовать атмосферу гор.",
+        sec("Od 6. do 9. dana: upoznavanje Altaja", [
+          "Vozite se Čujskim traktom preko prevoja Seminski i Čike-Taman do ušća Čuje u Katunj. Ako vreme dozvoli, nastavite do Kurajske stepe i šarenih brda Kizil-Čina.",
+          "U povratku zastanite u Čemalu da vidite tirkizni Katunj i ostrvo Patmos. Odsednite u brvnarama pored puta da osetite planinsku atmosferu.",
         ], [
-          "Перевалы Семинский и Чике-Таман",
-          "Слияние Катуни и Чуи",
-          "Курайская степь",
-          "Чемал и остров Патмос",
+          "Prevoji Seminski i Čike-Taman",
+          "Ušće Čuje u Katunj",
+          "Kurajska stepa",
+          "Čemal i ostrvo Patmos",
         ]),
-        sec("День 10: завершение поездки", [
-          "В последний день возвращайтесь в город-ворота, чтобы улететь домой или сесть на стыковочный рейс. Если есть лишний день, съездите на Телецкое озеро или просто отдохните перед долгим перелётом.",
-          "Этот маршрут предполагает много переездов и подходит путешественникам с хорошим здоровьем. Семьям с маленькими детьми лучше разбить его на две поездки или сократить число остановок на Алтае.",
+        sec("10. dan: kraj putovanja", [
+          "Poslednjeg dana vratite se u polazni grad, odakle letite kući ili nastavljate dalje. Ako imate dan viška, posetite Telecko jezero ili se jednostavno odmorite pre dugog leta.",
+          "Ovaj plan podrazumeva mnogo vožnje i odgovara putnicima dobrog zdravlja. Porodicama s malom decom možda više odgovaraju dva odvojena putovanja ili manje stajanja na Altaju.",
         ]),
       ],
     },
@@ -477,34 +477,34 @@ export const PART_4: DemoPost[] = [
         ]),
       ],
     },
-    ru: {
-      title: "Маршрут на 14 дней по Транссибу: от Москвы до Байкала",
-      excerpt: "Две недели на Транссибирской магистрали с остановками в крупных городах и финалом на Байкале. Как разумно разбить путь на участки и к чему подготовиться.",
-      coverAlt: "Длинный поезд пересекает сибирскую степь на закате",
+    sr: {
+      title: "Transsibirskom železnicom za 14 dana: od Moskve do Bajkala",
+      excerpt: "Dve nedelje Transsibirskom železnicom, s pauzama u velikim gradovima i završetkom na Bajkalu. Kako razumno podeliti put i šta pripremiti.",
+      coverAlt: "Dugačak voz prelazi sibirsku stepu u zalazak sunca",
       sections: [
-        sec("Дни 1–3: Москва", [
-          "Первые несколько дней посвятите Москве: Красная площадь, Кремль и знаменитые станции метро. Это также время, чтобы привыкнуть к часовому поясу и подготовиться к долгой поездке на поезде.",
-          "Перед посадкой купите перекус, лапшу быстрого приготовления, чай и собственную кружку. Ещё раз проверьте билеты и время отправления вместе с гидом.",
+        sec("Od 1. do 3. dana: Moskva", [
+          "Prvih nekoliko dana posvetite Crvenom trgu, Kremlju i čuvenim stanicama moskovskog metroa. To je i vreme da se priviknete na vremensku zonu i pripremite za dugu vožnju vozom.",
+          "Pre ulaska u voz kupite grickalice, nudle, čaj i svoju šolju. Još jednom proverite karte i vreme polaska s vodičem.",
         ], [
-          "Красная площадь и Кремль",
-          "Станции московского метро",
-          "Запасы еды и необходимых вещей для поезда",
+          "Crveni trg i Kremlj",
+          "Stanice moskovskog metroa",
+          "Kupovina hrane i potrepština za voz",
         ]),
-        sec("Дни 4–7: Екатеринбург и Новосибирск", [
-          "Первый перегон пересекает Урал и приводит в Екатеринбург, где стоит знак на границе Европы и Азии. После дня осмотра достопримечательностей поезд идёт дальше в Новосибирск — крупнейший город Сибири.",
-          "В Новосибирске можно прогуляться по берегу Оби, посетить большой оперный театр и отдохнуть перед следующим участком. Разбивка пути на части делает поездку менее утомительной и показывает больше граней России.",
+        sec("Od 4. do 7. dana: Jekaterinburg i Novosibirsk", [
+          "Prva deonica vodi preko Urala do Jekaterinburga, gde se nalazi obeležje granice između Evrope i Azije. Posle dana razgledanja nastavite vozom do Novosibirska, najvećeg grada Sibira.",
+          "U Novosibirsku možete da prošetate pored Oba, posetite velelepnu zgradu opere i odmorite se pre sledeće deonice. Uz pauze je put manje naporan, a Rusiju upoznajete iz više uglova.",
         ]),
-        sec("Дни 8–10: Красноярск и дорога до Иркутска", [
-          "Красноярск на Енисее славится заповедником «Столбы» с гранитными скалами среди тайги. Это идеальная остановка для любителей природы.",
-          "Из Красноярска последний участок на поезде приводит в Иркутск. Любуйтесь тайгой за окном и готовьтесь к самой красивой части поездки.",
+        sec("Od 8. do 10. dana: Krasnojarsk i put do Irkutska", [
+          "Krasnojarsk na Jeniseju poznat je po rezervatu Stolbi, s granitnim stubovima koji se uzdižu iz tajge. Idealna je stanica za ljubitelje prirode.",
+          "Iz Krasnojarska vas poslednja deonica vodi do Irkutska. Gledajte kako tajga promiče i pripremite se za najlepši deo putovanja.",
         ], [
-          "Заповедник «Столбы»",
-          "Набережная Енисея",
-          "Ночной поезд до Иркутска",
+          "Prirodni rezervat Stolbi",
+          "Kej na Jeniseju",
+          "Noćni voz do Irkutska",
         ]),
-        sec("Дни 11–14: Иркутск и Байкал", [
-          "Последние четыре дня отведены на Иркутск, Листвянку и остров Ольхон. В феврале или марте можно увидеть голубой лёд, а летом — насладиться кристально чистой водой.",
-          "Перед бронированием уточните точное расписание поездов и время в пути. Местный гид поможет организовать билеты, проживание и трансферы на каждой остановке.",
+        sec("Od 11. do 14. dana: Irkutsk i Bajkalsko jezero", [
+          "Poslednja četiri dana rezervisana su za Irkutsk, Listvjanku i ostrvo Oljhon. U februaru ili martu imate priliku da vidite plavi led, a leti da uživate u kristalno čistoj vodi.",
+          "Pre rezervacije proverite tačan red vožnje i trajanje puta. Lokalni vodič može da pomogne oko karata, smeštaja i prevoza na svakoj stanici.",
         ]),
       ],
     },
@@ -549,36 +549,36 @@ export const PART_4: DemoPost[] = [
         ]),
       ],
     },
-    ru: {
-      title: "Сибирь с детьми и пожилыми путешественниками: спокойный маршрут",
-      excerpt: "Поездка в Сибирь всей семьёй вполне осуществима, если выбрать неспешный темп. Идеи мест, ритм поездки и советы по здоровью для маленьких детей и бабушек с дедушками.",
-      coverAlt: "Семья из нескольких поколений гуляет среди деревянных домов в сибирской деревне",
+    sr: {
+      title: "Sibir s decom i starijim putnicima: opušten plan puta",
+      excerpt: "Porodično putovanje u Sibir sasvim je izvodljivo ako je tempo lagan. Ideje za odredišta, ritam i zdravstveni saveti za malu decu, bake i deke.",
+      coverAlt: "Višegeneracijska porodica šeta između drvenih kuća u sibirskom selu",
       sections: [
-        sec("Какой сезон выбрать для семейной поездки", [
-          "Проще всего летом: мягкая погода, длинные дни и множество спокойных занятий на свежем воздухе. Малыши могут играть у озера, а бабушки и дедушки комфортно гуляют, не опасаясь холода.",
-          "Зимой ехать тоже можно, но нужно очень тщательно подобрать одежду и сократить время на улице. Если ребёнку меньше пяти лет или у пожилых путешественников слабое здоровье, хорошо подумайте, прежде чем выбирать зиму.",
+        sec("Izbor pravog godišnjeg doba za porodicu", [
+          "Leto je najlakši izbor, s blagim vremenom, dugim danima i mnogo laganih aktivnosti na otvorenom. Mala deca mogu da se igraju pored jezera, dok bake i deke bezbrižno šetaju bez straha od hladnoće.",
+          "I zima je moguća, ali zahteva veoma pažljivo oblačenje i kraći boravak napolju. Ako putujete s decom mlađom od pet godina ili sa starijima krhkog zdravlja, dobro razmislite pre nego što izaberete zimu.",
         ]),
-        sec("Неспешный маршрут на 6 дней", [
-          "Первые два дня проведите в Иркутске: 130-й квартал, набережная Ангары и ледокол «Ангара», с обязательным отдыхом в середине дня. На третий день съездите в «Тальцы» и Листвянку и переночуйте у озера.",
-          "Оставшиеся три дня можно посвятить Ольхону, если вся семья выдержит долгую дорогу, либо остаться в Листвянке с прогулками на лодке и короткими пешими маршрутами. Главное — не пытаться уместить слишком много мест в один день.",
+        sec("Opušten plan puta za 6 dana", [
+          "Prva dva dana provedite u Irkutsku, uz 130. kvart, kej Angare i ledolomac „Angara”, i ostavite vremena za odmor sredinom dana. Trećeg dana posetite Taljce i Listvjanku i prenoćite pored jezera.",
+          "Preostala tri dana možete provesti na Oljhonu, ako cela porodica može da podnese dugu vožnju, ili u Listvjanki, uz plovidbu brodom i kratke šetnje. Najvažnije je da ne nagurate previše stajanja u jedan dan.",
         ], [
-          "Дни 1–2: Иркутск, ежедневный отдых в середине дня",
-          "День 3: «Тальцы» и Листвянка",
-          "Дни 4–5: Ольхон или отдых в Листвянке",
-          "День 6: возвращение в Иркутск",
+          "1. i 2. dan: Irkutsk, uz odmor sredinom svakog dana",
+          "3. dan: Taljci i Listvjanka",
+          "4. i 5. dan: Oljhon ili odmor u Listvjanki",
+          "6. dan: povratak u Irkutsk",
         ]),
-        sec("О здоровье и дороге", [
-          "Дорога на Ольхон длинная, местами по ухабистой грунтовке, поэтому давайте пожилым людям отдыхать на полпути. Возьмите достаточный запас личных лекарств и рецепт с названием действующего вещества.",
-          "Маленькие дети устают и мёрзнут быстрее взрослых, поэтому держите под рукой тёплую одежду, перекус и воду. Туристическую страховку с покрытием медицинских расходов лучше не пропускать.",
+        sec("Napomene o zdravlju i prevozu", [
+          "Put do Oljhona je dug i delom vodi neravnom zemljanom deonicom, pa stariji putnici treba da se odmore na pola puta. Ponesite dovoljnu količinu lekova koje koristite, kao i recept na kojem su navedene aktivne supstance.",
+          "Mala deca se umore i ozebu lakše nego odrasli, zato uvek pri ruci imajte rezervnu toplu odeću, grickalice i piće. Putno osiguranje koje pokriva lečenje nije nešto na čemu treba štedeti.",
         ], [
-          "Личные лекарства и рецепты",
-          "Запасная тёплая одежда для детей",
-          "Привычные перекусы",
-          "Туристическая страховка с медицинским покрытием",
+          "Lični lekovi i recepti",
+          "Rezervna topla odeća za decu",
+          "Grickalice na koje su deca navikla",
+          "Putno osiguranje koje pokriva lečenje",
         ]),
-        sec("Зачем нужен частный гид", [
-          "Когда едет семья из нескольких поколений, темп должен быть гибче, чем в обычном групповом туре. Частный гид, говорящий на вашем языке, может подстраивать план под самочувствие каждого.",
-          "Он также поможет заказать блюда, подходящие детям и пожилым людям, найти туалет или обратиться в медицинское учреждение. Тогда вся семья сможет наслаждаться поездкой без тревог.",
+        sec("Zašto se privatni vodič isplati", [
+          "Kada putuje više generacija, tempo mora da bude fleksibilniji nego na uobičajenoj grupnoj turi. Privatni vodič koji govori vaš jezik može da prilagodi plan zdravlju svakog člana porodice.",
+          "Može i da pomogne u izboru jela za decu i starije, pronađe toalet i priskoči u pomoć ako vam zatreba lekar. Tako cela porodica uživa u putovanju bez brige.",
         ]),
       ],
     },
@@ -622,35 +622,35 @@ export const PART_4: DemoPost[] = [
         ]),
       ],
     },
-    ru: {
-      title: "Маршрут на 6 дней: остров Ольхон летом, неспешный отдых на Байкале",
-      excerpt: "Шесть неспешных летних дней на Ольхоне: закаты у Шаманки, поездка на север острова, прогулки на лодке и по степи. План для тех, кто хочет по-настоящему отдохнуть.",
-      coverAlt: "Степь острова Ольхон с видом на синюю летнюю гладь Байкала",
+    sr: {
+      title: "Leto na ostrvu Oljhon za 6 dana: lagani dani pored Bajkala",
+      excerpt: "Šest laganih letnjih dana na ostrvu Oljhon: zalasci sunca kod Šamanke, tura po severu, vožnja brodom i šetnje stepom. Plan za sve kojima treba pravi odmor.",
+      coverAlt: "Stepa na Oljhonu s pogledom na plavu letnju vodu Bajkalskog jezera",
       sections: [
-        sec("День 1: из Иркутска на Ольхон", [
-          "Выезжайте из Иркутска пораньше: несколько часов дороги по степи, а затем паром на остров. В высокий сезон может образоваться очередь на паром, поэтому запаситесь перекусом и терпением.",
-          "После обеда заселитесь в Хужире и сходите на закат к скале Шаманка. Ужин с жареным омулем — отличное начало.",
+        sec("1. dan: od Irkutska do Oljhona", [
+          "Iz Irkutska krenite rano i vozite se nekoliko sati kroz stepu, a zatim trajektom pređite na ostrvo. U glavnoj sezoni se na trajekt ponekad čeka u redu, pa ponesite grickalice i strpljenje.",
+          "Po podne se smestite u Hužiru i prošetajte do Šamanske stene da dočekate zalazak sunca. Večera uz grilovanog omulja odličan je početak.",
         ]),
-        sec("Дни 2–3: север и юг острова", [
-          "На второй день отправляйтесь на север к мысу Хобой — мимо диких скал и песчаных пляжей. На третий день изучите юг острова с его широкой степью и тихими бухтами.",
-          "Каждая поездка занимает почти целый день на внедорожнике, так что возьмите ветровку, солнцезащитный крем и воду. Обед обычно — уха, сваренная на открытом воздухе.",
+        sec("2. i 3. dan: sever i jug", [
+          "Drugog dana krenite na turu po severu do rta Hoboj, pored divljih litica i peščanih plaža. Trećeg dana obiđite jug ostrva, sa širokom stepom i mirnim malim zalivima.",
+          "Svaka tura traje skoro ceo dan u terenskom kombiju, zato ponesite vetrovku, kremu za sunčanje i vodu. Za ručak je obično riblja čorba skuvana na otvorenom.",
         ], [
-          "Мыс Хобой и северные скалы",
-          "Степь и небольшие бухты на юге",
-          "Уха, приготовленная на костре",
+          "Rt Hoboj i severne litice",
+          "Stepa i mali zalivi na jugu",
+          "Riblja čorba skuvana na otvorenom",
         ]),
-        sec("Дни 4–5: прогулка на лодке и медленный отдых", [
-          "Прогулка на лодке по озеру откроет Ольхон с другого ракурса, а по пути можно заглянуть на небольшие острова у пролива Малое Море. Остальное время отдайте прогулкам, чтению у озера или бане.",
-          "Это дни без жёсткого расписания: позвольте себе погрузиться в неспешный ритм острова. Если погода хорошая, не пропустите очень ясное ночное небо, усыпанное звёздами.",
+        sec("4. i 5. dan: vožnja brodom i lagani ritam", [
+          "S broda na jezeru Oljhon izgleda sasvim drugačije, a vožnja može da obuhvati i pristajanje na ostrvcima oko moreuza Malo more. Ostatak vremena je za šetnje, čitanje pored jezera ili banju.",
+          "Ovo su dani bez čvrstog rasporeda, zato se prepustite sporom ritmu ostrva. Ako je lepo vreme, ne propustite veoma vedro noćno nebo puno zvezda.",
         ], [
-          "Прогулка на лодке по проливу Малое Море",
-          "Пешие прогулки по холмам у озера",
-          "Баня и быстрое купание в озере",
-          "Наблюдение за звёздами ночью",
+          "Vožnja brodom oko moreuza Malo more",
+          "Šetnje po brdima pored jezera",
+          "Banja i kratko kupanje u jezeru",
+          "Posmatranje zvezda noću",
         ]),
-        sec("День 6: возвращение в Иркутск", [
-          "Покиньте остров утром, чтобы не стоять в очереди на паром во второй половине дня. По дороге можно остановиться в небольшой бурятской деревне и попробовать буузы.",
-          "Расписание паромов и состояние дорог меняются в зависимости от сезона, поэтому уточните их у гида перед поездкой. Жильё лучше бронировать заранее, ведь летом на острове очень многолюдно.",
+        sec("6. dan: povratak u Irkutsk", [
+          "Napustite ostrvo ujutru da izbegnete popodnevni red za trajekt. U povratku možete da svratite u burjatsko seoce na buuze.",
+          "Red plovidbe trajekta i stanje na putevima zavise od sezone, pa ih pre puta proverite s vodičem. Smeštaj rezervišite rano, jer je leti na ostrvu velika gužva.",
         ]),
       ],
     },

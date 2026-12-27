@@ -244,9 +244,9 @@ async function processJob(job: Job) {
       }
     }
 
-    let ru = null;
+    let sr = null;
     if (options.translate) {
-      // Dịch bản tiếng Anh vừa viết sang tiếng Nga; chữ của bước là khoá dịch nên giữ nguyên
+      // Dịch bản tiếng Anh vừa viết sang tiếng Serbia; chữ của bước là khoá dịch nên giữ nguyên
       await setStep(job.id, "Đang dịch tiếng Anh", cost);
       try {
         const result = await twice(() =>
@@ -258,9 +258,9 @@ async function processJob(job: Job) {
             ...call,
           }),
         );
-        ru = { title: result.title, excerpt: result.excerpt, coverAlt: result.coverAlt, content: withTexts(content, result.texts) };
+        sr = { title: result.title, excerpt: result.excerpt, coverAlt: result.coverAlt, content: withTexts(content, result.texts) };
       } catch (e) {
-        warnings.push(`Không dịch được tiếng Nga: ${messageOf(e, "lỗi không rõ")}`);
+        warnings.push(`Không dịch được tiếng Serbia: ${messageOf(e, "lỗi không rõ")}`);
       }
     }
 
@@ -281,7 +281,7 @@ async function processJob(job: Job) {
         authorId: job.createdBy,
         editorId: null,
         moderatorId: null,
-        ru,
+        sr,
       },
       job.createdBy,
     );

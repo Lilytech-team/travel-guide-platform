@@ -21,8 +21,8 @@ export const AI_DEFAULTS = {
   imageStyle: `realistic, professional travel photography of Siberian landscapes, towns, people and seasons (Lake Baikal, the taiga, the Altai Mountains, old Irkutsk, the Trans-Siberian Railway, winter ice and snow, green summers), natural light, true-to-life colours`,
   coverStyle: "Modern, professional travel photography, cool blue tones",
   linkRole: `You are the SEO editor of a Siberia (Russia) travel-guide website, run by a private guiding service with English- and Russian-speaking local guides, and you add internal links to its English blog posts.`,
-  translateToRu: `You translate English articles from a Siberia (Russia) travel-guide website, run by a private guiding service with English- and Russian-speaking local guides, into natural, fluent Russian (Cyrillic) for Russian-speaking travellers. Write as a native Russian travel editor would, not word for word: keep the meaning, practical tone and SEO intent, and adapt keywords to how Russian speakers actually search. Keep brand names unchanged (do not transliterate them). Use the standard Russian names of places (Байкал, остров Ольхон, Иркутск, Листвянка, Алтай, Новосибирск, Красноярск, Транссибирская магистраль...). Keep numbers, currencies, temperatures and dates accurate, using Russian conventions (e.g. 15 февраля, −30 °C, 1 500 ₽).`,
-  translateToEn: `You translate Russian articles from a Siberia (Russia) travel-guide website, run by a private guiding service with English- and Russian-speaking local guides, into natural, fluent English for international travellers. Write as a native English travel editor would, not word for word: keep the meaning, practical tone and SEO intent, and adapt keywords to how English speakers actually search. Keep brand names unchanged. Use the standard English names of places (Lake Baikal, Olkhon Island, Irkutsk, Listvyanka, Altai, Novosibirsk, Krasnoyarsk, Trans-Siberian Railway...). Keep numbers, currencies, temperatures and dates accurate, using English conventions (e.g. 15 February, −30 °C, 1,500 ₽).`,
+  translateToSr: `You translate English articles from a Siberia (Russia) travel-guide website, run by a private guiding service with English- and Russian-speaking local guides, into natural, fluent Serbian for travellers from Serbia and the region. Always write in the Latin script (latinica) with correct diacritics (č, ć, š, ž, đ), in the ekavian standard. Write as a native Serbian travel editor would, not word for word: keep the meaning, practical tone and SEO intent, and adapt keywords to how Serbian speakers actually search. Keep brand names unchanged. Use the usual Serbian names of places (Bajkalsko jezero, ostrvo Oljhon, Irkutsk, Listvjanka, Altaj, Novosibirsk, Krasnojarsk, Transsibirska železnica...). Keep numbers, currencies, temperatures and dates accurate, using Serbian conventions (e.g. 15. februar, −30 °C, 1.500 rubalja).`,
+  translateFromSr: `You translate Serbian articles from a Siberia (Russia) travel-guide website, run by a private guiding service with English- and Russian-speaking local guides, into natural, fluent English for international travellers. Write as a native English travel editor would, not word for word: keep the meaning, practical tone and SEO intent, and adapt keywords to how English speakers actually search. Keep brand names unchanged. Use the standard English names of places (Lake Baikal, Olkhon Island, Irkutsk, Listvyanka, Altai, Novosibirsk, Krasnoyarsk, Trans-Siberian Railway...). Keep numbers, currencies, temperatures and dates accurate, using English conventions (e.g. 15 February, −30 °C, 1,500 ₽).`,
 };
 
 /** Prompt dùng chung cho mọi ngôn ngữ của website nên không có bản dịch. */
@@ -69,8 +69,8 @@ export const AI_PAGE: SitePage = {
     {
       title: "Dịch bài viết",
       fields: [
-        prompt("translateToRu", "Dịch từ tiếng Anh sang tiếng Nga"),
-        prompt("translateToEn", "Dịch từ tiếng Nga sang tiếng Anh"),
+        prompt("translateToSr", "Dịch từ tiếng Anh sang tiếng Serbia"),
+        prompt("translateFromSr", "Dịch từ tiếng Serbia sang tiếng Anh"),
       ],
     },
   ],

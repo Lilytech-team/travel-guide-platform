@@ -5,10 +5,10 @@
  */
 
 import { AI_DEFAULTS, AI_PAGE } from "./ai-prompts";
-import { SITE_TEXT_RU } from "./defaults-text";
+import { SITE_TEXT_SR } from "./defaults-text";
 import { TELEGRAM_ERROR, TELEGRAM_PATTERN, WHATSAPP_ERROR, WHATSAPP_PATTERN } from "@/lib/contact-links";
 import { LOGO_SIZE_OPTIONS } from "./logo-size";
-import { TEXT_DEFAULTS, TEXT_DEFAULTS_RU, TEXTS_PAGE } from "./texts";
+import { TEXT_DEFAULTS, TEXT_DEFAULTS_SR, TEXTS_PAGE } from "./texts";
 
 export const SITE_KEYS = [
   "general",
@@ -79,8 +79,8 @@ const GENERAL_DEFAULTS = {
   /** Icon khi cài trang quản trị thành ứng dụng (PWA). Rỗng thì dùng bộ icon mặc định trong /public/cms. */
   pwaIcon: "",
   defaultCover: "/images/cover-siberia.svg",
-  /** Tắt thì trang /ru trả 404 và không còn trong sitemap, hreflang. */
-  russianEnabled: true,
+  /** Tắt thì trang /sr trả 404 và không còn trong sitemap, hreflang. */
+  serbianEnabled: true,
   adminName: "Siberia Guide",
   timeZone: "Asia/Irkutsk",
 };
@@ -234,7 +234,7 @@ const HEADER_NAV_DEFAULTS = {
   contactHref: "/contact",
   languageShow: true,
   languageEnLabel: "EN",
-  languageRuLabel: "RU",
+  languageSrLabel: "SR",
   accountShow: true,
   loginLabel: "Log in",
   bookShow: true,
@@ -319,12 +319,12 @@ export const SITE_DEFAULTS = {
 export const BLANK_IS_DEFAULT: readonly SiteKey[] = ["texts", "ai"];
 
 /**
- * Chữ tiếng Nga mặc định cho trang /ru khi quản trị chưa nhập bản dịch; cũng
- * điền sẵn vào form "Русский" trong trang quản trị để sửa.
+ * Chữ tiếng Serbia mặc định cho trang /sr khi quản trị chưa nhập bản dịch; cũng
+ * điền sẵn vào form "Srpski" trong trang quản trị để sửa.
  */
-export const SITE_DEFAULTS_RU: {
+export const SITE_DEFAULTS_SR: {
   [K in SiteKey]: Partial<Record<keyof SiteContents[K], string>>;
-} = { ...SITE_TEXT_RU, texts: TEXT_DEFAULTS_RU, ai: {} };
+} = { ...SITE_TEXT_SR, texts: TEXT_DEFAULTS_SR, ai: {} };
 
 export type GeneralSettings = typeof GENERAL_DEFAULTS;
 export type FooterContent = typeof FOOTER_DEFAULTS;
@@ -461,7 +461,7 @@ const HEADER_NAV_PAGE: SitePage = {
       fields: [
         showField("language"),
         headerText("languageEnLabel", "Chữ cho tiếng Anh", 12),
-        headerText("languageRuLabel", "Chữ cho tiếng Nga", 12),
+        headerText("languageSrLabel", "Chữ cho tiếng Serbia", 12),
       ],
     },
     {
@@ -672,10 +672,10 @@ export const SITE_PAGES: Record<SiteKey, SitePage> = {
         title: "Ngôn ngữ của website",
         fields: [
           {
-            name: "russianEnabled",
-            label: "Bật trang tiếng Nga (/ru)",
+            name: "serbianEnabled",
+            label: "Bật trang tiếng Serbia (/sr)",
             type: "switch",
-            hint: "Tắt thì ẩn nút đổi ngôn ngữ, các trang /ru báo không tìm thấy và không còn trong sitemap.",
+            hint: "Tắt thì ẩn nút đổi ngôn ngữ, các trang /sr báo không tìm thấy và không còn trong sitemap.",
           },
         ],
       },

@@ -41,35 +41,35 @@ export const PART_3: DemoPost[] = [
         ]),
       ],
     },
-    ru: {
-      title: "Транссибирская магистраль от Москвы до Иркутска: практическое руководство",
-      excerpt: "Участок Москва — Иркутск занимает несколько дней и ночей и пересекает Урал и бескрайнюю тайгу. Как подготовиться, чтобы поездка получилась комфортной и яркой.",
-      coverAlt: "Поезд Транссибирской магистрали едет через берёзовый лес под синим небом",
+    sr: {
+      title: "Transsibirskom železnicom od Moskve do Irkutska: praktičan vodič",
+      excerpt: "Deonica Moskva–Irkutsk traje nekoliko dana i noći i vodi preko Urala i kroz beskrajnu tajgu. Evo kako da se pripremite za prijatno putovanje koje se pamti.",
+      coverAlt: "Transsibirski voz prolazi kroz brezovu šumu pod plavim nebom",
       sections: [
-        sec("Участок Москва — Иркутск в двух словах", [
-          "Транссибирская магистраль соединяет Москву с Владивостоком и является одной из самых длинных железных дорог в мире. Участок Москва — Иркутск составляет более половины маршрута и обычно занимает около трёх-четырёх суток в зависимости от поезда.",
-          "Вы пересечёте Уральские горы, границу между Европой и Азией, и проедете через крупные города: Екатеринбург, Новосибирск и Красноярск. Точное расписание и время в пути лучше уточнить у гида, так как они могут меняться по сезонам.",
+        sec("Deonica Moskva–Irkutsk ukratko", [
+          "Transsibirska železnica povezuje Moskvu i Vladivostok i jedna je od najdužih železničkih pruga na svetu. Deonica Moskva–Irkutsk obuhvata više od polovine trase i obično traje oko tri do četiri dana, u zavisnosti od voza.",
+          "Usput prelazite Ural, granicu između Evrope i Azije, i prolazite kroz velike gradove kao što su Jekaterinburg, Novosibirsk i Krasnojarsk. Tačan red vožnje i trajanje puta proverite sa svojim vodičem, jer se mogu menjati u zavisnosti od sezone.",
         ]),
-        sec("Пейзажи за окном", [
-          "Большую часть пути за окном тянутся берёзовые и сосновые леса и степи до самого горизонта. Время от времени поезд проезжает по огромным мостам через такие реки, как Обь и Енисей.",
-          "Маленькие деревянные деревни, старинные вокзалы и закаты над лугами надолго приковывают пассажиров к окну. Каждый сезон рисует свою картину: от пышной летней зелени до белоснежной зимы.",
+        sec("Predeli usput", [
+          "Veći deo puta čine brezove i borove šume i stepa koja se pruža do horizonta. S vremena na vreme voz prelazi ogromne mostove preko reka kao što su Ob i Jenisej.",
+          "Drvena seoca, stare stanice i zalasci sunca nad travnatim ravnicama mnoge putnike satima drže prikovane za prozor. Svako godišnje doba slika drugačiji prizor, od bujnog letnjeg zelenila do zimske beline.",
         ], [
-          "Урал — граница Европы и Азии",
-          "Мост через Обь у Новосибирска",
-          "Енисей в Красноярске",
-          "Бескрайняя тайга",
+          "Ural – mesto susreta Evrope i Azije",
+          "Most preko Oba kod Novosibirska",
+          "Jenisej kod Krasnojarska",
+          "Beskrajna tajga",
         ]),
-        sec("Стоит ли остановиться по пути?", [
-          "Ехать без остановок — особый опыт, но если разбить путь на части, он будет менее утомительным, а вы увидите больше городов. Екатеринбург, Новосибирск и Красноярск — интересные места для остановки.",
-          "Если вы решите сделать остановки, понадобятся отдельные билеты на каждый участок и жильё в каждом городе. Гид поможет рассчитать время так, чтобы пересадки были удобными.",
+        sec("Da li praviti usputne pauze?", [
+          "Vožnja bez prekida je jedinstveno iskustvo, ali uz pauze je put manje naporan, a vidite i više gradova. Jekaterinburg, Novosibirsk i Krasnojarsk su zanimljive usputne stanice.",
+          "Ako pravite pauze, biće vam potrebne posebne karte za svaku deonicu i smeštaj u svakom gradu. Vodič može da vam pomogne da uskladite termine kako bi se veze dobro uklopile.",
         ], [
-          "Екатеринбург — город на Урале",
-          "Новосибирск — самый большой город Сибири",
-          "Красноярск — заповедник «Столбы»",
+          "Jekaterinburg – grad na Uralu",
+          "Novosibirsk – najveći grad Sibira",
+          "Krasnojarsk – prirodni rezervat Stolbi",
         ]),
-        sec("Советы тем, кто едет впервые", [
-          "Приготовьтесь провести несколько дней в небольшом пространстве. Возьмите книги, заранее загруженные фильмы, перекусы и собственную кружку для чая.",
-          "По мере движения на восток часовые пояса постоянно меняются, поэтому следите за временем, указанным в билете, и за местным временем. Когда вы доберётесь до Иркутска и увидите Байкал, вся усталость окажется оправданной.",
+        sec("Saveti za prvo putovanje", [
+          "Pripremite se za nekoliko dana u malom prostoru. Ponesite knjige, preuzete filmove, grickalice i svoju šolju za čaj.",
+          "Kako putujete na istok, vremenske zone se stalno menjaju, pa obratite pažnju na vreme odštampano na karti i na lokalno vreme. Kada stignete u Irkutsk i stanete pred Bajkal, sav umor će vam se isplatiti.",
         ]),
       ],
     },
@@ -112,34 +112,34 @@ export const PART_3: DemoPost[] = [
         ]),
       ],
     },
-    ru: {
-      title: "Как выбрать место в поезде Транссиба: плацкарт, купе или СВ?",
-      excerpt: "В поездах Транссибирской магистрали есть несколько классов вагонов с разным уровнем приватности и комфорта. Сравниваем плацкарт, купе и СВ, чтобы вы выбрали подходящий вариант.",
-      coverAlt: "Четырёхместное купе поезда Транссиба с небольшим столиком у окна",
+    sr: {
+      title: "Koju klasu izabrati u Transsibirskoj železnici: plackart, kupe ili SV?",
+      excerpt: "Transsibirski vozovi nude nekoliko klasa ležaja, s različitim stepenom privatnosti i udobnosti. Uporedite plackart, kupe i SV i pronađite ono što vam najviše odgovara.",
+      coverAlt: "Četvorokrevetni kupe u transsibirskom vozu sa stočićem pored prozora",
       sections: [
-        sec("Плацкарт — открытый спальный вагон", [
-          "Плацкарт — это открытый спальный вагон без дверей, где полки расположены отсеками вдоль вагона. Это самый бюджетный вариант и лучшее место, чтобы пообщаться с местными жителями.",
-          "Минусы — мало уединения, а днём в вагоне может быть шумно. Плацкарт подойдёт молодым путешественникам, коротким участкам и тем, кто хочет увидеть повседневную жизнь поезда изнутри.",
+        sec("Plackart – otvoreni spavaći vagon", [
+          "Plackart je otvoreni spavaći vagon bez vrata, s ležajevima raspoređenim u otvorene odeljke duž vagona. To je najpovoljnija opcija i mesto gde ćete najlakše započeti razgovor s lokalnim putnicima.",
+          "Mana je to što ima malo privatnosti, a tokom dana u vagonu ume da bude bučno. Plackart odgovara mlađim putnicima, kraćim deonicama i svima koji žele da vide svakodnevni život u vozu.",
         ], [
-          "Плюсы: недорого, много общения",
-          "Минусы: мало приватности, шумнее",
-          "Подходит: для коротких участков и любознательных путешественников",
+          "Prednosti: povoljna cena, mnogo druženja",
+          "Mane: malo privatnosti, više buke",
+          "Najbolje za: kratke deonice i radoznale putnike",
         ]),
-        sec("Купе — четырёхместное купе", [
-          "Купе — это закрытое отделение на четыре места: две верхние и две нижние полки. Это самый популярный выбор среди иностранных туристов, поскольку он сочетает приватность и разумную стоимость.",
-          "Если вы едете компанией из четырёх человек, выкупите всё купе целиком, и оно станет почти как отдельная комната. Нижние полки удобнее для сидения и любования видами, а верхние тише ночью.",
+        sec("Kupe – odeljak sa četiri ležaja", [
+          "Kupe je zatvoren odeljak sa četiri ležaja, dva gornja i dva donja. Među stranim putnicima je najpopularniji izbor, jer nudi dobar odnos privatnosti i cene.",
+          "Ako vas je četvoro, rezervišite ceo kupe i koristite ga kao privatnu sobu. Donji ležajevi su bolji za sedenje i posmatranje predela, dok su gornji noću mirniji.",
         ], [
-          "Плюсы: уединённо, дверь закрывается на замок",
-          "Подходит: для семей и компаний из четырёх человек",
-          "Совет: компании из четырёх человек лучше выкупить всё купе",
+          "Prednosti: privatnost i vrata koja se zaključavaju",
+          "Najbolje za: porodice i grupe od četiri osobe",
+          "Savet: ako vas je četvoro, rezervišite ceo kupe",
         ]),
-        sec("СВ и вагоны повышенной комфортности", [
-          "СВ — это двухместное купе, более просторное и тихое, идеальное для пар и пожилых путешественников. В некоторых поездах есть и более высокие классы с собственными удобствами.",
-          "Удобства различаются в зависимости от поезда и вагона. Перед бронированием уточните у гида тип вагона в выбранном поезде.",
+        sec("SV i više klase", [
+          "SV je kupe sa dva ležaja, prostraniji i tiši, idealan za parove ili starije putnike. U pojedinim vozovima postoje i više klase sa sopstvenim sanitarnim čvorom.",
+          "Sadržaji se razlikuju od voza do voza i od vagona do vagona. Pre rezervacije pitajte vodiča kakvi su vagoni u vozu koji ste izabrali.",
         ]),
-        sec("Какой класс выбрать?", [
-          "Для многодневных поездок вроде Москва — Иркутск большинство туристов выбирают купе: это комфортно и по разумной цене. Пожилым путешественникам и тем, кому нужно больше отдыха, стоит рассмотреть СВ.",
-          "На коротком участке в несколько часов плацкарт — отличный способ почувствовать атмосферу российского поезда. Стоимость билетов меняется в зависимости от сезона и времени покупки, поэтому перед выбором проверьте актуальные цены.",
+        sec("Koju klasu izabrati?", [
+          "Za višednevna putovanja kao što je Moskva–Irkutsk većina putnika bira kupe, zbog udobnosti po razumnoj ceni. Starijim putnicima i onima kojima treba više odmora preporučuje se SV.",
+          "Za kratku deonicu od nekoliko sati plackart je odličan način da osetite atmosferu ruskog voza. Cene karata zavise od sezone i trenutka rezervacije, pa pre odluke proverite aktuelne cene.",
         ]),
       ],
     },
@@ -183,35 +183,35 @@ export const PART_3: DemoPost[] = [
         ]),
       ],
     },
-    ru: {
-      title: "Жизнь в поезде Транссиба: еда, сон и как скоротать время",
-      excerpt: "Каково это — провести несколько дней в поезде Транссибирской магистрали? От титана с горячей водой и вагона-ресторана до остановок на станциях и способов занять время.",
-      coverAlt: "Стакан чая в металлическом подстаканнике на столике у окна поезда с видом на заснеженный лес",
+    sr: {
+      title: "Život u transsibirskom vozu: hrana, spavanje i kako prekratiti vreme",
+      excerpt: "Kako zaista izgleda nekoliko dana u transsibirskom vozu? Od bojlera s vrelom vodom i vagon-restorana do zadržavanja na stanicama i načina da prekratite vreme.",
+      coverAlt: "Čaša čaja u metalnom držaču na stočiću u vozu, s pogledom na snežnu šumu",
       sections: [
-        sec("Проводники и титан с горячей водой", [
-          "В каждом вагоне работает проводник или проводница: они проверяют билеты, выдают постельное бельё и следят за чистотой. Именно к ним стоит обращаться, чтобы узнать о ближайших станциях и времени стоянки.",
-          "В конце каждого вагона стоит большой титан с горячей водой, похожий на самовар, где можно заварить чай, лапшу быстрого приготовления или кашу. Стаканы в металлических подстаканниках — классический образ российского поезда.",
+        sec("Pratioci vagona i bojler s vrelom vodom", [
+          "Svaki vagon ima svog pratioca, koji se na ruskom zove provodnik ili provodnica. Oni pregledaju karte, dele posteljinu i održavaju čistoću u vagonu, a možete ih pitati i za naredne stanice i dužinu zadržavanja.",
+          "Na kraju svakog vagona nalazi se veliki bojler s vrelom vodom, pomalo nalik samovaru, za čaj, instant nudle ili kašu. Čaše u metalnim držačima su zaštitni znak ruskih vozova.",
         ]),
-        sec("Еда в поезде", [
-          "В большинстве поездов дальнего следования есть вагон-ресторан с простыми русскими блюдами: супом, рагу или салатом. Тем не менее многие пассажиры берут еду с собой, чтобы сэкономить и не зависеть от меню.",
-          "На долгих стоянках иногда работают киоски с выпечкой, напитками и закусками. Обязательно уточняйте у проводника, сколько длится стоянка, чтобы не отстать от поезда.",
+        sec("Hrana u vozu", [
+          "Većina vozova na dugim relacijama ima vagon-restoran sa jednostavnim ruskim jelima kao što su supa, gulaš ili salata. Ipak, mnogi putnici nose svoju hranu kako bi uštedeli i jeli kada im odgovara.",
+          "Na dužim zadržavanjima ponekad rade kiosci s pecivom, pićem i grickalicama. Uvek pitajte pratioca vagona koliko voz stoji da ne biste ostali na peronu.",
         ], [
-          "Лапша быстрого приготовления, каши и супы",
-          "Хлеб, сыр и колбаса",
-          "Фрукты и орехи",
-          "Чай, кофе в пакетиках и своя кружка",
+          "Instant nudle, kaša i supa",
+          "Hleb, sir i kobasica",
+          "Voće i orašasti plodovi",
+          "Čaj, kesice kafe i sopstvena šolja",
         ]),
-        sec("Как скоротать время", [
-          "Главное занятие — смотреть в окно, но не забудьте заранее загрузить книги, фильмы и музыку, так как мобильная связь работает нестабильно. Карточные игры, дневник путешествия или изучение нескольких русских фраз тоже помогут времени пролететь быстрее.",
-          "Российские пассажиры, как правило, дружелюбны и охотно делятся едой и историями. Улыбка и простое приветствие могут стать началом запоминающегося разговора.",
+        sec("Kako prekratiti vreme", [
+          "Glavna zanimacija je posmatranje predela, ali ponesite knjige i unapred preuzmite filmove i muziku, jer je mobilni signal nestabilan. Uz kartanje, pisanje dnevnika ili učenje ruskog vreme takođe brzo prolazi.",
+          "Ruski putnici su često druželjubivi i rado dele hranu i priče. Osmeh i jednostavan pozdrav mogu da vode do razgovora koji se dugo pamte.",
         ], [
-          "Загрузите фильмы, музыку и электронные книги",
-          "Возьмите колоду карт или небольшую настольную игру",
-          "Выучите несколько базовых русских фраз",
+          "Preuzmite filmove, muziku i elektronske knjige",
+          "Ponesite špil karata ili malu društvenu igru",
+          "Naučite nekoliko osnovnih fraza na ruskom",
         ]),
-        sec("Гигиена и сон", [
-          "В каждом вагоне есть туалеты с обоих концов, но в обычных классах, как правило, нет душа. Влажные салфетки, сухой шампунь и тапочки сделают поездку гораздо комфортнее.",
-          "Зимой в вагонах тепло, а порой даже жарко, поэтому носите внутри лёгкую одежду, а тёплую куртку оставьте для выходов на платформу. Маска для сна и беруши — две мелочи, которые заметно улучшают сон.",
+        sec("Higijena i spavanje", [
+          "Svaki vagon ima toalete na oba kraja, ali u standardnim klasama obično nema tuša. Uz vlažne maramice, suvi šampon i papuče biće vam mnogo prijatnije.",
+          "Zimi je u vagonima toplo, ponekad čak i vruće, pa unutra nosite laganu odeću, a toplu jaknu držite pri ruci za izlaske na peron. Maska za oči i čepići za uši su dve sitnice uz koje se spava mnogo bolje.",
         ]),
       ],
     },
@@ -255,35 +255,35 @@ export const PART_3: DemoPost[] = [
         ]),
       ],
     },
-    ru: {
-      title: "От Иркутска до Улан-Удэ: самый живописный участок Транссиба",
-      excerpt: "Между Иркутском и Улан-Удэ Транссибирская магистраль несколько часов идёт вдоль южного берега Байкала. Как выбрать место в поезде и что посмотреть в столице Бурятии.",
-      coverAlt: "Железнодорожные пути вдоль берега Байкала с горами вдали",
+    sr: {
+      title: "Od Irkutska do Ulan-Udea: najlepša deonica Transsibirske železnice",
+      excerpt: "Između Irkutska i Ulan-Udea pruga satima prati južnu obalu Bajkala. Kako izabrati mesto u vozu i šta videti u glavnom gradu Burjatije.",
+      coverAlt: "Pruga duž obale Bajkalskog jezera s planinama u daljini",
       sections: [
-        sec("Чем особенен этот участок", [
-          "После Иркутска поезд проходит по холмистой местности и спускается к Слюдянке, расположенной на южной оконечности Байкала. Дальше железная дорога несколько часов идёт прямо по кромке воды, и из окна открываются великолепные виды на озеро.",
-          "Многие считают этот участок самым красивым на всём Транссибе. Поездка не слишком длинная, поэтому она отлично подойдёт, если хочется попробовать российский поезд, а времени немного.",
+        sec("Po čemu je ova deonica posebna", [
+          "Po izlasku iz Irkutska voz prolazi kroz brdovit kraj i spušta se do Sljudjanke, na južnom kraju Bajkala. Odatle pruga satima vodi tik uz vodu, pa se s prozora pruža predivan pogled na jezero.",
+          "Mnogi je smatraju najlepšim delom cele Transsibirske železnice. Put nije predug, pa je savršen da isprobate ruski voz kada nemate mnogo vremena.",
         ]),
-        sec("Советы по выбору места и съёмке", [
-          "Если ехать из Иркутска в сторону Улан-Удэ, озеро большую часть пути находится слева по ходу поезда. При бронировании внимательно уточните это, чтобы получить место с окном на сторону озера.",
-          "Если вы хотите насладиться видами, выбирайте дневной поезд. Стёкла в поезде бликуют, поэтому прижимайте объектив к стеклу и отключайте вспышку.",
+        sec("Saveti za izbor mesta i fotografisanje", [
+          "Kada putujete iz Irkutska ka Ulan-Udeu, jezero je najvećim delom puta s leve strane u smeru vožnje. Prilikom rezervacije se dobro raspitajte da biste dobili prozor na strani jezera.",
+          "Ako želite da uživate u pogledu, obavezno izaberite dnevni voz. Prozori u vozu prave odsjaj, pa prislonite objektiv uz staklo i isključite blic.",
         ], [
-          "Выбирайте дневной рейс",
-          "При бронировании просите место со стороны озера",
-          "При съёмке прижимайте объектив к стеклу",
+          "Izaberite polazak tokom dana",
+          "Pri rezervaciji tražite stranu prema jezeru",
+          "Pri snimanju prislonite objektiv uz staklo",
         ]),
-        sec("Знакомство с Улан-Удэ", [
-          "Улан-Удэ — столица Республики Бурятия, где переплетаются русская и бурятская культуры. На центральной площади стоит огромная голова Ленина — одна из самых узнаваемых достопримечательностей города.",
-          "Неподалёку от города находится Иволгинский дацан — важный центр буддизма в России. Также можно посетить этнографический музей под открытым небом и попробовать бурятскую кухню.",
+        sec("Obilazak Ulan-Udea", [
+          "Ulan-Ude je glavni grad Republike Burjatije, u kojem se prepliću ruska i burjatska kultura. Na glavnom trgu nalazi se džinovska Lenjinova glava, jedno od najpoznatijih obeležja grada.",
+          "Nedaleko od grada je Ivolginski dacan, važan centar budizma u Rusiji. Možete posetiti i etnografski muzej na otvorenom i uživati u burjatskoj kuhinji.",
         ], [
-          "Центральная площадь и огромная голова Ленина",
-          "Иволгинский дацан",
-          "Этнографический музей под открытым небом",
-          "Бурятская кухня: буузы и молочный чай",
+          "Glavni trg i džinovska Lenjinova glava",
+          "Ivolginski dacan",
+          "Etnografski muzej na otvorenom",
+          "Burjatska hrana: buuzi i čaj s mlekom",
         ]),
-        sec("Планирование поездки", [
-          "Можно проехать на поезде в одну сторону, а в Иркутск вернуться на машине, либо продолжить путь на восток. Многие путешественники совмещают этот участок с Кругобайкальской железной дорогой, чтобы увидеть озеро под другим углом.",
-          "Расписание меняется по сезонам, поэтому уточните у гида, какой поезд лучше выбрать. Если остаться в Улан-Удэ хотя бы на одну ночь, поездка станет гораздо спокойнее.",
+        sec("Kako isplanirati ovu deonicu", [
+          "Možete otići vozom u jednom pravcu i vratiti se u Irkutsk drumom ili nastaviti dalje na istok. Mnogi putnici ovu deonicu spajaju s Kružnobajkalskom železnicom da bi jezero videli iz još jednog ugla.",
+          "Red vožnje se menja u zavisnosti od sezone, pa se posavetujte s vodičem koji je voz najbolji. Uz bar jedno noćenje u Ulan-Udeu putovanje je mnogo opuštenije.",
         ]),
       ],
     },
@@ -327,35 +327,35 @@ export const PART_3: DemoPost[] = [
         ]),
       ],
     },
-    ru: {
-      title: "Транссиб зимой: путешествие по заснеженной стране",
-      excerpt: "Поездка по Транссибирской магистрали зимой ни с чем не сравнится: заснеженные леса, застывшие вокзалы и горячий чай у окна. Что нужно знать перед поездкой.",
-      coverAlt: "Покрытый инеем поезд стоит на сибирской станции под падающим снегом",
+    sr: {
+      title: "Transsibirska železnica zimi: putovanje kroz snežni svet",
+      excerpt: "Zimska vožnja Transsibirskom železnicom je nešto posebno: snežne šume, zaleđene stanice i vreo čaj pored prozora. Šta treba da znate pre polaska.",
+      coverAlt: "Voz prekriven injem stoji na sibirskoj stanici dok pada sneg",
       sections: [
-        sec("Зимняя красота за окном", [
-          "Зимой берёзовые и сосновые леса, укрытые снегом, тянутся на тысячи километров. Низкое солнце, пробивающееся сквозь иней, создаёт сверкающие картины, которые невозможно забыть.",
-          "Замёрзшие реки и деревни, где над деревянными крышами поднимается дым, проплывают за окном, словно замедленное кино. Именно таким многие и представляют себе Транссиб.",
+        sec("Zimska lepota s prozora voza", [
+          "Zimi se snegom prekrivene brezove i borove šume pružaju hiljadama kilometara. Kada nisko sunce obasja inje, sve zablista i taj prizor se ne zaboravlja.",
+          "Zaleđene reke i sela u kojima se dim izvija iznad drvenih krovova promiču kao usporeni film. Upravo tako mnogi zamišljaju Transsibirsku železnicu.",
         ]),
-        sec("Внутри зимнего вагона", [
-          "Вагоны отапливаются, поэтому внутри обычно комфортно, а порой даже жарко. В вагоне достаточно лёгкой удобной одежды, а тёплое пальто лучше приберечь для платформы.",
-          "Воздух в вагоне сухой, поэтому пейте больше воды и возьмите увлажняющий крем и гигиеническую помаду. Небольшое влажное полотенце, повешенное у полки, тоже поможет лучше спать.",
+        sec("U vagonu tokom zime", [
+          "Vagoni se greju, pa je unutra obično prijatno, a ponekad i prilično vruće. U vozu je dovoljna lagana, udobna odeća, a debeli kaput sačuvajte za peron.",
+          "Vazduh je suv, pa pijte dosta vode i ponesite hidratantnu kremu i balzam za usne. Bolje ćete spavati i ako pored ležaja okačite mali vlažan peškir.",
         ], [
-          "В вагоне: футболка, мягкие брюки, тапочки",
-          "Для платформы: тёплая куртка, шапка и перчатки",
-          "Увлажняющий крем и гигиеническая помада",
-          "Личная бутылка для воды",
+          "U vozu: majica, mekane pantalone, papuče",
+          "Za peron: debeo kaput, kapa i rukavice",
+          "Hidratantna krema i balzam za usne",
+          "Sopstvena flašica za vodu",
         ]),
-        sec("Выходы на платформу в сильный мороз", [
-          "Долгие стоянки — повод вдохнуть морозный воздух и сфотографировать поезд в инее. Одевайтесь тепло, обувайте обувь с нескользящей подошвой и не отходите далеко от вагона.",
-          "Всегда уточняйте у проводника, сколько именно длится стоянка. В сильный мороз даже несколько минут на улице могут привести к онемению рук и ног, если они не защищены.",
+        sec("Izlazak na peron po velikoj hladnoći", [
+          "Duža zadržavanja su prilika da udahnete svež, oštar vazduh i fotografišete voz pod injem. Toplo se obucite, nosite obuću koja ne kliza i ostanite blizu svog vagona.",
+          "Uvek pitajte pratioca vagona koliko tačno voz stoji. Na ekstremnoj hladnoći šake i stopala mogu da utrnu već za nekoliko minuta ako nisu zaštićeni.",
         ], [
-          "Уточняйте, сколько длится каждая стоянка",
-          "Надевайте шапку и перчатки, одевайтесь тепло",
-          "Не отходите далеко от вагона",
+          "Proverite koliko traje svako zadržavanje",
+          "Stavite kapu i rukavice i toplo se obucite",
+          "Ostanite blizu svog vagona",
         ]),
-        sec("Совмещаем с ледовым сезоном на Байкале", [
-          "Если вы поедете в феврале или марте, можно закончить поездку на поезде в Иркутске и отправиться на Байкал любоваться голубым льдом. Это сочетание нравится многим путешественникам.",
-          "Оставьте запас времени, так как зимняя погода может вызвать задержки. Гид поможет гибко скорректировать маршрут при необходимости.",
+        sec("Spojite put sa sezonom leda na Bajkalu", [
+          "Ako putujete u februaru ili martu, vožnju možete završiti u Irkutsku i krenuti na Bajkal da vidite plavi led. Mnogi putnici obožavaju ovu kombinaciju.",
+          "Ostavite malo vremena u rezervi, jer zimsko vreme može da izazove kašnjenja. Vodič će vam pomoći da po potrebi prilagodite plan puta.",
         ]),
       ],
     },
@@ -400,36 +400,36 @@ export const PART_3: DemoPost[] = [
         ]),
       ],
     },
-    ru: {
-      title: "Что взять с собой в поездку по Транссибу: полный список",
-      excerpt: "Для нескольких дней в поезде Транссибирской магистрали нужен компактный, но достаточный багаж. Одежда, еда и мелочи, которые сделают поездку гораздо комфортнее.",
-      coverAlt: "Небольшой чемодан, кружка для чая и туалетные принадлежности аккуратно разложены на полке в поезде",
+    sr: {
+      title: "Šta spakovati za Transsibirsku železnicu: kompletan spisak",
+      excerpt: "Za nekoliko dana u transsibirskom vozu treba vam kompaktan prtljag u kojem ima svega. Evo koja odeća, hrana i sitnice čine put znatno udobnijim.",
+      coverAlt: "Mali kofer, šolja za čaj i toaletni pribor uredno složeni na ležaju u vozu",
       sections: [
-        sec("Главное правило: компактно и под рукой", [
-          "Места для багажа в поезде немного: обычно это ящик под нижними полками и багажная полка над дверью купе. Разумное сочетание — чемодан среднего размера и небольшая сумка для вещей на каждый день.",
-          "Всё, чем вы пользуетесь часто, например зубную щётку, полотенце и перекусы, держите отдельно, чтобы не открывать чемодан каждый раз. Пакеты с застёжкой и сетчатые мешочки помогут поддерживать порядок.",
+        sec("Osnovno pravilo: kompaktno i nadohvat ruke", [
+          "Prostor za prtljag u vozu je ograničen, obično ispod donjih ležajeva i na polici iznad vrata. Kofer srednje veličine i mala torba za svakodnevne potrepštine su razumna kombinacija.",
+          "Stvari koje često koristite, kao što su četkica za zube, peškir i grickalice, držite odvojeno da ne biste stalno otvarali kofer. Zip kesice i mrežaste torbice pomažu da sve bude na svom mestu.",
         ]),
-        sec("Личные вещи", [
-          "Тапочки, удобная домашняя одежда и тёплая куртка для выходов на платформу — обязательный минимум. Влажные салфетки, сухой шампунь и небольшое полотенце помогут чувствовать себя свежо без душа.",
-          "Маска для сна, беруши и небольшая надувная подушка помогут лучше спать. Не забудьте повербанк: розеток в вагоне обычно мало.",
+        sec("Lične stvari", [
+          "Papuče, udobna odeća za vagon i debela jakna za izlaske na peron su neophodni. Vlažne maramice, suvi šampon i mali peškir pomažu da se osećate sveže i bez tuša.",
+          "Uz masku za oči, čepiće za uši i mali jastuk na naduvavanje bolje ćete spavati. Ne zaboravite eksternu bateriju, jer utičnica u vozu obično nema dovoljno.",
         ], [
-          "Тапочки и домашняя одежда",
-          "Влажные салфетки, сухой шампунь и небольшое полотенце",
-          "Маска для сна и беруши",
-          "Повербанк и небольшой удлинитель",
+          "Papuče i udobna odeća za vagon",
+          "Vlažne maramice, suvi šampon i mali peškir",
+          "Maska za oči i čepići za uši",
+          "Eksterna baterija i mali produžni kabl",
         ]),
-        sec("Еда и посуда", [
-          "Возьмите свою кружку, ложку, небольшой нож и контейнер для еды, чтобы пользоваться горячей водой в вагоне. Лапша быстрого приготовления, каши, супы, печенье, фрукты и орехи хорошо хранятся.",
-          "Если вы скучаете по вкусам родного дома, несколько пакетиков кофе или любимая приправа станут маленькой радостью в долгой дороге. Выбирайте продукты без резкого запаха — из уважения к другим пассажирам.",
+        sec("Hrana i pribor za jelo", [
+          "Ponesite svoju šolju, kašiku, mali nož i posudu za hranu, koje ćete koristiti uz vrelu vodu iz vagona. Instant nudle, kaša, supa, keks, voće i orašasti plodovi dobro podnose put.",
+          "Ako vam zafali ukus doma, nekoliko kesica kafe ili omiljeni začin mala su radost na dugom putu. Iz obzira prema drugim putnicima birajte hranu bez jakog mirisa.",
         ], [
-          "Кружка, ложка, небольшой нож и контейнер",
-          "Лапша быстрого приготовления, каши и супы",
-          "Фрукты, орехи и печенье",
-          "Кофе в пакетиках и чайные пакетики",
+          "Šolja, kašika, mali nož i posuda",
+          "Instant nudle, kaša i supa",
+          "Voće, orašasti plodovi i keks",
+          "Kesice kafe i čaja",
         ]),
-        sec("Документы и развлечения", [
-          "Держите паспорт и билет в удобном месте: при посадке проводник может проверить их. Разумно сохранить на телефоне фотографии важных документов.",
-          "Заранее загрузите фильмы, книги и офлайн-карты, так как мобильная связь ненадёжна. Небольшой блокнот для записей о поездке тоже станет прекрасным сувениром на память.",
+        sec("Dokumenta i zabava", [
+          "Pasoš i kartu držite pri ruci, jer pratilac vagona može da ih proveri pri ulasku. Dobro je da u telefonu imate i fotografije važnih dokumenata.",
+          "Filmove, knjige i oflajn mape preuzmite unapred, jer je mobilni signal nepouzdan. Mala beležnica za putne zapise biće i lepa uspomena.",
         ]),
       ],
     },
@@ -475,36 +475,36 @@ export const PART_3: DemoPost[] = [
         ]),
       ],
     },
-    ru: {
-      title: "Что надеть в Сибири при −30°C: как не замёрзнуть в сильный мороз",
-      excerpt: "Сибирской зимой температура может опускаться до −30°C, но в правильной одежде можно с удовольствием проводить время на улице каждый день. Практическое руководство по многослойной одежде и защите рук и ног от холода.",
-      coverAlt: "Заснеженная тайга в лучах раннего зимнего солнца в Сибири",
+    sr: {
+      title: "Šta obući u Sibiru na −30 °C: kako se utopliti po velikoj hladnoći",
+      excerpt: "Temperatura tokom sibirske zime može da padne do −30 °C, ali uz pravu odeću i dalje možete da uživate u svakom danu napolju. Praktičan vodič za slojevito oblačenje i tople ruke i noge.",
+      coverAlt: "Tajga pod snegom na jutarnjem zimskom suncu u Sibiru",
       sections: [
-        sec("Принцип многослойности", [
-          "Секрет тепла в Сибири — не одна очень толстая куртка, а несколько слоёв одежды, которые работают вместе. Воздух между слоями хорошо удерживает тепло, а часть одежды легко снять в помещении.",
-          "Нижний слой — облегающее термобельё, отводящее влагу. Средний слой — флис, шерсть или тонкий пуховик, а верхний — ветрозащитная куртка достаточной длины, закрывающая бёдра.",
+        sec("Princip slojevitog oblačenja", [
+          "Tajna toplote u Sibiru nije jedan veoma debeo kaput, već nekoliko slojeva koji se dopunjuju. Vazduh između slojeva dobro čuva toplotu, a u zatvorenom lako možete da skinete neki od njih.",
+          "Osnovni sloj je pripijen termo veš koji odvodi vlagu. Srednji sloj je flis, vuna ili lagana perjana jakna, a spoljni jakna koja ne propušta vetar, dovoljno duga da pokrije kukove.",
         ], [
-          "Нижний слой: термобельё из шерсти мериноса или синтетики",
-          "Средний слой: флис, шерстяной свитер или тонкий пуховик",
-          "Верхний слой: тёплый ветрозащитный пуховик",
-          "Низ: термо-лосины под ветрозащитными брюками",
+          "Osnovni sloj: termo veš od merino vune ili sintetike",
+          "Srednji sloj: flis, vuneni džemper ili lagana perjana jakna",
+          "Spoljni sloj: debela perjana jakna otporna na vetar",
+          "Noge: termo helanke ispod pantalona otpornih na vetar",
         ]),
-        sec("Как защитить руки, ноги и голову", [
-          "Быстрее всего тепло теряют руки, ноги, уши и лицо. Надевайте перчатки в два слоя, шерстяную шапку, закрывающую уши, и шарф, который укрывает шею и подбородок.",
-          "Выбирайте обувь чуть больше обычного, чтобы в неё помещались толстые шерстяные носки и не нарушалось кровообращение. Химические грелки в перчатках или ботинках очень выручают в самые холодные дни.",
+        sec("Tople ruke, stopala i glava", [
+          "Šake, stopala, uši i lice najbrže gube toplotu. Nosite dva para rukavica, vunenu kapu koja pokriva uši i šal obmotan oko vrata i brade.",
+          "Izaberite čizme malo veće nego obično, da u njih stanu debele vunene čarape, a da ne ometaju cirkulaciju. Grejači za ruke i stopala, u rukavicama ili čizmama, mnogo pomažu u najhladnijim danima.",
         ], [
-          "Две пары перчаток: тонкие под низ и толстые сверху",
-          "Шерстяная шапка, закрывающая уши, и снуд",
-          "Толстые шерстяные носки и запасная пара",
-          "Зимние ботинки на толстой нескользящей подошве",
+          "Dva para rukavica: tanke unutrašnje i debele spoljne",
+          "Vunena kapa koja pokriva uši i grejač za vrat",
+          "Debele vunene čarape i jedan rezervni par",
+          "Čizme za sneg sa debelim đonom koji ne kliza",
         ]),
-        sec("Распространённые ошибки", [
-          "Многие надевают под низ хлопок, но хлопок впитывает пот и на улице вы мёрзнете ещё сильнее. Слишком тесная обувь — ещё одна частая ошибка: в ней ноги быстро немеют.",
-          "Другая ошибка — оставаться полностью закутанным в помещении или в машине, из-за чего вы потеете. Снимайте верхний слой, когда заходите в тепло, и надевайте его снова перед выходом.",
+        sec("Česte greške", [
+          "Mnogi ispod odeće nose pamuk, ali on zadržava znoj, pa vam je napolju još hladnije. Česta greška su i pretesne čizme, zbog kojih stopala brzo utrnu.",
+          "Greška je i ostati potpuno utopljen u zatvorenom prostoru ili u kolima, jer se tako preznojite. Skinite spoljni sloj čim uđete na toplo i ponovo ga obucite pre nego što izađete.",
         ]),
-        sec("Где купить экипировку", [
-          "Термобельё и пуховик можно купить до отъезда, но зимние ботинки и специальные перчатки порой проще найти в более холодных регионах. Некоторые туроператоры помогают взять зимнюю одежду напрокат.",
-          "Перед поездкой англо- или русскоговорящий гид может прислать вам список вещей, составленный под ваш маршрут. Так вы не возьмёте лишнего и не забудете ничего важного.",
+        sec("Gde kupiti opremu", [
+          "Termo veš i perjanu jaknu možete kupiti pre polaska, dok je čizme za sneg i specijalne rukavice ponekad lakše naći u hladnijim krajevima. Pojedini organizatori putovanja mogu da vam pomognu da iznajmite zimsku opremu.",
+          "Vodič koji govori engleski ili ruski može pre puta da vam pošalje spisak stvari prilagođen vašem planu puta. Tako nećete poneti previše niti zaboraviti nešto važno.",
         ]),
       ],
     },
@@ -548,35 +548,35 @@ export const PART_3: DemoPost[] = [
         ]),
       ],
     },
-    ru: {
-      title: "SIM-карты, оплата и наличные в России: практические советы",
-      excerpt: "Если заранее решить вопросы с SIM-картой, способами оплаты и наличными, поездка по Сибири пройдёт гораздо спокойнее. Общие советы, которые помогут вам чувствовать себя уверенно.",
-      coverAlt: "Небольшой прилавок на сибирском рынке с рукописными ценниками и наличными деньгами",
+    sr: {
+      title: "SIM kartice, plaćanje i gotovina u Rusiji: praktični saveti",
+      excerpt: "Ako pre dolaska u Sibir rešite pitanje SIM kartice, načina plaćanja i gotovine, putovanje će proteći mnogo lakše. Opšti saveti uz koje ćete sve držati pod kontrolom.",
+      coverAlt: "Mala pijačna tezga u Sibiru s rukom ispisanim cenama i gotovinom",
       sections: [
-        sec("SIM-карты и интернет", [
-          "Местная SIM-карта — самый удобный способ оставаться на связи на протяжении всей поездки. Для регистрации обычно нужно прийти с паспортом в официальный салон оператора связи.",
-          "В городах связь хорошая, но в поездах, на берегах Байкала и в горах Алтая она может пропадать. Загрузите офлайн-карты и приложение-переводчик, прежде чем покинуть зону с хорошим покрытием.",
+        sec("SIM kartice i internet", [
+          "Lokalna SIM kartica je najjednostavniji način da budete na mreži tokom celog puta. Za registraciju je obično potrebno da ponesete pasoš u zvaničnu prodavnicu operatera.",
+          "U gradovima je signal dobar, ali u vozovima, oko Bajkala ili na planinama Altaja može da bude nestabilan. Preuzmite oflajn mape i aplikaciju za prevođenje pre nego što napustite područja s dobrom pokrivenošću.",
         ], [
-          "Покупайте SIM-карту в официальном салоне, возьмите с собой паспорт",
-          "Загрузите офлайн-карты для каждого региона",
-          "Установите приложение-переводчик с офлайн-режимом",
+          "SIM karticu kupite u zvaničnoj prodavnici i ponesite pasoš",
+          "Preuzmite oflajn mape za svaki region",
+          "Instalirajte aplikaciju za prevođenje koja radi oflajn",
         ]),
-        sec("Оплата банковской картой", [
-          "Многие банковские карты, выпущенные за рубежом, могут не работать для платежей в России. Перед поездкой свяжитесь со своим банком и узнайте у гида, какие способы оплаты доступны на данный момент.",
-          "Ситуация может меняться со временем, поэтому не полагайтесь на один-единственный способ. Если у вас есть хотя бы два варианта, вы будете чувствовать себя спокойнее.",
+        sec("Plaćanje karticom", [
+          "Mnoge bankovne kartice izdate u inostranstvu možda neće raditi u Rusiji. Pre puta kontaktirajte svoju banku i pitajte vodiča koji su načini plaćanja trenutno dostupni.",
+          "Situacija se vremenom može promeniti, pa se ne oslanjajte samo na jedan način plaćanja. S bar dve opcije bićete mirniji.",
         ]),
-        sec("Наличные по-прежнему важны", [
-          "Наличные пригодятся на рынках, в небольших лавках, в отдалённых туристических местах и при покупке сувениров. В таких местах, как Ольхон или горы Алтая, снять деньги может быть непросто.",
-          "Меняйте деньги только в банках или официальных обменных пунктах и сохраняйте чеки. Курсы и правила часто меняются, поэтому перед поездкой проверьте самую свежую информацию.",
+        sec("Gotovina je i dalje važna", [
+          "Gotovina dobro dođe na pijacama, malim tezgama, u udaljenim turističkim mestima i za suvenire. Na mestima kao što su Oljhon ili planine Altaja podizanje novca nije uvek jednostavno.",
+          "Novac menjajte samo u bankama ili zvaničnim menjačnicama i čuvajte potvrde. Kursevi i pravila se često menjaju, pa pre puta proverite najnovije informacije.",
         ], [
-          "Берите мелкие купюры для рынков и лавок",
-          "Меняйте деньги только в официальных пунктах",
-          "Разделите наличные: не храните всё в одном кошельке",
-          "Сохраняйте чеки об обмене валюты",
+          "Nosite sitne novčanice za pijace i tezge",
+          "Novac menjajte samo na zvaničnim mestima",
+          "Podelite gotovinu, ne držite sve u jednom novčaniku",
+          "Čuvajte potvrde o zameni novca",
         ]),
-        sec("Как защитить свои финансы в поездке", [
-          "Не носите с собой все деньги во время экскурсий, часть оставьте в сейфе отеля. Следите за сумками в людных местах, таких как вокзалы и рынки.",
-          "Сохраните номер экстренной связи вашего банка и телефон гида и в телефоне, и на бумаге. Если что-то пойдёт не так, англо- или русскоговорящий гид поможет быстро решить проблему.",
+        sec("Kako da vaš novac bude bezbedan", [
+          "Ne nosite sav novac sa sobom u razgledanje, deo ostavite u hotelskom sefu. Pazite na torbe na mestima gde je gužva, kao što su stanice i pijace.",
+          "Broj banke za hitne slučajeve i broj svog vodiča sačuvajte i u telefonu i na papiru. Ako nešto pođe naopako, vodič koji govori engleski ili ruski može da vam pomogne da to brzo rešite.",
         ]),
       ],
     },
@@ -621,36 +621,36 @@ export const PART_3: DemoPost[] = [
         ]),
       ],
     },
-    ru: {
-      title: "Бурятская кухня у Байкала: блюда, которые стоит попробовать",
-      excerpt: "От горячих бууз до солёного молочного чая и омуля — бурятская кухня хранит вкусы степи. Что заказать и как есть по-местному.",
-      coverAlt: "Тарелка дымящихся бууз и чашка молочного чая в бурятской кафешке",
+    sr: {
+      title: "Burjatska hrana oko Bajkala: jela koja morate probati",
+      excerpt: "Od vrelih buuza do slanog čaja s mlekom i omulja, burjatska kuhinja nosi ukuse stepe. Šta naručiti i kako se to jede na lokalni način.",
+      coverAlt: "Tanjir vrelih buuza i čaj s mlekom u burjatskom kafeu",
       sections: [
-        sec("Немного о бурятской кухне", [
-          "Буряты — коренной народ, живущий вокруг Байкала, чья культура близка к монгольской. Их кухня отражает кочевое наследие: в ней много баранины, говядины и молочных продуктов.",
-          "Блюда, как правило, простые, сытные и калорийные, чтобы помогать переносить долгие зимы. Многие из них легко понравятся тем, кто пробует их впервые, особенно паровые пельмени.",
+        sec("O burjatskoj kuhinji", [
+          "Burjati su starosedelački narod koji živi oko Bajkalskog jezera, a njihova kultura je bliska mongolskoj. Hrana odražava nomadsko nasleđe, s mnogo ovčetine, govedine i mlečnih proizvoda.",
+          "Jela su uglavnom jednostavna, obilna i kalorična, kako bi se lakše podnele duge zime. Mnoga će se dopasti i onima koji ih probaju prvi put, naročito knedle kuvane na pari.",
         ]),
-        sec("Блюда, которые стоит попробовать", [
-          "Буузы, или позы, — это пельмени, приготовленные на пару, с начинкой из рубленого мяса, маленьким отверстием сверху и горячим бульоном внутри. Правильно есть их так: взять буузу рукой, откусить небольшой кусочек и сначала выпить бульон.",
-          "Помимо бууз, попробуйте суп из баранины, жареные хушуры и байкальского омуля. Бурятский молочный чай слегка солёный, и его обычно подают к еде.",
+        sec("Jela koja morate probati", [
+          "Buuzi, koje zovu i pozi, jesu knedle na pari punjene mlevenim mesom, s malim otvorom na vrhu i vrelim sokom unutra. Pravilno se jedu tako što knedlu uzmete u ruku, malo zagrizete i prvo ispijete sok.",
+          "Osim buuza, probajte supu od ovčetine, pržene hušure i bajkalskog omulja. Burjatski čaj s mlekom je blago slan i obično se služi uz jelo.",
         ], [
-          "Буузы — сочные паровые мясные пельмени",
-          "Хушуры — жареные пирожки с мясом",
-          "Суп из баранины с зеленью",
-          "Копчёный или запечённый омуль",
-          "Солёный бурятский молочный чай",
+          "Buuzi – sočne knedle s mesom kuvane na pari",
+          "Hušuri – pržena testa s mesom",
+          "Supa od ovčetine sa začinskim biljem",
+          "Dimljeni ili grilovani omulj",
+          "Slani burjatski čaj s mlekom",
         ]),
-        sec("Где поесть", [
-          "В Иркутске и Улан-Удэ много бурятских заведений: от простых столовых до ресторанов в традиционном стиле. На Ольхоне гостевые дома нередко предлагают домашние обеды с местными блюдами.",
-          "Выбирайте места, где в обеденное время много местных жителей: там обычно вкусные буузы по справедливой цене. Гид может посоветовать проверенные заведения, чтобы вы ели без опасений.",
+        sec("Gde jesti", [
+          "U Irkutsku i Ulan-Udeu ima mnogo mesta s burjatskom hranom, od jednostavnih menzi do restorana s tradicionalnim enterijerom. Na Oljhonu se u pansionima često služe domaći obroci s lokalnim jelima.",
+          "Tražite mesta koja su u vreme ručka puna meštana, jer tamo obično imaju odlične buuze po pristupačnim cenama. Vodič može da vam preporuči proverene adrese, pa ćete jesti bez brige.",
         ], [
-          "Бурятские кафе в Иркутске и Улан-Удэ",
-          "Домашние обеды в гостевых домах на Ольхоне",
-          "Точки с буузами, в обед полные местных жителей",
+          "Burjatski restorani u Irkutsku i Ulan-Udeu",
+          "Domaći obroci u pansionima na Oljhonu",
+          "Mali lokali s buuzima, puni meštana u vreme ručka",
         ]),
-        sec("Советы тем, кто пробует впервые", [
-          "У баранины особый вкус, поэтому, если вы к нему не привыкли, выбирайте начинку из говядины или смешанную. Овощей в блюдах обычно немного, поэтому закажите салат или возьмите с собой фрукты.",
-          "Если вам предлагают молочный чай или угощение в бурятском доме, принимайте их обеими руками в знак уважения. Попробовать что-то новое — прекрасный способ лучше понять культуру места, которое вы посещаете.",
+        sec("Saveti za one koji prvi put probaju", [
+          "Ovčetina ima izražen ukus, pa ako niste navikli na nju, birajte govedinu ili mešani fil. Uz obroke obično ima malo povrća, zato naručite salatu ili ponesite voće.",
+          "Kada vam u burjatskoj kući ponude čaj s mlekom ili hranu, prihvatite ih obema rukama u znak poštovanja. Probati nešto novo divan je način da razumete kulturu u koju ste došli.",
         ]),
       ],
     },

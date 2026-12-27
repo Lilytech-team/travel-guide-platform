@@ -1,5 +1,5 @@
 /**
- * Kiểu dữ liệu bài demo song ngữ Anh – Nga. Mỗi phần (part-1..4) một nhóm bài.
+ * Kiểu dữ liệu bài demo song ngữ Anh – Serbia. Mỗi phần (part-1..4) một nhóm bài.
  * `photoKey` là slug cũ (tiếng Việt) dùng để tra ảnh trong scripts/demo-photos.ts.
  */
 
@@ -15,7 +15,7 @@ export type DemoPost = {
   status: "published" | "draft" | "pending";
   views: number;
   en: DemoLocaleContent;
-  ru: DemoLocaleContent;
+  sr: DemoLocaleContent;
 };
 
 export function sec(heading: string, paragraphs: string[], bullets?: string[]): DemoSection {

@@ -12,7 +12,7 @@ import { PostEditor, withKeys, withoutKeys } from "./post-editor";
 
 const LOCALE_OPTIONS: { value: Locale; label: string }[] = [
   { value: "en", label: "Tiếng Việt" },
-  { value: "ru", label: "Tiếng Anh" },
+  { value: "sr", label: "Tiếng Anh" },
 ];
 
 const EMPTY_BODY: PostContentBlock[] = [{ type: "text", html: "" }];
@@ -34,12 +34,12 @@ export function ContentPageForm({ initial }: { initial: ContentPageEdit }) {
   const router = useRouter();
   const formId = useId();
   const [locale, setLocale] = useState<Locale>("en");
-  const english = locale === "ru";
+  const english = locale === "sr";
   const [title, setTitle] = useState(initial.title);
   const [blocks, setBlocks] = useState(() => withKeys(initial.content.length ? initial.content : EMPTY_BODY));
-  const [enTitle, setEnTitle] = useState(initial.ru.title);
+  const [enTitle, setEnTitle] = useState(initial.sr.title);
   const [enBlocks, setEnBlocks] = useState(() =>
-    withKeys(initial.ru.content.length ? initial.ru.content : EMPTY_BODY),
+    withKeys(initial.sr.content.length ? initial.sr.content : EMPTY_BODY),
   );
   const [visible, setVisible] = useState(initial.visible);
   const [busy, setBusy] = useState(false);
@@ -74,7 +74,7 @@ export function ContentPageForm({ initial }: { initial: ContentPageEdit }) {
     const response = await fetch(`/api/admin/pages/${initial.slug}`, {
       method: "PUT",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ title, content, visible, ru: { title: enTitle, content: withoutKeys(enBlocks) } }),
+      body: JSON.stringify({ title, content, visible, sr: { title: enTitle, content: withoutKeys(enBlocks) } }),
     }).catch(() => null);
     setBusy(false);
     if (!response?.ok) {

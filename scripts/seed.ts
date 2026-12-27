@@ -74,7 +74,7 @@ async function seedAdmin() {
 
 /**
  * Chuyên mục = trang đích "điểm đến" (/category/<slug>), tiếng Anh kèm bản tiếng
- * Nga (danh sách ở scripts/demo-posts). Sửa trong trang quản trị "Quản lý chuyên mục".
+ * Serbia (danh sách ở scripts/demo-posts). Sửa trong trang quản trị "Quản lý chuyên mục".
  */
 async function seedCategories() {
   const rows = await db
@@ -85,7 +85,7 @@ async function seedCategories() {
         slug: c.slug,
         name: c.name,
         description: c.description,
-        ru: c.ru,
+        sr: c.sr,
         position,
       })),
     )

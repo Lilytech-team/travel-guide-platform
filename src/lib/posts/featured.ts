@@ -75,7 +75,7 @@ export async function listFeaturedPosts(locale: Locale = "en"): Promise<Featured
   const ids = await getFeaturedPostIds();
   const published = eq(post.status, "published");
   const query = db
-    .select({ id: post.id, slug: post.slug, title: post.title, ru: post.ru, cover: post.cover, author: user.name })
+    .select({ id: post.id, slug: post.slug, title: post.title, sr: post.sr, cover: post.cover, author: user.name })
     .from(post)
     .leftJoin(user, eq(user.id, post.authorId));
   const selected = ids.length
@@ -94,7 +94,7 @@ export async function listFeaturedPosts(locale: Locale = "en"): Promise<Featured
   ]);
   return rows.map((row) => ({
     key: row.id,
-    title: translate(locale, { title: row.title }, row.ru).title,
+    title: translate(locale, { title: row.title }, row.sr).title,
     author: row.author ?? brandName,
     image: row.cover || defaultCover || FALLBACK_COVER,
     href: postHref(row.slug),

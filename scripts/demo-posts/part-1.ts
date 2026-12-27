@@ -45,39 +45,39 @@ export const PART_1: DemoPost[] = [
         ]),
       ],
     },
-    ru: {
-      title: "Голубой лёд Байкала: полное руководство на февраль–март",
-      excerpt: "Голубой лёд Байкала прекраснее всего с середины февраля до середины марта. Когда и куда ехать и как вести себя безопасно на замёрзшем озере.",
-      coverAlt: "Прозрачный голубой лёд Байкала с длинными трещинами, сверкающими на солнце",
+    sr: {
+      title: "Plavi led Bajkala: kompletan vodič za februar i mart",
+      excerpt: "Plavi led Bajkalskog jezera najlepši je od sredine februara do sredine marta. Saznajte kada i gde da odete i kako da budete bezbedni na zaleđenom jezeru.",
+      coverAlt: "Proziran plavi led na Bajkalskom jezeru sa dugim pukotinama koje blistaju na suncu",
       sections: [
-        sec("Почему лёд Байкала голубой?", [
-          "Байкал славится исключительно прозрачной водой, поэтому при замерзании лёд почти не содержит примесей. Свет, проходя сквозь толстый лёд, теряет красные тона, и остаётся характерный бирюзовый оттенок. Сильные ветры сметают снег, обнажая голый лёд, который блестит как стекло.",
-          "Длинные трещины, слои замёрзших пузырьков и ледяные глыбы, нагромождённые вдоль берега, создают пейзаж, которому трудно найти равных. Для многих путешественников это первый случай, когда они стоят на замёрзшем озере, широком, как море.",
+        sec("Zašto je led na Bajkalu plav?", [
+          "Bajkalsko jezero je poznato po izuzetno bistroj vodi, pa u ledu koji nastane kada zamrzne gotovo da nema nečistoća. Dok prolazi kroz debeo led, svetlost gubi crvene tonove i ostaje ona prepoznatljiva tirkizna boja. Jaki vetrovi raznose sneg i otkrivaju goli led koji se sija kao staklo.",
+          "Duge pukotine, slojevi zaleđenih mehurića i ledene ploče nagomilane duž obale stvaraju prizor kakav je teško naći bilo gde drugde. Mnogi posetioci ovde prvi put u životu stoje na zaleđenom jezeru prostranom poput mora.",
         ]),
-        sec("Лучшее время для голубого льда", [
-          "Лёд обычно толще и прозрачнее всего с середины февраля до середины марта. В январе очень холодно, и поверхность ещё может быть покрыта снегом, а к концу марта лёд в некоторых местах начинает слабеть.",
-          "Условия меняются из года в год, поэтому планируйте поездку гибко и заранее узнавайте у гида о реальном состоянии льда. В солнечные безветренные дни цвета для фотографий получаются самыми глубокими.",
+        sec("Kada je najbolje videti plavi led", [
+          "Led je obično najdeblji i najprozirniji od sredine februara do sredine marta. Januar je izuzetno hladan, a površina ume da bude još pod snegom, dok krajem marta led na pojedinim mestima počinje da slabi.",
+          "Uslovi se razlikuju od godine do godine, zato ostavite prostora za izmene u planu i pre polaska pitajte vodiča kakvo je stvarno stanje leda. Boje su na fotografijama najdublje za sunčanih dana bez vetra.",
         ], [
-          "Середина февраля – середина марта: толстый прозрачный лёд и много солнечных дней",
-          "Январь: очень холодно, лёд может быть ещё под снегом",
-          "Конец марта: безопасность льда необходимо тщательно проверять",
+          "Od sredine februara do sredine marta: debeo, proziran led i mnogo sunca",
+          "Januar: veoma hladno, led može još biti pod snegom",
+          "Kraj marta: bezbednost leda mora se pažljivo proveriti",
         ]),
-        sec("Лучшие места для голубого льда", [
-          "Район острова Ольхон, особенно пролив Малое Море, известен прозрачным льдом и ледяными пещерами под прибрежными скалами. Ближе к Иркутску удобным вариантом станет Листвянка, если времени у вас немного.",
-          "Ольхон выглядит более диким и предлагает необычные пейзажи, а до Листвянки проще добраться, и там больше сервиса. Точный маршрут стоит согласовать с местным гидом, который знает, какие участки льда безопасны именно на этой неделе.",
+        sec("Najbolja mesta za plavi led", [
+          "Okolina ostrva Oljhon, a posebno moreuz Malo more, poznata je po prozirnom ledu i ledenim pećinama ispod priobalnih litica. Ako imate malo vremena, Listvjanka je praktičan izbor jer je bliža Irkutsku.",
+          "Oljhon je divljiji i nudi neobičnije prizore, dok se do Listvjanke lakše stiže i u njoj ima više sadržaja. Tačnu maršrutu dogovorite sa lokalnim vodičem, koji zna koji su delovi leda te sedmice bezbedni.",
         ], [
-          "Остров Ольхон и пролив Малое Море",
-          "Мыс Хобой на севере Ольхона",
-          "Листвянка недалеко от Иркутска",
-          "Ледяные пещеры под прибрежными скалами",
+          "Ostrvo Oljhon i moreuz Malo more",
+          "Rt Hoboj na severnom kraju Oljhona",
+          "Listvjanka, nadomak Irkutska",
+          "Ledene pećine ispod obalskih litica",
         ]),
-        sec("Безопасность на льду", [
-          "Даже если толщина льда составляет десятки сантиметров, на нём могут встречаться открытые трещины и тонкие участки из-за подводных течений. Никогда не ездите и не уходите далеко на озеро без местного сопровождающего.",
-          "Обувь с шипами помогает уверенно двигаться и не падать. Поездка в группе с англо- или русскоязычным гидом позволяет понять каждое указание по безопасности и просто наслаждаться видами.",
+        sec("Bezbednost na ledu", [
+          "Čak i kada je led debeo više desetina centimetara, na njemu može biti otvorenih pukotina i tankih mesta koja stvaraju podvodne struje. Nikada se ne udaljavajte po jezeru, ni kolima ni peške, bez nekoga ko poznaje kraj.",
+          "U obući sa šiljcima za led hodaćete sigurno i izbeći padove. Ako putujete u grupi sa vodičem koji govori engleski ili ruski, razumećete svako bezbednosno uputstvo i moći ćete opušteno da uživate u pogledu.",
         ], [
-          "Всегда следуйте маршрутам, рекомендованным местными жителями",
-          "Надевайте ботинки с шипами или съёмные ледоходы",
-          "Держите телефон во внутреннем кармане, чтобы батарея не разряжалась от холода",
+          "Uvek se držite pravaca koje preporučuju meštani",
+          "Nosite čizme sa šiljcima ili navlake protiv klizanja",
+          "Držite telefon u unutrašnjem džepu da hladnoća ne isprazni bateriju",
         ]),
       ],
     },
@@ -120,34 +120,34 @@ export const PART_1: DemoPost[] = [
         ]),
       ],
     },
-    ru: {
-      title: "Остров Ольхон и скала Шаманка: священное сердце Байкала",
-      excerpt: "Ольхон – самый большой остров на Байкале, где находится священная скала Шаманка. Как добраться, где остановиться и что необходимо уважать.",
-      coverAlt: "Двуглавая скала Шаманка, поднимающаяся из вод Байкала возле посёлка Хужир на Ольхоне",
+    sr: {
+      title: "Ostrvo Oljhon i Šamanska stena: sveto srce Bajkala",
+      excerpt: "Oljhon je najveće ostrvo na Bajkalskom jezeru i dom svete Šamanske stene. Kako stići, gde odsesti i šta treba poštovati.",
+      coverAlt: "Šamanska stena sa dva vrha izdiže se iz Bajkalskog jezera kod sela Hužir na Oljhonu",
       sections: [
-        sec("Ольхон – самый большой остров Байкала", [
-          "Ольхон расположен у западного берега Байкала и является крупнейшим островом озера: здесь сочетаются степи, сосновые леса, песчаные дюны и скалы. Сухой и солнечный климат делает его непохожим на остальную часть региона.",
-          "Хужир – главный посёлок острова, с гостевыми домами, кафе и точками отправления большинства экскурсий. Дороги в основном грунтовые, поэтому путешественники обычно передвигаются на внедорожных микроавтобусах с местными водителями.",
+        sec("Oljhon – najveće ostrvo na Bajkalu", [
+          "Oljhon leži uz zapadnu obalu Bajkala i najveće je ostrvo na jezeru. Na njemu se smenjuju stepa, borova šuma, peščane dine i litice, a zbog suve i sunčane klime sasvim se razlikuje od ostatka oblasti.",
+          "Hužir je glavno selo na ostrvu, sa pansionima i kafićima, i odatle kreće većina tura. Putevi su uglavnom zemljani, pa se posetioci obično voze terenskim kombijima sa lokalnim vozačima.",
         ]),
-        sec("Скала Шаманка и культура бурят", [
-          "Скала Шаманка – двуглавая скала, вдающаяся в озеро прямо рядом с Хужиром. Это одно из самых священных мест для бурят и для коренных верований Прибайкалья.",
-          "Вы увидите деревянные столбы, увитые разноцветными лентами, которые называются сэргэ и символизируют молитвы. Говорите тихо, не поднимайтесь на скалу и не завязывайте и не снимайте ленты, если не понимаете их значения.",
+        sec("Šamanska stena i burjatska kultura", [
+          "Šamanska stena, ili Šamanka, jeste stena sa dva vrha koja zadire u jezero odmah pored Hužira. To je jedno od najsvetijih mesta za Burjate i za starosedelačka verovanja oko Bajkala.",
+          "Videćete drvene stubove obmotane šarenim trakama, takozvane serge, koji predstavljaju molitve. Govorite tiho, ne penjite se na stenu i ne vezujte niti skidajte trake ako ne znate šta znače.",
         ], [
-          "Не взбирайтесь на священную скалу",
-          "Не оставляйте мусор и посторонние предметы",
-          "Спрашивайте разрешения, прежде чем фотографировать обряды или местных жителей",
+          "Ne penjite se na svetu stenu",
+          "Ne ostavljajte ni otpatke ni predmete za sobom",
+          "Pitajte pre nego što fotografišete obrede ili meštane",
         ]),
-        sec("Поездка на север острова и мыс Хобой", [
-          "Поездка на север Ольхона занимает почти целый день с остановками у отвесных скал, на пляжах и на высоких смотровых площадках над озером. Конечная точка – мыс Хобой, откуда водная гладь простирается до горизонта.",
-          "На обед обычно подают уху, приготовленную на открытом воздухе: просто, но согревает. Зимой по этому же маршруту можно увидеть голубой лёд и ледяные пещеры, если позволяют условия.",
+        sec("Severna tura i rt Hoboj", [
+          "Tura po severu Oljhona traje veći deo dana, sa zaustavljanjima kod strmih litica, na plažama i visokim vidikovcima iznad jezera. Završava se na rtu Hoboj, odakle se voda pruža sve do horizonta.",
+          "Za ručak se obično služi riblja čorba skuvana na otvorenom, jednostavna, ali okrepljujuća. Zimi ista ruta, kada uslovi dozvole, može da vodi do plavog leda i ledenih pećina.",
         ], [
-          "Мыс Хобой на северной оконечности острова",
-          "Скалы Три Брата",
-          "Дюны и сосновый лес вдоль берега",
+          "Rt Hoboj na severnom kraju ostrva",
+          "Litice Tri brata",
+          "Dine i borova šuma duž obale",
         ]),
-        sec("Где остановиться и как добраться", [
-          "От Иркутска нужно несколько часов ехать на машине, затем летом переправляться на пароме, а в разгар зимы ехать по ледовой переправе. В межсезонье, когда лёд только встаёт или тает, доступ на остров может быть ограничен.",
-          "Остановитесь как минимум на две ночи, чтобы не спешить и успеть увидеть закат у Шаманки. Расписание парома, состояние ледовой переправы и размещение лучше уточнить у гида незадолго до поездки.",
+        sec("Gde odsesti i kako stići", [
+          "Iz Irkutska se vozi nekoliko sati, a zatim leti prelazi trajektom, odnosno usred zime ledenim putem. U prelaznim sedmicama, kada se led stvara ili topi, pristup ostrvu može biti ograničen.",
+          "Ostanite bar dve noći da ne biste žurili i da biste dočekali zalazak sunca kod Šamanke. Neposredno pre puta proverite sa vodičem red vožnje trajekta, stanje ledenog puta i smeštaj.",
         ]),
       ],
     },
@@ -191,35 +191,35 @@ export const PART_1: DemoPost[] = [
         ]),
       ],
     },
-    ru: {
-      title: "Листвянка: посёлок на Байкале, ближайший к Иркутску",
-      excerpt: "Примерно в часе езды от Иркутска находится Листвянка – самый простой способ добраться до Байкала. Что посмотреть, что попробовать и как добраться.",
-      coverAlt: "Летний берег в Листвянке с деревянными домами и покрытыми сосновым лесом холмами",
+    sr: {
+      title: "Listvjanka: selo na Bajkalu najbliže Irkutsku",
+      excerpt: "Listvjanka je na oko sat vremena vožnje od Irkutska i najlakši je put do Bajkalskog jezera. Šta videti, šta probati i kako stići.",
+      coverAlt: "Letnja obala u Listvjanki sa drvenim kućama i brdima obraslim borovima",
       sections: [
-        sec("Почему стоит заглянуть в Листвянку?", [
-          "Листвянка расположена недалеко от места, где Ангара вытекает из Байкала, примерно в 70 км от Иркутска. Это идеальный вариант, если у вас всего один день или вы хотите впервые увидеть озеро перед поездкой на Ольхон.",
-          "Небольшой посёлок протянулся вдоль берега: деревянные дома, рыбный рынок и тропы, ведущие в холмы. Здесь многолюднее, чем в других местах, но ранним утром всё равно удивительно тихо.",
+        sec("Zašto posetiti Listvjanku?", [
+          "Listvjanka se nalazi blizu mesta gde reka Angara ističe iz Bajkalskog jezera, oko 70 km od Irkutska. Idealna je ako imate samo jedan dan ili želite prvi susret sa jezerom pre odlaska na Oljhon.",
+          "Malo selo se proteže duž obale, sa drvenim kućama, ribljom pijacom i stazama koje vode u brda. Ovde ume da bude veća gužva nego na drugim mestima, ali su rana jutra i dalje divno tiha.",
         ]),
-        sec("Главные достопримечательности", [
-          "Байкальский музей знакомит с уникальной экосистемой озера, в том числе с нерпой – пресноводным тюленем, который водится только на Байкале. Оттуда можно подняться на канатной дороге или пешком к камню Черского и увидеть панораму того места, где начинается Ангара.",
-          "Небольшая деревянная церковь Святителя Николая и рыбный рынок также заслуживают остановки. Летом можно прокатиться на лодке вдоль берега, а зимой, когда лёд безопасен, – прогуляться по льду у берега.",
+        sec("Glavne znamenitosti", [
+          "Bajkalski muzej predstavlja jedinstveni ekosistem jezera, uključujući nerpu, slatkovodnu foku koja živi samo u Bajkalu. Odatle se žičarom ili peške popnite do Kamena Čerskog, sa kojeg se pruža panoramski pogled na mesto gde počinje Angara.",
+          "Vredi svratiti i do male drvene crkve Svetog Nikole i do riblje pijace. Leti možete brodom da obiđete obalu, a zimi da prošetate po ledu blizu obale kada postane bezbedno.",
         ], [
-          "Байкальский музей и нерпы",
-          "Смотровая площадка на камне Черского",
-          "Деревянная церковь Святителя Николая",
-          "Копчёный омуль на рыбном рынке",
+          "Bajkalski muzej i foke nerpe",
+          "Vidikovac Kamen Čerskog",
+          "Drvena crkva Svetog Nikole",
+          "Dimljeni omulj na ribljoj pijaci",
         ]),
-        sec("Что попробовать", [
-          "Обязательно стоит попробовать омуля – рыбу, эндемичную для Байкала, которую продают горячего и холодного копчения. Купите её на рынке, добавьте чёрный хлеб и горячий чай – получится лёгкая трапеза.",
-          "В кафе на берегу подают уху, пельмени и привычные блюда русской кухни. Если копчёная рыба покажется слишком солёной, попросите гида посоветовать что-нибудь помягче.",
+        sec("Šta probati", [
+          "Obavezno probajte omulj, endemsku bajkalsku ribu koja se prodaje toplo ili hladno dimljena. Kupite je na pijaci, dodajte crni hleb i topao čaj i eto laganog obroka.",
+          "U kafićima uz jezero služe se riblja čorba, pelmeni i poznata ruska jela. Ako vam je dimljena riba preslana, zamolite vodiča da vam predloži nešto blaže.",
         ]),
-        sec("Как добраться и когда ехать", [
-          "Из Иркутска можно доехать на автобусе, такси или на частном автомобиле в рамках экскурсии, заехав по пути в музей «Тальцы». Летом по Ангаре могут ходить суда на подводных крыльях – всё зависит от года.",
-          "Лето подходит для пеших прогулок и любования синей водой, а зима дарит лёд и заснеженные пейзажи. Перед поездкой уточните у гида актуальное расписание транспорта.",
+        sec("Kako stići i kada ići", [
+          "Iz Irkutska možete autobusom, taksijem ili privatnim turističkim vozilom, uz usputno zaustavljanje u muzeju Taljci. Leti Angarom ponekad saobraćaju i hidrogliseri, zavisno od godine.",
+          "Leto je pravo vreme za planinarenje i pogled na plavu vodu, dok zima donosi led i snežne pejzaže. Pre polaska proverite sa vodičem aktuelne redove vožnje.",
         ], [
-          "Поездка на один день из Иркутска",
-          "Совмещение с музеем «Тальцы»",
-          "Ночёвка, чтобы встретить рассвет над озером",
+          "Jednodnevni izlet iz Irkutska",
+          "Spojite ga sa posetom muzeju Taljci",
+          "Prespavajte da biste dočekali izlazak sunca nad jezerom",
         ]),
       ],
     },
@@ -262,34 +262,34 @@ export const PART_1: DemoPost[] = [
         ]),
       ],
     },
-    ru: {
-      title: "Кругобайкальская железная дорога: неспешный поезд вдоль Байкала",
-      excerpt: "Кругобайкальская железная дорога следует вдоль южного берега Байкала через десятки тоннелей и старинных каменных мостов – запоминающийся день на медленном поезде для любителей истории и природы.",
-      coverAlt: "Поезд на арочном каменном мосту на южном берегу Байкала",
+    sr: {
+      title: "Kružnobajkalska železnica: sporim vozom duž Bajkala",
+      excerpt: "Kružnobajkalska pruga prati južnu obalu Bajkalskog jezera kroz desetine tunela i preko starih kamenih mostova. Dan u sporom vozu dugo će pamtiti svi koji vole istoriju i prirodu.",
+      coverAlt: "Voz prelazi preko kamenog mosta sa lukovima na južnoj obali Bajkalskog jezera",
       sections: [
-        sec("Железная дорога с богатой историей", [
-          "Кругобайкальская железная дорога была построена в начале XX века как часть Транссибирской магистрали вдоль южного берега Байкала. Из-за крутых скал на ней множество тоннелей, виадуков и каменных подпорных стен.",
-          "После того как главный ход перенесли, Кругобайкальская дорога стала веткой и сегодня в основном обслуживает туристов. Многие называют её музеем под открытым небом русской железнодорожной инженерии.",
+        sec("Pruga puna istorije", [
+          "Kružnobajkalska železnica izgrađena je početkom 20. veka kao deo transsibirske trase duž južne obale Bajkala. Zbog strmih litica na njoj ima izuzetno mnogo tunela, vijadukta i kamenih potpornih zidova.",
+          "Kada je glavna pruga izmeštena, Kružnobajkalska je postala sporedni krak i danas služi uglavnom turistima. Mnogi je nazivaju muzejom ruskog železničkog graditeljstva na otvorenom.",
         ]),
-        sec("На борту туристического поезда", [
-          "Поезд идёт медленно и часто останавливается, чтобы пассажиры могли сфотографироваться, пройтись по тоннелям или искупаться летом. Скалы с одной стороны и глубокая синяя вода с другой – пейзаж меняется весь день.",
-          "Поездка обычно занимает почти целый день, поэтому возьмите перекус, воду и куртку: ветер с озера прохладный. Расписание и тип поездов зависят от сезона, поэтому заранее уточните их у гида.",
+        sec("U turističkom vozu", [
+          "Voz ide polako i često staje, pa putnici mogu da fotografišu, prošetaju kroz tunele ili se leti okupaju. Sa jedne strane su litice, sa druge duboka plava voda, i prizori se smenjuju čitavog dana.",
+          "Putovanje obično traje veći deo dana, zato ponesite užinu, vodu i jaknu, jer je vetar sa jezera hladan. Red vožnje i tip voza zavise od sezone, pa ih unapred proverite sa vodičem.",
         ], [
-          "Возьмите ветровку, даже летом",
-          "Захватите перекус и питьевую воду",
-          "Садитесь со стороны озера, чтобы лучше видеть пейзажи",
+          "Ponesite vetrovku, čak i leti",
+          "Spakujte užinu i vodu za piće",
+          "Sedite na stranu okrenutu jezeru zbog najlepšeg pogleda",
         ]),
-        sec("Как сочетать с другими остановками", [
-          "Маршрут обычно соединяет район Слюдянки с портом Байкал, расположенным напротив Листвянки по другую сторону истока Ангары. Можно добавить паром до Листвянки или пешую прогулку возле Слюдянки, чтобы посмотреть на озеро сверху.",
-          "В программе на 5–7 дней день на Кругобайкальской дороге – отличная смена ритма. Гид поможет выбрать направление, которое лучше всего подходит к расписанию поездов и пересадок.",
+        sec("Šta još možete da obiđete usput", [
+          "Pruga obično povezuje okolinu Sljudjanke sa Port Bajkalom, koji se nalazi preko puta Listvjanke, na drugoj strani ušća Angare. Možete dodati i vožnju trajektom do Listvjanke ili pešačenje u okolini Sljudjanke, odakle se jezero vidi sa visine.",
+          "U planu puta od 5–7 dana, dan na Kružnobajkalskoj pruzi prijatna je promena ritma. Vodič vam može pomoći da izaberete smer koji se najbolje uklapa sa polascima vozova i presedanjima.",
         ], [
-          "Слюдянка и рыбный рынок у вокзала",
-          "Порт Байкал и паром до Листвянки",
-          "Каменистые пляжи на берегу для пикника",
+          "Sljudjanka i riblja pijaca na stanici",
+          "Port Bajkal i trajekt do Listvjanke",
+          "Kamenite plaže uz jezero za piknik",
         ]),
-        sec("Кому подойдёт эта поездка?", [
-          "Кругобайкальская дорога подойдёт фотографам, любителям истории и всем, кто хочет увидеть озеро с другого ракурса. Однако ходьба по щебню и через тёмные тоннели может оказаться тяжёлой для пожилых путешественников с ограниченной подвижностью.",
-          "Если вы едете с детьми, возьмите фонарик и обувь с хорошим сцеплением. Заранее узнайте про туалеты и длительные остановки, чтобы всей группе было комфортно.",
+        sec("Kome je namenjena?", [
+          "Kružnobajkalska železnica je pravi izbor za fotografe, ljubitelje istorije i sve koji žele da vide jezero iz drugog ugla. Ipak, hodanje po šljunku i kroz mračne tunele može biti naporno za starije putnike koji se teže kreću.",
+          "Ako putujete sa decom, ponesite baterijsku lampu i obuću koja ne kliza. Unapred se raspitajte o toaletima i dužim zaustavljanjima kako bi celoj grupi bilo udobno.",
         ]),
       ],
     },
@@ -335,37 +335,37 @@ export const PART_1: DemoPost[] = [
         ]),
       ],
     },
-    ru: {
-      title: "Байкал летом: впечатления, которые нельзя пропустить",
-      excerpt: "Летом Байкал кристально чистый, прохладный и залитый светом долгих дней. Каяки, пешие тропы и бодрящее купание – вот что стоит попробовать в первую очередь.",
-      coverAlt: "Чистая голубая вода Байкала у скалистого берега в солнечный летний день",
+    sr: {
+      title: "Bajkalsko jezero leti: doživljaji koje ne treba propustiti",
+      excerpt: "Leti je Bajkalsko jezero kristalno bistro i sveže, a dani su dugi i puni svetlosti. Od vožnje kajakom i pešačenja do osvežavajućeg kupanja, ovo su doživljaji koje najviše vredi isprobati.",
+      coverAlt: "Bistra plava voda Bajkalskog jezera uz kamenitu obalu za sunčanog letnjeg dana",
       sections: [
-        sec("Чем особенно хорошо лето на Байкале?", [
-          "С июня по август Байкал приобретает ярко-голубой прозрачный цвет, и на мелководье видны камешки на дне. Дни длинные, светло до позднего вечера, так что времени на исследования хватает.",
-          "Дневная температура приятная, но вода в озере холодная круглый год, а ночи на берегу бывают прохладными. Это также самый многолюдный сезон, поэтому жильё и транспорт лучше бронировать заранее.",
+        sec("Po čemu je leto na Bajkalu posebno?", [
+          "Od juna do avgusta Bajkal dobija blistavu, prozirnu plavu boju, a u plićaku se vide kamenčići na dnu. Dani su dugi, svetlo je do kasne večeri, pa imate dovoljno vremena za istraživanje.",
+          "Dnevne temperature su prijatne, ali je jezero hladno tokom cele godine, a noći uz obalu umeju da budu sveže. To je i vreme najveće gužve, zato smeštaj i prevoz rezervišite na vreme.",
         ]),
-        sec("Что стоит попробовать", [
-          "Пеший поход по участку Большой Байкальской тропы через сосновый лес и скалы – прекрасный способ увидеть озеро сверху. Прогулка на каяке или лодке вдоль берега приведёт вас в небольшие нетронутые бухты.",
-          "Не пропустите закат на Ольхоне и рискните окунуться в ледяную воду. Вечером уха у костра запомнится надолго.",
+        sec("Aktivnosti koje vredi isprobati", [
+          "Pešačenje deonicom Velike bajkalske staze, kroz borovu šumu i pored litica, divan je način da jezero vidite sa visine. Kajakom ili brodom duž obale stižete do malih, netaknutih uvala.",
+          "Ne propustite zalazak sunca na Oljhonu, a ako smete, nakratko se umočite u ledenu vodu. Riblja čorba uz logorsku vatru uveče teško se zaboravlja.",
         ], [
-          "Пройдите по Большой Байкальской тропе",
-          "Покатайтесь на каяке в тихих бухтах",
-          "Отправьтесь на лодке к острову или вдоль побережья",
-          "Быстрое купание в озере и баня",
-          "Встретьте закат на Ольхоне",
+          "Prepešačite deo Velike bajkalske staze",
+          "Veslajte kajakom po mirnim uvalama",
+          "Idite brodom do nekog ostrva ili duž obale",
+          "Kratko kupanje u jezeru, a zatim banja",
+          "Gledajte zalazak sunca na Oljhonu",
         ]),
-        sec("Что взять с собой летом", [
-          "Даже летом вам понадобятся лёгкая куртка, ветровка и тёплый слой одежды на вечер. Солнцезащитный крем, очки и шапка обязательны, потому что на берегу озера солнце сильное.",
-          "В некоторых лесных районах много комаров и других насекомых, поэтому захватите репеллент. Треккинговая обувь с хорошим сцеплением сделает передвижение по каменистым тропам безопаснее.",
+        sec("Šta spakovati za leto", [
+          "I leti će vam za večeri trebati laka jakna, vetrovka i nešto toplo. Krema za sunčanje, naočare za sunce i šešir ili kapa su neophodni, jer je sunce uz jezero jako.",
+          "U nekim šumskim predelima ima komaraca i drugih insekata, pa ponesite repelent. U planinarskim cipelama koje ne klizaju bićete bezbedniji na kamenitim stazama.",
         ], [
-          "Лёгкая куртка и ветровка",
-          "Солнцезащитный крем, шапка и очки",
-          "Средство от насекомых",
-          "Треккинговая обувь с хорошим сцеплением",
+          "Laka jakna i vetrovka",
+          "Krema za sunčanje, šešir i naočare za sunce",
+          "Repelent protiv insekata",
+          "Planinarske cipele koje ne klizaju",
         ]),
-        sec("Берегите Байкал", [
-          "Байкал – объект Всемирного наследия с хрупкой экосистемой. Выносите мусор в специально отведённые места, не пользуйтесь мылом у кромки воды и не срывайте редкие растения.",
-          "Выбор местных операторов, заботящихся об окружающей среде, – ещё один способ сохранить Байкал чистым для будущих поколений. Небольшие действия каждого путешественника складываются в реальные перемены.",
+        sec("Pomozite da se Bajkal sačuva", [
+          "Bajkalsko jezero je na listi svetske baštine i ima osetljiv ekosistem. Otpatke odlažite na predviđena mesta, ne koristite sapun uz samu vodu i ne berite retke biljke.",
+          "I izborom lokalnih organizatora koji brinu o životnoj sredini pomažete da Bajkal ostane netaknut za buduće generacije. Mali postupci svakog putnika zajedno prave veliku razliku.",
         ]),
       ],
     },
@@ -409,35 +409,35 @@ export const PART_1: DemoPost[] = [
         ]),
       ],
     },
-    ru: {
-      title: "Советы по фотографии на байкальском льду для начинающих",
-      excerpt: "Снимать голубой лёд Байкала нетрудно, если знать, когда выбирать время, какие ракурсы пробовать и как уберечь батареи от холода. Простые советы для эффектных зимних кадров.",
-      coverAlt: "Путешественник, присевший, чтобы сфотографировать замёрзшие пузырьки под льдом Байкала",
+    sr: {
+      title: "Kako fotografisati led na Bajkalu: vodič za početnike",
+      excerpt: "Plavi led Bajkala lako je fotografisati kada znate kada da snimate, koje uglove da isprobate i kako da baterije sačuvate od hladnoće. Jednostavni saveti za upečatljive zimske fotografije.",
+      coverAlt: "Putnik čuči i fotografiše zaleđene mehuriće ispod leda Bajkalskog jezera",
       sections: [
-        sec("Выбор времени и света", [
-          "Утреннее и вечернее солнце подчёркивает глубокие цвета льда, даёт длинные тени и прозрачный воздух. В полдень лёд бликует, поэтому лучше снимать детали, а не широкие пейзажи.",
-          "В облачные дни свет мягкий, он идеален для съёмки пузырьков и узоров на льду. Следите за прогнозом погоды вместе с гидом, чтобы выбрать лучший день для самых красивых мест.",
+        sec("Izbor vremena i svetla", [
+          "Sunce rano ujutru i kasno po podne ističe duboke boje leda, duge senke i kristalno čist vazduh. U podne led ume da blješti, pa se tada posvetite detaljima umesto širokim pejzažima.",
+          "Oblačni dani daju meko svetlo, idealno za zaleđene mehuriće i šare u ledu. Proverite prognozu sa vodičem i izaberite najbolji dan za najlepša mesta.",
         ]),
-        sec("Композиция и ракурсы", [
-          "Попробуйте опустить камеру вровень со льдом, чтобы трещины вели взгляд к горизонту. Для замёрзших пузырьков снимайте строго сверху вниз и закрывайте блики рукой или шапкой.",
-          "Человек в кадре помогает передать масштаб озера. Красная или жёлтая куртка эффектно выделяется на фоне голубого льда и белого снега.",
+        sec("Kompozicija i uglovi", [
+          "Spustite aparat do samog leda tako da pukotine vode pogled ka horizontu. Zaleđene mehuriće snimajte pravo odozgo, a odsjaj zaklonite rukom ili kapom.",
+          "Čovek u kadru dočarava koliko je jezero ogromno. Crvena ili žuta jakna divno se ističe na plavom ledu i belom snegu.",
         ], [
-          "Низкий ракурс вровень со льдом, трещины как ведущие линии",
-          "Съёмка строго сверху вниз для пузырьков",
-          "Человек в кадре для масштаба на общих планах",
-          "Яркая контрастная одежда",
+          "Nizak ugao u ravni leda, sa pukotinama koje vode pogled",
+          "Zaleđene mehuriće snimajte pravo odozgo",
+          "U širokim kadrovima neka čovek posluži kao merilo",
+          "Obucite nešto jarko i kontrastno",
         ]),
-        sec("Защита техники на морозе", [
-          "В сильный мороз батареи разряжаются очень быстро, поэтому берите запасные и держите их в кармане поближе к телу. Войдя в помещение, оставьте камеру на какое-то время в закрытом пакете, чтобы не образовался конденсат.",
-          "Тонкие перчатки для сенсорных экранов позволяют управлять техникой, не держа голые руки на морозе. Мягкая салфетка для протирки объектива тоже пригодится.",
+        sec("Kako zaštititi opremu od hladnoće", [
+          "Na velikoj hladnoći baterije se veoma brzo prazne, zato ponesite rezervne i držite ih u džepu uz telo. Kada uđete u zatvoren prostor, ostavite aparat neko vreme u zatvorenoj kesi da se ne bi stvorio kondenz.",
+          "Tanke rukavice za ekran osetljiv na dodir omogućavaju vam da rukujete aparatom a da vam ruke ne ostanu dugo gole. Dobro će doći i meka krpica za brisanje objektiva.",
         ], [
-          "Держите запасные батареи во внутреннем кармане",
-          "Используйте закрытый пакет против конденсата",
-          "Тонкие сенсорные перчатки",
+          "Rezervne baterije držite u unutrašnjem džepu",
+          "Koristite zatvorenu kesu da sprečite kondenz",
+          "Tanke rukavice za ekran osetljiv na dodir",
         ]),
-        sec("Безопасность во время съёмки", [
-          "Когда вы сосредоточены на кадре, легко отступить назад в трещину или на скользкий лёд. Всегда держитесь подальше от открытых трещин и надевайте обувь с шипами.",
-          "Не запускайте дрон в зонах с ограничениями и всегда спрашивайте разрешения у местных жителей. Позвольте гиду выбрать безопасные места для съёмки для всей группы.",
+        sec("Bezbednost tokom snimanja", [
+          "Kada se usredsredite na kadar, lako je zakoračiti unazad u pukotinu ili na klizav led. Uvek se držite dalje od otvorenih pukotina i nosite obuću sa šiljcima.",
+          "Ne koristite dron u zonama sa ograničenjima i uvek prvo pitajte meštane. Prepustite vodiču da izabere bezbedna mesta za snimanje za celu grupu.",
         ]),
       ],
     },
@@ -482,35 +482,35 @@ export const PART_1: DemoPost[] = [
         ]),
       ],
     },
-    ru: {
-      title: "130-й квартал Иркутска: самая красивая деревянная улица Сибири",
-      excerpt: "130-й квартал – пешеходная зона с тонко резными деревянными домами в самом сердце Иркутска. Когда приходить, где фотографировать и что поесть поблизости.",
-      coverAlt: "Ряд резных деревянных домов с раскрашенными наличниками в 130-м квартале Иркутска",
+    sr: {
+      title: "130. kvart u Irkutsku: najlepša drvena ulica Sibira",
+      excerpt: "130. kvart je pešačka zona sa fino izrezbarenim drvenim kućama u srcu Irkutska. Kada otići, gde fotografisati i šta pojesti u blizini.",
+      coverAlt: "Niz izrezbarenih drvenih kuća sa obojenim prozorskim okvirima u 130. kvartu u Irkutsku",
       sections: [
-        sec("Что такое 130-й квартал?", [
-          "130-й квартал, который местные называют «130-й квартал», – пешеходный район, воссозданный в стиле традиционных иркутских деревянных домов. Здесь отреставрированные исторические здания соседствуют с новыми постройками, повторяющими старую архитектуру.",
-          "Сегодня здесь множество кафе, ресторанов, сувенирных лавок и небольших музеев. Это любимое место вечерних встреч как для местных жителей, так и для гостей города.",
+        sec("Šta je 130. kvart?", [
+          "130. kvart, koji meštani zovu 130-j kvartal, pešačka je četvrt obnovljena u stilu tradicionalnih irkutskih drvenih kuća. U njoj se restaurirani istorijski domovi prepliću sa novim zgradama koje podsećaju na staru arhitekturu.",
+          "Danas je pun kafića, restorana, prodavnica suvenira i malih muzeja. Uveče se ovde rado okupljaju i meštani i gosti grada.",
         ]),
-        sec("Сибирское деревянное зодчество", [
-          "Главная изюминка – богато резные наличники окон, часто окрашенные в белый, синий или коричневый цвет. У каждого дома свой характер: от крылечек и балконов до небольших деревянных скульптур.",
-          "У входа стоит бабр – животное с герба Иркутска, изображаемое в виде тигра с соболем в зубах. Это одно из самых популярных мест для фотографий в городе.",
+        sec("Sibirska drvena arhitektura", [
+          "Najveći ukras su bogato izrezbareni prozorski okviri, često obojeni u belo, plavo ili smeđe. Svaka kuća ima svoj karakter, od tremova i balkona do malih drvenih skulptura.",
+          "Na ulazu stoji babr, životinja sa grba Irkutska, prikazana kao tigar koji nosi samura. To je jedno od najomiljenijih mesta za fotografisanje u gradu.",
         ], [
-          "Резные наличники",
-          "Скульптура бабра – символ Иркутска",
-          "Небольшие музеи и галереи",
-          "Центральная площадь с праздничной подсветкой",
+          "Izrezbareni prozorski okviri",
+          "Statua babra, simbola Irkutska",
+          "Mali muzeji i galerije",
+          "Centralni trg sa ukrasnim osvetljenjem",
         ]),
-        sec("Когда лучше приходить", [
-          "Утром здесь тихо и мягкий свет, идеально для съёмки архитектуры. Вечером зажигаются огни, становится оживлённее, часто проходят культурные мероприятия.",
-          "Зимой снег на деревянных крышах и декоративные ледяные скульптуры превращают улицу в сказку. Перед Новым годом обычно проходят праздничные ярмарки и украшаются улицы.",
+        sec("Kada doći", [
+          "Jutra su tiha, sa mekim svetlom, savršena za fotografisanje arhitekture. Uveče se pale svetla, atmosfera oživi i često se održavaju kulturni događaji.",
+          "Zimi, uz sneg na drvenim krovovima i ukrasne ledene skulpture, ulica izgleda kao iz bajke. Oko Nove godine obično se postavljaju praznični vašari i ukrasi.",
         ]),
-        sec("Где поесть поблизости", [
-          "Попробуйте сибирские и бурятские блюда: омуля, буузы или блюда из лесных грибов. Во многих местах также подают европейскую кухню и кофе, если вам хочется чего-нибудь лёгкого.",
-          "Ужин здесь – отличный способ расслабиться после дня на Байкале. Гид может порекомендовать места по вашему вкусу и помочь сделать заказ.",
+        sec("Gde jesti u blizini", [
+          "Probajte sibirska i burjatska jela kao što su omulj, buuzi (punjene knedle) ili jela od šumskih gljiva. Mnoga mesta služe i evropsku hranu i kafu ako želite samo nešto lagano.",
+          "Večera ovde je lep način da se opustite posle dana na Bajkalu. Vodič može da vam preporuči mesta po vašem ukusu i pomogne da lako naručite.",
         ], [
-          "Омуль на гриле или копчёный",
-          "Паровые бурятские буузы",
-          "Грибной суп и другие блюда из лесных грибов",
+          "Pečeni ili dimljeni omulj",
+          "Burjatski buuzi kuvani na pari",
+          "Čorba od gljiva i druga jela od šumskih gljiva",
         ]),
       ],
     },
@@ -554,35 +554,35 @@ export const PART_1: DemoPost[] = [
         ]),
       ],
     },
-    ru: {
-      title: "Старые деревянные дома Иркутска: пешеходный маршрут для любителей архитектуры",
-      excerpt: "В Иркутске до сих пор сохранилось много старых деревянных домов с удивительной резьбой. Пешеходный маршрут на полдня, чтобы увидеть их и лучше понять этот стиль.",
-      coverAlt: "Слегка покосившийся старый деревянный дом с резными окнами на иркутской улице",
+    sr: {
+      title: "Stare drvene kuće Irkutska: šetnja za ljubitelje arhitekture",
+      excerpt: "U Irkutsku i danas stoje mnoge stare drvene kuće sa izuzetnim rezbarijama. Predlažemo poludnevnu šetnju tokom koje ćete ih videti i bolje upoznati ovaj stil.",
+      coverAlt: "Blago nakrivljena stara drvena kuća sa izrezbarenim prozorima u jednoj irkutskoj ulici",
       sections: [
-        sec("Деревянное наследие Иркутска", [
-          "Иркутск когда-то был крупным торговым центром Восточной Сибири, и многие купцы построили в XIX веке добротные деревянные дома. Несмотря на множество перемен, в городе до сих пор сохранились сотни старых деревянных домов.",
-          "Одни дома аккуратно отреставрированы, другие покосились или осели от времени. Эта потёртость придаёт им подлинность, с которой трудно сравниться новым кварталам.",
+        sec("Drveno nasleđe Irkutska", [
+          "Irkutsk je nekada bio veliko trgovačko središte Istočnog Sibira i mnogi trgovci su u 19. veku podigli lepe drvene kuće. Uprkos brojnim promenama tokom godina, u gradu i dalje ima na stotine starih drvenih domova.",
+          "Neke su pažljivo restaurirane, dok su se druge vremenom nakrivile ili utonule u zemlju. Taj trag vremena daje im autentičnost kojoj novi kvartovi teško mogu da pariraju.",
         ]),
-        sec("Маршрут на полдня", [
-          "Начните с 130-го квартала, пройдитесь по небольшим улицам вокруг центра и завершите прогулку на набережной Ангары. Обращайте внимание на таблички с историей зданий.",
-          "Знаменитый Дом кружева, покрытый густой резьбой, обязательно стоит увидеть. Дома-музеи декабристов тоже показывают, как выглядели старые деревянные интерьеры.",
+        sec("Ruta za pola dana", [
+          "Krenite iz 130. kvarta, prošetajte uličicama oko centra i završite na keju Angare. Obratite pažnju na table sa istorijom pojedinih zgrada.",
+          "Čuvenu Čipkastu kuću, svu prekrivenu gustim rezbarijama, morate videti. Kuće-muzeji dekabrista pokazuju i kako su izgledali stari drveni enterijeri.",
         ], [
-          "130-й квартал – начало маршрута",
-          "Дом кружева с тончайшей резьбой",
-          "Дома-музеи декабристов",
-          "Набережная Ангары – финиш",
+          "130. kvart – polazna tačka",
+          "Čipkasta kuća i njene zamršene rezbarije",
+          "Kuće-muzeji dekabrista",
+          "Kej Angare – završna tačka",
         ]),
-        sec("Как понимать резьбу", [
-          "Узоры на наличниках часто вдохновлены растениями, солнцем и народными мотивами. Раньше считалось, что красивый наличник не просто украшает, но и оберегает дом.",
-          "Существуют две основные техники: пропильная резьба, прорезающая доску насквозь, и рельефная резьба по поверхности. Знающий гид укажет на небольшие различия, которые большинство прохожих не замечает.",
+        sec("Kako čitati rezbarije", [
+          "Rezbarije na prozorima često prikazuju biljke, sunce i narodne motive. Nekada se verovalo da lep okvir nije samo ukras, već da štiti dom.",
+          "Postoje dve glavne tehnike: ažurna rezbarija, prosečena kroz celu dasku, i reljefna rezbarija na površini. Upućen vodič ukazaće vam na sitne razlike koje većina prolaznika ne primeti.",
         ]),
-        sec("Советы для посетителей", [
-          "Во многих старых домах до сих пор живут люди, поэтому фотографируйте с улицы и не шумите. Не заходите во дворы и не трогайте хрупкие деревянные детали.",
-          "Наденьте удобную обувь: тротуары в старой части города бывают неровными. Зимой остерегайтесь скользких дорожек и одевайтесь теплее, ведь вы будете довольно долго находиться на улице.",
+        sec("Saveti za obilazak", [
+          "U mnogim starim kućama i dalje žive ljudi, zato fotografišite sa ulice i ne pravite buku. Ne ulazite u dvorišta i ne dodirujte krhke drvene detalje.",
+          "Obujte udobne cipele, jer trotoari u starom gradu umeju da budu neravni. Zimi pazite na klizave staze i toplo se obucite, pošto ćete prilično dugo biti napolju.",
         ], [
-          "Фотографируйте с улицы и уважайте жителей",
-          "Удобная обувь с хорошим сцеплением",
-          "Зимой одевайтесь слоями и надевайте шерстяную шапку",
+          "Fotografišite sa ulice i poštujte stanare",
+          "Nosite udobne cipele koje ne klizaju",
+          "Zimi se oblačite slojevito i nosite vunenu kapu",
         ]),
       ],
     },
@@ -626,35 +626,35 @@ export const PART_1: DemoPost[] = [
         ]),
       ],
     },
-    ru: {
-      title: "Музей «Тальцы» близ Иркутска: сибирская деревянная деревня среди сосен",
-      excerpt: "«Тальцы» – музей деревянного зодчества под открытым небом на дороге из Иркутска в Листвянку, идеальное место, чтобы понять старый уклад жизни русских, бурят и эвенков.",
-      coverAlt: "Деревянная башня и традиционные деревенские дома в музее под открытым небом «Тальцы» среди сосен",
+    sr: {
+      title: "Muzej Taljci kod Irkutska: sibirsko drveno selo među borovima",
+      excerpt: "Taljci su muzej drvene arhitekture na otvorenom, na putu od Irkutska ka Listvjanki, idealan da upoznate nekadašnji život Rusa, Burjata i Evenka.",
+      coverAlt: "Drvena kula i tradicionalne seoske kuće među borovima u muzeju na otvorenom Taljci",
       sections: [
-        sec("О музее «Тальцы»", [
-          "«Тальцы» – музей архитектуры и этнографии под открытым небом на берегу Ангары, на дороге из Иркутска в Листвянку. Сюда перевезли многие исторические деревянные постройки Приангарья, чтобы сохранить их.",
-          "Музей раскинулся среди соснового леса: здесь есть жилые дома, церкви, сторожевые башни и даже старая школа. На осмотр легко уйдёт два-три часа.",
+        sec("O muzeju Taljci", [
+          "Taljci su muzej arhitekture i etnografije na otvorenom, na obali Angare, uz put od Irkutska ka Listvjanki. Ovamo su, da bi bile sačuvane, prenete mnoge istorijske drvene građevine iz okoline Angare.",
+          "Muzej se prostire kroz borovu šumu i obuhvata kuće, crkve, stražarske kule, pa čak i staru školu. U obilasku ćete lako provesti dva do tri sata.",
         ]),
-        sec("Главные достопримечательности", [
-          "Деревянная башня Илимского острога – одно из самых впечатляющих сооружений, напоминающее о временах первых русских поселенцев в Сибири. Русская деревня с домами, амбарами и колодцем показывает сельскую жизнь прошлого.",
-          "В бурятской и эвенкийской частях представлены юрты и чумы коренных народов. Они помогают оценить культурное многообразие Прибайкалья.",
+        sec("Šta izdvajamo", [
+          "Drvena kula Ilimske tvrđave spada među najupečatljivije građevine i podseća na vreme kada su Rusi prvi put stigli u Sibir. Rusko selo, sa kućama, ambarima i bunarom, prikazuje nekadašnji život na selu.",
+          "U burjatskom i evenkijskom delu predstavljene su jurte i čumovi, šatori starosedelačkih naroda. Uz njih ćete bolje razumeti kulturnu raznolikost bajkalskog kraja.",
         ], [
-          "Башня Илимского острога",
-          "Русская деревня с деревянными домами и амбарами",
-          "Бурятские юрты и эвенкийские чумы",
-          "Небольшая деревянная церковь в лесу",
+          "Kula Ilimske tvrđave",
+          "Rusko selo sa drvenim kućama i ambarima",
+          "Burjatske jurte i evenkijski čumovi",
+          "Mala drvena crkva u šumi",
         ]),
-        sec("Впечатления по сезонам", [
-          "Летом в музее зелено и тенисто, иногда проходят показы ремёсел, выпечки или народные праздники. Зимой заснеженные дома дарят красивые кадры.",
-          "Во время праздника проводов зимы посетители могут посмотреть народные игры и попробовать горячие блины. Расписание мероприятий меняется каждый год, поэтому уточняйте у гида перед поездкой.",
+        sec("Doživljaji po godišnjim dobima", [
+          "Leti je muzej zelen i pun hladovine, a povremeno se prikazuju stari zanati, peče se pecivo ili održavaju narodne svečanosti. Zimi su kuće pod snegom prelep motiv za fotografije.",
+          "Tokom praznika kojim se ispraća zima posetioci mogu da gledaju narodne igre i uživaju u toplim blinima, ruskim palačinkama. Program se menja svake godine, pa pre puta pitajte vodiča.",
         ], [
-          "Лето: прогулки по лесу и ремёсла",
-          "Зима: снежные пейзажи, катание с горки и горячий чай",
-          "Праздник проводов зимы: народные игры и блины",
+          "Leto: šetnje šumom i stari zanati",
+          "Zima: snežni prizori, sankanje i topao čaj",
+          "Praznik ispraćaja zime: narodne igre i blini",
         ]),
-        sec("Планирование визита", [
-          "Проще всего заехать в «Тальцы» по дороге в Листвянку в тот же день. Так утро получится культурным, а во второй половине дня вы всё равно увидите Байкал.",
-          "С англо- или русскоязычным гидом истории о каждом доме становятся гораздо ярче и понятнее. Это отличная остановка для семей с маленькими детьми.",
+        sec("Kako isplanirati posetu", [
+          "Najjednostavnije je da u Taljce svratite istog dana na putu ka Listvjanki. Tako će vam prepodne proći u znaku kulture, a po podne ćete stići i do Bajkalskog jezera.",
+          "Uz vodiča koji govori engleski ili ruski, priče o svakoj kući postaju mnogo življe i lakše se prate. Ovo je odlična stanica i za porodice sa malom decom.",
         ]),
       ],
     },

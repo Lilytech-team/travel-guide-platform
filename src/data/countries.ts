@@ -24,5 +24,11 @@ export const COUNTRIES = [
   "France",
   "Germany",
   "Switzerland",
+  "Serbia",
+  "Montenegro",
+  "Bosnia and Herzegovina",
+  "Croatia",
+  "Slovenia",
+  "North Macedonia",
   "United Arab Emirates",
 ];

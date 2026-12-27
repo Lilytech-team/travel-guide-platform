@@ -72,7 +72,7 @@ export default async function BlogDetailPage({ params }: PageProps<"/[lang]/blog
   const origin = siteOrigin(seo);
   const path = postHref(post.slug);
   // Cùng chuyên mục trước, thiếu thì lấy bài mới nhất
-  const others = allPosts.filter((p) => p.slug !== post.slug && (locale !== "ru" || p.translated));
+  const others = allPosts.filter((p) => p.slug !== post.slug && (locale !== "sr" || p.translated));
   const related = [
     ...others.filter((p) => post.category && p.category?.slug === post.category.slug),
     ...others.filter((p) => !post.category || p.category?.slug !== post.category.slug),

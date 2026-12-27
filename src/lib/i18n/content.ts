@@ -6,16 +6,16 @@
 import type { PostContentBlock } from "@/lib/posts/types";
 import type { Locale } from "./config";
 
-/** Đè các chuỗi khác rỗng của `ru` lên `base` (tiếng Anh) khi xem bằng tiếng Nga. */
+/** Đè các chuỗi khác rỗng của `sr` lên `base` (tiếng Anh) khi xem bằng tiếng Serbia. */
 export function translate<T extends object>(
   locale: Locale,
   base: T,
-  ru: { [K in keyof T]?: unknown } | null | undefined,
+  sr: { [K in keyof T]?: unknown } | null | undefined,
 ): T {
-  if (locale !== "ru" || !ru) return base;
+  if (locale !== "sr" || !sr) return base;
   const result = { ...base };
   for (const key of Object.keys(base) as (keyof T)[]) {
-    const value = ru[key];
+    const value = sr[key];
     const current = base[key];
     const filled =
       typeof current === "string"
@@ -27,13 +27,13 @@ export function translate<T extends object>(
 }
 
 /** Tên của loại sản phẩm, chuyên mục bài viết... */
-export type NameRu = { name?: string };
+export type NameSr = { name?: string };
 
 /** Chuyên mục: tên và đoạn giới thiệu hiện ở trang /category/<slug>. */
-export type CategoryRu = NameRu & { description?: string };
+export type CategorySr = NameSr & { description?: string };
 
 /** Hướng dẫn viên: các trường chữ hiện ở trang /guides. */
-export type GuideRu = {
+export type GuideSr = {
   title?: string;
   languages?: string;
   regions?: string;
@@ -41,7 +41,7 @@ export type GuideRu = {
   bio?: string;
 };
 
-export type PostRu = {
+export type PostSr = {
   title?: string;
   excerpt?: string;
   coverAlt?: string;
@@ -49,7 +49,7 @@ export type PostRu = {
   content?: PostContentBlock[];
 };
 
-export type PageRu = {
+export type PageSr = {
   title?: string;
   /** Rỗng thì hiện nội dung tiếng Anh */
   content?: PostContentBlock[];

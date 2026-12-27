@@ -34,6 +34,10 @@ const nextConfig: NextConfig = {
       ]),
       { source: "/vi", destination: "/", permanent: true },
       { source: "/vi/:path*", destination: "/:path*", permanent: true },
+      // Bản tiếng Nga đã thay bằng tiếng Serbia: link /ru cũ về trang tiếng Anh. Để tạm thời (307)
+      // vì trình duyệt nhớ chuyển hướng vĩnh viễn, sau này mở lại /ru sẽ bị kẹt.
+      { source: "/ru", destination: "/", permanent: false },
+      { source: "/ru/:path*", destination: "/:path*", permanent: false },
       // Mỗi trang chỉ một địa chỉ: tiếng Anh dùng URL không tiền tố
       { source: "/en", destination: "/", permanent: true },
       { source: "/en/:path*", destination: "/:path*", permanent: true },
@@ -43,14 +47,14 @@ const nextConfig: NextConfig = {
    * Site công khai nằm dưới `app/[lang]`; URL không tiền tố là tiếng Anh nên
    * rewrite sang /en/... Làm ở đây thay vì proxy.ts: proxy đổi host 127.0.0.1
    * thành localhost nên rewrite bị coi là sang server khác khi chạy sau nginx.
-   * Bỏ qua /ru, quản trị, API, file tải lên, file nội bộ và file tĩnh (có đuôi).
+   * Bỏ qua /sr, quản trị, API, file tải lên, file nội bộ và file tĩnh (có đuôi).
    */
   async rewrites() {
     return {
       beforeFiles: [
         { source: "/", destination: "/en" },
         {
-          source: "/:path((?!(?:en|ru|admin|api|uploads|cms|_next|_vercel)(?:/|$))(?!.*\\.[^/]+$).+)",
+          source: "/:path((?!(?:en|sr|admin|api|uploads|cms|_next|_vercel)(?:/|$))(?!.*\\.[^/]+$).+)",
           destination: "/en/:path",
         },
       ],

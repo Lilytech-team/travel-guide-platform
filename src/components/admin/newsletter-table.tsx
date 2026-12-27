@@ -25,7 +25,7 @@ const DATE_OPTIONS: Intl.DateTimeFormatOptions = {
   minute: "2-digit",
 };
 
-const LOCALE_LABEL: Record<string, string> = { en: "Tiếng Việt", ru: "Tiếng Anh" };
+const LOCALE_LABEL: Record<string, string> = { en: "Tiếng Việt", sr: "Tiếng Anh", ru: "Tiếng Nga" };
 
 /** Ô bắt đầu bằng = + - @ bị Excel hiểu là công thức; thêm ' để giữ nguyên chữ */
 const csvSafe = (cell: string) => (/^[=+\-@\t\r]/.test(cell) ? `'${cell}` : cell);

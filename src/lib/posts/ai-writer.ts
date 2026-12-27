@@ -146,7 +146,7 @@ export type Translation = { title: string; excerpt: string; coverAlt: string; te
 
 /**
  * Dịch tiêu đề, tóm tắt, alt ảnh bìa và các đoạn chữ từ bản tiếng Anh (bản gốc)
- * sang tiếng Nga (bản dịch). Đoạn có
+ * sang tiếng Serbia (bản dịch). Đoạn có
  * HTML được lọc lại; AI trả thiếu đoạn nào thì đoạn đó để trống.
  */
 export async function translateFields({
@@ -157,14 +157,14 @@ export async function translateFields({
   meter,
   timeout,
   from = "en",
-}: Call & Translation & { from?: "en" | "ru" }): Promise<Translation> {
-  const { translateToEn, translateToRu } = await getRoles();
+}: Call & Translation & { from?: "en" | "sr" }): Promise<Translation> {
+  const { translateFromSr, translateToSr } = await getRoles();
   const result = await generateJson<Translation>({
     name: "post_translation",
     schema: TRANSLATE_SCHEMA,
     meter,
     timeout,
-    instructions: `${from === "ru" ? translateToEn : translateToRu}
+    instructions: `${from === "sr" ? translateFromSr : translateToSr}
 - Translate title, excerpt and coverAlt. If a field is empty, return an empty string.
 - texts is an array of segments: translate each one and return an array with EXACTLY the same number of items, in the same order. Empty segments stay empty.
 - Segments containing HTML: keep every tag and attribute (including href) exactly as is, translate only the text between tags.`,

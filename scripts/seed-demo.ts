@@ -1,6 +1,6 @@
 /**
  * Nạp dữ liệu demo để xem thử giao diện: 6 chuyên mục và 36 bài viết tiếng Anh
- * kèm bản tiếng Nga, bình luận, người dùng, yêu cầu tư vấn, đăng ký nhận tin,
+ * kèm bản tiếng Serbia, bình luận, người dùng, yêu cầu tư vấn, đăng ký nhận tin,
  * hội thoại Chat AI và bài nổi bật. Chạy sau `npm run db:seed` (cần tài khoản admin).
  *
  *   npm run db:seed-demo            # thêm / cập nhật dữ liệu demo
@@ -42,7 +42,7 @@ function sectionHtml(section: DemoSection) {
 }
 
 /** Thân bài: các phần chữ, chèn một ảnh minh hoạ sau phần thứ hai. */
-function contentBlocks(content: DemoLocaleContent, image: DemoPhoto, lang: "en" | "ru"): PostContentBlock[] {
+function contentBlocks(content: DemoLocaleContent, image: DemoPhoto, lang: "en" | "sr"): PostContentBlock[] {
   const [first, second, ...rest] = content.sections;
   const blocks: PostContentBlock[] = [{ type: "text", html: [first, second].filter(Boolean).map(sectionHtml).join("") }];
   if (rest.length) {
@@ -60,15 +60,15 @@ const DEMO_USERS = [
   ["Daniel Kim", "South Korea"],
   ["James O'Neill", "Ireland"],
   ["Hannah Schulz", "Austria"],
-  ["Анна Смирнова", "Russia"],
-  ["Дмитрий Козлов", "Russia"],
-  ["Ольга Иванова", "Kazakhstan"],
-  ["Сергей Петров", "Russia"],
-  ["Мария Белова", "Belarus"],
-  ["Алексей Морозов", "Russia"],
+  ["Ana Petrović", "Serbia"],
+  ["Dušan Kovačević", "Serbia"],
+  ["Olivera Ivanović", "Montenegro"],
+  ["Stefan Nikolić", "Serbia"],
+  ["Marija Belić", "Bosnia and Herzegovina"],
+  ["Aleksa Marković", "Serbia"],
 ] as const;
 
-const RUSSIAN_SPEAKING = new Set(["Russia", "Kazakhstan", "Belarus"]);
+const SERBIAN_SPEAKING = new Set(["Serbia", "Montenegro", "Bosnia and Herzegovina"]);
 
 const COMMENTS_EN = [
   "Super helpful write-up, thank you! Planning a trip for next March.",
@@ -80,37 +80,37 @@ const COMMENTS_EN = [
   "Is it OK to do this with a six-year-old?",
   "Bookmarked — the packing section alone is worth it.",
 ];
-const COMMENTS_RU = [
-  "Очень подробно, спасибо! Планируем поездку в феврале.",
-  "Подскажите, подойдёт ли такой маршрут для пожилых родителей?",
-  "Были в прошлом году — лёд правда невероятный. Не забудьте ледоступы!",
-  "Красивые фото. Хотелось бы больше статей про осень.",
-  "Забронировали гида после этой статьи, ждём поездку!",
-  "Сильно ли трясёт по дороге на Ольхон? Меня укачивает.",
+const COMMENTS_SR = [
+  "Veoma detaljno, hvala! Planiramo put u februaru.",
+  "Da li je ovakav plan puta pogodan za starije roditelje?",
+  "Bili smo prošle godine — led je zaista neverovatan. Ne zaboravite dereze!",
+  "Prelepe fotografije. Voleli bismo više članaka o jeseni.",
+  "Rezervisali smo vodiča posle ovog članka, jedva čekamo put!",
+  "Da li je put do Oljhona mnogo truckav? Meni bude muka u vožnji.",
 ];
 
 const INQUIRIES: [string, string, string, string, string, string, number][] = [
   ["Emily Carter", "+44 7700 900123", "March 2027", "3", "Looking for a 10-day Baikal + Irkutsk trip with an English-speaking guide.", "en", 1],
-  ["Анна Смирнова", "+7 912 345-67-89", "февраль 2027", "4", "Семья: двое взрослых и двое детей, хотим посмотреть голубой лёд на Байкале, около 7 дней.", "ru", 2],
+  ["Ana Petrović", "+381 60 000 00 01", "februar 2027.", "4", "Porodica, dvoje odraslih i dvoje dece, želimo da vidimo plavi led na Bajkalu, oko 7 dana.", "sr", 2],
   ["Lucas Meyer", "", "September 2027", "2", "Interested in hiking in Altai and the Chuysky Trakt road trip.", "en", 3],
-  ["Дмитрий Козлов", "+7 903 111-22-33", "август 2027", "6", "Корпоративная поездка на Алтай летом, нужен предварительный расчёт.", "ru", 4],
+  ["Dušan Kovačević", "+381 60 000 00 02", "avgust 2027.", "6", "Poslovno putovanje na Altaj leti, potrebna nam je okvirna ponuda.", "sr", 4],
   ["Sophie Martin", "+33 6 12 34 56 78", "Feb 2027", "2", "Could you help with winter clothing rental near Irkutsk?", "en", 5],
-  ["Ольга Иванова", "", "март 2027", "2", "Свадебное путешествие, любим фотографировать, нужен фотограф в поездке.", "ru", 6],
+  ["Olivera Ivanović", "", "mart 2027.", "2", "Medeni mesec, volimo fotografiju i treba nam fotograf na putu.", "sr", 6],
   ["Daniel Kim", "+82 10 1234 5678", "Summer 2027", "4", "Family trip, kids aged 8 and 11. Any kayak tours on Baikal?", "en", 8],
-  ["Сергей Петров", "+7 935 888-99-00", "декабрь 2026", "10", "Компания друзей, 10 человек, хотим баню и зимнюю рыбалку.", "ru", 10],
+  ["Stefan Nikolić", "+381 60 000 00 03", "decembar 2026.", "10", "Grupa od 10 prijatelja, želimo banju i pecanje na ledu.", "sr", 10],
   ["James O'Neill", "+353 85 123 4567", "July 2027", "3", "Travelling with older parents — we need a gentle pace and few transfers.", "en", 12],
-  ["Мария Белова", "", "январь", "5", "Есть ли места в туре Иркутск – Ольхон на 5 дней?", "ru", 15],
+  ["Marija Belić", "", "januar", "5", "Ima li mesta na petodnevnoj turi Irkutsk – Oljhon?", "sr", 15],
   ["Hannah Schulz", "", "", "1", "Travelling solo — can I join a small group?", "en", 18],
-  ["Алексей Морозов", "+7 988 123-45-67", "апрель 2027", "8", "Хотим совместить Москву и Байкал за 12 дней.", "ru", 21],
+  ["Aleksa Marković", "+381 60 000 00 04", "april 2027.", "8", "Želimo da spojimo Moskvu i Bajkal za 12 dana.", "sr", 21],
   ["Tom Becker", "+49 151 2345678", "October 2027", "2", "Is Altai beautiful in autumn? How many days would you suggest?", "en", 30],
-  ["Елена Соколова", "+7 905 654-98-70", "Новый год", "7", "Семья хочет встретить Новый год в Сибири, нужна консультация.", "ru", 40],
+  ["Jelena Stojanović", "+381 60 000 00 05", "Nova godina", "7", "Porodica želi da dočeka Novu godinu u Sibiru, potreban nam je savet.", "sr", 40],
 ];
 
 const CHATS: [string, string, string, [string, string][], number][] = [
   ["Mark", "+1 555 0100", "en", [["Is it safe to walk on the ice at Baikal?", "In mid-winter the ice is usually thick, but conditions change — always go with a local guide who checks the routes."]], 1],
-  ["Ирина", "+7 912 111-33-33", "ru", [["Когда лучше ехать на Байкал смотреть голубой лёд?", "Самый красивый лёд обычно с конца февраля до середины марта, когда озеро промерзает толсто и прозрачно."], ["У вас есть гиды?", "Да, оставьте номер телефона — гид свяжется с вами и поможет с маршрутом."]], 3],
+  ["Irena", "+381 60 000 00 06", "sr", [["Kada je najbolje ići na Bajkal da se vidi plavi led?", "Led je obično najlepši od kraja februara do sredine marta, kada je debeo i providan."], ["Imate li vodiče?", "Da, ostavite broj telefona i vodič će vam se javiti i pomoći oko plana puta."]], 3],
   ["Claire", "+44 7700 900456", "en", [["Which class should I book on the Trans-Siberian?", "Kupe (4-berth) balances privacy and cost; SV (2-berth) is more comfortable. Our article on choosing a berth compares them in detail."]], 5],
-  ["Павел", "+7 933 555-66-66", "ru", [["Сколько слоёв одежды брать зимой?", "Лучше три слоя: термобельё, утепляющий слой (флис или шерсть) и ветрозащитная куртка. В статье об одежде есть полный список."]], 9],
+  ["Pavle", "+381 60 000 00 07", "sr", [["Koliko slojeva odeće treba zimi?", "Najbolje tri sloja: termo veš, topli sloj (flis ili vuna) i jakna koja štiti od vetra. U članku o odeći je ceo spisak."]], 9],
   ["Ben", "", "en", [["How many days for a summer Altai tour?", "Usually 7–10 days to drive the Chuysky Trakt and visit Lake Teletskoye without rushing."]], 14],
 ];
 
@@ -132,7 +132,7 @@ async function seed() {
 
   // Chuyên mục: thêm bản tiếng Anh, chuyển bài khỏi chuyên mục tiếng Việt cũ rồi xoá nó
   for (const [position, c] of DEMO_CATEGORIES.entries()) {
-    const row = { id: c.slug, slug: c.slug, name: c.name, description: c.description, ru: c.ru, position, updatedAt: new Date() };
+    const row = { id: c.slug, slug: c.slug, name: c.name, description: c.description, sr: c.sr, position, updatedAt: new Date() };
     if (c.legacyId !== c.slug) {
       await db.update(postCategory).set({ slug: `${c.legacyId}-old` }).where(eq(postCategory.id, c.legacyId));
     }
@@ -164,11 +164,11 @@ async function seed() {
       coverAlt: demo.en.coverAlt,
       excerpt: demo.en.excerpt,
       content: contentBlocks(demo.en, photos.inline, "en"),
-      ru: {
-        title: demo.ru.title,
-        excerpt: demo.ru.excerpt,
-        coverAlt: demo.ru.coverAlt,
-        content: contentBlocks(demo.ru, photos.inline, "ru"),
+      sr: {
+        title: demo.sr.title,
+        excerpt: demo.sr.excerpt,
+        coverAlt: demo.sr.coverAlt,
+        content: contentBlocks(demo.sr, photos.inline, "sr"),
       },
       authorId: admin.id,
       views: demo.views,
@@ -200,8 +200,8 @@ async function seed() {
     Array.from({ length: 1 + (i % 4) }, (_, k) => {
       const n = i * 4 + k;
       const author = users[n % users.length];
-      const russian = RUSSIAN_SPEAKING.has(author.country);
-      const text = russian ? COMMENTS_RU[n % COMMENTS_RU.length] : COMMENTS_EN[n % COMMENTS_EN.length];
+      const serbian = SERBIAN_SPEAKING.has(author.country);
+      const text = serbian ? COMMENTS_SR[n % COMMENTS_SR.length] : COMMENTS_EN[n % COMMENTS_EN.length];
       const created = daysAgo(Math.max(0, demo.daysAgo - 1 - k * 2), 10 + k);
       return {
         id: `demo-comment-${demo.slug}-${k}`,
@@ -242,7 +242,7 @@ async function seed() {
     const row = {
       id: `demo-newsletter-${i + 1}`,
       email: `demo.subscriber${i + 1}@example.com`,
-      locale: i % 3 === 0 ? "ru" : "en",
+      locale: i % 3 === 0 ? "sr" : "en",
       createdAt: daysAgo(i * 4 + 1, 7 + (i % 12)),
     };
     await db.insert(newsletterSubscriber).values(row).onConflictDoUpdate({ target: newsletterSubscriber.id, set: withoutId(row) });

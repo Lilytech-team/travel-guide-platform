@@ -27,11 +27,11 @@ export async function readPostCategory(
     return fail(t("Đường dẫn /category/{slug} đã được dùng cho chuyên mục khác.", { slug }), 409);
   }
   const text = (key: string, max: number) => (typeof body[key] === "string" ? body[key].trim().slice(0, max) : "");
-  const nameRu = text("nameRu", 100);
+  const nameSr = text("nameSr", 100);
   const description = text("description", MAX_CATEGORY_DESCRIPTION);
-  const descriptionRu = text("descriptionRu", MAX_CATEGORY_DESCRIPTION);
+  const descriptionSr = text("descriptionSr", MAX_CATEGORY_DESCRIPTION);
   const image = text("image", 500);
   if (!isImagePath(image)) return fail(t("Ảnh không hợp lệ."));
-  const ru = { ...(nameRu && { name: nameRu }), ...(descriptionRu && { description: descriptionRu }) };
-  return { category: { name, slug, description, image, ru: Object.keys(ru).length ? ru : null } };
+  const sr = { ...(nameSr && { name: nameSr }), ...(descriptionSr && { description: descriptionSr }) };
+  return { category: { name, slug, description, image, sr: Object.keys(sr).length ? sr : null } };
 }

@@ -50,12 +50,12 @@ const labelOf = (options: PostOption[], id: string | null) => options.find((opti
 type Busy = "ideas" | "write" | "images" | "cover" | "links" | "translate" | null;
 
 /** Ngôn ngữ đang soạn; bản tiếng Anh chỉ gồm chữ, còn ảnh bìa, chuyên mục… dùng chung */
-type Lang = "en" | "ru";
+type Lang = "en" | "sr";
 
 /** Nhãn là khoá dịch, gọi `t(label)` khi hiển thị */
 const LANG_OPTIONS: { value: Lang; label: string }[] = [
   { value: "en", label: "Tiếng Việt" },
-  { value: "ru", label: "Tiếng Anh" },
+  { value: "sr", label: "Tiếng Anh" },
 ];
 
 const EMPTY_BODY: PostContentBlock[] = [{ type: "text", html: "" }];
@@ -139,13 +139,13 @@ export function PostForm({ mode, initial, categories, people, currentUserId, can
 
   // Bản tiếng Anh
   const [lang, setLang] = useState<Lang>("en");
-  const [enTitle, setEnTitle] = useState(initial?.ru?.title ?? "");
+  const [enTitle, setEnTitle] = useState(initial?.sr?.title ?? "");
   const [enBlocks, setEnBlocks] = useState<EditorBlock[]>(() =>
-    withKeys(initial?.ru?.content?.length ? initial.ru.content : EMPTY_BODY),
+    withKeys(initial?.sr?.content?.length ? initial.sr.content : EMPTY_BODY),
   );
-  const [enExcerpt, setEnExcerpt] = useState(initial?.ru?.excerpt ?? "");
-  const [enCoverAlt, setEnCoverAlt] = useState(initial?.ru?.coverAlt ?? "");
-  const english = lang === "ru";
+  const [enExcerpt, setEnExcerpt] = useState(initial?.sr?.excerpt ?? "");
+  const [enCoverAlt, setEnCoverAlt] = useState(initial?.sr?.coverAlt ?? "");
+  const english = lang === "sr";
   const [notice, setNotice] = useState("");
   const [error, setError] = useState("");
 
@@ -189,7 +189,7 @@ export function PostForm({ mode, initial, categories, people, currentUserId, can
       editorId: idOf(form.get("editor")),
       moderatorId: idOf(form.get("moderator")),
       // Máy chủ bỏ phần trống; không dịch gì thì lưu null
-      ru: { title: enTitle, excerpt: enExcerpt, coverAlt: enCoverAlt, content: withoutKeys(enBlocks) },
+      sr: { title: enTitle, excerpt: enExcerpt, coverAlt: enCoverAlt, content: withoutKeys(enBlocks) },
     };
   };
 
@@ -399,7 +399,7 @@ export function PostForm({ mode, initial, categories, people, currentUserId, can
     }
   };
 
-  /** Dịch bản tiếng Anh (bản gốc) đang soạn sang tiếng Nga, ghi đè bản tiếng Nga */
+  /** Dịch bản tiếng Anh (bản gốc) đang soạn sang tiếng Serbia, ghi đè bản tiếng Serbia */
   const translate = async () => {
     if (busy || !title.trim()) return;
     const hasEnglish =
@@ -422,15 +422,15 @@ export function PostForm({ mode, initial, categories, people, currentUserId, can
     }
   };
 
-  /** Dịch ngược bản tiếng Nga đang soạn thành bản gốc tiếng Anh, ghi đè bản gốc */
-  const translateFromRussian = async () => {
+  /** Dịch ngược bản tiếng Serbia đang soạn thành bản gốc tiếng Anh, ghi đè bản gốc */
+  const translateFromSerbian = async () => {
     if (busy || !enTitle.trim()) return;
     const hasBase = title.trim() || excerpt.trim() || withoutKeys(blocks).some((b) => b.type !== "text" || b.html);
     if (
       hasBase &&
       !(await askConfirm({
         title: t("Ghi đè bản tiếng Anh gốc?"),
-        message: t("Tiêu đề, tóm tắt và nội dung tiếng Anh hiện tại sẽ được thay bằng bản dịch mới từ tiếng Nga."),
+        message: t("Tiêu đề, tóm tắt và nội dung tiếng Anh hiện tại sẽ được thay bằng bản dịch mới từ tiếng Serbia."),
         confirmLabel: t("Dịch và ghi đè"),
       }))
     )
@@ -442,14 +442,14 @@ export function PostForm({ mode, initial, categories, people, currentUserId, can
       const result = await translatePost(
         { title: enTitle, excerpt: enExcerpt, coverAlt: enCoverAlt, content: withoutKeys(enBlocks) },
         t,
-        "ru",
+        "sr",
       );
       setTitle(result.title);
       setExcerpt(result.excerpt);
       setCoverAlt(result.coverAlt);
-      // Bản tiếng Nga chưa có thân bài thì giữ nguyên thân bài tiếng Anh
+      // Bản tiếng Serbia chưa có thân bài thì giữ nguyên thân bài tiếng Anh
       if (result.content.some((b) => b.type !== "text" || b.html)) setBlocks(withKeys(result.content));
-      setNotice(t("Đã dịch từ tiếng Nga sang tiếng Anh. Kiểm tra lại rồi lưu bài. Chi phí AI: {cost}.", { cost: formatCost(result.cost) }));
+      setNotice(t("Đã dịch từ tiếng Serbia sang tiếng Anh. Kiểm tra lại rồi lưu bài. Chi phí AI: {cost}.", { cost: formatCost(result.cost) }));
     } catch (e) {
       setError(messageOf(e, t("Không dịch được bài viết.")));
     } finally {
@@ -632,10 +632,10 @@ export function PostForm({ mode, initial, categories, people, currentUserId, can
               <AdminButton
                 variant="outline"
                 disabled={busy !== null || !enTitle.trim()}
-                title={enTitle.trim() ? undefined : t("Viết bản tiếng Nga ở tab Русский trước rồi bấm để dịch sang tiếng Anh.")}
-                onClick={translateFromRussian}
+                title={enTitle.trim() ? undefined : t("Viết bản tiếng Serbia ở tab Srpski trước rồi bấm để dịch sang tiếng Anh.")}
+                onClick={translateFromSerbian}
               >
-                {busy === "translate" ? t("Đang dịch… (khoảng 30 giây)") : t("Dịch tự động từ tiếng Nga")}
+                {busy === "translate" ? t("Đang dịch… (khoảng 30 giây)") : t("Dịch tự động từ tiếng Serbia")}
               </AdminButton>
             )}
           </div>

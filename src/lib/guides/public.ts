@@ -16,7 +16,7 @@ function toPublic(row: GuideRow, locale: Locale): PublicGuide {
   const text = translate(
     locale,
     { title: row.title, languages: row.languages, regions: row.regions, summary: row.summary, bio: row.bio },
-    row.ru,
+    row.sr,
   );
   return {
     slug: row.slug,

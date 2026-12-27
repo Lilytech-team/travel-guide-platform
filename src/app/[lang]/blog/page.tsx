@@ -17,7 +17,7 @@ export async function generateMetadata(): Promise<Metadata> {
 export default async function BlogPage() {
   const { locale, t, href } = await getI18n();
   const [posts, categories, content] = await Promise.all([
-    listPublishedPosts(locale).then((all) => (locale === "ru" ? all.filter((post) => post.translated) : all)),
+    listPublishedPosts(locale).then((all) => (locale === "sr" ? all.filter((post) => post.translated) : all)),
     listPublicPostCategories(locale),
     getSiteContent("blog", locale),
   ]);

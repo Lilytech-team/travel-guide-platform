@@ -6,7 +6,7 @@
  */
 
 import type { PostContentBlock } from "@/lib/posts/types";
-import { PAGE_TEXT_EN, PAGE_TEXT_RU } from "./defaults-text";
+import { PAGE_TEXT_EN, PAGE_TEXT_SR } from "./defaults-text";
 
 export const PAGE_SLUGS = ["about", "privacy", "terms"] as const;
 export type PageSlug = (typeof PAGE_SLUGS)[number];
@@ -25,21 +25,21 @@ export type ContentPage = {
   updatedAt: string | null;
 };
 
-/** Trang trong form quản trị: cả hai bản ngôn ngữ, bản tiếng Nga để trống thì hiện tiếng Anh. */
+/** Trang trong form quản trị: cả hai bản ngôn ngữ, bản tiếng Serbia để trống thì hiện tiếng Anh. */
 export type ContentPageEdit = {
   slug: PageSlug;
   title: string;
   content: PostContentBlock[];
   visible: boolean;
-  ru: { title: string; content: PostContentBlock[] };
+  sr: { title: string; content: PostContentBlock[] };
   updatedAt: string | null;
 };
 
 type PageDefault = { title: string; content: PostContentBlock[] };
 
-/** Nội dung mặc định (tiếng Anh) và bản tiếng Nga, xem `./defaults-text`. */
+/** Nội dung mặc định (tiếng Anh) và bản tiếng Serbia, xem `./defaults-text`. */
 export const PAGE_DEFAULTS: Record<PageSlug, PageDefault> = PAGE_TEXT_EN;
-export const PAGE_DEFAULTS_RU: Record<PageSlug, PageDefault> = PAGE_TEXT_RU;
+export const PAGE_DEFAULTS_SR: Record<PageSlug, PageDefault> = PAGE_TEXT_SR;
 
 export const PAGE_ADMIN: Record<PageSlug, { label: string; description: string }> = {
   about: { label: "Giới thiệu", description: "Giới thiệu đội ngũ hướng dẫn viên và dịch vụ." },

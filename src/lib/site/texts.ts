@@ -1,5 +1,5 @@
 import { en, type Dictionary } from "@/lib/i18n/dictionaries/en";
-import { ru } from "@/lib/i18n/dictionaries/ru";
+import { sr } from "@/lib/i18n/dictionaries/sr";
 import type { SitePage, SiteValues } from "./types";
 
 /*
@@ -18,7 +18,7 @@ function flatten(tree: Tree, prefix = ""): Record<string, string> {
 }
 
 export const TEXT_DEFAULTS = flatten(en);
-export const TEXT_DEFAULTS_RU = flatten(ru);
+export const TEXT_DEFAULTS_SR = flatten(sr);
 
 /** Chỉ những chữ khác bản mặc định, để truyền xuống trình duyệt cho gọn. */
 export function textOverrides(values: SiteValues, defaults: Record<string, string>): Record<string, string> {

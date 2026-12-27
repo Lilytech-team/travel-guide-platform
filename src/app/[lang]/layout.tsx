@@ -5,7 +5,7 @@ import { I18nProvider } from "@/components/i18n-provider";
 import { SiteAnalytics } from "@/components/site-analytics";
 import { MobileBottomNav } from "@/components/mobile-bottom-nav";
 import { SiteBrandProvider } from "@/components/site-brand";
-import { isLocale, LOCALES, OG_LOCALE } from "@/lib/i18n/config";
+import { HTML_LANG, isLocale, LOCALES, OG_LOCALE } from "@/lib/i18n/config";
 import { getLocale, getTextOverrides } from "@/lib/i18n/server";
 import { siteOrigin } from "@/lib/site/seo";
 import { getEnabledLocales, getSiteContent } from "@/lib/site/store";
@@ -68,11 +68,11 @@ export default async function RootLayout({ children, params }: LayoutProps<"/[la
     getSiteContent("mobileNav", lang),
     getTextOverrides(lang),
   ]);
-  // Tắt tiếng Nga ở "Cấu hình chung" thì mọi URL /ru trả về 404
-  if (lang === "ru" && !general.russianEnabled) notFound();
+  // Tắt tiếng Serbia ở "Cấu hình chung" thì mọi URL /sr trả về 404
+  if (lang === "sr" && !general.serbianEnabled) notFound();
 
   return (
-    <html lang={lang} className={`${fontClassName} ${inter.variable} ${playfair.variable}`} style={siteThemeStyle(general)}>
+    <html lang={HTML_LANG[lang]} className={`${fontClassName} ${inter.variable} ${playfair.variable}`} style={siteThemeStyle(general)}>
       <body className="site-ui min-h-full flex flex-col bg-surface font-sans text-ink">
         <I18nProvider locale={lang} texts={texts}>
           <SiteBrandProvider brand={{ chatLogo: general.chatLogo, brandName, loginImage: general.loginImage, timeZone: general.timeZone }}>

@@ -3,7 +3,7 @@ import { alias } from "drizzle-orm/pg-core";
 import { cacheLife, cacheTag } from "next/cache";
 import { db, schema } from "@/lib/db";
 import type { Locale } from "@/lib/i18n/config";
-import { translate, type PostRu } from "@/lib/i18n/content";
+import { translate, type PostSr } from "@/lib/i18n/content";
 import { getSiteContent } from "@/lib/site/store";
 import { withHeadingIds, type PublicPostHeading } from "./headings";
 import { htmlToPlainText } from "./html";
@@ -70,7 +70,7 @@ async function siteAuthor(locale: Locale) {
 
 const published = eq(post.status, "published");
 
-const hasEnglish = (ru: PostRu | null) => Boolean(ru?.title?.trim() && ru.content?.length);
+const hasEnglish = (sr: PostSr | null) => Boolean(sr?.title?.trim() && sr.content?.length);
 
 /** Các chuyên mục có ít nhất một bài đã xuất bản, theo thứ tự trong trang quản trị. */
 export async function listPublicPostCategories(locale: Locale = "en"): Promise<PublicPostCategory[]> {
@@ -82,17 +82,17 @@ export async function listPublicPostCategories(locale: Locale = "en"): Promise<P
     .selectDistinct({
       slug: postCategory.slug,
       name: postCategory.name,
-      ru: postCategory.ru,
+      sr: postCategory.sr,
       position: postCategory.position,
     })
     .from(postCategory)
     .innerJoin(post, and(eq(post.categoryId, postCategory.id), published))
     .orderBy(asc(postCategory.position), asc(postCategory.name))
-    .then((rows) => rows.map(({ slug, name, ru }) => ({ slug, name: translate(locale, { name }, ru).name })));
+    .then((rows) => rows.map(({ slug, name, sr }) => ({ slug, name: translate(locale, { name }, sr).name })));
 }
 
-function category(locale: Locale, slug: string | null, name: string | null, ru: { name?: string } | null) {
-  return slug && name ? { slug, name: translate(locale, { name }, ru).name } : null;
+function category(locale: Locale, slug: string | null, name: string | null, sr: { name?: string } | null) {
+  return slug && name ? { slug, name: translate(locale, { name }, sr).name } : null;
 }
 
 /**
@@ -111,7 +111,7 @@ export async function listPublicCategoryDetails(locale: Locale = "en"): Promise<
         name: postCategory.name,
         description: postCategory.description,
         image: postCategory.image,
-        ru: postCategory.ru,
+        sr: postCategory.sr,
       })
       .from(postCategory)
       .orderBy(asc(postCategory.position), asc(postCategory.name)),
@@ -122,8 +122,8 @@ export async function listPublicCategoryDetails(locale: Locale = "en"): Promise<
     const inCategory = posts.filter((p) => p.category?.slug === row.slug);
     if (inCategory.length === 0) return [];
     // Bản tiếng Anh chưa dịch giới thiệu thì để trống, không hiện tiếng Việt trên trang /en
-    const text = translate(locale, { name: row.name, description: row.description }, row.ru);
-    const description = locale === "en" || row.ru?.description ? text.description : "";
+    const text = translate(locale, { name: row.name, description: row.description }, row.sr);
+    const description = locale === "en" || row.sr?.description ? text.description : "";
     // Ảnh chọn trong trang quản trị đứng trước, không có thì lấy ảnh bìa bài mới nhất
     const cover = row.image || (inCategory.find((p) => p.image !== noCover)?.image ?? noCover);
     return [{ slug: row.slug, name: text.name, description, postCount: inCategory.length, image: cover }];
@@ -141,11 +141,11 @@ export async function listPublishedPosts(locale: Locale = "en"): Promise<PublicP
       slug: post.slug,
       title: post.title,
       excerpt: post.excerpt,
-      ru: post.ru,
+      sr: post.sr,
       cover: post.cover,
       categorySlug: postCategory.slug,
       categoryName: postCategory.name,
-      categoryRu: postCategory.ru,
+      categorySr: postCategory.sr,
       date: post.publishedAt,
       updatedAt: post.updatedAt,
       author: user.name,
@@ -160,12 +160,12 @@ export async function listPublishedPosts(locale: Locale = "en"): Promise<PublicP
 
   return rows.map((row) => ({
     slug: row.slug,
-    ...translate(locale, { title: row.title, excerpt: row.excerpt }, row.ru),
+    ...translate(locale, { title: row.title, excerpt: row.excerpt }, row.sr),
     image: row.cover || noCover,
-    category: category(locale, row.categorySlug, row.categoryName, row.categoryRu),
+    category: category(locale, row.categorySlug, row.categoryName, row.categorySr),
     date: row.date,
     updated: row.updatedAt.toISOString(),
-    translated: hasEnglish(row.ru),
+    translated: hasEnglish(row.sr),
     author: row.author ?? fallbackAuthor,
     views: row.views,
   }));
@@ -183,7 +183,7 @@ export async function getPublishedPost(slug: string, locale: Locale = "en"): Pro
       post,
       categorySlug: postCategory.slug,
       categoryName: postCategory.name,
-      categoryRu: postCategory.ru,
+      categorySr: postCategory.sr,
       author: user.name,
       reviewer: reviewer.name,
     })
@@ -195,7 +195,7 @@ export async function getPublishedPost(slug: string, locale: Locale = "en"): Pro
   if (!row) return null;
 
   // Tiếng Anh: trường đã dịch đè lên bản tiếng Việt; chưa dịch thân bài thì hiện thân bài tiếng Việt
-  const text = translate(locale, row.post, row.post.ru);
+  const text = translate(locale, row.post, row.post.sr);
   const { blocks, headings } = withHeadingIds(text.content);
   const firstText = text.content.find((block) => block.type === "text");
   // Đã dịch thân bài nhưng chưa dịch tóm tắt thì không lấy tóm tắt tiếng Việt
@@ -205,10 +205,10 @@ export async function getPublishedPost(slug: string, locale: Locale = "en"): Pro
     title: text.title,
     image: row.post.cover || (await fallbackCover()),
     coverAlt: text.coverAlt || text.title,
-    category: category(locale, row.categorySlug, row.categoryName, row.categoryRu),
+    category: category(locale, row.categorySlug, row.categoryName, row.categorySr),
     date: row.post.publishedAt,
     updated: row.post.updatedAt.toISOString(),
-    translated: hasEnglish(row.post.ru),
+    translated: hasEnglish(row.post.sr),
     author: row.author ?? (await siteAuthor(locale)),
     reviewer: row.reviewer ?? "",
     views: row.post.views,

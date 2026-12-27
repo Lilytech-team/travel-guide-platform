@@ -10,7 +10,7 @@ import {
   timestamp,
   uniqueIndex,
 } from "drizzle-orm/pg-core";
-import type { CategoryRu, GuideRu, PageRu, PostRu } from "@/lib/i18n/content";
+import type { CategorySr, GuideSr, PageSr, PostSr } from "@/lib/i18n/content";
 import type { ChatTurn } from "@/lib/chat/types";
 import type { AiJobOptions, AiJobStatus } from "@/lib/posts/ai-queue-types";
 
@@ -121,7 +121,7 @@ export const postCategory = pgTable("post_category", {
   /** Ảnh thẻ điểm đến ở trang chủ; rỗng thì lấy ảnh bìa bài mới nhất trong chuyên mục. */
   image: text("image").notNull().default(""),
   /** Bản tiếng Anh, chỉ các trường đã dịch (xem `@/lib/i18n/content`). */
-  ru: jsonb("ru").$type<CategoryRu>(),
+  sr: jsonb("sr").$type<CategorySr>(),
   /** Thứ tự hiển thị, nhỏ đứng trước. */
   position: integer("position").notNull().default(0),
   createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
@@ -145,7 +145,7 @@ export const post = pgTable(
     excerpt: text("excerpt").notNull().default(""),
     content: jsonb("content").$type<PostContentBlock[]>().notNull().default([]),
     /** Bản tiếng Anh, chỉ các trường đã dịch (xem `@/lib/i18n/content`). */
-    ru: jsonb("ru").$type<PostRu>(),
+    sr: jsonb("sr").$type<PostSr>(),
     authorId: text("author_id").references(() => user.id, { onDelete: "set null" }),
     editorId: text("editor_id").references(() => user.id, { onDelete: "set null" }),
     moderatorId: text("moderator_id").references(() => user.id, { onDelete: "set null" }),
@@ -261,7 +261,7 @@ export const contentPage = pgTable("content_page", {
   content: jsonb("content").$type<PostContentBlock[]>().notNull().default([]),
   /** Tắt thì trang trả 404 và biến khỏi footer, sitemap. */
   visible: boolean("visible").notNull().default(true),
-  ru: jsonb("ru").$type<PageRu>(),
+  sr: jsonb("sr").$type<PageSr>(),
   updatedAt: timestamp("updated_at", { withTimezone: true }).notNull().defaultNow(),
   updatedBy: text("updated_by").references(() => user.id, { onDelete: "set null" }),
 });
@@ -370,7 +370,7 @@ export const tourGuide = pgTable("tour_guide", {
   /** Giới thiệu đầy đủ; các đoạn cách nhau bằng một dòng trống. */
   bio: text("bio").notNull().default(""),
   /** Bản tiếng Anh, chỉ các trường đã dịch (xem `@/lib/i18n/content`). */
-  ru: jsonb("ru").$type<GuideRu>(),
+  sr: jsonb("sr").$type<GuideSr>(),
   /** Tắt thì ẩn khỏi website nhưng vẫn giữ hồ sơ. */
   visible: boolean("visible").notNull().default(true),
   /** Thứ tự hiển thị, nhỏ đứng trước. */

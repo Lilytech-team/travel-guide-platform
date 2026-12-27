@@ -1,7 +1,7 @@
 /*
  * Đọc và ghi file Excel hướng dẫn viên ngay trên trình duyệt. Thư viện chỉ được
  * tải khi dùng tới. Tên cột theo ngôn ngữ quản trị; khi nhập, tên cột ở tiếng
- * Việt, tiếng Anh hay tiếng Nga đều được nhận.
+ * Việt, tiếng Anh hay tiếng Serbia đều được nhận.
  */
 import type { AdminT } from "@/lib/admin/i18n";
 import type { Guide } from "@/lib/guides/types";
@@ -62,10 +62,10 @@ const EXAMPLES: Partial<Record<GuideSheetKey, string>>[] = [
     experienceYears: "12",
     summary: "Born on the shores of Baikal, Ivan has led winter ice tours for over a decade.",
     bio: "First paragraph about the guide.\n\nSecond paragraph: strengths, favourite routes, stories with guests.",
-    titleRu: "Ведущий гид в Иркутске",
-    languagesRu: "Русский, английский",
-    regionsRu: "Байкал, Иркутск, Ольхон",
-    summaryRu: "Иван родился на берегу Байкала и больше десяти лет водит зимние туры по льду.",
+    titleSr: "Glavni vodič u Irkutsku",
+    languagesSr: "Ruski, engleski",
+    regionsSr: "Bajkal, Irkutsk, Oljhon",
+    summarySr: "Ivan je rođen na obali Bajkala i više od deset godina vodi zimske ture po ledu.",
     whatsapp: "+7 900 000 00 00",
     telegram: "@username",
     visible: "Có",
@@ -139,7 +139,7 @@ export async function exportGuidesXlsx(guides: Guide[], t: AdminT) {
     [
       [...GUIDE_SHEET_COLUMNS.map((column) => header(guideColumnHeader(column, t))), header(t(GUIDE_EXPORT_EXTRA.label))],
       ...guides.map((guide) => [
-        ...GUIDE_SHEET_COLUMNS.map(({ key }) => ({ value: guideCell(guide, key, t) ?? "", wrap: key === "bio" || key === "bioRu" })),
+        ...GUIDE_SHEET_COLUMNS.map(({ key }) => ({ value: guideCell(guide, key, t) ?? "", wrap: key === "bio" || key === "bioSr" })),
         { value: `${origin}/guides/${guide.slug}` },
       ]),
     ],

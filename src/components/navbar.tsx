@@ -9,10 +9,10 @@ import { LanguageSwitcher } from "./language-switcher";
 import { LoginButton } from "./login-button";
 
 export async function Navbar() {
-  const [{ t, href, locale }, { headerLogo, headerLogoSize, russianEnabled }] = await Promise.all([getI18n(), getSiteContent("general")]);
+  const [{ t, href, locale }, { headerLogo, headerLogoSize, serbianEnabled }] = await Promise.all([getI18n(), getSiteContent("general")]);
   // Chữ và bật/tắt từng phần tử sửa ở "Menu đầu trang" trong quản trị
   const nav = await getSiteContent("headerNav", locale);
-  const showLanguage = nav.languageShow && russianEnabled;
+  const showLanguage = nav.languageShow && serbianEnabled;
   const links = HEADER_NAV_LINKS.filter((link) => nav[`${link.id}Show`]).map((link) => ({
     id: link.id,
     href: href(nav[`${link.id}Href`]),
@@ -62,7 +62,7 @@ export async function Navbar() {
         </div>
 
         <div className="flex items-center gap-2 sm:gap-4">
-          {showLanguage && <LanguageSwitcher labels={{ en: nav.languageEnLabel, ru: nav.languageRuLabel }} />}
+          {showLanguage && <LanguageSwitcher labels={{ en: nav.languageEnLabel, sr: nav.languageSrLabel }} />}
           {showLanguage && nav.accountShow && <span aria-hidden="true" className="h-5 w-px bg-ink/12" />}
           {nav.accountShow && <LoginButton label={nav.loginLabel} />}
           {nav.bookShow && (

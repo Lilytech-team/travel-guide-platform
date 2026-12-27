@@ -54,7 +54,7 @@ export async function getPost(id: string): Promise<Post | undefined> {
     authorId: row.authorId,
     editorId: row.editorId,
     moderatorId: row.moderatorId,
-    ru: row.ru,
+    sr: row.sr,
     reviewNote: row.reviewNote,
   };
 }
@@ -126,17 +126,17 @@ export async function listPostCategories(): Promise<PostCategory[]> {
         name: postCategory.name,
         description: postCategory.description,
         image: postCategory.image,
-        ru: postCategory.ru,
+        sr: postCategory.sr,
       })
       .from(postCategory)
       .orderBy(asc(postCategory.position), asc(postCategory.createdAt)),
     db.select({ categoryId: post.categoryId, n: count() }).from(post).groupBy(post.categoryId),
   ]);
   const byCategory = new Map(counts.map((row) => [row.categoryId, row.n]));
-  return categories.map(({ ru, ...category }) => ({
+  return categories.map(({ sr, ...category }) => ({
     ...category,
-    nameRu: ru?.name ?? "",
-    descriptionRu: ru?.description ?? "",
+    nameSr: sr?.name ?? "",
+    descriptionSr: sr?.description ?? "",
     postCount: byCategory.get(category.id) ?? 0,
   }));
 }

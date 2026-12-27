@@ -2,7 +2,7 @@ import { cacheLife, cacheTag } from "next/cache";
 import { db, schema } from "@/lib/db";
 import { LOCALES, type Locale } from "@/lib/i18n/config";
 import { parseSeoPages, type SeoPage } from "./seo-pages";
-import { BLANK_IS_DEFAULT, SITE_DEFAULTS, SITE_DEFAULTS_RU, type SiteContents, type SiteKey, type SiteValues } from "./types";
+import { BLANK_IS_DEFAULT, SITE_DEFAULTS, SITE_DEFAULTS_SR, type SiteContents, type SiteKey, type SiteValues } from "./types";
 
 /** Tag của mọi cấu hình trang; API quản trị xóa tag này sau khi lưu. */
 export const SITE_TAG = "site";
@@ -38,7 +38,7 @@ export async function getSiteContent<K extends SiteKey>(key: K, locale: Locale =
   }
   if (locale !== "en") {
     const translated = settings[siteSettingKey(key, locale)] ?? {};
-    const englishDefaults: Record<string, string | undefined> = SITE_DEFAULTS_RU[key];
+    const englishDefaults: Record<string, string | undefined> = SITE_DEFAULTS_SR[key];
     for (const [name, fallback] of Object.entries(defaults)) {
       const value = translated[name];
       if (typeof fallback !== "string") continue;
@@ -55,7 +55,7 @@ export async function getSiteTranslation(key: SiteKey, locale: Exclude<Locale, "
   const saved = Object.entries(stored).filter(
     (entry): entry is [string, string] => typeof entry[1] === "string" && entry[1].trim() !== "",
   );
-  const defaults = Object.entries(SITE_DEFAULTS_RU[key]).filter((entry): entry is [string, string] => !!entry[1]);
+  const defaults = Object.entries(SITE_DEFAULTS_SR[key]).filter((entry): entry is [string, string] => !!entry[1]);
   return Object.fromEntries([...defaults, ...saved]);
 }
 
@@ -84,6 +84,6 @@ export async function saveSeoPages(items: SeoPage[], userId: string) {
 
 /** Các ngôn ngữ đang bật của website công khai. */
 export async function getEnabledLocales(): Promise<readonly Locale[]> {
-  const { russianEnabled } = await getSiteContent("general");
-  return russianEnabled ? LOCALES : LOCALES.filter((locale) => locale !== "ru");
+  const { serbianEnabled } = await getSiteContent("general");
+  return serbianEnabled ? LOCALES : LOCALES.filter((locale) => locale !== "sr");
 }

@@ -33,7 +33,7 @@ const en: Record<string, string> = {
   "Lọc theo trạng thái": "Filter by status",
   "Ngôn ngữ": "Language",
   "Tiếng Việt": "English",
-  "Tiếng Anh": "Russian",
+  "Tiếng Anh": "Serbian",
 
   // --- Kiểm duyệt (lib/moderation) ---
   "Chờ duyệt": "Pending review",
