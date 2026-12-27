@@ -43,7 +43,7 @@ const sr: Record<string, string> = {
   "Bài đã viết vẫn được giữ.": "Već napisani članci ostaju sačuvani.",
   "Xóa": "Obriši",
   "Không thực hiện được.": "Radnja nije uspela.",
-  "Đã gắn {links} link cho {ok}/{total} bài.": "Dodato veza: {links}, u članke: {ok}/{total}.",
+  "Đã gắn {links} link cho {ok}/{total} bài.": "Dodato veza: {links}. Obrađeno članaka: {ok}/{total}.",
   "{n} bài lỗi: {titles}.": "Neuspeli članci ({n}): {titles}.",
   "Không gắn được internal link.": "Dodavanje internih veza nije uspelo.",
   "Không tạo được file mẫu.": "Pravljenje šablona nije uspelo.",
@@ -178,7 +178,7 @@ const sr: Record<string, string> = {
   "Bài chưa có nội dung.": "Ovaj članak još nema sadržaj.",
 
   // File Excel bài viết (post-xlsx.ts) — tiêu đề cột giữ tiếng Việt để nhập lại được
-  'Không thấy cột "Tiêu đề". Hãy dùng file mẫu để nhập.': "Kolona „Tiêu đề” (Naslov) nije pronađena. Za uvoz koristite šablon.",
+  'Không thấy cột "Tiêu đề". Hãy dùng file mẫu để nhập.': "Kolona „Naslov” nije pronađena. Za uvoz koristite šablon.",
   "Cột": "Kolona",
   "Cách điền": "Kako se popunjava",
   "Lưu ý": "Napomena",
@@ -201,7 +201,7 @@ const sr: Record<string, string> = {
     "Putanja slike otpremljene u administraciji (/uploads/…). Slike sa drugih sajtova se zanemaruju.",
   "Văn bản thay thế của ảnh bìa.": "Alt tekst naslovne slike.",
   "Bản tiếng Anh, không bắt buộc.": "Srpska verzija, opciono.",
-  "Bản tiếng Anh, cùng định dạng với cột Nội dung.": "Srpska verzija, u istom formatu kao kolona Nội dung (Sadržaj).",
+  "Bản tiếng Anh, cùng định dạng với cột Nội dung.": "Srpska verzija, u istom formatu kao kolona Sadržaj.",
 };
 
 export default sr;

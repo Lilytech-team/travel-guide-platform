@@ -22,6 +22,6 @@ export async function POST(request: Request) {
     return NextResponse.json({ error: t("Mỗi lần xuất tối đa {n} bài.", { n: MAX_EXPORT }) }, { status: 400 });
   }
 
-  const rows = await exportPosts(ids, siteOrigin(await getSiteContent("seo")));
+  const rows = await exportPosts(ids, siteOrigin(await getSiteContent("seo")), t);
   return NextResponse.json({ rows });
 }

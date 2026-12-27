@@ -55,7 +55,7 @@ async function seedAdmin() {
   await db.transaction(async (tx) => {
     await tx.insert(schema.user).values({
       id: userId,
-      name: process.env.ADMIN_NAME?.trim() || "Siberia Guide team",
+      name: process.env.ADMIN_NAME?.trim() || "Siberia Guide",
       email,
       emailVerified: true,
       role: "admin",

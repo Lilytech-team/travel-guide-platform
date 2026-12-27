@@ -20,8 +20,8 @@ export async function PUT(request: Request, ctx: RouteContext<"/api/admin/site/[
   if (!isLocale(param)) return NextResponse.json({ error: t("Ngôn ngữ không hợp lệ.") }, { status: 400 });
 
   const body = await request.json().catch(() => null);
-  const result = readSiteValues(key, body, param);
-  if ("error" in result) return NextResponse.json({ error: t(result.error) }, { status: 400 });
+  const result = readSiteValues(key, body, param, t);
+  if ("error" in result) return NextResponse.json({ error: result.error }, { status: 400 });
 
   await saveSiteContent(key, result.values, guard.session.user.id, param);
   revalidateTag(SITE_TAG, { expire: 0 });

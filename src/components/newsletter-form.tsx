@@ -46,7 +46,7 @@ export function NewsletterForm() {
           maxLength={254}
           autoComplete="email"
           placeholder={f.emailPlaceholder}
-          aria-label="Email"
+          aria-label={t.contact.email}
           onInput={() => status.kind !== "busy" && setStatus({ kind: "idle" })}
           className="h-11 min-w-0 flex-1 border-b border-white/30 bg-transparent px-0 text-sm text-white outline-none placeholder:text-white/40 focus:border-white"
         />

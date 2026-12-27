@@ -21,7 +21,7 @@ const OTHERS_COUNT = 4;
 /** Cache Components cần ít nhất một slug; chưa có hồ sơ nào thì dựng thử một trang 404. */
 export async function generateStaticParams() {
   const guides = await listPublicGuides();
-  return guides.length ? guides.map(({ slug }) => ({ slug })) : [{ slug: "chua-co-huong-dan-vien" }];
+  return guides.length ? guides.map(({ slug }) => ({ slug })) : [{ slug: "no-guides-yet" }];
 }
 
 export async function generateMetadata({ params }: PageProps<"/[lang]/guides/[slug]">): Promise<Metadata> {

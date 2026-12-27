@@ -33,7 +33,7 @@ const csvSafe = (cell: string) => (/^[=+\-@\t\r]/.test(cell) ? `'${cell}` : cell
 /** Tải danh sách đang lọc thành CSV (tiêu đề cột theo ngôn ngữ quản trị); có BOM để Excel đọc đúng tiếng Việt. */
 function downloadCsv(rows: SubscriberRow[], t: AdminT, dateFormat: Intl.DateTimeFormat, timeZone: string) {
   const lines = [
-    [t("Email"), t("Ngôn ngữ"), t("Thời gian đăng ký")],
+    [t("Email"), t("Ngôn ngữ đăng ký"), t("Thời gian đăng ký")],
     ...rows.map((row) => [
       row.email,
       LOCALE_LABEL[row.locale] ? t(LOCALE_LABEL[row.locale]) : row.locale,
@@ -172,7 +172,7 @@ export function NewsletterTable({ subscribers }: { subscribers: SubscriberRow[] 
                       {t("Email")}
                     </div>
                   </th>
-                  <th className={`${th} w-[140px]`}>{t("Ngôn ngữ")}</th>
+                  <th className={`${th} w-[140px]`}>{t("Ngôn ngữ đăng ký")}</th>
                   <th className={`${th} w-[170px]`}>{t("Thời gian đăng ký")}</th>
                   {canDelete && (
                     <th className={`${th} w-[72px]`}>

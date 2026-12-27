@@ -13,7 +13,7 @@ const en: Record<string, string> = {
   "Tổng bài viết": "Total posts",
   "{n} đang hiển thị": "{n} live",
   "{n} chờ duyệt": "{n} pending review",
-  "Quản lý ở trang Chuyên mục": "Managed on the Categories page",
+  "Quản lý ở trang Chuyên mục": "Edit under “Manage categories”",
   "Bài mới nhất": "Latest post",
   "Chưa có bài viết": "No posts yet",
   "Tìm bài viết": "Search posts",
@@ -50,7 +50,8 @@ const en: Record<string, string> = {
   "Từ chối bài viết?": "Reject this post?",
   "Lý do từ chối": "Reason for rejection",
   "Tác giả sẽ thấy lý do này.": "The author will see this reason.",
-  "Ví dụ: Thiếu nguồn số liệu, cần bổ sung phần so sánh lãi suất…": "E.g. Missing data sources; please add the interest rate comparison…",
+  "Ví dụ: Thiếu nguồn tham khảo, cần bổ sung giá vé và giờ tàu…":
+    "E.g. References are missing; please add ticket prices and train times…",
   "Từ chối": "Reject",
   "Không cập nhật được trạng thái. Vui lòng thử lại.": "Couldn't update the status. Please try again.",
   "Xóa bài viết này?": "Delete this post?",
@@ -149,8 +150,8 @@ const en: Record<string, string> = {
   "Mô tả ảnh tiếng Anh (alt)": "Serbian image description (alt)",
   "Mô tả ảnh (alt, cho SEO)": "Image description (alt, for SEO)",
   "Prompt tạo ảnh bìa": "Cover image prompt",
-  "VD: nhân viên văn phòng dùng phần mềm erp trên laptop trong văn phòng, ánh sáng vàng dịu nhẹ":
-    "E.g. an office worker using ERP software on a laptop in an office, soft warm light",
+  "VD: hồ Baikal đóng băng lúc bình minh, một người đi bộ trên mặt băng xanh, ánh sáng vàng dịu nhẹ":
+    "E.g. frozen Lake Baikal at sunrise, one person walking on the blue ice, soft golden light",
   "Tạo lại ảnh bìa": "Regenerate cover image",
   "Tạo ảnh bìa": "Generate cover image",
   "Tác giả & biên tập": "Author & editors",
@@ -195,7 +196,8 @@ const en: Record<string, string> = {
   "Địa chỉ liên kết chưa hợp lệ.": "The link URL is not valid.",
   "Văn bản hiển thị": "Display text",
   "Bỏ trống thì hiện chính địa chỉ liên kết.": "Leave empty to show the URL itself.",
-  "VD: lãi suất tiết kiệm": "E.g. savings interest rates",
+  "VD: kinh nghiệm đi hồ Baikal":
+    "E.g. Lake Baikal travel tips",
   "Địa chỉ liên kết": "Link URL",
   "Link bài trong site nên dùng dạng /blog/post-name. Link ra ngoài sẽ mở ở tab mới.":
     "For posts on this site, use the form /blog/post-name. External links open in a new tab.",

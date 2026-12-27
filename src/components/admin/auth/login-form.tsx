@@ -42,7 +42,7 @@ export function LoginForm() {
             <h1 className="text-2xl leading-9 font-medium text-[#303030]">{t("Đăng nhập quản trị")}</h1>
             <p className="text-sm leading-5 text-[#616161]">{t("Dùng tài khoản được cấp để quản lý nội dung website.")}</p>
           </div>
-          <Field label="Email" htmlFor="login-email">
+          <Field label={t("Email")} htmlFor="login-email">
             <input
               id="login-email"
               type="email"

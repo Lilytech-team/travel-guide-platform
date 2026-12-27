@@ -13,7 +13,7 @@ const sr: Record<string, string> = {
   "Tổng bài viết": "Ukupno članaka",
   "{n} đang hiển thị": "Objavljeno: {n}",
   "{n} chờ duyệt": "Na čekanju: {n}",
-  "Quản lý ở trang Chuyên mục": "Uređuje se na stranici Kategorije",
+  "Quản lý ở trang Chuyên mục": "Uređuje se na stranici „Upravljanje kategorijama”",
   "Bài mới nhất": "Najnoviji članak",
   "Chưa có bài viết": "Još nema članaka",
   "Tìm bài viết": "Pretraži članke",
@@ -50,7 +50,8 @@ const sr: Record<string, string> = {
   "Từ chối bài viết?": "Odbiti ovaj članak?",
   "Lý do từ chối": "Razlog odbijanja",
   "Tác giả sẽ thấy lý do này.": "Autor će videti ovaj razlog.",
-  "Ví dụ: Thiếu nguồn số liệu, cần bổ sung phần so sánh lãi suất…": "Npr. nedostaju izvori podataka; dodajte poređenje kamatnih stopa…",
+  "Ví dụ: Thiếu nguồn tham khảo, cần bổ sung giá vé và giờ tàu…":
+    "Npr. nedostaju izvori; dodajte cene karata i red vožnje…",
   "Từ chối": "Odbij",
   "Không cập nhật được trạng thái. Vui lòng thử lại.": "Promena statusa nije uspela. Pokušajte ponovo.",
   "Xóa bài viết này?": "Obrisati ovaj članak?",
@@ -149,8 +150,8 @@ const sr: Record<string, string> = {
   "Mô tả ảnh tiếng Anh (alt)": "Srpski opis slike (alt)",
   "Mô tả ảnh (alt, cho SEO)": "Opis slike (alt, za SEO)",
   "Prompt tạo ảnh bìa": "Upit za naslovnu sliku",
-  "VD: nhân viên văn phòng dùng phần mềm erp trên laptop trong văn phòng, ánh sáng vàng dịu nhẹ":
-    "Npr. službenik koristi ERP softver na laptopu u kancelariji, meko toplo svetlo",
+  "VD: hồ Baikal đóng băng lúc bình minh, một người đi bộ trên mặt băng xanh, ánh sáng vàng dịu nhẹ":
+    "Npr. zaleđeno Bajkalsko jezero u zoru, jedna osoba hoda po plavom ledu, meka zlatna svetlost",
   "Tạo lại ảnh bìa": "Ponovo napravi naslovnu sliku",
   "Tạo ảnh bìa": "Napravi naslovnu sliku",
   "Tác giả & biên tập": "Autor i urednici",
@@ -195,7 +196,8 @@ const sr: Record<string, string> = {
   "Địa chỉ liên kết chưa hợp lệ.": "URL veze nije ispravan.",
   "Văn bản hiển thị": "Tekst za prikaz",
   "Bỏ trống thì hiện chính địa chỉ liên kết.": "Ostavite prazno da se prikaže sam URL.",
-  "VD: lãi suất tiết kiệm": "Npr. kamatne stope na štednju",
+  "VD: kinh nghiệm đi hồ Baikal":
+    "Npr. saveti za put na Bajkal",
   "Địa chỉ liên kết": "URL veze",
   "Link bài trong site nên dùng dạng /blog/post-name. Link ra ngoài sẽ mở ở tab mới.":
     "Za članke na ovom sajtu koristite oblik /blog/post-name. Spoljne veze se otvaraju u novoj kartici.",
@@ -220,7 +222,7 @@ const sr: Record<string, string> = {
   "Tải video lên": "Otpremi video",
   "Link video": "Veza ka videu",
   "Xem trước video": "Pregled videa",
-  "Chú thích": "Opis",
+  "Chú thích": "Opis ispod slike/videa",
   "Hiện bên dưới ảnh/video, có thể bỏ trống.": "Prikazuje se ispod slike/videa; opciono.",
   "Điền chú thích": "Unesite opis",
 

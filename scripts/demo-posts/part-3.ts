@@ -113,7 +113,7 @@ export const PART_3: DemoPost[] = [
       ],
     },
     sr: {
-      title: "Koju klasu izabrati u Transsibirskoj železnici: plackart, kupe ili SV?",
+      title: "Koju klasu izabrati na Transsibirskoj železnici: plackart, kupe ili SV?",
       excerpt: "Transsibirski vozovi nude nekoliko klasa ležaja, s različitim stepenom privatnosti i udobnosti. Uporedite plackart, kupe i SV i pronađite ono što vam najviše odgovara.",
       coverAlt: "Četvorokrevetni kupe u transsibirskom vozu sa stočićem pored prozora",
       sections: [
@@ -189,7 +189,7 @@ export const PART_3: DemoPost[] = [
       coverAlt: "Čaša čaja u metalnom držaču na stočiću u vozu, s pogledom na snežnu šumu",
       sections: [
         sec("Pratioci vagona i bojler s vrelom vodom", [
-          "Svaki vagon ima svog pratioca, koji se na ruskom zove provodnik ili provodnica. Oni pregledaju karte, dele posteljinu i održavaju čistoću u vagonu, a možete ih pitati i za naredne stanice i dužinu zadržavanja.",
+          "Svaki vagon ima svog pratioca, koji se na ruskom zove provodnik ili provodnica. Pratioci pregledaju karte, dele posteljinu i održavaju čistoću u vagonu, a možete ih pitati i za naredne stanice i dužinu zadržavanja.",
           "Na kraju svakog vagona nalazi se veliki bojler s vrelom vodom, pomalo nalik samovaru, za čaj, instant nudle ili kašu. Čaše u metalnim držačima su zaštitni znak ruskih vozova.",
         ]),
         sec("Hrana u vozu", [
@@ -203,7 +203,7 @@ export const PART_3: DemoPost[] = [
         ]),
         sec("Kako prekratiti vreme", [
           "Glavna zanimacija je posmatranje predela, ali ponesite knjige i unapred preuzmite filmove i muziku, jer je mobilni signal nestabilan. Uz kartanje, pisanje dnevnika ili učenje ruskog vreme takođe brzo prolazi.",
-          "Ruski putnici su često druželjubivi i rado dele hranu i priče. Osmeh i jednostavan pozdrav mogu da vode do razgovora koji se dugo pamte.",
+          "Ruski putnici su često druželjubivi i rado dele hranu i priče. Osmeh i jednostavan pozdrav mogu da dovedu do razgovora koji se dugo pamte.",
         ], [
           "Preuzmite filmove, muziku i elektronske knjige",
           "Ponesite špil karata ili malu društvenu igru",
@@ -410,7 +410,7 @@ export const PART_3: DemoPost[] = [
           "Stvari koje često koristite, kao što su četkica za zube, peškir i grickalice, držite odvojeno da ne biste stalno otvarali kofer. Zip kesice i mrežaste torbice pomažu da sve bude na svom mestu.",
         ]),
         sec("Lične stvari", [
-          "Papuče, udobna odeća za vagon i debela jakna za izlaske na peron su neophodni. Vlažne maramice, suvi šampon i mali peškir pomažu da se osećate sveže i bez tuša.",
+          "Papuče, udobna odeća za vagon i debela jakna za izlaske na peron su neophodne. Vlažne maramice, suvi šampon i mali peškir pomažu da se osećate sveže i bez tuša.",
           "Uz masku za oči, čepiće za uši i mali jastuk na naduvavanje bolje ćete spavati. Ne zaboravite eksternu bateriju, jer utičnica u vozu obično nema dovoljno.",
         ], [
           "Papuče i udobna odeća za vagon",

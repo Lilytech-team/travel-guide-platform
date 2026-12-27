@@ -196,7 +196,7 @@ export function CommentTable({ comments }: { comments: CommentRow[] }) {
                       {t("Nội dung bình luận")}
                     </div>
                   </th>
-                  <th className={`${th} w-[14%]`}>{t("Người dùng")}</th>
+                  <th className={`${th} w-[14%]`}>{t("Người bình luận")}</th>
                   <th className={th}>{t("Bài viết")}</th>
                   <th className={`${th} w-[150px]`}>{t("Thời gian")}</th>
                   <th className={`${th} w-[120px]`}>{t("Trạng thái")}</th>

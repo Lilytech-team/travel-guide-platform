@@ -1,8 +1,8 @@
 /*
  * Đọc và ghi file Excel bài viết ngay trên trình duyệt. Thư viện chỉ được tải
  * khi dùng tới, không làm nặng trang danh sách.
- * Tiêu đề cột giữ tiếng Việt (máy chủ nhận cột theo đúng tên này, file xuất nhập lại được);
- * tên sheet, sheet hướng dẫn và lời báo lỗi theo ngôn ngữ quản trị.
+ * Tên cột, tên sheet, sheet hướng dẫn và lời báo lỗi theo ngôn ngữ quản trị; khi nhập
+ * nhận tên cột ở mọi ngôn ngữ, nên file tải về khi đang ở tiếng Anh vẫn nhập được ở tiếng Serbia.
  */
 import { adminTranslator, type AdminT } from "@/lib/admin/i18n";
 import {
@@ -17,8 +17,8 @@ import {
 
 const header = (value: string) => ({ value, fontWeight: "bold" as const });
 
-/** Người gọi chưa truyền `t` thì báo lỗi bằng tiếng Việt như trước. */
-const VI = adminTranslator("en");
+/** Người gọi chưa truyền `t` thì dùng tiếng Anh, ngôn ngữ quản trị mặc định. */
+const EN = adminTranslator("en");
 
 /** Giá trị một ô thành chữ. Ô ngày của Excel thành yyyy-mm-dd. */
 export function cellText(value: unknown): string {
@@ -100,7 +100,7 @@ export async function downloadPostTemplate(t: AdminT) {
       stickyRowsCount: 1,
       columns: POST_SHEET_COLUMNS.map(({ width }) => ({ width })),
       data: [
-        POST_SHEET_COLUMNS.map((column) => header(column.key === "title" ? `${column.header} *` : column.header)),
+        POST_SHEET_COLUMNS.map((column) => header(column.key === "title" ? `${t(column.header)} *` : t(column.header))),
         ...EXAMPLES.map((example) => POST_SHEET_COLUMNS.map(({ key }) => ({ value: example[key] ?? "", wrap: true }))),
       ],
     },
@@ -109,17 +109,17 @@ export async function downloadPostTemplate(t: AdminT) {
       columns: [{ width: 20 }, { width: 90 }],
       data: [
         [header(t("Cột")), header(t("Cách điền"))],
-        ...POST_SHEET_COLUMNS.map((column) => [{ value: column.header }, { value: t(column.note), wrap: true }]),
+        ...POST_SHEET_COLUMNS.map((column) => [{ value: t(column.header) }, { value: t(column.note), wrap: true }]),
         [{ value: "" }, { value: "" }],
         [{ value: t("Lưu ý") }, { value: t("Xóa hai dòng ví dụ trước khi nhập. Mỗi lần nhập tối đa 200 bài."), wrap: true }],
       ],
     },
   ]).toBlob();
-  download(blob, "mau-nhap-bai-viet.xlsx");
+  download(blob, "posts-import-template.xlsx");
 }
 
 /** Xuất các bài theo `ids` ra file .xlsx. Trả về lỗi để hiện cho người dùng, null khi xong. */
-export async function exportPostsXlsx(ids: string[], t: AdminT = VI): Promise<string | null> {
+export async function exportPostsXlsx(ids: string[], t: AdminT = EN): Promise<string | null> {
   const response = await fetch("/api/admin/posts/export", {
     method: "POST",
     headers: { "Content-Type": "application/json" },
@@ -131,7 +131,7 @@ export async function exportPostsXlsx(ids: string[], t: AdminT = VI): Promise<st
   const { default: writeXlsxFile } = await import("write-excel-file/browser");
   const blob = await writeXlsxFile(
     [
-      [...POST_SHEET_COLUMNS.map((column) => header(column.header)), ...POST_EXPORT_EXTRA.map((extra) => header(extra.header))],
+      [...POST_SHEET_COLUMNS.map((column) => header(t(column.header))), ...POST_EXPORT_EXTRA.map((extra) => header(t(extra.header)))],
       ...result.rows.map((row) => [
         ...POST_SHEET_COLUMNS.map(({ key }) => ({ value: row[key] })),
         { value: row.link },
@@ -145,6 +145,6 @@ export async function exportPostsXlsx(ids: string[], t: AdminT = VI): Promise<st
       columns: [...POST_SHEET_COLUMNS, ...POST_EXPORT_EXTRA].map(({ width }) => ({ width })),
     },
   ).toBlob();
-  download(blob, `bai-viet-${stamp()}.xlsx`);
+  download(blob, `posts-${stamp()}.xlsx`);
   return null;
 }

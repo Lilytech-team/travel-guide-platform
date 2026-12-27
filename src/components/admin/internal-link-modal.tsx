@@ -185,7 +185,7 @@ export function InternalLinkModal({ row, canRun, onClose, onChanged }: Props) {
         <div className="flex items-start justify-between gap-4 px-4 pt-4 sm:px-6 sm:pt-6">
           <div className="min-w-0">
             <h2 id="link-modal-title" className="text-xl leading-8 font-semibold text-[#303030]">
-              Internal link
+              {t("Internal link")}
             </h2>
             <p className="font-roboto text-sm text-[#616161] sm:truncate">
               <Link href={`/admin/posts/${row.id}`} className="line-clamp-2 hover:text-[#005bd3] hover:underline sm:inline">

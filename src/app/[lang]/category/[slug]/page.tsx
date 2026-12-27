@@ -19,7 +19,7 @@ import { getSiteContent } from "@/lib/site/store";
 /** Cache Components cần ít nhất một slug; chưa có chuyên mục nào thì dựng thử một trang 404. */
 export async function generateStaticParams() {
   const categories = await listPublicCategoryDetails();
-  return categories.length ? categories.map(({ slug }) => ({ slug })) : [{ slug: "chua-co-chuyen-muc" }];
+  return categories.length ? categories.map(({ slug }) => ({ slug })) : [{ slug: "no-categories-yet" }];
 }
 
 async function findCategory(slug: string) {

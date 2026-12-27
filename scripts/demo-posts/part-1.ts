@@ -72,7 +72,7 @@ export const PART_1: DemoPost[] = [
           "Ledene pećine ispod obalskih litica",
         ]),
         sec("Bezbednost na ledu", [
-          "Čak i kada je led debeo više desetina centimetara, na njemu može biti otvorenih pukotina i tankih mesta koja stvaraju podvodne struje. Nikada se ne udaljavajte po jezeru, ni kolima ni peške, bez nekoga ko poznaje kraj.",
+          "Čak i kada je led debeo više desetina centimetara, na njemu može biti otvorenih pukotina i tankih mesta nastalih zbog podvodnih struja. Nikada se ne udaljavajte od obale, ni kolima ni peške, bez nekoga ko poznaje kraj.",
           "U obući sa šiljcima za led hodaćete sigurno i izbeći padove. Ako putujete u grupi sa vodičem koji govori engleski ili ruski, razumećete svako bezbednosno uputstvo i moći ćete opušteno da uživate u pogledu.",
         ], [
           "Uvek se držite pravaca koje preporučuju meštani",
@@ -249,7 +249,7 @@ export const PART_1: DemoPost[] = [
           "Sit on the lake side for the best views",
         ]),
         sec("Combining it with other stops", [
-          "The line typically links the Slyudyanka area with Port Baikal, across the Angara mouth from Listvyanka. You can add a ferry to Listvyanka or a hike near Slyudyanka for views from above.",
+          "The line typically links the Slyudyanka area with Port Baikal, across the Angara from Listvyanka. You can add a ferry to Listvyanka or a hike near Slyudyanka for views from above.",
           "On a 5–7 day itinerary, a Circum-Baikal day is a great change of pace. Your guide can help you pick the direction that best fits train times and connections.",
         ], [
           "Slyudyanka and its station fish market",
@@ -268,7 +268,7 @@ export const PART_1: DemoPost[] = [
       coverAlt: "Voz prelazi preko kamenog mosta sa lukovima na južnoj obali Bajkalskog jezera",
       sections: [
         sec("Pruga puna istorije", [
-          "Kružnobajkalska železnica izgrađena je početkom 20. veka kao deo transsibirske trase duž južne obale Bajkala. Zbog strmih litica na njoj ima izuzetno mnogo tunela, vijadukta i kamenih potpornih zidova.",
+          "Kružnobajkalska železnica izgrađena je početkom 20. veka kao deo transsibirske trase duž južne obale Bajkala. Zbog strmih litica na njoj ima izuzetno mnogo tunela, vijadukata i kamenih potpornih zidova.",
           "Kada je glavna pruga izmeštena, Kružnobajkalska je postala sporedni krak i danas služi uglavnom turistima. Mnogi je nazivaju muzejom ruskog železničkog graditeljstva na otvorenom.",
         ]),
         sec("U turističkom vozu", [
@@ -280,7 +280,7 @@ export const PART_1: DemoPost[] = [
           "Sedite na stranu okrenutu jezeru zbog najlepšeg pogleda",
         ]),
         sec("Šta još možete da obiđete usput", [
-          "Pruga obično povezuje okolinu Sljudjanke sa Port Bajkalom, koji se nalazi preko puta Listvjanke, na drugoj strani ušća Angare. Možete dodati i vožnju trajektom do Listvjanke ili pešačenje u okolini Sljudjanke, odakle se jezero vidi sa visine.",
+          "Pruga obično povezuje okolinu Sljudjanke sa Port Bajkalom, koji se nalazi preko puta Listvjanke, na drugoj obali Angare. Možete dodati i vožnju trajektom do Listvjanke ili pešačenje u okolini Sljudjanke, odakle se jezero vidi sa visine.",
           "U planu puta od 5–7 dana, dan na Kružnobajkalskoj pruzi prijatna je promena ritma. Vodič vam može pomoći da izaberete smer koji se najbolje uklapa sa polascima vozova i presedanjima.",
         ], [
           "Sljudjanka i riblja pijaca na stanici",
@@ -346,16 +346,16 @@ export const PART_1: DemoPost[] = [
         ]),
         sec("Aktivnosti koje vredi isprobati", [
           "Pešačenje deonicom Velike bajkalske staze, kroz borovu šumu i pored litica, divan je način da jezero vidite sa visine. Kajakom ili brodom duž obale stižete do malih, netaknutih uvala.",
-          "Ne propustite zalazak sunca na Oljhonu, a ako smete, nakratko se umočite u ledenu vodu. Riblja čorba uz logorsku vatru uveče teško se zaboravlja.",
+          "Ne propustite zalazak sunca na Oljhonu, a ako se usudite, nakratko se umočite u ledenu vodu. Riblja čorba uz logorsku vatru uveče teško se zaboravlja.",
         ], [
           "Prepešačite deo Velike bajkalske staze",
           "Veslajte kajakom po mirnim uvalama",
           "Idite brodom do nekog ostrva ili duž obale",
-          "Kratko kupanje u jezeru, a zatim banja",
+          "Kratko kupanje u jezeru, a zatim ruska banja (parno kupatilo)",
           "Gledajte zalazak sunca na Oljhonu",
         ]),
         sec("Šta spakovati za leto", [
-          "I leti će vam za večeri trebati laka jakna, vetrovka i nešto toplo. Krema za sunčanje, naočare za sunce i šešir ili kapa su neophodni, jer je sunce uz jezero jako.",
+          "I leti će vam trebati laka jakna, vetrovka i nešto toplo za veče. Krema za sunčanje, naočare za sunce i šešir ili kapa su neophodni, jer je sunce uz jezero jako.",
           "U nekim šumskim predelima ima komaraca i drugih insekata, pa ponesite repelent. U planinarskim cipelama koje ne klizaju bićete bezbedniji na kamenitim stazama.",
         ], [
           "Laka jakna i vetrovka",
@@ -568,7 +568,7 @@ export const PART_1: DemoPost[] = [
           "Čuvenu Čipkastu kuću, svu prekrivenu gustim rezbarijama, morate videti. Kuće-muzeji dekabrista pokazuju i kako su izgledali stari drveni enterijeri.",
         ], [
           "130. kvart – polazna tačka",
-          "Čipkasta kuća i njene zamršene rezbarije",
+          "Čipkasta kuća i njene složene rezbarije",
           "Kuće-muzeji dekabrista",
           "Kej Angare – završna tačka",
         ]),
@@ -646,11 +646,11 @@ export const PART_1: DemoPost[] = [
         ]),
         sec("Doživljaji po godišnjim dobima", [
           "Leti je muzej zelen i pun hladovine, a povremeno se prikazuju stari zanati, peče se pecivo ili održavaju narodne svečanosti. Zimi su kuće pod snegom prelep motiv za fotografije.",
-          "Tokom praznika kojim se ispraća zima posetioci mogu da gledaju narodne igre i uživaju u toplim blinima, ruskim palačinkama. Program se menja svake godine, pa pre puta pitajte vodiča.",
+          "Tokom praznika kojim se ispraća zima posetioci mogu da gledaju narodna nadmetanja i uživaju u toplim blinima, ruskim palačinkama. Program se menja svake godine, pa pre puta pitajte vodiča.",
         ], [
           "Leto: šetnje šumom i stari zanati",
           "Zima: snežni prizori, sankanje i topao čaj",
-          "Praznik ispraćaja zime: narodne igre i blini",
+          "Praznik ispraćaja zime: narodna nadmetanja i blini",
         ]),
         sec("Kako isplanirati posetu", [
           "Najjednostavnije je da u Taljce svratite istog dana na putu ka Listvjanki. Tako će vam prepodne proći u znaku kulture, a po podne ćete stići i do Bajkalskog jezera.",

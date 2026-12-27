@@ -97,7 +97,7 @@ const INQUIRIES: [string, string, string, string, string, string, number][] = [
   ["Sophie Martin", "+33 6 12 34 56 78", "Feb 2027", "2", "Could you help with winter clothing rental near Irkutsk?", "en", 5],
   ["Olivera Ivanović", "", "mart 2027.", "2", "Medeni mesec, volimo fotografiju i treba nam fotograf na putu.", "sr", 6],
   ["Daniel Kim", "+82 10 1234 5678", "Summer 2027", "4", "Family trip, kids aged 8 and 11. Any kayak tours on Baikal?", "en", 8],
-  ["Stefan Nikolić", "+381 60 000 00 03", "decembar 2026.", "10", "Grupa od 10 prijatelja, želimo banju i pecanje na ledu.", "sr", 10],
+  ["Stefan Nikolić", "+381 60 000 00 03", "decembar 2026.", "10", "Grupa od 10 prijatelja, želimo rusku banju i pecanje na ledu.", "sr", 10],
   ["James O'Neill", "+353 85 123 4567", "July 2027", "3", "Travelling with older parents — we need a gentle pace and few transfers.", "en", 12],
   ["Marija Belić", "", "januar", "5", "Ima li mesta na petodnevnoj turi Irkutsk – Oljhon?", "sr", 15],
   ["Hannah Schulz", "", "", "1", "Travelling solo — can I join a small group?", "en", 18],
@@ -128,7 +128,7 @@ async function seed() {
   const [admin] = await db.select({ id: user.id }).from(user).where(eq(user.role, "admin")).limit(1);
   if (!admin) throw new Error("Chưa có tài khoản admin — chạy `npm run db:seed` trước.");
   // Tên mặc định cũ của tài khoản admin là tiếng Việt và hiện ở dòng tác giả bài demo
-  await db.update(user).set({ name: "Siberia Guide team" }).where(and(eq(user.id, admin.id), eq(user.name, "Quản trị viên")));
+  await db.update(user).set({ name: "Siberia Guide" }).where(and(eq(user.id, admin.id), eq(user.name, "Quản trị viên")));
 
   // Chuyên mục: thêm bản tiếng Anh, chuyển bài khỏi chuyên mục tiếng Việt cũ rồi xoá nó
   for (const [position, c] of DEMO_CATEGORIES.entries()) {

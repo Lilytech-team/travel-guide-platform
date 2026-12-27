@@ -64,7 +64,7 @@ const sr: Record<string, string> = {
   "Bài cần có tiêu đề và nội dung trước khi gợi ý link.": "Da bi se predložile veze, članak mora da ima naslov i sadržaj.",
   "Trang chủ": "Početna",
   "Gắn tên thương hiệu về trang chủ của website.": "Povezuje naziv brenda sa početnom stranicom sajta.",
-  "Liên kết từ khoá chính về chính bài viết (self-link).": "Povezuje glavnu ključnu reč sa samim ovim člankom (self-link).",
+  "Liên kết từ khoá chính về chính bài viết (self-link).": "Glavna ključna reč postaje veza ka istom članku.",
 
   // Trang thông tin, cấu hình site
   "Không có trang này.": "Ova stranica ne postoji.",

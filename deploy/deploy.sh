@@ -62,6 +62,8 @@ if [ "$SEED" = 1 ] && [ -n "${SEED_CMD:-}" ]; then
 fi
 
 step "Build"
+# Kiểu do `next dev` sinh ra còn nhớ trang đã đổi địa chỉ, làm hỏng bước kiểm tra kiểu của build
+rm -rf .next/dev/types
 $BUILD_CMD
 
 step "Khởi động lại app"

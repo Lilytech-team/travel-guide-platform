@@ -62,7 +62,7 @@ export async function getPost(id: string): Promise<Post | undefined> {
 /** `wanted` đổi thành slug chưa bài nào dùng, thêm -2, -3… khi trùng. */
 /** `reserved`: slug đã dành cho bài khác chưa lưu (nhập nhiều bài một lúc). */
 export async function uniquePostSlug(wanted: string, except?: string, reserved?: Set<string>): Promise<string> {
-  const base = toSlug(wanted) || "bai-viet";
+  const base = toSlug(wanted) || "post";
   for (let n = 1; ; n++) {
     const slug = n === 1 ? base : `${base}-${n}`;
     if (reserved?.has(slug)) continue;

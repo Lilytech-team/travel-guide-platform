@@ -40,7 +40,7 @@ export const DEMO_PHOTOS = {
   "chuysky-valley-river": { unsplash: "photo-1641555128422-12a08a5028f1", en: "A river winding through a valley along the Chuysky Trakt", sr: "Reka koja krivuda dolinom duž Čujskog trakta" },
   "altai-river-valley": { unsplash: "photo-1635499829006-f18084159cd7", en: "A river valley between Altai's rocky mountains", sr: "Rečna dolina između stenovitih planina Altaja" },
   "altai-turquoise-lake": { unsplash: "photo-1635538367564-c49985fb8df2", en: "A turquoise lake in the Altai pine forest", sr: "Tirkizno jezero u altajskoj borovoj šumi" },
-  "katun-turquoise-river": { unsplash: "photo-1635499829690-47846948b60b", en: "The turquoise Katun rushing over rocks", sr: "Tirkizna Katunj preko stena" },
+  "katun-turquoise-river": { unsplash: "photo-1635499829690-47846948b60b", en: "The turquoise Katun rushing over rocks", sr: "Tirkizni Katunj juri preko stena" },
   "altai-suspension-bridge": { unsplash: "photo-1628534795682-94f707b4ce9e", en: "A suspension bridge over a river in Altai", sr: "Viseći most preko reke na Altaju" },
   "altai-autumn-larch": { unsplash: "photo-1641555130479-473595f33bd2", en: "Larch forest turning gold in an Altai autumn", sr: "Ariševa šuma u zlatnim bojama altajske jeseni" },
   "altai-golden-steppe": { unsplash: "photo-1720192651180-3793b3d74098", en: "Golden steppe below Altai's snowy ridges", sr: "Zlatna stepa ispod snežnih grebena Altaja" },
@@ -75,8 +75,8 @@ export const DEMO_PHOTOS = {
   "russian-table-spread": { unsplash: "photo-1548940740-204726a19be3", en: "A table of soup, bread and side dishes", sr: "Sto sa supom, hlebom i prilozima" },
   "dumplings-handmade": { unsplash: "photo-1589047133481-02b4a5327d89", en: "Hand-folded meat dumplings before steaming", sr: "Ručno pravljene knedle sa mesom pre kuvanja na pari" },
   "pelmeni": { unsplash: "photo-1581515092908-42bae9a80350", en: "A bowl of hot pelmeni", sr: "Činija vrućih pelmena" },
-  "banya-wooden-room": { unsplash: "photo-1713270176394-3f9f91f43905", en: "A wooden banya steam room", sr: "Drvena parna soba u banji" },
-  "banya-steam-stones": { unsplash: "photo-1660735698223-23a4edefa264", en: "Steam rising from the stove stones in a banya", sr: "Para nad vrelim kamenjem peći u banji" },
+  "banya-wooden-room": { unsplash: "photo-1713270176394-3f9f91f43905", en: "A wooden banya steam room", sr: "Drvena parna soba u ruskoj banji" },
+  "banya-steam-stones": { unsplash: "photo-1660735698223-23a4edefa264", en: "Steam rising from the stove stones in a banya", sr: "Para nad vrelim kamenjem peći u ruskoj banji" },
   "hikers-group": { unsplash: "photo-1539635278303-d4002c07eae3", en: "A group of travellers hiking together", sr: "Grupa putnika zajedno na planinarenju" },
 } satisfies Record<string, Photo>;
 
@@ -112,7 +112,7 @@ export const POST_PHOTOS: Record<string, { cover: DemoPhoto; inline: DemoPhoto }
   "sim-dien-thoai-thanh-toan-tien-mat-khi-du-lich-nga": { cover: "irkutsk-rainy-street", inline: "matryoshka-dolls" },
   "am-thuc-buryat-mon-ngon-quanh-ho-baikal": { cover: "dumplings-handmade", inline: "pelmeni" },
   "trai-nghiem-tam-banya-kieu-nga-o-siberia": { cover: "banya-wooden-room", inline: "banya-steam-stones" },
-  "dat-huong-dan-vien-noi-tieng-viet-tai-siberia": { cover: "hikers-group", inline: "olkhon-shaman-rock-reflection" },
+  "booking-a-private-guide-in-siberia": { cover: "hikers-group", inline: "olkhon-shaman-rock-reflection" },
   "nen-du-lich-siberia-mua-nao-dep-nhat": { cover: "aurora-green-mountain", inline: "olkhon-shaman-rock-winter" },
   "lich-trinh-5-ngay-irkutsk-ho-baikal": { cover: "olkhon-shaman-rock-reflection", inline: "irkutsk-carved-house-rowan" },
   "lich-trinh-7-ngay-ho-baikal-mua-dong": { cover: "baikal-rock-cape-ice", inline: "olkhon-ice-starry-night" },

@@ -222,7 +222,7 @@ const HEADER_NAV_DEFAULTS = {
   postsHref: "/blog",
   destinationsShow: true,
   destinationsLabel: "Destinations",
-  destinationsHref: "/#diem-den",
+  destinationsHref: "/#destinations",
   guidesShow: true,
   guidesLabel: "Our guides",
   guidesHref: "/guides",
@@ -1174,7 +1174,7 @@ export const SITE_PAGES: Record<SiteKey, SitePage> = {
             label: "Địa chỉ website",
             type: "url",
             max: 200,
-            placeholder: "https://siberiaguide.vn",
+            placeholder: "https://www.example.com",
             hint: "Dùng để tạo sitemap.xml và đường dẫn ảnh chia sẻ. Để trống thì dùng địa chỉ đang cấu hình trên server.",
           },
           {

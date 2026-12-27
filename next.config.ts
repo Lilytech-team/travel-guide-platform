@@ -32,6 +32,7 @@ const nextConfig: NextConfig = {
         { source: `/en/${from}`, destination: `/${to}`, permanent: true },
         { source: `/en/${from}/:slug`, destination: `/${to}/:slug`, permanent: true },
       ]),
+      { source: "/admin/chat-ai/huong-dan", destination: "/admin/chat-ai/instructions", permanent: true },
       { source: "/vi", destination: "/", permanent: true },
       { source: "/vi/:path*", destination: "/:path*", permanent: true },
       // Bản tiếng Nga đã thay bằng tiếng Serbia: link /ru cũ về trang tiếng Anh. Để tạm thời (307)

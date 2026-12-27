@@ -1,3 +1,4 @@
+import type { AdminT } from "@/lib/admin/i18n";
 import type { Locale } from "@/lib/i18n/config";
 import { parseLinks } from "./rich-text";
 import { isTranslatable, SITE_PAGES, type SiteField, type SiteKey, type SiteValues } from "./types";
@@ -26,8 +27,8 @@ function isTimeZone(value: string) {
   }
 }
 
-/** Lỗi của một trường, hoặc null khi hợp lệ. Dùng chung cho form và API. */
-export function fieldError(field: SiteField, value: unknown): string | null {
+/** Lỗi của một trường, hoặc null khi hợp lệ; câu tiếng Việt là khoá dịch, xem `localFieldError`. */
+function fieldError(field: SiteField, value: unknown): string | null {
   if (field.type === "switch") return typeof value === "boolean" ? null : `${field.label} không hợp lệ.`;
   if (typeof value !== "string") return `${field.label} không hợp lệ.`;
   const text = value.trim();
@@ -52,6 +53,21 @@ export function fieldError(field: SiteField, value: unknown): string | null {
   return null;
 }
 
+/** Nhãn của ô: khoá dịch, hoặc chính chữ của website khi `literal`. */
+export const fieldLabel = (field: SiteField, t: AdminT) => (field.literal ? field.label : t(field.label));
+
+/**
+ * Lỗi của ô theo ngôn ngữ quản trị. `fieldError` trả câu tiếng Việt đã ghép nhãn;
+ * gọi nó với nhãn `{label}` để lấy mẫu câu làm khoá dịch rồi điền nhãn đã dịch.
+ */
+export function localFieldError(field: SiteField, value: unknown, t: AdminT) {
+  const template = fieldError({ ...field, label: "{label}" }, value);
+  if (!template) return null;
+  const key = field.max ? template.replace(` ${field.max} `, " {max} ") : template;
+  const label = fieldLabel(field, t);
+  return t(key, { label: key.startsWith("Hãy nhập") ? label.toLowerCase() : label, max: field.max ?? "" });
+}
+
 /** Các ô của trang `key` theo ngôn ngữ: bản tiếng Anh chỉ gồm ô chữ, ô nào cũng được bỏ trống. */
 export function siteFields(key: SiteKey, locale: Locale = "en"): SiteField[] {
   const fields = SITE_PAGES[key].sections.flatMap((section) => section.fields);
@@ -65,14 +81,15 @@ export function siteFields(key: SiteKey, locale: Locale = "en"): SiteField[] {
 export function readSiteValues(
   key: SiteKey,
   body: unknown,
-  locale: Locale = "en",
+  locale: Locale,
+  t: AdminT,
 ): { values: SiteValues } | { error: string } {
-  if (!body || typeof body !== "object") return { error: "Dữ liệu không hợp lệ." };
+  if (!body || typeof body !== "object") return { error: t("Dữ liệu không hợp lệ.") };
   const input = body as Record<string, unknown>;
   const values: SiteValues = {};
   for (const field of siteFields(key, locale)) {
     const raw = locale === "en" ? input[field.name] : (input[field.name] ?? "");
-    const error = fieldError(field, raw);
+    const error = localFieldError(field, raw, t);
     if (error) return { error };
     const value = typeof raw === "string" ? raw.trim() : (raw as boolean);
     if (locale === "en" || value) values[field.name] = value;

@@ -24,7 +24,7 @@ const RELATED_COUNT = 3;
 /** Cache Components cần ít nhất một slug; chưa có bài nào thì dựng thử một trang 404. */
 export async function generateStaticParams() {
   const posts = await listPublishedPosts();
-  return posts.length ? posts.map(({ slug }) => ({ slug })) : [{ slug: "chua-co-bai-viet" }];
+  return posts.length ? posts.map(({ slug }) => ({ slug })) : [{ slug: "no-posts-yet" }];
 }
 
 export async function generateMetadata({ params }: PageProps<"/[lang]/blog/[slug]">): Promise<Metadata> {

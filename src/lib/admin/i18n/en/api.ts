@@ -77,8 +77,8 @@ const en: Record<string, string> = {
   "Ngôn ngữ không hợp lệ.": "Invalid language.",
 
   // Chat AI
-  "Hãy nhập nội dung hướng dẫn.": "Enter the guide content.",
-  "Nội dung hướng dẫn tối đa {n} ký tự.": "The guide can be up to {n} characters.",
+  "Hãy nhập nội dung hướng dẫn.": "Enter the instructions.",
+  "Nội dung hướng dẫn tối đa {n} ký tự.": "The instructions can be up to {n} characters.",
   "Hãy nhập câu trả lời khi ngoài phạm vi.": "Enter the out-of-scope reply.",
   "Câu trả lời khi ngoài phạm vi tối đa {n} ký tự.": "The out-of-scope reply can be up to {n} characters.",
   "Hội thoại không còn tồn tại.": "The conversation no longer exists.",
@@ -98,7 +98,7 @@ const en: Record<string, string> = {
   "Đã có vai trò cùng tên.": "A role with this name already exists.",
   "Không thể xóa vai trò Admin.": "The Admin role can't be deleted.",
   "Còn {n} tài khoản đang mang vai trò này. Hãy đổi vai trò của họ trước khi xóa.":
-    "{n} accounts still have this role. Change their role before deleting it.",
+    "This role is still assigned to {n} account(s). Change their role before deleting it.",
   "Vai trò không còn tồn tại.": "The role no longer exists.",
   "Chưa chọn vai trò nào.": "No roles selected.",
 

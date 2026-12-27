@@ -1,5 +1,6 @@
 import { asc, eq, inArray, ne } from "drizzle-orm";
 import { db, schema } from "@/lib/db";
+import type { AdminT } from "@/lib/admin/i18n";
 import { USER_ROLE } from "@/lib/auth/permissions";
 import type { PostSr } from "@/lib/i18n/content";
 import { getTimeZone, siteToday } from "@/lib/site/time";
@@ -53,7 +54,7 @@ function plainToHtml(text: string) {
 }
 
 /** Ô nội dung thành các khối thân bài. Ảnh/video không hợp lệ bị bỏ kèm cảnh báo; quá dài thì null. */
-function readBody(raw: string, warnings: string[], label: string): PostContentBlock[] | null {
+function readBody(raw: string, warnings: string[], label: string, t: AdminT): PostContentBlock[] | null {
   if (!raw.trim()) return [];
   if (!LOOKS_HTML.test(raw)) return readContent([{ type: "text", html: plainToHtml(raw) }]);
 
@@ -75,7 +76,7 @@ function readBody(raw: string, warnings: string[], label: string): PostContentBl
     }
   }
   blocks.push({ type: "text", html: raw.slice(last) });
-  if (dropped) warnings.push(`${label}: bỏ ${dropped} ảnh/video không tải lên từ trang quản trị.`);
+  if (dropped) warnings.push(t("{column}: bỏ {n} ảnh/video không tải lên từ trang quản trị.", { column: t(label), n: dropped }));
   return readContent(blocks);
 }
 
@@ -112,6 +113,8 @@ const STATUS_WORDS: Record<string, ImportStatus> = {
 };
 
 type ImportContext = {
+  /** Dịch lỗi, cảnh báo theo ngôn ngữ quản trị */
+  t: AdminT;
   canPublish: boolean;
   categories: Map<string, { id: string; name: string }>;
   people: Map<string, { id: string; name: string }>;
@@ -122,17 +125,18 @@ type ImportContext = {
 };
 
 /** Dữ liệu dùng chung khi kiểm tra cả file: chuyên mục, người viết, tiêu đề đã có. */
-export async function importContext(canPublish: boolean): Promise<ImportContext> {
+export async function importContext(canPublish: boolean, t: AdminT): Promise<ImportContext> {
   const [categories, people, titles] = await Promise.all([
     db.select({ id: postCategory.id, name: postCategory.name, slug: postCategory.slug }).from(postCategory),
     db.select({ id: user.id, name: user.name, email: user.email }).from(user).where(ne(user.role, USER_ROLE)).orderBy(asc(user.name)),
     db.select({ title: post.title }).from(post),
   ]);
   return {
+    t,
     canPublish,
     categories: new Map(categories.flatMap((c) => [[fold(c.name), c], [fold(c.slug), c]] as const)),
     people: new Map(people.flatMap((p) => [[fold(p.name), p], [fold(p.email), p]] as const)),
-    titles: new Set(titles.map((t) => fold(t.title))),
+    titles: new Set(titles.map((row) => fold(row.title))),
     slugs: new Set(),
     seenTitles: new Set(),
   };
@@ -155,51 +159,52 @@ export function readSheetRows(raw: unknown): PostSheetRow[] | null {
  * Gọi lần lượt từng dòng để slug trong cùng file không trùng nhau.
  */
 export async function readImportRow(row: PostSheetRow, ctx: ImportContext) {
+  const { t } = ctx;
   const errors: string[] = [];
   const warnings: string[] = [];
   const value = (key: keyof PostSheetRow) => String(row[key] ?? "").trim();
 
   const title = value("title").slice(0, 300);
-  if (!title) errors.push("Thiếu tiêu đề.");
-  else if (value("title").length > 300) warnings.push("Tiêu đề dài hơn 300 ký tự, đã cắt bớt.");
-  if (title && ctx.titles.has(fold(title))) warnings.push("Đã có bài viết cùng tiêu đề trên hệ thống.");
-  if (title && ctx.seenTitles.has(fold(title))) warnings.push("Tiêu đề trùng với một dòng khác trong file.");
+  if (!title) errors.push(t("Thiếu tiêu đề."));
+  else if (value("title").length > 300) warnings.push(t("Tiêu đề dài hơn 300 ký tự, đã cắt bớt."));
+  if (title && ctx.titles.has(fold(title))) warnings.push(t("Đã có bài viết cùng tiêu đề trên hệ thống."));
+  if (title && ctx.seenTitles.has(fold(title))) warnings.push(t("Tiêu đề trùng với một dòng khác trong file."));
   if (title) ctx.seenTitles.add(fold(title));
 
   const wantedStatus = STATUS_WORDS[fold(value("status"))];
   let status: ImportStatus = wantedStatus ?? "draft";
-  if (!wantedStatus) warnings.push(`Trạng thái "${value("status")}" không rõ, sẽ lưu là Bản nháp.`);
+  if (!wantedStatus) warnings.push(t('Trạng thái "{value}" không rõ, sẽ lưu là Bản nháp.', { value: value("status") }));
   if (status === "published" && !ctx.canPublish) {
     status = "pending";
-    warnings.push("Tài khoản không có quyền xuất bản, bài sẽ được gửi duyệt.");
+    warnings.push(t("Tài khoản không có quyền xuất bản, bài sẽ được gửi duyệt."));
   }
 
   let publishedAt = await siteToday();
   if (value("publishedAt")) {
     const date = readDate(value("publishedAt"));
     if (date) publishedAt = date;
-    else errors.push(`Ngày đăng "${value("publishedAt")}" không hợp lệ (dùng yyyy-mm-dd hoặc dd/mm/yyyy).`);
+    else errors.push(t('Ngày đăng "{value}" không hợp lệ (dùng yyyy-mm-dd hoặc dd/mm/yyyy).', { value: value("publishedAt") }));
   }
 
   const category = value("category") ? ctx.categories.get(fold(value("category"))) : undefined;
-  if (value("category") && !category) warnings.push(`Không có chuyên mục "${value("category")}", bài sẽ không có chuyên mục.`);
+  if (value("category") && !category) warnings.push(t('Không có chuyên mục "{value}", bài sẽ không có chuyên mục.', { value: value("category") }));
 
   const author = value("author") ? ctx.people.get(fold(value("author"))) : undefined;
-  if (value("author") && !author) warnings.push(`Không có tài khoản "${value("author")}", tác giả để trống.`);
+  if (value("author") && !author) warnings.push(t('Không có tài khoản "{value}", tác giả để trống.', { value: value("author") }));
 
   let cover: string | null = value("cover") || null;
   if (cover && !isStoredMediaUrl(cover)) {
-    warnings.push("Ảnh bìa không phải ảnh tải lên từ trang quản trị, đã bỏ qua.");
+    warnings.push(t("Ảnh bìa không phải ảnh tải lên từ trang quản trị, đã bỏ qua."));
     cover = null;
   }
 
-  const content = readBody(value("content"), warnings, "Nội dung");
-  if (!content) errors.push("Nội dung quá dài.");
-  else if (content.length === 0) warnings.push("Bài chưa có nội dung.");
+  const content = readBody(value("content"), warnings, "Nội dung", t);
+  if (!content) errors.push(t("Nội dung quá dài."));
+  else if (content.length === 0) warnings.push(t("Bài chưa có nội dung."));
 
   let sr: PostSr | null = null;
-  const contentSr = readBody(value("contentSr"), warnings, "Nội dung (SR)");
-  if (!contentSr) errors.push("Nội dung tiếng Anh quá dài.");
+  const contentSr = readBody(value("contentSr"), warnings, "Nội dung (SR)", t);
+  if (!contentSr) errors.push(t("Nội dung tiếng Serbia quá dài."));
   else {
     const filled = Object.entries({
       title: value("titleSr").slice(0, 300),
@@ -272,7 +277,7 @@ const UPDATED_OPTIONS: Intl.DateTimeFormatOptions = {
 const STATUS_TEXT = { draft: "Bản nháp", pending: "Chờ duyệt", published: "Đã xuất bản", rejected: "Bị từ chối" } as const;
 
 /** Các bài cần xuất, giữ theo thứ tự `ids`. */
-export async function exportPosts(ids: string[], origin: string): Promise<PostExportRow[]> {
+export async function exportPosts(ids: string[], origin: string, t: AdminT): Promise<PostExportRow[]> {
   if (ids.length === 0) return [];
   const rows = await db
     .select({
@@ -306,7 +311,7 @@ export async function exportPosts(ids: string[], origin: string): Promise<PostEx
         title: row.title,
         slug: row.slug,
         category: row.category ?? "",
-        status: STATUS_TEXT[row.status],
+        status: t(STATUS_TEXT[row.status]),
         publishedAt: row.publishedAt,
         author: row.author ?? "",
         excerpt: row.excerpt,

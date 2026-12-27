@@ -14,7 +14,7 @@ export const PERMISSION_GROUPS = [
     title: "Quản lý bài viết",
     items: [
       { key: "post.view", name: "Xem bài viết", description: "Xem danh sách và chi tiết bài viết" },
-      { key: "post.create", name: "Thêm bài viết", description: "Tạo bài viết mới" },
+      { key: "post.create", name: "Thêm bài viết", description: "Tạo và soạn bài viết mới" },
       { key: "post.update_own", name: "Sửa bài viết của mình", description: "Chỉnh sửa bài viết do mình tạo" },
       { key: "post.update_all", name: "Sửa tất cả bài viết", description: "Chỉnh sửa bài viết của mọi tác giả" },
       { key: "post.delete", name: "Xóa bài viết", description: "Xóa bài viết khỏi hệ thống" },

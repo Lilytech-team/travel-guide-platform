@@ -120,7 +120,7 @@ export async function downloadGuideTemplate(t: AdminT) {
       ],
     },
   ]).toBlob();
-  download(blob, "mau-nhap-huong-dan-vien.xlsx");
+  download(blob, "guides-import-template.xlsx");
 }
 
 /** Giá trị một cột của hồ sơ, đúng định dạng nhập lại được. */
@@ -149,5 +149,5 @@ export async function exportGuidesXlsx(guides: Guide[], t: AdminT) {
       columns: [...GUIDE_SHEET_COLUMNS, GUIDE_EXPORT_EXTRA].map(({ width }) => ({ width })),
     },
   ).toBlob();
-  download(blob, `huong-dan-vien-${stamp()}.xlsx`);
+  download(blob, `guides-${stamp()}.xlsx`);
 }
