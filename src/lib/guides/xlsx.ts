@@ -15,11 +15,11 @@ export type GuideSheetKey =
   | "experienceYears"
   | "summary"
   | "bio"
-  | "titleRu"
-  | "languagesRu"
-  | "regionsRu"
-  | "summaryRu"
-  | "bioRu"
+  | "titleSr"
+  | "languagesSr"
+  | "regionsSr"
+  | "summarySr"
+  | "bioSr"
   | "whatsapp"
   | "telegram"
   | "photo"
@@ -30,8 +30,8 @@ type GuideSheetColumn = {
   key: GuideSheetKey;
   /** Khoá dịch của tên cột (tiếng Việt); file dùng bản dịch theo ngôn ngữ quản trị. */
   label: string;
-  /** Cột bản tiếng Nga: tên cột thêm " (RU)". */
-  ru?: boolean;
+  /** Cột bản tiếng Serbia: tên cột thêm " (SR)". */
+  sr?: boolean;
   /** Tên cột khác vẫn được nhận khi nhập. */
   aliases?: string[];
   width: number;
@@ -39,7 +39,7 @@ type GuideSheetColumn = {
   note: string;
 };
 
-const RU_NOTE = "Bản tiếng Nga, không bắt buộc. Bỏ trống thì trang tiếng Nga dùng bản tiếng Anh.";
+const SR_NOTE = "Bản tiếng Serbia, không bắt buộc. Bỏ trống thì trang tiếng Serbia dùng bản tiếng Anh.";
 
 export const GUIDE_SHEET_COLUMNS: GuideSheetColumn[] = [
   { key: "name", label: "Họ và tên", aliases: ["name", "ten"], width: 26, note: "Bắt buộc. Tối đa 100 ký tự." },
@@ -61,11 +61,11 @@ export const GUIDE_SHEET_COLUMNS: GuideSheetColumn[] = [
     width: 60,
     note: "Bản tiếng Anh. Các đoạn cách nhau bằng một dòng trống (Alt+Enter hai lần trong ô). Tối đa 6000 ký tự.",
   },
-  { key: "titleRu", label: "Chức danh", ru: true, width: 30, note: RU_NOTE },
-  { key: "languagesRu", label: "Ngôn ngữ", ru: true, width: 26, note: RU_NOTE },
-  { key: "regionsRu", label: "Khu vực dẫn tour", ru: true, width: 30, note: RU_NOTE },
-  { key: "summaryRu", label: "Giới thiệu ngắn", ru: true, width: 40, note: RU_NOTE },
-  { key: "bioRu", label: "Giới thiệu chi tiết", ru: true, width: 60, note: RU_NOTE },
+  { key: "titleSr", label: "Chức danh", sr: true, width: 30, note: SR_NOTE },
+  { key: "languagesSr", label: "Ngôn ngữ", sr: true, width: 26, note: SR_NOTE },
+  { key: "regionsSr", label: "Khu vực dẫn tour", sr: true, width: 30, note: SR_NOTE },
+  { key: "summarySr", label: "Giới thiệu ngắn", sr: true, width: 40, note: SR_NOTE },
+  { key: "bioSr", label: "Giới thiệu chi tiết", sr: true, width: 60, note: SR_NOTE },
   {
     key: "whatsapp",
     label: "WhatsApp",
@@ -112,7 +112,7 @@ export const MAX_CELL = 32_767;
 
 /** Tên cột hiện trong file, theo ngôn ngữ quản trị. */
 export const guideColumnHeader = (column: GuideSheetColumn, t: AdminT) =>
-  column.ru ? `${t(column.label)} (RU)` : t(column.label);
+  column.sr ? `${t(column.label)} (SR)` : t(column.label);
 
 /** So sánh tên cột: bỏ dấu, bỏ ký hiệu, không phân biệt hoa thường; giữ chữ Nga. */
 const normalize = (value: string) =>
@@ -124,9 +124,9 @@ const normalize = (value: string) =>
     .trim()
     .toLowerCase();
 
-const TRANSLATORS: AdminT[] = [(vi) => vi, adminTranslator("en"), adminTranslator("ru")];
+const TRANSLATORS: AdminT[] = [(vi) => vi, adminTranslator("en"), adminTranslator("sr")];
 
-// Nhận tên cột ở cả ba ngôn ngữ, để file tải về khi quản trị đang ở tiếng Anh vẫn nhập được khi đổi sang tiếng Nga
+// Nhận tên cột ở cả ba ngôn ngữ, để file tải về khi quản trị đang ở tiếng Anh vẫn nhập được khi đổi sang tiếng Serbia
 const HEADER_LOOKUP = new Map<string, GuideSheetKey>(
   GUIDE_SHEET_COLUMNS.flatMap((column) => [
     ...TRANSLATORS.map((t) => [normalize(guideColumnHeader(column, t)), column.key] as const),
@@ -154,15 +154,12 @@ export type GuideImportPreview = {
 export type GuideImportResult = { previews: GuideImportPreview[]; created: number; updated: number };
 
 const YES = new Set(["co", "yes", "y", "true", "1", "x", "da", "hien"]);
-const NO = new Set(["khong", "no", "n", "false", "0", "net", "an"]);
+const NO = new Set(["khong", "no", "n", "false", "0", "ne", "an"]);
 
 /** "Có" / "Không" (mọi ngôn ngữ) thành true / false; bỏ trống là true; không hiểu thì null. */
 export function readVisible(value: string | undefined): boolean | null {
   const text = normalize(value ?? "");
   if (!text) return true;
-  // Chữ Nga: да / нет
-  if (text === "да") return true;
-  if (text === "нет") return false;
   if (YES.has(text)) return true;
   if (NO.has(text)) return false;
   return null;

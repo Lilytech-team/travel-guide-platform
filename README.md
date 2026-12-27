@@ -1,4 +1,4 @@
-# Siberia Guide — website hướng dẫn viên du lịch Siberia (Việt / Anh)
+# Siberia Guide — website hướng dẫn viên du lịch Siberia (Anh / Serbia)
 
 Next.js 16 (App Router, Cache Components) + PostgreSQL (Drizzle) + Better Auth. Khung lấy từ
 [Lilytech-team/toplist01](https://github.com/Lilytech-team/toplist01): giữ phần CMS viết bài, AI viết bài,
@@ -6,7 +6,7 @@ internal link, song ngữ; bỏ toàn bộ phần ngân hàng / xếp hạng / �
 
 ## Có gì
 
-**Site công khai** (tiếng Việt không tiền tố, tiếng Anh dưới `/en`)
+**Site công khai** (tiếng Anh không tiền tố, tiếng Serbia chữ Latin dưới `/sr`)
 
 | Đường dẫn | Nội dung |
 | --- | --- |
@@ -19,20 +19,20 @@ internal link, song ngữ; bỏ toàn bộ phần ngân hàng / xếp hạng / �
 
 **SEO đã làm sẵn**
 
-- Title/description/OG theo từng trang, canonical + `hreflang` vi/en/x-default.
+- Title/description/OG theo từng trang, canonical + `hreflang` en/sr/x-default.
 - JSON-LD: `WebSite` + `TravelAgency` (trang chủ), `BreadcrumbList` + `CollectionPage` (chuyên mục),
   `BreadcrumbList` + `BlogPosting` (bài viết).
-- `sitemap.xml` có `lastModified` thật; bài **chưa dịch tiếng Anh** chỉ có URL tiếng Việt trong sitemap,
-  còn trang `/en/...` của bài đó gắn `noindex` + canonical về bản tiếng Việt (tránh nội dung trùng).
+- `sitemap.xml` có `lastModified` thật; bài **chưa dịch tiếng Serbia** chỉ có URL tiếng Anh trong sitemap,
+  còn trang `/sr/...` của bài đó gắn `noindex` + canonical về bản tiếng Anh (tránh nội dung trùng).
 - `robots.txt`, mã Google Analytics / GTM / xác minh Search Console: nhập ở **Admin → Quản lý SEO**.
 - Trang render sẵn ở máy chủ, link thật tới mọi chuyên mục và bài (cho bot đi theo).
 
 **Admin** (`/admin`)
 
-- Bài viết: soạn thảo, duyệt bài theo vai trò (Tác giả / Biên tập / Admin), bản tiếng Anh, xem trước.
-- **AI viết bài** (một bài hoặc hàng đợi từ Excel) và **AI dịch sang tiếng Anh** — cần `OPENAI_API_KEY`.
+- Bài viết: soạn thảo, duyệt bài theo vai trò (Tác giả / Biên tập / Admin), bản tiếng Serbia, xem trước.
+- **AI viết bài** (một bài hoặc hàng đợi từ Excel) và **AI dịch sang tiếng Serbia** — cần `OPENAI_API_KEY`.
 - **Internal link**: AI gợi ý và gắn link nội bộ giữa các bài, xem số link ra/vào từng bài.
-- Chuyên mục = điểm đến: tên, đường dẫn, **đoạn giới thiệu (cũng là meta description)**, bản tiếng Anh.
+- Chuyên mục = điểm đến: tên, đường dẫn, **đoạn giới thiệu (cũng là meta description)**, bản tiếng Serbia.
 - Yêu cầu tư vấn (form liên hệ), hội thoại Chat AI (thu tên + SĐT khách), bình luận, email nhận tin.
 - Cấu hình trang chủ, thương hiệu, màu, logo, footer, SEO — không cần sửa code.
 
@@ -82,5 +82,5 @@ Không cấu hình R2 thì ảnh tải lên nằm trong `.data/` của container
 2. Search Console: dán mã xác minh vào Admin → Quản lý SEO, rồi gửi `https://<domain>/sitemap.xml`.
 3. Sửa giới thiệu từng chuyên mục (Admin → Quản lý chuyên mục) — đây là trang đích cho từ khoá
    "du lịch hồ Baikal", "tour Altai"…
-4. Viết / cho AI viết bài theo cụm từ khoá của từng điểm đến, dịch tiếng Anh, chạy Internal link.
+4. Viết / cho AI viết bài theo cụm từ khoá của từng điểm đến, dịch tiếng Serbia, chạy Internal link.
 5. Tải ảnh thật (hero trang chủ, ảnh bìa bài) — ảnh hiện tại chỉ là minh hoạ SVG mặc định.

@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { lang } from "next/root-params";
 import { getEnabledLocales, getSeoPages, getSiteContent } from "@/lib/site/store";
-import { applyTexts, TEXT_DEFAULTS, TEXT_DEFAULTS_RU, textOverrides } from "@/lib/site/texts";
+import { applyTexts, TEXT_DEFAULTS, TEXT_DEFAULTS_SR, textOverrides } from "@/lib/site/texts";
 import { DEFAULT_LOCALE, isLocale, localePath, OG_LOCALE, type Locale } from "./config";
 import { getDictionary } from "./dictionaries";
 
@@ -18,7 +18,7 @@ export async function getTexts(locale: Locale) {
 
 /** Những chữ quản trị đã sửa khác bản mặc định. */
 export async function getTextOverrides(locale: Locale) {
-  return textOverrides(await getSiteContent("texts", locale), locale === "ru" ? TEXT_DEFAULTS_RU : TEXT_DEFAULTS);
+  return textOverrides(await getSiteContent("texts", locale), locale === "sr" ? TEXT_DEFAULTS_SR : TEXT_DEFAULTS);
 }
 
 /** Ngôn ngữ, bản dịch và hàm tạo link theo ngôn ngữ cho Server Component. */

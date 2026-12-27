@@ -37,11 +37,11 @@ const EMPTY: GuideForm = {
   summary: "",
   bio: "",
   visible: true,
-  titleRu: "",
-  languagesRu: "",
-  regionsRu: "",
-  summaryRu: "",
-  bioRu: "",
+  titleSr: "",
+  languagesSr: "",
+  regionsSr: "",
+  summarySr: "",
+  bioSr: "",
 };
 
 type TextKey = Exclude<keyof GuideForm, "experienceYears" | "visible" | "gallery">;
@@ -154,7 +154,7 @@ export function GuideModal({ guide, takenSlugs, onClose, onSave, onDelete }: Gui
 
   const pair = (
     key: TextKey,
-    keyRu: TextKey,
+    keySr: TextKey,
     label: string,
     options: { hint?: string; placeholder?: string; rows?: number; max?: number } = {},
   ) => {
@@ -185,8 +185,8 @@ export function GuideModal({ guide, takenSlugs, onClose, onSave, onDelete }: Gui
         <Field label={label} htmlFor={`guide-${key}`} hint={hint}>
           {input(`guide-${key}`, key)}
         </Field>
-        <Field label={`${label} (RU)`} htmlFor={`guide-${keyRu}`}>
-          {input(`guide-${keyRu}`, keyRu, form[key].trim())}
+        <Field label={`${label} (SR)`} htmlFor={`guide-${keySr}`}>
+          {input(`guide-${keySr}`, keySr, form[key].trim())}
         </Field>
       </div>
     );
@@ -383,26 +383,26 @@ export function GuideModal({ guide, takenSlugs, onClose, onSave, onDelete }: Gui
           <p className="text-xs text-[#616161]">
             {t("Ô tiếng Anh (EN) để trống thì trang tiếng Anh dùng nội dung tiếng Việt.")}
           </p>
-          {pair("title", "titleRu", t("Chức danh"), {
+          {pair("title", "titleSr", t("Chức danh"), {
             placeholder: t("vd. Hướng dẫn viên chính tại Irkutsk"),
             max: 120,
           })}
-          {pair("languages", "languagesRu", t("Ngôn ngữ"), {
+          {pair("languages", "languagesSr", t("Ngôn ngữ"), {
             hint: t("Cách nhau bằng dấu phẩy."),
             placeholder: t("vd. Tiếng Việt, Tiếng Nga, Tiếng Anh"),
             max: 200,
           })}
-          {pair("regions", "regionsRu", t("Khu vực dẫn tour"), {
+          {pair("regions", "regionsSr", t("Khu vực dẫn tour"), {
             hint: t("Cách nhau bằng dấu phẩy."),
             placeholder: t("vd. Hồ Baikal, Irkutsk, Olkhon"),
             max: 200,
           })}
-          {pair("summary", "summaryRu", t("Giới thiệu ngắn"), {
+          {pair("summary", "summarySr", t("Giới thiệu ngắn"), {
             hint: t("1–2 câu, hiện trên thẻ hồ sơ và làm mô tả SEO."),
             rows: 3,
             max: MAX_GUIDE_SUMMARY,
           })}
-          {pair("bio", "bioRu", t("Giới thiệu chi tiết"), {
+          {pair("bio", "bioSr", t("Giới thiệu chi tiết"), {
             hint: t("Kinh nghiệm, thế mạnh, kỷ niệm với khách. Các đoạn cách nhau bằng một dòng trống."),
             rows: 8,
             max: MAX_GUIDE_BIO,

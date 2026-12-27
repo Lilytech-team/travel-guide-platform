@@ -1,7 +1,7 @@
 import { asc, eq, inArray, ne } from "drizzle-orm";
 import { db, schema } from "@/lib/db";
 import { USER_ROLE } from "@/lib/auth/permissions";
-import type { PostRu } from "@/lib/i18n/content";
+import type { PostSr } from "@/lib/i18n/content";
 import { getTimeZone, siteToday } from "@/lib/site/time";
 import { isStoredMediaUrl } from "@/lib/storage";
 import { readContent, str } from "./content";
@@ -105,9 +105,10 @@ const STATUS_WORDS: Record<string, ImportStatus> = {
   "xuat ban": "published",
   "da dang": "published",
   "pending review": "pending",
-  "черновик": "draft",
-  "на проверке": "pending",
-  "опубликовано": "published",
+  // Chữ Serbia, đã bỏ dấu
+  nacrt: "draft",
+  "na cekanju": "pending",
+  objavljeno: "published",
 };
 
 type ImportContext = {
@@ -196,16 +197,16 @@ export async function readImportRow(row: PostSheetRow, ctx: ImportContext) {
   if (!content) errors.push("Nội dung quá dài.");
   else if (content.length === 0) warnings.push("Bài chưa có nội dung.");
 
-  let ru: PostRu | null = null;
-  const contentRu = readBody(value("contentRu"), warnings, "Nội dung (RU)");
-  if (!contentRu) errors.push("Nội dung tiếng Anh quá dài.");
+  let sr: PostSr | null = null;
+  const contentSr = readBody(value("contentSr"), warnings, "Nội dung (SR)");
+  if (!contentSr) errors.push("Nội dung tiếng Anh quá dài.");
   else {
     const filled = Object.entries({
-      title: value("titleRu").slice(0, 300),
-      excerpt: value("excerptRu").slice(0, 1000),
-      content: contentRu,
+      title: value("titleSr").slice(0, 300),
+      excerpt: value("excerptSr").slice(0, 1000),
+      content: contentSr,
     }).filter(([, part]) => part.length > 0);
-    if (filled.length) ru = Object.fromEntries(filled);
+    if (filled.length) sr = Object.fromEntries(filled);
   }
 
   // Lỗi thì không giữ chỗ slug, để dòng sửa lại sau vẫn nhận được slug đẹp
@@ -223,7 +224,7 @@ export async function readImportRow(row: PostSheetRow, ctx: ImportContext) {
     excerpt: value("excerpt").slice(0, 1000),
     cover,
     content: content ?? [],
-    hasRu: ru !== null,
+    hasSr: sr !== null,
     errors,
     warnings,
   };
@@ -243,7 +244,7 @@ export async function readImportRow(row: PostSheetRow, ctx: ImportContext) {
         authorId: author?.id ?? null,
         editorId: null,
         moderatorId: null,
-        ru,
+        sr,
       };
   return { preview, input };
 }
@@ -284,7 +285,7 @@ export async function exportPosts(ids: string[], origin: string): Promise<PostEx
       content: post.content,
       cover: post.cover,
       coverAlt: post.coverAlt,
-      ru: post.ru,
+      sr: post.sr,
       updatedAt: post.updatedAt,
       category: postCategory.name,
       author: user.name,
@@ -312,9 +313,9 @@ export async function exportPosts(ids: string[], origin: string): Promise<PostEx
         content: cell(bodyToHtml(row.content)),
         cover: row.cover ?? "",
         coverAlt: row.coverAlt,
-        titleRu: row.ru?.title ?? "",
-        excerptRu: row.ru?.excerpt ?? "",
-        contentRu: cell(bodyToHtml(row.ru?.content)),
+        titleSr: row.sr?.title ?? "",
+        excerptSr: row.sr?.excerpt ?? "",
+        contentSr: cell(bodyToHtml(row.sr?.content)),
         link: row.status === "published" ? `${origin}${postHref(row.slug)}` : "",
         updatedAt: updatedFormat.format(row.updatedAt).replace(",", ""),
         id: row.id,

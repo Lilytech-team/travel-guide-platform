@@ -1,5 +1,5 @@
 /**
- * Phiên âm chữ Kirin (tiếng Nga) sang chữ Latin, gần với cách viết tên địa danh
+ * Phiên âm chữ Kirin (tiếng Serbia) sang chữ Latin, gần với cách viết tên địa danh
  * quen thuộc: "Байкал" → "baikal", "Ольхон" → "olkhon", "Листвянка" → "listvyanka".
  */
 const CYRILLIC: Record<string, string> = {
@@ -10,7 +10,7 @@ const CYRILLIC: Record<string, string> = {
 };
 
 /**
- * Đổi chuỗi (tiếng Anh, tiếng Nga hoặc tiếng Việt) thành slug ASCII cho URL.
+ * Đổi chuỗi (tiếng Anh, tiếng Serbia hoặc tiếng Việt) thành slug ASCII cho URL.
  * Chữ Kirin được phiên âm trước (trước NFD, để "й", "ё" không bị tách dấu); NFD
  * tách "ế" thành "e" + dấu, dải ký tự bên dưới bỏ phần dấu; "đ" không có dấu
  * tách rời nên thay bằng tay.

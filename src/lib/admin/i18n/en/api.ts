@@ -33,7 +33,7 @@ const en: Record<string, string> = {
   "Thân bài quá dài, hoặc có ảnh/video không được tải lên từ trang quản trị.":
     "The body is too long, or contains images/videos not uploaded from the admin.",
   "Thân bài tiếng Anh quá dài, hoặc có ảnh/video không được tải lên từ trang quản trị.":
-    "The Russian body is too long, or contains images/videos not uploaded from the admin.",
+    "The Serbian body is too long, or contains images/videos not uploaded from the admin.",
   "Tài khoản của bạn không có quyền xuất bản bài viết. Hãy gửi duyệt để người có quyền đăng.":
     "Your account can't publish posts. Submit it for review so someone with permission can publish it.",
   "Bài viết không còn tồn tại.": "The post no longer exists.",
@@ -72,7 +72,7 @@ const en: Record<string, string> = {
   "Nội dung có ảnh, video không hợp lệ hoặc quá dài.": "The content has invalid images or videos, or is too long.",
   "Hãy nhập nội dung trang.": "Enter the page content.",
   "Nội dung tiếng Anh có ảnh, video không hợp lệ hoặc quá dài.":
-    "The Russian content has invalid images or videos, or is too long.",
+    "The Serbian content has invalid images or videos, or is too long.",
   "Không có trang cấu hình này.": "This settings page doesn't exist.",
   "Ngôn ngữ không hợp lệ.": "Invalid language.",
 
@@ -127,7 +127,7 @@ const en: Record<string, string> = {
   "Ảnh quá lớn (tối đa 5MB).": "Image is too large (max 5MB).",
   "File SVG không hợp lệ hoặc chứa mã script.": "The SVG file is invalid or contains scripts.",
   "Không lưu được tệp. Vui lòng thử lại.": "Couldn't save the file. Please try again.",
-  "Bản tiếng Nga cần có tiêu đề để dịch.": "The Russian version needs a title to translate.",
+  "Bản tiếng Serbia cần có tiêu đề để dịch.": "The Serbian version needs a title to translate.",
 };
 
 export default en;

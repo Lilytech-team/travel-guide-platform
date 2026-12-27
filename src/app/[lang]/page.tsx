@@ -41,7 +41,7 @@ export default async function Home() {
   ]);
   const origin = siteOrigin(seo);
   // Trang /en chỉ giới thiệu bài đã có bản tiếng Anh
-  const latest = posts.filter((post) => locale !== "ru" || post.translated).slice(0, LATEST_COUNT);
+  const latest = posts.filter((post) => locale !== "sr" || post.translated).slice(0, LATEST_COUNT);
   const [lead, ...more] = latest;
   // Ảnh hero cũ (hình vẽ SVG) thay bằng ảnh thật; ảnh tải lên ở trang quản trị vẫn được dùng
   const heroImage = home.heroImage && !home.heroImage.endsWith(".svg") ? home.heroImage : DEFAULT_HERO;
@@ -78,7 +78,7 @@ export default async function Home() {
             telephone: contact.phone || undefined,
             address: contact.address ? { "@type": "PostalAddress", streetAddress: contact.address } : undefined,
             areaServed: seo.areaServed ? { "@type": "Place", name: seo.areaServed } : undefined,
-            knowsLanguage: general.russianEnabled ? ["en", "ru"] : ["en"],
+            knowsLanguage: general.serbianEnabled ? ["en", "sr"] : ["en"],
             sameAs: sameAs.length ? sameAs : undefined,
           },
         ]}

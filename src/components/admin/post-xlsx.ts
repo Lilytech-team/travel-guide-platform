@@ -87,7 +87,7 @@ const EXAMPLES: Partial<Record<PostSheetKey, string>>[] = [
     status: "Pending",
     excerpt: "A suggested 5-day route from Irkutsk to Olkhon Island for a first trip to Baikal.",
     content: "<p>You can also write the content in <strong>HTML</strong>.</p><h2>Day 1</h2><p>Explore central Irkutsk.</p>",
-    titleRu: "Маршрут на 5 дней: Иркутск – Ольхон",
+    titleSr: "Petodnevni plan puta: Irkutsk – Oljhon",
   },
 ];
 

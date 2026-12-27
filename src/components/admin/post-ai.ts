@@ -207,7 +207,7 @@ export async function internalLinkPosts(
   return { results: data.results ?? [], cost: data.cost ?? NO_COST };
 }
 
-/** Dịch bản tiếng Anh (bản gốc) sang tiếng Nga; ảnh, video giữ nguyên, chỉ thay chữ. */
+/** Dịch bản tiếng Anh (bản gốc) sang tiếng Serbia; ảnh, video giữ nguyên, chỉ thay chữ. */
 export async function translatePost(
   input: {
     title: string;
@@ -216,8 +216,8 @@ export async function translatePost(
     content: PostContentBlock[];
   },
   t: AdminT = EN,
-  /** "ru": dịch bản tiếng Nga thành bản gốc tiếng Anh. */
-  from: "en" | "ru" = "en",
+  /** "sr": dịch bản tiếng Serbia thành bản gốc tiếng Anh. */
+  from: "en" | "sr" = "en",
 ): Promise<{ title: string; excerpt: string; coverAlt: string; content: PostContentBlock[]; cost: Cost }> {
   const data = await askAi<{ title: string; excerpt: string; coverAlt: string; texts: string[] }>(
     {

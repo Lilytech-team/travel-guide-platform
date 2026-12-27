@@ -49,7 +49,7 @@ export function MobileBottomNav({ settings }: { settings: MobileNavSettings }) {
     // eslint-disable-next-line @next/next/no-img-element
     uploaded && !uploaded.startsWith("/images/nav/") ? <img src={uploaded} alt="" width={20} height={20} className="size-5 object-contain" /> : <Icon path={path} />;
   const pathname = usePathname();
-  // Bỏ tiền tố ngôn ngữ ("/ru") để so khớp mục đang xem
+  // Bỏ tiền tố ngôn ngữ ("/sr") để so khớp mục đang xem
   const rel = splitLocale(pathname).path;
 
   const allItems: Item[] = [

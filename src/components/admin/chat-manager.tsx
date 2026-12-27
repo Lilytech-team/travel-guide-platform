@@ -223,10 +223,10 @@ function ChatCard({ session, busy, canHandle, canDelete, onHandle, onDelete }: C
             </a>
             <span aria-hidden>•</span>
             <time dateTime={session.updatedAt}>{when(session.updatedAt)}</time>
-            {session.locale === "ru" && (
+            {session.locale !== "en" && (
               <>
                 <span aria-hidden>•</span>
-                <span>{t("Tiếng Anh")}</span>
+                <span>{t(session.locale === "ru" ? "Tiếng Nga" : "Tiếng Anh")}</span>
               </>
             )}
           </p>

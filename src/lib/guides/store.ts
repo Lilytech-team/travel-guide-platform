@@ -22,18 +22,18 @@ export async function listGuidesForAdmin(): Promise<Guide[]> {
       telegram: tourGuide.telegram,
       summary: tourGuide.summary,
       bio: tourGuide.bio,
-      ru: tourGuide.ru,
+      sr: tourGuide.sr,
       visible: tourGuide.visible,
     })
     .from(tourGuide)
     .orderBy(asc(tourGuide.position), asc(tourGuide.createdAt));
-  return rows.map(({ ru, ...row }) => ({
+  return rows.map(({ sr, ...row }) => ({
     ...row,
-    titleRu: ru?.title ?? "",
-    languagesRu: ru?.languages ?? "",
-    regionsRu: ru?.regions ?? "",
-    summaryRu: ru?.summary ?? "",
-    bioRu: ru?.bio ?? "",
+    titleSr: sr?.title ?? "",
+    languagesSr: sr?.languages ?? "",
+    regionsSr: sr?.regions ?? "",
+    summarySr: sr?.summary ?? "",
+    bioSr: sr?.bio ?? "",
   }));
 }
 

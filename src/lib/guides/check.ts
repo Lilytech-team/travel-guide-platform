@@ -1,6 +1,6 @@
 import type { AdminT } from "@/lib/admin/i18n";
 import { TELEGRAM_ERROR, telegramHref, WHATSAPP_ERROR, whatsappHref } from "@/lib/contact-links";
-import type { GuideRu } from "@/lib/i18n/content";
+import type { GuideSr } from "@/lib/i18n/content";
 import { toSlug } from "@/lib/slug";
 import { MAX_GUIDE_BIO, MAX_GUIDE_GALLERY, MAX_GUIDE_SUMMARY, type GuideInput } from "./types";
 
@@ -44,17 +44,17 @@ export function checkGuide(body: Record<string, unknown>, t: AdminT): { guide: G
   const telegram = text("telegram", 200);
   if (telegram && !telegramHref(telegram)) return { error: t(TELEGRAM_ERROR) };
 
-  const ru: GuideRu = {};
-  const ruFields: [keyof GuideRu, string, number][] = [
-    ["title", "titleRu", 120],
-    ["languages", "languagesRu", 200],
-    ["regions", "regionsRu", 200],
-    ["summary", "summaryRu", MAX_GUIDE_SUMMARY],
-    ["bio", "bioRu", MAX_GUIDE_BIO],
+  const sr: GuideSr = {};
+  const srFields: [keyof GuideSr, string, number][] = [
+    ["title", "titleSr", 120],
+    ["languages", "languagesSr", 200],
+    ["regions", "regionsSr", 200],
+    ["summary", "summarySr", MAX_GUIDE_SUMMARY],
+    ["bio", "bioSr", MAX_GUIDE_BIO],
   ];
-  for (const [field, key, max] of ruFields) {
+  for (const [field, key, max] of srFields) {
     const value = text(key, max);
-    if (value) ru[field] = value;
+    if (value) sr[field] = value;
   }
 
   return {
@@ -71,7 +71,7 @@ export function checkGuide(body: Record<string, unknown>, t: AdminT): { guide: G
       telegram,
       summary: text("summary", MAX_GUIDE_SUMMARY),
       bio: text("bio", MAX_GUIDE_BIO),
-      ru: Object.keys(ru).length ? ru : null,
+      sr: Object.keys(sr).length ? sr : null,
       visible: body.visible !== false,
     },
   };

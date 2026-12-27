@@ -29,15 +29,15 @@ const GUIDES: (typeof tourGuide.$inferInsert)[] = [
       "Anna studied geography at Irkutsk State University and started guiding on Lake Baikal straight after graduating. She knows every bus stop, café and guesthouse around the lake, so itineraries can change with the weather.",
       "In winter she takes guests to the blue ice at Listvyanka and Cape Khoboy; in summer it is hiking on Olkhon Island and boat trips along the shore. Guests often remember her evening stories about Buryat culture by the fire.",
     ].join("\n\n"),
-    ru: {
-      title: "Ведущий гид в Иркутске",
-      languages: "английский, русский, немецкий",
-      regions: "Иркутск, Байкал, остров Ольхон",
+    sr: {
+      title: "Glavni vodič u Irkutsku",
+      languages: "engleski, ruski, nemački",
+      regions: "Irkutsk, Bajkalsko jezero, ostrvo Oljhon",
       summary:
-        "Анна родилась и выросла в Иркутске и провела по Байкалу более 200 групп — и в сезон льда, и летом.",
+        "Anna je rođena i odrasla u Irkutsku i do sada je povela više od 200 grupa oko Bajkala, i u sezoni leda i leti.",
       bio: [
-        "Анна окончила географический факультет Иркутского университета и сразу начала водить экскурсии по Байкалу. Она знает каждую остановку, кафе и гостевой дом вокруг озера, поэтому маршрут легко меняется под погоду.",
-        "Зимой она возит гостей к голубому льду у Листвянки и на мыс Хобой, летом — походы по Ольхону и прогулки на лодке вдоль берега. Многим запоминаются её вечерние рассказы о бурятской культуре у костра.",
+        "Anna je završila geografiju na Državnom univerzitetu u Irkutsku i odmah posle studija počela da vodi ture po Bajkalu. Zna svaku autobusku stanicu, kafe i pansion oko jezera, pa se plan puta lako prilagođava vremenu.",
+        "Zimi goste vodi na plavi led kod Listvjanke i na rt Hoboj, a leti na planinarenje po ostrvu Oljhon i vožnju brodom duž obale. Gosti često pamte njene večernje priče o burjatskoj kulturi pored vatre.",
       ].join("\n\n"),
     },
     position: 0,
@@ -55,14 +55,15 @@ const GUIDES: (typeof tourGuide.$inferInsert)[] = [
       "Dmitry worked as a railway engineer in Novosibirsk before becoming a guide. He knows which carriages to book, which trains to take and which stations are worth a stop so the journey never gets too tiring.",
       "Travelling with Dmitry, guests learn how to order food on board, shop at the stations and chat with locals using a few simple Russian phrases.",
     ].join("\n\n"),
-    ru: {
-      title: "Специалист по Транссибу",
-      languages: "английский, русский",
-      regions: "Транссибирская магистраль, Новосибирск, Красноярск",
-      summary: "Дмитрий семь раз проехал весь путь Москва – Владивосток и берёт на себя билеты и проживание для группы.",
+    sr: {
+      title: "Stručnjak za Transsibirsku železnicu",
+      languages: "engleski, ruski",
+      regions: "Transsibirska železnica, Novosibirsk, Krasnojarsk",
+      summary:
+        "Dmitry je sedam puta prošao celu prugu Moskva – Vladivostok i brine o kartama za voz i smeštaju za grupu.",
       bio: [
-        "До того как стать гидом, Дмитрий работал инженером-железнодорожником в Новосибирске. Он знает, какие вагоны выбрать, на какие поезда садиться и на каких станциях стоит остановиться, чтобы дорога не утомляла.",
-        "С Дмитрием гости учатся заказывать еду в поезде, делать покупки на станциях и общаться с местными жителями.",
+        "Pre nego što je postao vodič, Dmitry je radio kao železnički inženjer u Novosibirsku. Zna koja kola rezervisati, kojim vozovima ići i na kojim stanicama vredi stati da put ne bude naporan.",
+        "Uz njega gosti nauče da naruče hranu u vozu, kupuju na stanicama i popričaju sa meštanima uz nekoliko jednostavnih ruskih fraza.",
       ].join("\n\n"),
     },
     position: 1,
@@ -80,14 +81,15 @@ const GUIDES: (typeof tourGuide.$inferInsert)[] = [
       "Elena grew up in Barnaul and has spent every summer since her teens exploring the valleys and lakes of Altai. A qualified mountain instructor, she plans each route around the group's fitness.",
       "She packs hearty local food for the days far from town and always has a backup plan when the weather turns.",
     ].join("\n\n"),
-    ru: {
-      title: "Гид по Алтаю",
-      languages: "английский, русский",
-      regions: "Алтай, Барнаул, Телецкое озеро",
-      summary: "Елена водит походы и автомаршруты по Чуйскому тракту — идеально для тех, кто любит дикую природу.",
+    sr: {
+      title: "Vodič za Altaj",
+      languages: "engleski, ruski",
+      regions: "Altaj, Barnaul, Telecko jezero",
+      summary:
+        "Elena vodi planinarske ture i putovanja kolima duž Čujskog trakta, idealno za grupe koje vole divlju prirodu.",
       bio: [
-        "Елена выросла в Барнауле и с юности каждое лето исследует долины и озёра Алтая. Она инструктор по горному туризму и подбирает маршрут под физическую подготовку группы.",
-        "Она берёт с собой сытную местную еду для дней вдали от посёлков и всегда держит запасной план на случай непогоды.",
+        "Elena je odrasla u Barnaulu i od tinejdžerskih dana svako leto istražuje doline i jezera Altaja. Licencirani je planinski instruktor i svaku rutu prilagođava kondiciji grupe.",
+        "Za dane daleko od naselja nosi obilnu domaću hranu i uvek ima rezervni plan ako se vreme pokvari.",
       ].join("\n\n"),
     },
     position: 2,

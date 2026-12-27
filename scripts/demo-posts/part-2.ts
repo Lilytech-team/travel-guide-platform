@@ -40,35 +40,35 @@ export const PART_2: DemoPost[] = [
         ]),
       ],
     },
-    ru: {
-      title: "Центральный рынок Иркутска: сибирская еда и местные деликатесы",
-      excerpt: "Центральный рынок Иркутска — отличное место, чтобы увидеть повседневную жизнь города и попробовать сибирские деликатесы: омуль, кедровые орехи, мёд и лесные ягоды.",
-      coverAlt: "Прилавки с копчёной рыбой, кедровыми орехами и ягодами на центральном рынке Иркутска",
+    sr: {
+      title: "Centralna pijaca u Irkutsku: upoznajte sibirsku hranu i specijalitete",
+      excerpt: "Centralna pijaca u Irkutsku odlično je mesto da osetite svakodnevni život i probate sibirske specijalitete kao što su omulj, kedrovi orasi, med i šumsko voće.",
+      coverAlt: "Tezge sa dimljenom ribom, kedrovim orasima i bobičastim voćem na centralnoj pijaci u Irkutsku",
       sections: [
-        sec("Атмосфера рынка", [
-          "Центральный рынок Иркутска расположен недалеко от старого центра, поэтому его легко включить в прогулку по городу. Внутри аккуратными рядами разложены мясо, рыба, овощи, молочные продукты и сухие товары.",
-          "Продавцы обычно с удовольствием дают попробовать товар перед покупкой. Это лучшее место, чтобы почувствовать повседневный ритм сибирской жизни.",
+        sec("Atmosfera na pijaci", [
+          "Centralna pijaca u Irkutsku nalazi se blizu starog grada, pa se lako uklapa u gradsku šetnju. Unutra su uredni redovi mesa, ribe, povrća, mlečnih proizvoda i suvih namirnica.",
+          "Prodavci obično rado daju da probate pre kupovine. Nigde se bolje ne vidi svakodnevni ritam sibirskog života.",
         ]),
-        sec("Что стоит попробовать", [
-          "Копчёный омуль — самый известный местный деликатес, насыщенный по вкусу и с ароматом древесного дыма. Сибирские кедровые орехи, жареные или очищенные, — любимое лакомство и популярный подарок.",
-          "Летом и осенью прилавки ломятся от лесных ягод: черники, брусники и облепихи. Сибирский мёд и травяные чаи тоже обязательно стоит привезти домой.",
+        sec("Specijaliteti koje treba probati", [
+          "Najpoznatiji specijalitet je dimljeni omulj, punog ukusa i mirisa na dim. Sibirski kedrovi orasi, prženi ili očišćeni, omiljena su grickalica i čest poklon.",
+          "Leti i u jesen tezge su prepune šumskog voća kao što su borovnice, brusnice i pasji trn. Kući svakako vredi poneti i sibirski med i biljne čajeve.",
         ], [
-          "Копчёный омуль",
-          "Сибирские кедровые орехи",
-          "Лесные ягоды и ягодное варенье",
-          "Мёд и травяные чаи",
+          "Dimljeni omulj",
+          "Sibirski kedrovi orasi",
+          "Šumsko voće i džemovi od bobičastog voća",
+          "Med i biljni čajevi",
         ]),
-        sec("Подарки на память", [
-          "Кедровые орехи, травяной чай, мёд и ягодное варенье хорошо хранятся и легко перевозятся. Копчёную рыбу попросите упаковать под вакуумом и уточните правила провоза багажа у вашей авиакомпании.",
-          "Таможенные правила в отношении продуктов могут меняться, поэтому уточняйте их, прежде чем покупать большие партии. Гид поможет узнать цены и выбрать качественные продукты.",
+        sec("Šta poneti na poklon", [
+          "Kedrovi orasi, biljni čaj, med i džem od bobičastog voća dugo traju i lako se nose. Ako kupujete dimljenu ribu, zamolite prodavca da je vakuumira i proverite pravila avio-kompanije o prtljagu.",
+          "Carinski propisi o hrani mogu da se promene, zato ih proverite pre nego što kupite veće količine. Vodič može da vam pomogne da pitate za cenu i izaberete kvalitetne proizvode.",
         ]),
-        sec("Полезные советы для похода на рынок", [
-          "Приходите утром, когда продукты свежие, а народа меньше. Возьмите с собой сумку и немного наличных: не на каждом прилавке принимают карты или электронные платежи.",
-          "Несколько русских слов, например «спасибо» или «сколько стоит», располагают к вам продавцов. Всегда спрашивайте разрешения, прежде чем фотографировать торговцев.",
+        sec("Praktični saveti za pijacu", [
+          "Idite ujutru, kada je roba sveža, a gužva manja. Ponesite svoju torbu i nešto gotovine, jer se ne može na svakoj tezgi platiti karticom ili elektronski.",
+          "Nekoliko ruskih reči, kao što su „hvala” ili „koliko košta”, mnogo znači prodavcima. Uvek pitajte pre nego što ih fotografišete.",
         ], [
-          "Приходите утром за самыми свежими продуктами",
-          "Берите наличные мелкими купюрами",
-          "Спрашивайте разрешения перед съёмкой",
+          "Idite ujutru po najsvežiju robu",
+          "Ponesite gotovinu u sitnim novčanicama",
+          "Pitajte pre fotografisanja",
         ]),
       ],
     },
@@ -111,34 +111,34 @@ export const PART_2: DemoPost[] = [
         ]),
       ],
     },
-    ru: {
-      title: "Один день в Иркутске пешком: маршрут для тех, кто приехал впервые",
-      excerpt: "Только один день в Иркутске? Пешеходный маршрут по набережной Ангары, Знаменскому монастырю, ледоколу «Ангара» и 130-му кварталу перед поездкой на Байкал.",
-      coverAlt: "Набережная Ангары в центре Иркутска с деревьями и церковью вдали",
+    sr: {
+      title: "Jedan dan peške kroz Irkutsk: predlog plana za prvi dolazak",
+      excerpt: "Imate samo jedan dan u Irkutsku? Predlažemo šetnju kejom Angare, do Znamenskog manastira, ledolomca „Angara” i 130. kvarta pre polaska na Bajkalsko jezero.",
+      coverAlt: "Kej Angare u centru Irkutska sa drvećem i crkvom u daljini",
       sections: [
-        sec("Утро: монастырь и Ангара", [
-          "Начните день со Знаменского монастыря — одного из старейших религиозных зданий города с характерными зелёными куполами. Утренняя тишина идеально подходит для фотографий и позволяет почувствовать неспешный ритм города.",
-          "Оттуда пройдитесь по набережной Ангары в сторону центра. Река вытекает из Байкала, поэтому вода в ней очень прозрачная, а зимой на этом участке она часто не замерзает.",
+        sec("Jutro: manastir i Angara", [
+          "Započnite dan u Znamenskom manastiru, jednom od najstarijih verskih zdanja u gradu, sa prepoznatljivim zelenim kupolama. Jutarnja tišina je idealna za fotografisanje i prilika da osetite spori ritam grada.",
+          "Odatle krenite kejom Angare ka centru. Reka ističe iz Bajkalskog jezera, pa je voda veoma bistra, a na ovom delu zimi često i ne zamrzne.",
         ], [
-          "Знаменский монастырь",
-          "Набережная Ангары",
-          "Площадь Кирова и старые церкви",
+          "Znamenski manastir",
+          "Kej Angare",
+          "Trg Kirova i stare crkve",
         ]),
-        sec("Полдень: центр города", [
-          "Площадь Кирова — административный центр города, вокруг неё расположены старые церкви и небольшие парки. На пешеходных улицах Карла Маркса и Урицкого много кафе, магазинов и зданий XIX века.",
-          "Самое время пообедать блюдами русской кухни: борщом, пельменями или пирожками с мясом. Если на улице холодно, чашка горячего чая с ягодным вареньем поможет согреться и восстановить силы.",
+        sec("Podne: centar grada", [
+          "Trg Kirova je administrativno srce grada, okružen starim crkvama i malim parkovima. U pešačkim ulicama Karla Marksa i Urickog ima mnogo kafića, prodavnica i zdanja iz 19. veka.",
+          "Ovo je pravi trenutak za ručak uz ruska jela kao što su boršč, pelmeni ili pite sa mesom. Ako je hladno, okrepiće vas šolja toplog čaja sa džemom od bobičastog voća.",
         ]),
-        sec("День: ледокол и 130-й квартал", [
-          "Ледокол «Ангара» — исторический корабль, когда-то ходивший по Байкалу, а теперь ставший музеем. Вы узнаете о времени, когда поезда Транссибирской магистрали приходилось перевозить через озеро на пароме, пока не построили железную дорогу вдоль берега.",
-          "В конце дня загляните в 130-й квартал, чтобы полюбоваться деревянными домами в вечерней подсветке и поужинать. Это мягкое завершение дня перед поездкой на Байкал на следующее утро.",
+        sec("Popodne: ledolomac i 130. kvart", [
+          "Ledolomac „Angara” je istorijski brod koji je nekada plovio Bajkalskim jezerom, a danas je muzej. Saznaćete kako su transsibirski vozovi prevoženi preko jezera pre nego što je izgrađena pruga duž obale.",
+          "Na kraju dana svratite u 130. kvart da vidite osvetljene drvene kuće i večerate. To je prijatan završetak dana pre nego što sutra ujutru krenete na Bajkal.",
         ], [
-          "Музей-ледокол «Ангара»",
-          "130-й квартал в сумерках",
-          "Ужин с блюдами сибирской кухни",
+          "Muzej na ledolomcu „Angara”",
+          "130. kvart u sumrak",
+          "Večera uz sibirska jela",
         ]),
-        sec("Советы тем, кто гуляет самостоятельно", [
-          "Центр Иркутска довольно компактный, но некоторые места, например ледокол, находятся дальше, и до них лучше добираться на такси. Установите приложение с офлайн-картами и сохраните адреса на русском языке.",
-          "Если хотите услышать больше исторических рассказов, закажите пешую экскурсию с гидом. Зимой сократите маршрут и чаще заходите погреться в кафе.",
+        sec("Ako šetate samostalno", [
+          "Centar Irkutska je prilično kompaktan, ali su neke znamenitosti, poput ledolomca, udaljenije i do njih je najbolje otići taksijem. Instalirajte aplikaciju sa oflajn mapama i sačuvajte adrese na ruskom.",
+          "Ako želite detaljnije istorijske priče, možete rezervisati šetnju sa vodičem. Zimi skratite plan i češće predahnite u toplim kafićima.",
         ]),
       ],
     },
@@ -182,35 +182,35 @@ export const PART_2: DemoPost[] = [
         ]),
       ],
     },
-    ru: {
-      title: "Иркутск зимой: чем заняться во время первого визита",
-      excerpt: "Зима в Иркутске суровая, но яркая: заснеженные деревянные улицы, ледяные скульптуры, праздничные ярмарки и недалёкие поездки к замёрзшему Байкалу.",
-      coverAlt: "Заснеженная улица Иркутска с праздничной иллюминацией и деревянными домами зимним вечером",
+    sr: {
+      title: "Irkutsk zimi: šta raditi kada dođete prvi put",
+      excerpt: "Zima u Irkutsku je veoma hladna, ali puna boja: snežne ulice sa drvenim kućama, ledene skulpture, praznični vašari i kratki izleti do zaleđenog Bajkala.",
+      coverAlt: "Snežna ulica u Irkutsku sa prazničnim svetlima i drvenim kućama u zimsko veče",
       sections: [
-        sec("Зима в Иркутске", [
-          "Зима в Иркутске обычно длится с ноября по март: стоят сильные морозы, но много солнца и синего неба. Воздух сухой, поэтому холод переносится легче, чем многие думают, если правильно одеться.",
-          "К Новому году город красиво украшают: на площадях появляются огни, ёлки и ледяные скульптуры. Это идеальное время, чтобы почувствовать настоящую русскую зиму.",
+        sec("Zima u Irkutsku", [
+          "Zima u Irkutsku obično traje od novembra do marta, sa velikom hladnoćom, ali i mnogo sunca i plavog neba. Vazduh je suv, pa se hladnoća uz odgovarajuću odeću podnosi lakše nego što mnogi očekuju.",
+          "Oko Nove godine grad je prelepo ukrašen, sa svetlima, jelkama i ledenim skulpturama na trgovima. To je savršeno vreme da doživite pravu rusku zimu.",
         ]),
-        sec("Чем заняться в городе", [
-          "Вечерняя прогулка по 130-му кварталу и заснеженным деревянным улочкам запоминается надолго. Согреться можно в музеях, театрах или уютных кафе.",
-          "Зимой над Ангарой часто поднимается пар, и деревья вдоль набережной покрываются белым инеем. Эта картина особенно красива в самые холодные утра.",
+        sec("Šta raditi u gradu", [
+          "Večernja šetnja kroz 130. kvart i snežne ulice sa drvenim kućama ne zaboravlja se. Možete se i ugrejati u muzejima, pozorištima ili prijatnim kafićima.",
+          "Zimi se Angara često puši, a drveće duž keja prekriva belo inje. Taj prizor je najlepši u najhladnija jutra.",
         ], [
-          "130-й квартал в вечерних огнях",
-          "Иней на набережной Ангары",
-          "Музеи и театры",
-          "Праздничные ярмарки в конце года",
+          "130. kvart kada padne mrak",
+          "Inje duž Angare",
+          "Muzeji i pozorišta",
+          "Novogodišnji vašari",
         ]),
-        sec("Короткие поездки из Иркутска", [
-          "До Листвянки около часа езды; там можно прогуляться по замёрзшему озеру у берега, когда лёд безопасен. Музей «Тальцы» по дороге особенно красив под снегом.",
-          "Если у вас есть ещё несколько дней, с февраля отправляйтесь на Ольхон — полюбоваться голубым льдом и ледяными пещерами. План лучше корректировать по реальной погоде вместе с гидом.",
+        sec("Kratki izleti iz Irkutska", [
+          "Listvjanka je na oko sat vremena vožnje, a tamo možete da prošetate po zaleđenom jezeru blizu obale kada postane bezbedno. Usput se nalazi muzej Taljci, koji je pod snegom prelep.",
+          "Od februara, ako imate još nekoliko dana, krenite na Oljhon da vidite plavi led i ledene pećine. Plan prilagodite stvarnim vremenskim uslovima zajedno sa vodičem.",
         ], [
-          "Листвянка и замёрзший берег",
-          "Музей «Тальцы» под снегом",
-          "Ольхон и голубой лёд с февраля",
+          "Listvjanka i zaleđena obala",
+          "Muzej Taljci pod snegom",
+          "Oljhon i plavi led od februara",
         ]),
-        sec("Советы для зимней поездки", [
-          "Одевайтесь по принципу «капустки» и особенно следите за тем, чтобы руки, ноги и уши были в тепле. Разбивайте время на улице на короткие отрезки с перерывами в помещении.",
-          "На улицах может быть скользко, поэтому выбирайте обувь с хорошим протектором. Англо- или русскоговорящий гид поможет быстро сориентироваться, если погода неожиданно изменится.",
+        sec("Saveti za zimsko putovanje", [
+          "Oblačite se slojevito i posebno vodite računa da vam šake, stopala i uši budu topli. Boravak napolju podelite na kraće delove sa predasima u zatvorenom.",
+          "Ulice mogu biti zaleđene, zato izaberite obuću koja ne kliza. Uz vodiča koji govori engleski ili ruski brzo ćete se prilagoditi kada se vreme iznenada promeni.",
         ]),
       ],
     },
@@ -256,37 +256,37 @@ export const PART_2: DemoPost[] = [
         ]),
       ],
     },
-    ru: {
-      title: "Чуйский тракт: самое красивое путешествие по Алтаю на машине",
-      excerpt: "Чуйский тракт пересекает горные перевалы, речные долины и алтайские степи. Лучшие остановки и практические советы для незабываемого автопутешествия.",
-      coverAlt: "Извилистая дорога через долины и заснеженные вершины Алтая на Чуйском тракте",
+    sr: {
+      title: "Čujski trakt: najlepše putovanje automobilom kroz Altaj",
+      excerpt: "Čujski trakt vodi preko planinskih prevoja, kroz rečne doline i altajsku stepu. Najlepša mesta za zaustavljanje i praktični saveti za nezaboravno putovanje.",
+      coverAlt: "Krivudav put kroz doline i snežne vrhove Altaja na Čujskom traktu",
       sections: [
-        sec("Что такое Чуйский тракт?", [
-          "Чуйский тракт — легендарная дорога, которая соединяет сибирские равнины с границей Монголии и проходит через Республику Алтай. Она идёт вдоль Катуни, а затем вдоль Чуи и поднимается на несколько высоких перевалов.",
-          "Многие туристические журналы называют её одной из самых живописных дорог России. Всего за несколько сотен километров пейзаж меняется от зелёных сосновых лесов до сухих степей и заснеженных вершин.",
+        sec("Šta je Čujski trakt?", [
+          "Čujski trakt je legendarni put koji kroz Republiku Altaj povezuje sibirsku niziju sa mongolskom granicom. Prati reku Katunj, a zatim Čuju, i penje se preko nekoliko visokih prevoja.",
+          "Mnogi putopisni časopisi ubrajaju ga među najlepše puteve u Rusiji. Na svega nekoliko stotina kilometara zelenu borovu šumu smenjuju suva stepa i snežni vrhovi.",
         ]),
-        sec("Остановки, которые нельзя пропустить", [
-          "С Семинского перевала и перевала Чике-Таман открываются захватывающие виды на бесконечные хребты. Место слияния Катуни и Чуи поражает воображение: две реки разного цвета текут вместе.",
-          "Дальше на восток под заснеженным Северо-Чуйским хребтом раскинулась Курайская степь — особенно красивая в ясную погоду. Разноцветные холмы Кызыл-Чина в шутку часто называют алтайским Марсом.",
+        sec("Mesta koja ne treba propustiti", [
+          "Sa prevoja Seminski i Čike-Taman pružaju se široki pogledi na beskrajne planinske grebene. Upečatljivo je i mesto gde se sastaju Katunj i Čuja, dve reke različitih boja koje nastavljaju da teku zajedno.",
+          "Dalje na istoku, ispod snežnog Severnočujskog venca, otvara se Kurajska stepa, najlepša za vedrog dana. Šarena brda Kizil-Čin često u šali zovu altajskim Marsom.",
         ], [
-          "Семинский перевал",
-          "Перевал Чике-Таман",
-          "Слияние Катуни и Чуи",
-          "Курайская степь и Северо-Чуйский хребет",
-          "Разноцветные холмы Кызыл-Чина",
+          "Prevoj Seminski",
+          "Prevoj Čike-Taman",
+          "Sastavci Katunja i Čuje",
+          "Kurajska stepa i Severnočujski venac",
+          "Šarena brda Kizil-Čin",
         ]),
-        sec("Когда ехать", [
-          "Лучшее время, чтобы проехать весь маршрут, — с конца июня по сентябрь: тепло и хорошие дороги. В сентябре лиственницы желтеют, и осень расцветает яркими красками.",
-          "Некоторые участки можно проехать и зимой, но условия суровые, а световой день короткий. Прежде чем строить планы, уточните состояние дорог у гида.",
+        sec("Kada ići", [
+          "Za vožnju celom rutom najbolji je period od kraja juna do septembra, kada je vreme toplo, a putevi dobri. U septembru ariši dobijaju zlatnu boju i stvaraju raskošnu jesenju paletu.",
+          "Neke deonice su prohodne i zimi, ali su uslovi surovi, a dani kratki. Pre nego što napravite plan, proverite sa vodičem stanje na putevima.",
         ]),
-        sec("Советы для автопутешествия", [
-          "Расстояния большие, а на востоке мало сервисных точек, поэтому лучше ехать с водителем, который хорошо знает дорогу. Растяните поездку на несколько дней, чтобы хватило времени на фотографии и короткие прогулки.",
-          "Погода в горах быстро меняется, поэтому даже летом берите тёплую одежду и дождевик. Мобильная связь во многих местах слабая, так что заранее скачайте офлайн-карты.",
+        sec("Saveti za put", [
+          "Razdaljine su velike, a na istoku ima malo usputnih sadržaja, zato putujte sa vozačem koji poznaje put. Rasporedite putovanje na nekoliko dana da ostane vremena za fotografisanje i kratke šetnje.",
+          "Vreme u planinama se brzo menja, pa i leti ponesite toplu odeću i kabanicu. Mobilni signal je na mnogim mestima slab, zato unapred preuzmite oflajn mape.",
         ], [
-          "Поезжайте с местным водителем",
-          "Отведите на маршрут 3–5 дней",
-          "Возьмите тёплые вещи и дождевик",
-          "Скачайте офлайн-карты",
+          "Putujte sa lokalnim vozačem",
+          "Za rutu predvidite 3–5 dana",
+          "Spakujte toplu odeću i opremu za kišu",
+          "Preuzmite oflajn mape",
         ]),
       ],
     },
@@ -330,35 +330,35 @@ export const PART_2: DemoPost[] = [
         ]),
       ],
     },
-    ru: {
-      title: "Телецкое озеро: голубая жемчужина Алтайских гор",
-      excerpt: "Телецкое — самое большое озеро Алтая, окружённое нетронутой тайгой. Прокатитесь на лодке к водопаду Корбу, поживите в домике у озера и подышите чистым горным воздухом.",
-      coverAlt: "Синее Телецкое озеро между склонами, поросшими тайгой, на Алтае",
+    sr: {
+      title: "Telecko jezero: plavi dragulj Altajskih planina",
+      excerpt: "Telecko jezero je najveće na Altaju, okruženo divljom tajgom. Idite brodom do vodopada Korbu, odsednite u brvnari uz jezero i udahnite čist planinski vazduh.",
+      coverAlt: "Tamnoplavo Telecko jezero između padina Altaja obraslih tajgom",
       sections: [
-        sec("О Телецком озере", [
-          "Телецкое — самое большое озеро Алтая; оно протянулось между двумя лесистыми горными склонами. Вода глубокая, холодная и прозрачная, и в зависимости от освещения меняет цвет от зелёного до тёмно-синего.",
-          "Часть побережья входит в Алтайский заповедник, который включён в объект Всемирного наследия «Золотые горы Алтая». Поэтому природа здесь сохранила редкую первозданность.",
+        sec("O Teleckom jezeru", [
+          "Telecko jezero je najveće u altajskom kraju i pruža se između dve pošumljene planinske padine. Voda mu je duboka, hladna i bistra, a boja joj se sa svetlošću menja od zelene do tamnoplave.",
+          "Deo obale pripada Altajskom rezervatu prirode, koji je u sastavu dobra svetske baštine „Zlatne planine Altaja”. Zato je priroda ovde i dalje izuzetno divlja.",
         ]),
-        sec("Прогулка на лодке", [
-          "Самый популярный способ увидеть озеро — на лодке из сёл на северном берегу. Классическая остановка — водопад Корбу, до которого можно добраться только по воде, а затем пройти немного пешком через лес.",
-          "Более длинные маршруты уходят дальше на юг, где горы выше, а людей меньше. Расписание лодок зависит от погоды, поэтому уточните его заранее у гида.",
+        sec("Obilazak brodom", [
+          "Jezero se najčešće obilazi brodom iz sela na severnoj obali. Nezaobilazna stanica je vodopad Korbu, do kojeg se stiže samo vodom i kratkom šetnjom kroz šumu.",
+          "Duže ture idu dalje na jug, gde su planine više, a ljudi manje. Polasci brodova zavise od vremena, pa ih unapred proverite sa vodičem.",
         ], [
-          "Водопад Корбу — самая популярная остановка",
-          "Тихие заливы среди леса",
-          "Скалистые мысы с панорамными видами",
+          "Vodopad Korbu – najpopularnija stanica",
+          "Mirne uvale okružene šumom",
+          "Stenoviti rtovi sa panoramskim pogledom",
         ]),
-        sec("Где остановиться и чем заняться", [
-          "В селах Артыбаш и Иогач на северной оконечности озера много домиков и небольших баз отдыха. Вечером можно попариться в бане, посмотреть на звёзды и послушать тихий плеск волн.",
-          "Лето идеально подходит для пеших прогулок, рыбалки и лодочных поездок, а осенью лес красиво меняет цвет. Зимой тихо и снежно, хотя многие услуги в это время могут не работать.",
+        sec("Gde odsesti i šta raditi", [
+          "U selima Artibaš i Iogač, na severnom kraju jezera, ima mnogo brvnara i malih pansiona. Uveče možete da uživate u banji, posmatrate zvezde i slušate tihe talase.",
+          "Leto je idealno za pešačenje, pecanje i vožnju brodom, dok jesen donosi prelepe boje šume. Zima je tiha i snežna, ali mnogi objekti tada mogu biti zatvoreni.",
         ], [
-          "Поселиться в домике у озера",
-          "Попробовать русскую баню",
-          "Совершить короткие прогулки по тайге",
-          "Смотреть на звёзды в ясные ночи",
+          "Odsednite u brvnari uz jezero",
+          "Isprobajte rusku banju",
+          "Krenite u kratke šetnje kroz tajgu",
+          "Posmatrajte zvezde u vedrim noćima",
         ]),
-        sec("Что нужно знать", [
-          "Погода на озере может быстро меняться, а сильный ветер иногда приводит к отмене лодочных рейсов. Заложите в маршрут как минимум один запасной день, чтобы не спешить.",
-          "Летом берите средство от насекомых, а для поездки на лодке — тёплую одежду. Соблюдайте правила заповедника и не оставляйте мусор в лесу.",
+        sec("Šta treba znati", [
+          "Vreme na jezeru može brzo da se promeni, a zbog jakog vetra se vožnje brodom ponekad otkazuju. U planu puta ostavite bar jedan rezervni dan da ne biste žurili.",
+          "Leti ponesite repelent protiv insekata, a za vožnju brodom toplu odeću. Poštujte pravila rezervata i ne ostavljajte otpatke u šumi.",
         ]),
       ],
     },
@@ -402,35 +402,35 @@ export const PART_2: DemoPost[] = [
         ]),
       ],
     },
-    ru: {
-      title: "Катунь и Чемал: бирюзовая река Алтая",
-      excerpt: "Катунь славится ярким бирюзовым цветом воды летом. Откройте для себя Чемал, остров Патмос, подвесные мосты и рафтинг на Алтае.",
-      coverAlt: "Бирюзовая Катунь течёт между скалами и сосновым лесом на Алтае",
+    sr: {
+      title: "Reka Katunj i Čemal: tirkizna reka Altaja",
+      excerpt: "Reka Katunj je poznata po blistavoj tirkiznoj boji leti. Upoznajte Čemal, ostrvo Patmos, viseće mostove i rafting na Altaju.",
+      coverAlt: "Tirkizna reka Katunj protiče između litica i borove šume na Altaju",
       sections: [
-        sec("Бирюзовая река", [
-          "Катунь берёт начало в ледниках горы Белухи — высочайшей вершины Сибири — и течёт через многие самые красивые долины Алтая. Летом талая ледниковая вода несёт минералы, которые придают реке её узнаваемый бирюзовый цвет.",
-          "Для алтайцев это одна из самых важных и священных рек. По обоим берегам расположены сёла, базы отдыха и тропы вдоль воды.",
+        sec("Tirkizna reka", [
+          "Katunj izvire iz glečera planine Beluhe, najvišeg vrha Sibira, i protiče kroz mnoge od najlepših dolina Altaja. Leti voda od otopljenih glečera nosi minerale koji reci daju prepoznatljivu tirkiznu boju.",
+          "Za Altajce je to jedna od najvažnijih i najsvetijih reka. Duž obe obale nižu se sela, pansioni i staze pored vode.",
         ]),
-        sec("Знакомство с Чемалом", [
-          "Чемал — популярный курортный район на Катуни, до которого легко добраться из Горно-Алтайска. Главная его достопримечательность — небольшой остров Патмос с деревянной церковью на вершине скалы, соединённый с берегом подвесным мостом.",
-          "Неподалёку находится старая Чемальская ГЭС, ставшая смотровой площадкой, а тропы ведут к высоким скальным выступам. Ближе к вечеру косые лучи солнца заставляют воду светиться ещё ярче.",
+        sec("Obilazak Čemala", [
+          "Čemal je popularno odmaralište na Katunju, do kojeg se lako stiže iz Gorno-Altajska. Najveća znamenitost je ostrvce Patmos sa drvenom crkvom na vrhu, povezano sa obalom visećim mostom.",
+          "U blizini je stara čemalska hidroelektrana, danas vidikovac, a staze vode do visokih stena. Kasno po podne, pod kosim zracima sunca, voda još jače zablista.",
         ], [
-          "Остров Патмос и церковь на скале",
-          "Подвесные мосты через Катунь",
-          "Старая Чемальская ГЭС",
-          "Смотровые площадки на скалах",
+          "Ostrvo Patmos i crkva na steni",
+          "Viseći mostovi preko Katunja",
+          "Stara čemalska hidroelektrana",
+          "Vidikovci na liticama",
         ]),
-        sec("Рафтинг по Катуни", [
-          "Катунь — известная река для рафтинга с порогами разной сложности. Новичкам можно выбрать более спокойный участок вместе с опытными инструкторами.",
-          "Всегда надевайте спасательный жилет и шлем и внимательно слушайте инструктаж по безопасности. Вода очень холодная даже в разгар лета, поэтому используйте специальное снаряжение, которое выдаёт организатор.",
+        sec("Rafting na Katunju", [
+          "Katunj je poznat među ljubiteljima raftinga, sa brzacima različite težine. Početnici mogu da izaberu mirniju deonicu uz iskusne instruktore.",
+          "Uvek nosite prsluk za spasavanje i kacigu i pažljivo slušajte bezbednosna uputstva. Voda je veoma hladna i usred leta, zato obucite specijalnu opremu koju obezbeđuje organizator.",
         ], [
-          "Выбирайте участок по своему уровню",
-          "Всегда надевайте спасательный жилет и шлем",
-          "Сплавляйтесь только с операторами, у которых есть инструкторы",
+          "Izaberite deonicu koja odgovara vašem iskustvu",
+          "Uvek nosite prsluk za spasavanje i kacigu",
+          "Idite samo sa organizatorima koji obezbeđuju instruktore",
         ]),
-        sec("Когда ехать и советы", [
-          "Июль и август — время самого красивого цвета воды и тёплой погоды. Осенью вода становится прозрачнее, лес желтеет, а туристов меньше.",
-          "По выходным летом в Чемале многолюдно, поэтому бронируйте заранее или приезжайте в будни. Совместите Чемал с Чуйским трактом, и у вас получится полноценное путешествие по Алтаю.",
+        sec("Kada ići i nekoliko saveta", [
+          "U julu i avgustu boja reke je najlepša, a vreme toplo. U jesen se voda izbistri, šume dobiju zlatnu boju, a posetilaca je manje.",
+          "Letnjim vikendima u Čemalu je gužva, pa rezervišite na vreme ili dođite radnim danom. Spojite Čemal sa Čujskim traktom i doživite Altaj u celini.",
         ]),
       ],
     },
@@ -475,36 +475,36 @@ export const PART_2: DemoPost[] = [
         ]),
       ],
     },
-    ru: {
-      title: "Алтай осенью: золото лиственниц и заснеженные вершины",
-      excerpt: "В сентябре Алтай похож на картину: золотые лиственничные леса под свежим снегом на вершинах. Когда ехать, где любоваться и что надеть.",
-      coverAlt: "Золотой лиственничный лес на склоне алтайской горы под синим небом",
+    sr: {
+      title: "Altaj u jesen: zlatni ariši i snežni vrhovi",
+      excerpt: "U septembru Altaj izgleda kao slika: zlatne šume ariša ispod vrhova pokrivenih svežim snegom. Kada ići, gde gledati i šta obući.",
+      coverAlt: "Zlatna šuma ariša na altajskoj padini pod plavim nebom",
       sections: [
-        sec("Почему стоит приехать на Алтай осенью?", [
-          "С середины до конца сентября алтайские лиственничные леса становятся ярко-золотыми, особенно эффектно выглядя на фоне скалистых склонов и вершин, только что покрывшихся снегом. Осеннее небо часто бывает ясным, а воздух — сухим и прохладным.",
-          "Туристов намного меньше, чем летом, поэтому на дорогах спокойнее, а забронировать проще. Для фотографов это, возможно, самое красивое время года.",
+        sec("Zašto posetiti Altaj u jesen?", [
+          "Od sredine do kraja septembra altajske šume ariša blistaju zlatnom bojom naspram stenovitih padina i vrhova pod prvim snegom. Jesenje nebo je često vedro, a vazduh suv i svež.",
+          "Posetilaca je mnogo manje nego leti, pa su putevi mirniji, a rezervacije lakše. Za fotografe je ovo možda i najlepše doba godine.",
         ]),
-        sec("Лучшие места для осенних красок", [
-          "Вдоль Чуйского тракта с Семинского перевала и перевала Чике-Таман открываются длинные золотые склоны. Курайская степь с заснеженным Северо-Чуйским хребтом на заднем плане — классический вид алтайской осени.",
-          "Телецкое озеро тоже прекрасно, когда леса на обоих берегах меняют цвет и отражаются в воде. Небольшое Гейзерное озеро близ Акташа с причудливыми узорами на дне — интересная остановка.",
+        sec("Najlepša mesta za jesenje boje", [
+          "Duž Čujskog trakta, sa prevoja Seminski i Čike-Taman, otvara se pogled na duge zlatne padine. Kurajska stepa sa snežnim Severnočujskim vencem u pozadini klasičan je prizor altajske jeseni.",
+          "Lepo je i na Teleckom jezeru, kada šume na obe obale promene boju i ogledaju se u vodi. Zanimljiva usputna stanica je i malo Gejzirsko jezero kod Aktaša, sa vrtložnim šarama na dnu.",
         ], [
-          "Семинский перевал и перевал Чике-Таман",
-          "Курайская степь",
-          "Телецкое озеро",
-          "Гейзерное озеро близ Акташа",
+          "Prevoji Seminski i Čike-Taman",
+          "Kurajska stepa",
+          "Telecko jezero",
+          "Gejzirsko jezero kod Aktaša",
         ]),
-        sec("Что взять с собой", [
-          "Перепады температур большие: днём может быть тепло, а ранним утром и ночью в высокогорье температура опускается ниже нуля. Одевайтесь слоями и возьмите лёгкий пуховик, шерстяную шапку и перчатки.",
-          "Светлого времени становится меньше, поэтому выезжайте пораньше. На перевалах снег может выпасть рано, так что вместе с гидом следите за прогнозом погоды.",
+        sec("Šta spakovati", [
+          "Temperature se znatno menjaju: u podne ume da bude toplo, dok su rana jutra i noći u višim predelima ispod nule. Oblačite se slojevito i ponesite laku perjanu jaknu, vunenu kapu i rukavice.",
+          "Dani su sve kraći, zato krenite rano da što bolje iskoristite svetlo. Na prevojima sneg može rano da padne, pa sa vodičem pratite prognozu.",
         ], [
-          "Лёгкий пуховик и ветровка",
-          "Шерстяная шапка и перчатки",
-          "Непромокаемая трекинговая обувь",
-          "Увлажняющий крем для сухого воздуха",
+          "Laka perjana jakna i vetrovka",
+          "Vunena kapa i rukavice",
+          "Nepromočive planinarske cipele",
+          "Hidratantna krema zbog suvog vazduha",
         ]),
-        sec("Идея короткого маршрута", [
-          "За 5–6 дней можно проехать по Чуйскому тракту до Курая, провести несколько ночей в придорожных селах и вернуться через Чемал. Если времени больше, добавьте Телецкое озеро.",
-          "Англо- или русскоговорящий гид, хорошо знающий Алтай, поможет попасть на нужные смотровые площадки в самое красивое время суток. Золотой сезон короток, поэтому планируйте поездку заранее, чтобы не упустить его.",
+        sec("Predlog kraćeg plana puta", [
+          "Za 5–6 dana možete da se odvezete Čujskim traktom do Kuraja, prenoćite nekoliko puta u selima uz put i vratite se preko Čemala. Ako imate više vremena, dodajte Telecko jezero.",
+          "Vodič koji govori engleski ili ruski i dobro poznaje Altaj odvešće vas na prave vidikovce u pravo doba dana. Zlatna sezona je kratka, zato planirajte ranije da je ne propustite.",
         ]),
       ],
     },
@@ -547,34 +547,34 @@ export const PART_2: DemoPost[] = [
         ]),
       ],
     },
-    ru: {
-      title: "Как добраться до Алтая: практическое руководство",
-      excerpt: "Алтай огромен и находится далеко от крупных городов. Обзор популярных способов добраться через Новосибирск, Барнаул или Горно-Алтайск, чтобы вам было проще спланировать поездку.",
-      coverAlt: "Внедорожник на обочине горной дороги Алтая над широкой долиной",
+    sr: {
+      title: "Kako stići na Altaj: praktičan vodič za putnike",
+      excerpt: "Altaj je ogroman i daleko od velikih gradova. Pregled uobičajenih načina da stignete preko Novosibirska, Barnaula ili Gorno-Altajska, kako biste lakše isplanirali put.",
+      coverAlt: "Terensko vozilo parkirano uz altajski planinski put iznad široke doline",
       sections: [
-        sec("Где находится Алтай?", [
-          "Горы Алтая расположены на юге Сибири, неподалёку от места, где сходятся границы России, Монголии, Китая и Казахстана. Российская часть включает Республику Алтай и Алтайский край со столицей в Барнауле.",
-          "Большинство известных достопримечательностей, таких как Чуйский тракт, Катунь и Телецкое озеро, находятся в Республике Алтай. Из-за горного рельефа передвигаться приходится в основном по дорогам.",
+        sec("Gde se nalazi Altaj?", [
+          "Altajske planine leže na jugu Sibira, blizu mesta gde se sastaju Rusija, Mongolija, Kina i Kazahstan. Ruski deo obuhvata Republiku Altaj i Altajski kraj, čije je središte Barnaul.",
+          "Većina poznatih znamenitosti, kao što su Čujski trakt, reka Katunj i Telecko jezero, nalazi se u Republici Altaj. Zbog planinskog terena uglavnom se putuje drumom.",
         ]),
-        sec("Популярные точки входа", [
-          "Новосибирск — крупный город с множеством авиасообщений, откуда можно ехать на юг, на Алтай. Барнаул и Горно-Алтайск находятся ближе к горам и сокращают путь по дороге.",
-          "Выбор точки входа зависит от расписания рейсов и маршрута, который вы хотите пройти. Уточните актуальные рейсы и пересадки у туроператора.",
+        sec("Uobičajene polazne tačke", [
+          "Novosibirsk je veliki grad sa mnogo avionskih veza, a odatle se kolima ide na jug, ka Altaju. Barnaul i Gorno-Altajsk su bliži planinama, pa je vožnja kraća.",
+          "Izbor polazne tačke zavisi od reda letenja i rute koju želite da pređete. Aktuelne letove i veze proverite sa svojim organizatorom putovanja.",
         ], [
-          "Новосибирск — много рейсов, но дорога длиннее",
-          "Барнаул — удобная промежуточная точка",
-          "Горно-Алтайск — ближе всего к горам",
+          "Novosibirsk – mnogo letova, duža vožnja",
+          "Barnaul – pogodna tačka na pola puta",
+          "Gorno-Altajsk – najbliži planinama",
         ]),
-        sec("Передвижение по Алтаю", [
-          "В горах удобнее всего ездить на частной машине с местным водителем или на транспорте в составе экскурсионной группы. По основным маршрутам ходят автобусы, но они недостаточно гибкие, чтобы останавливаться у красивых мест.",
-          "Некоторые дороги узкие и извилистые, и ехать по ним должен водитель, хорошо их знающий. Не стоит ездить ночью: горные дороги тёмные, и на них могут бродить домашние животные.",
+        sec("Kretanje po Altaju", [
+          "U planinama je najpraktičniji privatni automobil sa lokalnim vozačem ili vozilo u okviru ture sa vodičem. Autobusi saobraćaju na glavnim pravcima, ali ne možete da stanete kad god naiđete na lep prizor.",
+          "Neki putevi su uski i krivudavi i traže vozača koji ih poznaje. Izbegavajte noćnu vožnju, jer su planinski putevi mračni, a na kolovozu može biti stoke.",
         ], [
-          "Частная машина с местным водителем",
-          "Транспорт для группового тура",
-          "Автобусы по некоторым основным маршрутам",
+          "Privatni automobil sa lokalnim vozačem",
+          "Vozilo u okviru grupne ture",
+          "Autobusi na nekim glavnim pravcima",
         ]),
-        sec("Как совместить Алтай и Байкал", [
-          "Многие путешественники хотят увидеть и Алтай, и Байкал за одну поездку. Эти регионы расположены далеко друг от друга, поэтому обычно между ними нужен перелёт или долгая поездка на поезде.",
-          "Если у вас 10 дней и больше, совместить их вполне возможно при хорошем планировании. Гид поможет распределить время так, чтобы вы не слишком уставали.",
+        sec("Altaj i Bajkalsko jezero na jednom putovanju", [
+          "Mnogi putnici žele da na istom putovanju vide i Altaj i Bajkal. Ta dva kraja su veoma udaljena, pa vam između njih obično treba let ili duga vožnja vozom.",
+          "Ako imate 10 ili više dana, uz dobar plan možete da ih spojite. Vodič vam može pomoći da uskladite raspored kako se ne biste previše umorili.",
         ]),
       ],
     },
@@ -618,35 +618,35 @@ export const PART_2: DemoPost[] = [
         ]),
       ],
     },
-    ru: {
-      title: "Трекинг на Алтае для новичков: что взять и куда пойти",
-      excerpt: "На Алтае много красивых трекинговых маршрутов, подходящих и новичкам. Идеи лёгких маршрутов, советы по физической подготовке, снаряжению и безопасности в горах.",
-      coverAlt: "Группа людей идёт по тропе среди лугов и скалистых гор Алтая",
+    sr: {
+      title: "Planinarenje na Altaju za početnike: šta poneti i kuda krenuti",
+      excerpt: "Na Altaju ima mnogo lepih planinarskih ruta koje odgovaraju i početnicima. Predlozi lakših staza, fizička priprema, oprema i saveti za bezbednost u planini.",
+      coverAlt: "Grupa ljudi pešači stazom kroz livade i stenovite planine Altaja",
       sections: [
-        sec("Подходит ли Алтай для начинающих трекеров?", [
-          "На Алтае огромное количество маршрутов разной сложности — от прогулок на полдня до многодневных походов через высокие перевалы. Совсем новички могут начать с коротких маршрутов по хорошо различимым тропам.",
-          "Главное — выбрать маршрут по своим силам и идти с опытным проводником. Погода в горах быстро меняется, поэтому к походу всегда нужно готовиться тщательно.",
+        sec("Da li je Altaj dobar za prvo planinarenje?", [
+          "Altaj nudi ogroman izbor ruta različite težine, od poludnevnih šetnji do višednevnih tura preko visokih prevoja. Potpuni početnici mogu da krenu od kratkih ruta po jasno vidljivim stazama.",
+          "Važno je da izaberete rutu prema svojoj kondiciji i da idete sa iskusnim vodičem. Vreme u planinama se brzo menja, pa je pažljiva priprema uvek neophodna.",
         ]),
-        sec("Несколько простых маршрутов", [
-          "В окрестностях Чемала много коротких троп к скалистым смотровым площадкам над Катунью. Район Телецкого озера предлагает лесные маршруты, которые хорошо сочетаются с лодочными прогулками.",
-          "Тем, кто уже привык ходить пешком, логичным следующим шагом станут маршруты по долинам близ Акташа. Перед выходом всегда узнавайте состояние троп.",
+        sec("Nekoliko lakših ruta", [
+          "U okolini Čemala ima mnogo kratkih staza do stenovitih vidikovaca iznad Katunja. Oko Teleckog jezera možete da šetate kroz šumu, što se lepo uklapa sa vožnjom brodom.",
+          "Za one koji su već navikli na pešačenje, sledeći korak su rute po dolinama kod Aktaša. Uvek se raspitajte o stanju staza pre polaska.",
         ], [
-          "Тропы вокруг Чемала",
-          "Лесные маршруты вдоль Телецкого озера",
-          "Долины близ Акташа",
+          "Staze oko Čemala",
+          "Šumske rute duž Teleckog jezera",
+          "Doline kod Aktaša",
         ]),
-        sec("Физическая подготовка и снаряжение", [
-          "За несколько недель до поездки потренируйтесь: ходите на длинные расстояния, поднимайтесь по лестницам или бегайте трусцой, чтобы привыкнуть к нагрузке. Хорошо разношенные трекинговые ботинки помогут избежать мозолей.",
-          "Рюкзак должен быть лёгким: дождевик, тёплая одежда, вода, перекус и базовая аптечка. Не забудьте солнцезащитный крем и средство от насекомых.",
+        sec("Kondicija i pakovanje", [
+          "Nekoliko sedmica pre puta vežbajte duže šetnje, penjanje uz stepenice ili lagano trčanje da se naviknete na napor. Dobro razgažene planinarske cipele pomoći će vam da izbegnete žuljeve.",
+          "Neka ranac bude lagan: kabanica, topao sloj odeće, voda, užina i osnovni pribor za prvu pomoć. Ne zaboravite kremu za sunčanje i repelent protiv insekata.",
         ], [
-          "Хорошо разношенные трекинговые ботинки",
-          "Дождевик и термобельё",
-          "Вода и калорийные перекусы",
-          "Базовая аптечка",
+          "Dobro razgažene planinarske cipele",
+          "Kabanica i termo-sloj",
+          "Voda i visokoenergetska užina",
+          "Osnovni pribor za prvu pomoć",
         ]),
-        sec("Безопасность в горах", [
-          "Всегда сообщайте кому-нибудь свой маршрут и не отделяйтесь от группы. Мобильная связь часто слабая, поэтому скачайте офлайн-карты и возьмите с собой внешний аккумулятор.",
-          "Если вы устали или погода ухудшилась, будьте готовы повернуть назад. Безопасность в горах важнее любой красивой фотографии.",
+        sec("Bezbednost u planini", [
+          "Uvek nekome javite kojom rutom idete i nikada se ne odvajajte od grupe. Mobilni signal je često slab, zato preuzmite oflajn mape i ponesite eksternu bateriju.",
+          "Ako osetite umor ili se vreme pokvari, budite spremni da se vratite. Bezbednost u planini važnija je od svake fotografije.",
         ]),
       ],
     },

@@ -43,6 +43,13 @@
       "when": 1797907653976,
       "tag": "0005_guide_chat_links",
       "breakpoints": true
+    },
+    {
+      "idx": 6,
+      "version": "7",
+      "when": 1798346400000,
+      "tag": "0006_serbian_locale",
+      "breakpoints": true
     }
   ]
 }

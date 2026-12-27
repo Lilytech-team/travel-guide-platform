@@ -59,7 +59,7 @@ export default async function CategoryPage({ params }: PageProps<"/[lang]/catego
     getSiteContent("headerNav", locale),
   ]);
   const posts = allPosts.filter(
-    (post) => post.category?.slug === category.slug && (locale !== "ru" || post.translated),
+    (post) => post.category?.slug === category.slug && (locale !== "sr" || post.translated),
   );
   const others = categories.filter((c) => c.slug !== category.slug);
   const origin = siteOrigin(seo);

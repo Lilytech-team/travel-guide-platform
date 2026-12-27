@@ -21,7 +21,7 @@ const DATE_OPTIONS: Intl.DateTimeFormatOptions = {
   minute: "2-digit",
 };
 
-const LOCALE_LABEL: Record<string, string> = { en: "Tiếng Việt", ru: "Tiếng Anh" };
+const LOCALE_LABEL: Record<string, string> = { en: "Tiếng Việt", sr: "Tiếng Anh", ru: "Tiếng Nga" };
 
 type Filter = "open" | "handled" | "all";
 const FILTERS: { value: Filter; label: string }[] = [

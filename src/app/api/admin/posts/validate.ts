@@ -2,22 +2,22 @@ import { NextResponse } from "next/server";
 import type { AdminT } from "@/lib/admin/i18n";
 import { knownPostRefs, uniquePostSlug } from "@/lib/posts/store";
 import { readContent, str } from "@/lib/posts/content";
-import type { PostRu } from "@/lib/i18n/content";
+import type { PostSr } from "@/lib/i18n/content";
 import type { PostInput } from "@/lib/posts/types";
 import { isStoredMediaUrl } from "@/lib/storage";
 
 /** Bản tiếng Anh: lọc như bản tiếng Việt; chỉ giữ phần có chữ, không có gì thì null. */
-function readRu(raw: unknown): PostRu | null | undefined {
+function readSr(raw: unknown): PostSr | null | undefined {
   const body = (raw ?? {}) as Record<string, unknown>;
   const content = readContent(body.content);
   if (!content) return undefined;
-  const ru: PostRu = {
+  const sr: PostSr = {
     title: str(body.title, 300),
     excerpt: str(body.excerpt, 1000),
     coverAlt: str(body.coverAlt, 300),
     content,
   };
-  const filled = Object.entries(ru).filter(([, value]) => value.length > 0);
+  const filled = Object.entries(sr).filter(([, value]) => value.length > 0);
   return filled.length ? Object.fromEntries(filled) : null;
 }
 
@@ -48,8 +48,8 @@ export async function readPost(
   const content = readContent(body.content);
   if (!content) return fail(t("Thân bài quá dài, hoặc có ảnh/video không được tải lên từ trang quản trị."));
 
-  const ru = readRu(body.ru);
-  if (ru === undefined)
+  const sr = readSr(body.sr);
+  if (sr === undefined)
     return fail(t("Thân bài tiếng Anh quá dài, hoặc có ảnh/video không được tải lên từ trang quản trị."));
 
   const known = await knownPostRefs();
@@ -75,7 +75,7 @@ export async function readPost(
       authorId: person(body.authorId),
       editorId: person(body.editorId),
       moderatorId: person(body.moderatorId),
-      ru,
+      sr,
     },
   };
 }

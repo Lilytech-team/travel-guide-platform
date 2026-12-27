@@ -9,7 +9,7 @@ export * from "./types";
 export const DEMO_POSTS = [...PART_1, ...PART_2, ...PART_3, ...PART_4];
 
 /**
- * Chuyên mục demo: tiếng Anh là bản chính, tiếng Nga là bản dịch.
+ * Chuyên mục demo: tiếng Anh là bản chính, tiếng Serbia là bản dịch.
  * `legacyId` là id/slug tiếng Việt cũ, để chạy lại seed chuyển bài sang chuyên mục mới.
  */
 export const DEMO_CATEGORIES = [
@@ -19,10 +19,10 @@ export const DEMO_CATEGORIES = [
     name: "Lake Baikal",
     description:
       "Seasonal Lake Baikal travel tips: blue ice in February–March, summer on Olkhon Island, getting there from Irkutsk, where to stay and must-see spots.",
-    ru: {
-      name: "Озеро Байкал",
+    sr: {
+      name: "Bajkalsko jezero",
       description:
-        "Советы по путешествию на Байкал в любой сезон: голубой лёд в феврале–марте, лето на Ольхоне, как добраться из Иркутска, где остановиться и что обязательно увидеть.",
+        "Saveti za put na Bajkal u svako doba godine: plavi led u februaru i martu, leto na ostrvu Oljhon, kako stići iz Irkutska, gde odsesti i šta obavezno videti.",
     },
   },
   {
@@ -31,10 +31,10 @@ export const DEMO_CATEGORIES = [
     name: "Irkutsk",
     description:
       "Irkutsk, the gateway to Lake Baikal: airport transfers, the old town, where to eat and stay, and a 1–2 day itinerary before heading to the lake.",
-    ru: {
-      name: "Иркутск",
+    sr: {
+      name: "Irkutsk",
       description:
-        "Иркутск — ворота Байкала: как добраться из аэропорта, старый город, где поесть и остановиться, маршрут на 1–2 дня перед поездкой на озеро.",
+        "Irkutsk, kapija Bajkala: prevoz sa aerodroma, stari grad, gde jesti i odsesti i plan za 1–2 dana pre odlaska na jezero.",
     },
   },
   {
@@ -43,10 +43,10 @@ export const DEMO_CATEGORIES = [
     name: "Altai",
     description:
       "The Altai Mountains, valleys, alpine lakes and the Chuysky Trakt: best time to go, suggested routes and tips for long road trips.",
-    ru: {
-      name: "Алтай",
+    sr: {
+      name: "Altaj",
       description:
-        "Горы Алтая, долины, горные озёра и Чуйский тракт: лучшее время для поездки, маршруты и советы для долгих автопутешествий.",
+        "Planine Altaja, doline, planinska jezera i Čujski trakt: najbolje vreme za put, predlozi ruta i saveti za duga putovanja kolima.",
     },
   },
   {
@@ -55,10 +55,10 @@ export const DEMO_CATEGORIES = [
     name: "Trans-Siberian Railway",
     description:
       "Riding the Trans-Siberian: choosing a route and class, booking tickets, life on board and the stops worth getting off for.",
-    ru: {
-      name: "Транссибирская магистраль",
+    sr: {
+      name: "Transsibirska železnica",
       description:
-        "Путешествие по Транссибу: выбор маршрута и класса вагона, покупка билетов, жизнь в поезде и остановки, ради которых стоит сойти.",
+        "Putovanje Transsibirskom železnicom: izbor rute i klase, kupovina karata, život u vozu i stanice na kojima vredi sići.",
     },
   },
   {
@@ -66,10 +66,10 @@ export const DEMO_CATEGORIES = [
     legacyId: "kinh-nghiem",
     name: "Siberia travel tips",
     description: "What to know before you go: monthly weather, winter clothing, visas, money and payments, SIM cards and safety.",
-    ru: {
-      name: "Советы путешественникам",
+    sr: {
+      name: "Saveti za putovanje",
       description:
-        "Что нужно знать перед поездкой: погода по месяцам, зимняя одежда, визы, деньги и оплата, SIM-карты и безопасность.",
+        "Šta treba znati pre polaska: vreme po mesecima, zimska odeća, vize, novac i plaćanje, SIM kartice i bezbednost.",
     },
   },
   {
@@ -77,9 +77,10 @@ export const DEMO_CATEGORIES = [
     legacyId: "lich-trinh",
     name: "Sample itineraries",
     description: "Tried-and-tested 4–14 day Siberia itineraries with backup plans for bad weather.",
-    ru: {
-      name: "Готовые маршруты",
-      description: "Проверенные маршруты по Сибири на 4–14 дней с запасными вариантами на случай плохой погоды.",
+    sr: {
+      name: "Gotovi planovi puta",
+      description:
+        "Provereni planovi puta kroz Sibir za 4–14 dana, sa rezervnim rešenjima za loše vreme.",
     },
   },
 ] as const;

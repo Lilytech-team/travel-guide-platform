@@ -1,7 +1,7 @@
 /*
  * File Excel của hàng đợi viết bài AI: mỗi dòng một tiêu đề, kèm chuyên mục và
  * (tuỳ chọn) từ khoá, ghi chú cho AI. Thư viện chỉ tải khi dùng tới.
- * Tiêu đề cột của file mẫu theo ngôn ngữ quản trị; khi đọc nhận cả khoá tiếng Việt gốc lẫn tên tiếng Anh.
+ * Tiêu đề cột của file mẫu theo ngôn ngữ quản trị; khi đọc nhận cả khoá tiếng Việt gốc lẫn tên tiếng Anh, tiếng Serbia.
  */
 import type { AdminT } from "@/lib/admin/i18n";
 import type { AiSheetRow } from "@/lib/posts/ai-queue-types";
@@ -12,7 +12,7 @@ const COLUMNS: { key: Key; header: string; aliases: string[]; width: number; exa
   {
     key: "title",
     header: "Tiêu đề *",
-    aliases: ["tieu de", "title", "ten bai viet"],
+    aliases: ["tieu de", "title", "ten bai viet", "naslov"],
     width: 60,
     example: [
       "Lake Baikal in winter: a practical travel guide",
@@ -22,21 +22,21 @@ const COLUMNS: { key: Key; header: string; aliases: string[]; width: number; exa
   {
     key: "category",
     header: "Chuyên mục",
-    aliases: ["category", "danh muc"],
+    aliases: ["category", "danh muc", "categories", "kategorija", "kategorije"],
     width: 24,
     example: ["Siberia travel tips", "Sample itineraries"],
   },
   {
     key: "keyword",
     header: "Từ khoá",
-    aliases: ["tu khoa", "keyword", "tu khoa chinh", "tu khoa seo"],
+    aliases: ["tu khoa", "keyword", "tu khoa chinh", "tu khoa seo", "kljucna rec"],
     width: 30,
     example: ["lake baikal in winter", ""],
   },
   {
     key: "note",
     header: "Ghi chú cho AI",
-    aliases: ["ghi chu", "note", "notes", "note for ai", "notes for ai", "huong noi dung", "yeu cau"],
+    aliases: ["ghi chu", "note", "notes", "note for ai", "notes for ai", "huong noi dung", "yeu cau", "napomena", "napomene za ai"],
     width: 60,
     example: ["When the ice is safe, cold-weather clothing, include a packing checklist", ""],
   },

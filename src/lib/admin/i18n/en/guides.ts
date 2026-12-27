@@ -30,7 +30,7 @@ const en: Record<string, string> = {
   "Hiện trên website": "Show on website",
   "Tắt để ẩn hồ sơ mà không cần xóa.": "Turn off to hide the profile without deleting it.",
   "Ô tiếng Anh (EN) để trống thì trang tiếng Anh dùng nội dung tiếng Việt.":
-    "Leave a Russian (RU) field blank to show the English text on the Russian site.",
+    "Leave a Serbian (SR) field blank to show the English text on the Serbian site.",
   "Chức danh": "Title",
   "vd. Hướng dẫn viên chính tại Irkutsk": "e.g. Lead guide in Irkutsk",
   "Cách nhau bằng dấu phẩy.": "Separate with commas.",
@@ -68,7 +68,7 @@ const en: Record<string, string> = {
   "Số từ 0 đến 60. Có thể bỏ trống.": "A number from 0 to 60. Can be left blank.",
   "Bản tiếng Anh, 1–2 câu, tối đa 400 ký tự.": "English text, 1–2 sentences, up to 400 characters.",
   "Bản tiếng Anh. Các đoạn cách nhau bằng một dòng trống (Alt+Enter hai lần trong ô). Tối đa 6000 ký tự.": "English text. Separate paragraphs with a blank line (press Alt+Enter twice inside the cell). Up to 6000 characters.",
-  "Bản tiếng Nga, không bắt buộc. Bỏ trống thì trang tiếng Nga dùng bản tiếng Anh.": "Russian text, optional. If blank, the Russian site shows the English text.",
+  "Bản tiếng Serbia, không bắt buộc. Bỏ trống thì trang tiếng Serbia dùng bản tiếng Anh.": "Serbian text, optional. If blank, the Serbian site shows the English text.",
   "Đường dẫn ảnh đã tải lên trang quản trị (/uploads/…) hoặc link https. Khi cập nhật hồ sơ, bỏ trống thì giữ ảnh cũ.": "Path of a photo uploaded in the admin (/uploads/…) or an https link. When updating a profile, leave blank to keep the current photo.",
   "Đường dẫn ảnh, mỗi ảnh một dòng hoặc cách nhau bằng dấu phẩy. Tối đa 30 ảnh. Khi cập nhật hồ sơ, bỏ trống thì giữ album cũ.": "Photo paths, one per line or separated by commas. Up to 30 photos. When updating a profile, leave blank to keep the current album.",
   "Có (mặc định) hoặc Không.": "Yes (default) or No.",

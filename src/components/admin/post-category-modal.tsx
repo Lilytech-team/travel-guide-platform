@@ -27,10 +27,10 @@ export function PostCategoryModal({ category, takenSlugs, onClose, onSave, onDel
   const t = useAdminT();
   const editing = Boolean(category);
   const [name, setName] = useState(category?.name ?? "");
-  const [nameRu, setNameRu] = useState(category?.nameRu ?? "");
+  const [nameSr, setNameSr] = useState(category?.nameSr ?? "");
   const [slug, setSlug] = useState(category?.slug ?? "");
   const [description, setDescription] = useState(category?.description ?? "");
-  const [descriptionRu, setDescriptionRu] = useState(category?.descriptionRu ?? "");
+  const [descriptionSr, setDescriptionSr] = useState(category?.descriptionSr ?? "");
   const [image, setImage] = useState(category?.image ?? "");
   const [uploading, setUploading] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -77,9 +77,9 @@ export function PostCategoryModal({ category, takenSlugs, onClose, onSave, onDel
     const failure = await onSave({
       name: name.trim(),
       slug: finalSlug,
-      nameRu: nameRu.trim(),
+      nameSr: nameSr.trim(),
       description: description.trim(),
-      descriptionRu: descriptionRu.trim(),
+      descriptionSr: descriptionSr.trim(),
       image,
     });
     setBusy(false);
@@ -137,9 +137,9 @@ export function PostCategoryModal({ category, takenSlugs, onClose, onSave, onDel
           >
             <input
               id="post-category-name-en"
-              value={nameRu}
+              value={nameSr}
               maxLength={100}
-              onChange={(e) => setNameRu(e.target.value)}
+              onChange={(e) => setNameSr(e.target.value)}
               placeholder={name.trim() || t("Điền thông tin")}
               className={fieldClass}
             />
@@ -181,10 +181,10 @@ export function PostCategoryModal({ category, takenSlugs, onClose, onSave, onDel
           >
             <textarea
               id="post-category-description-en"
-              value={descriptionRu}
+              value={descriptionSr}
               maxLength={MAX_CATEGORY_DESCRIPTION}
               rows={4}
-              onChange={(e) => setDescriptionRu(e.target.value)}
+              onChange={(e) => setDescriptionSr(e.target.value)}
               placeholder={t("Điền thông tin")}
               className={`${fieldClass} h-auto resize-y py-3`}
             />

@@ -236,7 +236,7 @@ function optionSummary(o: AiJobOptions, t: AdminT) {
     lengthWord(o.length, t),
     o.cover ? t("ảnh bìa") : "",
     o.images ? t("{n} ảnh", { n: o.images }) : "",
-    o.translate ? "RU" : "",
+    o.translate ? "SR" : "",
   ]
     .filter(Boolean)
     .join(" · ");

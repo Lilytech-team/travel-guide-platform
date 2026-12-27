@@ -4,7 +4,7 @@
  */
 
 export type SeoPage = {
-  /** Đường dẫn như trên trình duyệt, kể cả tiền tố ngôn ngữ, vd. "/blog" hoặc "/ru/blog". */
+  /** Đường dẫn như trên trình duyệt, kể cả tiền tố ngôn ngữ, vd. "/blog" hoặc "/sr/blog". */
   path: string;
   title: string;
   description: string;

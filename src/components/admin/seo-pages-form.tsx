@@ -124,7 +124,7 @@ export function SeoPagesForm({ initial }: { initial: SeoPage[] }) {
                 label={t("Đường dẫn trang")}
                 htmlFor={`${id}-path`}
                 required
-                hint={t("Vd. /blog, /guides hoặc /ru/blog cho bản tiếng Nga. Có thể dán cả địa chỉ trang.")}
+                hint={t("Vd. /blog, /guides hoặc /sr/blog cho bản tiếng Serbia. Có thể dán cả địa chỉ trang.")}
               >
                 <input
                   id={`${id}-path`}

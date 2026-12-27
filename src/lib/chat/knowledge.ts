@@ -15,10 +15,10 @@ const clean = (text: string, max = 300) => text.replace(/\s+/g, " ").trim().slic
 async function excerpts(locale: Locale): Promise<Map<string, string>> {
   const { post } = schema;
   const rows = await db
-    .select({ slug: post.slug, excerpt: post.excerpt, ru: post.ru })
+    .select({ slug: post.slug, excerpt: post.excerpt, sr: post.sr })
     .from(post)
     .where(eq(post.status, "published"));
-  return new Map(rows.map((row) => [row.slug, translate(locale, { excerpt: row.excerpt }, row.ru).excerpt]));
+  return new Map(rows.map((row) => [row.slug, translate(locale, { excerpt: row.excerpt }, row.sr).excerpt]));
 }
 
 /**
