@@ -14,9 +14,9 @@
 import "./env";
 import { and, eq, inArray, like } from "drizzle-orm";
 import { db, pool, schema } from "@/lib/db";
-import type { PostContentBlock } from "@/lib/posts/types";
-import { DEMO_CATEGORIES, DEMO_POSTS, type DemoLocaleContent, type DemoSection } from "./demo-posts";
-import { DEMO_PHOTOS, POST_PHOTOS, photoSrc, type DemoPhoto } from "./demo-photos";
+import { DEMO_CATEGORIES, DEMO_POSTS } from "./demo-posts";
+import { contentBlocks } from "./demo-posts/html";
+import { POST_PHOTOS, photoSrc } from "./demo-photos";
 
 const { post, postCategory, comment, user, inquiry, newsletterSubscriber, chatSession, siteSetting } = schema;
 
@@ -29,28 +29,6 @@ function withoutId<T extends { id: string }>(row: T): Omit<T, "id"> {
   const copy: Partial<T> = { ...row };
   delete copy.id;
   return copy as Omit<T, "id">;
-}
-
-const escape = (text: string) => text.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
-
-function sectionHtml(section: DemoSection) {
-  const paragraphs = section.paragraphs.map((p) => `<p>${escape(p)}</p>`).join("");
-  const bullets = section.bullets?.length
-    ? `<ul>${section.bullets.map((b) => `<li>${escape(b)}</li>`).join("")}</ul>`
-    : "";
-  return `<h2>${escape(section.heading)}</h2>${paragraphs}${bullets}`;
-}
-
-/** Thân bài: các phần chữ, chèn một ảnh minh hoạ sau phần thứ hai. */
-function contentBlocks(content: DemoLocaleContent, image: DemoPhoto, lang: "en" | "sr"): PostContentBlock[] {
-  const [first, second, ...rest] = content.sections;
-  const blocks: PostContentBlock[] = [{ type: "text", html: [first, second].filter(Boolean).map(sectionHtml).join("") }];
-  if (rest.length) {
-    const alt = DEMO_PHOTOS[image][lang];
-    blocks.push({ type: "image", src: photoSrc(image), alt, caption: alt, prompt: "" });
-    blocks.push({ type: "text", html: rest.map(sectionHtml).join("") });
-  }
-  return blocks;
 }
 
 const DEMO_USERS = [

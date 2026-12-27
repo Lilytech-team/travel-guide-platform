@@ -13,6 +13,7 @@
     "db:seed": "tsx scripts/seed.ts",
     "db:seed-demo": "tsx scripts/seed-demo.ts",
     "db:seed-guides": "tsx scripts/seed-guides.ts",
+    "db:fill-serbian": "tsx scripts/fill-serbian.ts",
     "embed:posts": "tsx scripts/embed-posts.ts"
   },
   "dependencies": {
