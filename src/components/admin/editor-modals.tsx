@@ -122,7 +122,7 @@ export function LinkModal({ initialText, initialUrl, onClose, onSubmit }: LinkMo
           id="editor-link-text"
           value={text}
           onChange={(e) => setText(e.target.value)}
-          placeholder={t("VD: lãi suất tiết kiệm")}
+          placeholder={t("VD: kinh nghiệm đi hồ Baikal")}
           className={fieldClass}
         />
       </Field>
@@ -332,7 +332,7 @@ export function MediaModal({ kind, onClose, onInsert, onUploading }: MediaModalP
             onClick={() => setSource("link")}
             className={tabClass(source === "link")}
           >
-            Link YouTube / Vimeo
+            {t("Link YouTube / Vimeo")}
           </button>
         </div>
       )}

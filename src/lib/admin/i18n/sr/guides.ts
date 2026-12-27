@@ -22,7 +22,7 @@ const sr: Record<string, string> = {
     "Još nema vodiča. Kliknite na „Dodaj vodiča” da biste napravili prvi profil.",
   "Không tìm thấy hướng dẫn viên phù hợp": "Nema vodiča koji odgovaraju pretrazi",
   "Ảnh chân dung": "Portretna fotografija",
-  "Nên dùng ảnh dọc, tỉ lệ 4:5, tối thiểu 800px chiều rộng.": "Koristite portretnu fotografiju, odnos 4:5, širine najmanje 800 px.",
+  "Nên dùng ảnh dọc, tỉ lệ 4:5, tối thiểu 800px chiều rộng.": "Koristite uspravnu fotografiju, odnos 4:5, širine najmanje 800 px.",
   "Họ và tên": "Ime i prezime",
   "Bỏ trống để lấy theo tên. Địa chỉ hồ sơ: /guides/{slug}":
     "Ostavite prazno da se koristi ime. Adresa profila: /guides/{slug}",
@@ -91,7 +91,7 @@ const sr: Record<string, string> = {
   "Kết quả": "Rezultat",
   "Ghi chú": "Napomene",
   "Tạo mới": "Novo",
-  "Tải file mẫu, điền mỗi hướng dẫn viên một dòng rồi chọn file để nhập. File xuất từ trang này cũng nhập lại được: dòng có Đường dẫn trùng hồ sơ đã có sẽ cập nhật hồ sơ đó.": "Preuzmite šablon, popunite po jednog vodiča u svakom redu, pa izaberite fajl za uvoz. Fajlovi izvezeni sa ove stranice mogu ponovo da se uvezu: red čija se adresa poklapa sa postojećim profilom ažurira taj profil.",
+  "Tải file mẫu, điền mỗi hướng dẫn viên một dòng rồi chọn file để nhập. File xuất từ trang này cũng nhập lại được: dòng có Đường dẫn trùng hồ sơ đã có sẽ cập nhật hồ sơ đó.": "Preuzmite šablon, popunite po jednog vodiča u svakom redu, pa izaberite fajl za uvoz. Fajlovi izvezeni sa ove stranice mogu ponovo da se uvezu: red čiji se slug poklapa sa postojećim profilom ažurira taj profil.",
   "Nhập {n} hồ sơ": "Uvezi profile ({n})",
   "Nhập Excel": "Uvezi iz Excela",
   "Số có mã quốc gia hoặc link wa.me. Để trống cả hai ô thì dùng liên hệ chung.": "Broj sa pozivnim brojem države ili wa.me veza. Ako su oba polja za ćaskanje prazna, koriste se zajednički kontakti.",

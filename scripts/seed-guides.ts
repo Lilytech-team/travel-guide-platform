@@ -86,7 +86,7 @@ const GUIDES: (typeof tourGuide.$inferInsert)[] = [
       languages: "engleski, ruski",
       regions: "Altaj, Barnaul, Telecko jezero",
       summary:
-        "Elena vodi planinarske ture i putovanja kolima duž Čujskog trakta, idealno za grupe koje vole divlju prirodu.",
+        "Elena vodi planinarske ture i putovanja kolima duž Čujskog trakta, što je idealno za grupe koje vole divlju prirodu.",
       bio: [
         "Elena je odrasla u Barnaulu i od tinejdžerskih dana svako leto istražuje doline i jezera Altaja. Licencirani je planinski instruktor i svaku rutu prilagođava kondiciji grupe.",
         "Za dane daleko od naselja nosi obilnu domaću hranu i uvek ima rezervni plan ako se vreme pokvari.",

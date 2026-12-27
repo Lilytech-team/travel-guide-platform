@@ -297,7 +297,7 @@ async function processJob(job: Job) {
       }
     }
 
-    await finish(job.id, "done", { postId, warning: warnings.join(" "), usd: cost.usd, tokens: cost.tokens });
+    await finish(job.id, "done", { postId, warning: warnings.join("\n"), usd: cost.usd, tokens: cost.tokens });
 
     try {
       revalidatePath("/admin/posts");
@@ -313,7 +313,7 @@ async function processJob(job: Job) {
     console.error("[ai-queue] job", job.id, e);
     await finish(job.id, "failed", {
       error: messageOf(e, "AI đang bận, vui lòng thử lại."),
-      warning: warnings.join(" "),
+      warning: warnings.join("\n"),
       usd: cost.usd,
       tokens: cost.tokens,
     });

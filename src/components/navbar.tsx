@@ -21,10 +21,11 @@ export async function Navbar() {
 
   return (
     <header className="fixed inset-x-0 top-0 z-50 border-b border-ink/8 bg-surface/92 backdrop-blur-md">
-      <div className="mx-auto flex h-[72px] max-w-[1320px] items-center justify-between px-5 lg:px-10">
-        <div className="flex items-center gap-8 xl:gap-12">
+      <div className="mx-auto flex h-[72px] max-w-[1320px] items-center justify-between gap-4 px-5 lg:px-10">
+        {/* Thiếu chỗ (menu tiếng Serbia dài, logo ngang) thì logo co lại, không đẩy nút đăng nhập ra ngoài */}
+        <div className="flex min-w-0 items-center gap-6 xl:gap-10">
           {nav.logoShow && (
-            <Link href={href("/")} aria-label={t.nav.home} className="shrink-0">
+            <Link href={href("/")} aria-label={t.nav.home} className="flex min-w-16 items-center">
               {headerLogo ? (
                 // Logo tải lên có tỉ lệ bất kỳ: chiều cao theo ô "Cỡ logo", chiều rộng theo ảnh. Header cao 72px.
                 <Image
@@ -34,7 +35,7 @@ export async function Navbar() {
                   height={48}
                   priority
                   unoptimized
-                  className={`w-auto object-contain object-left ${headerLogoClass(headerLogoSize)}`}
+                  className={`w-auto min-w-0 object-contain object-left ${headerLogoClass(headerLogoSize)}`}
                 />
               ) : (
                 <Image
@@ -48,12 +49,12 @@ export async function Navbar() {
               )}
             </Link>
           )}
-          <nav className="hidden items-center lg:flex">
+          <nav className="hidden shrink-0 items-center lg:flex">
             {links.map((link) => (
               <Link
                 key={link.id}
                 href={link.href}
-                className="relative px-3 py-2 text-xs font-semibold tracking-[0.14em] whitespace-nowrap text-ink/75 uppercase transition-colors after:absolute after:inset-x-3 after:bottom-0 after:h-px after:origin-left after:scale-x-0 after:bg-ink after:transition-transform hover:text-ink hover:after:scale-x-100 xl:px-3.5"
+                className="relative px-2.5 py-2 text-xs font-semibold tracking-[0.14em] whitespace-nowrap text-ink/75 uppercase transition-colors after:absolute after:inset-x-2.5 after:bottom-0 after:h-px after:origin-left after:scale-x-0 after:bg-ink after:transition-transform hover:text-ink hover:after:scale-x-100"
               >
                 {link.label}
               </Link>
@@ -61,7 +62,7 @@ export async function Navbar() {
           </nav>
         </div>
 
-        <div className="flex items-center gap-2 sm:gap-4">
+        <div className="flex shrink-0 items-center gap-2 sm:gap-4">
           {showLanguage && <LanguageSwitcher labels={{ en: nav.languageEnLabel, sr: nav.languageSrLabel }} />}
           {showLanguage && nav.accountShow && <span aria-hidden="true" className="h-5 w-px bg-ink/12" />}
           {nav.accountShow && <LoginButton label={nav.loginLabel} />}

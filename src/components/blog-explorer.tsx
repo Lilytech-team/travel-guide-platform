@@ -59,11 +59,11 @@ export function BlogExplorer({ posts, categories, searchPlaceholder }: BlogExplo
 
   function changePage(next: number) {
     setPage(next);
-    document.getElementById("danh-sach-bai-viet")?.scrollIntoView({ behavior: "smooth", block: "start" });
+    document.getElementById("posts")?.scrollIntoView({ behavior: "smooth", block: "start" });
   }
 
   return (
-    <div id="danh-sach-bai-viet" className="flex scroll-mt-24 flex-col">
+    <div id="posts" className="flex scroll-mt-24 flex-col">
       <div className="mb-12 flex flex-col gap-6 pt-8">
         {/* Hàng riêng cho chuyên mục: máy tính tự xuống dòng khi nhiều, điện thoại vuốt ngang (mép phải mờ dần) */}
         <div

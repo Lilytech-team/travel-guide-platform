@@ -5,7 +5,7 @@ import { PART_4 } from "./part-4";
 
 export * from "./types";
 
-/** 36 bài demo song ngữ Anh – Nga. */
+/** 36 bài demo song ngữ Anh – Serbia. */
 export const DEMO_POSTS = [...PART_1, ...PART_2, ...PART_3, ...PART_4];
 
 /**

@@ -141,7 +141,9 @@ export default async function Home() {
         )}
 
         {home.destinationsShow && destinations.length > 0 && (
-          <section id="diem-den" aria-labelledby="destinations-title" className="scroll-mt-24 bg-soft">
+          <section id="destinations" aria-labelledby="destinations-title" className="scroll-mt-24 bg-soft">
+            {/* Menu đã lưu trước đây có thể còn trỏ tới /#diem-den */}
+            <span id="diem-den" aria-hidden className="block scroll-mt-24" />
             <div className="mx-auto flex max-w-[1320px] flex-col gap-12 px-5 py-20 lg:px-10 lg:py-28">
               <SectionHeading
                 id="destinations-title"

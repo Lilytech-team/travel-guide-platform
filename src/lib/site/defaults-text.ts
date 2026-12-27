@@ -133,7 +133,7 @@ export const SITE_TEXT_SR: SiteText = {
     highlight3: "Podrška tokom celog putovanja",
     destinationsEyebrow: "Destinacije",
     destinationsTitle: "Najpopularnije destinacije",
-    destinationsDescription: "Izaberite region i pročitajte praktične savete, planove puta i kako se tamo stiže.",
+    destinationsDescription: "Izaberite region i pročitajte praktične savete, planove puta i kako se tamo kretati.",
     latestEyebrow: "Vodič kroz Sibir",
     latestTitle: "Najnoviji saveti za putovanje",
     latestDescription: "Praktični sezonski saveti ljudi koji žive u Sibiru i vode ture.",

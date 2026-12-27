@@ -126,7 +126,7 @@ export async function findRelated({
     .slice(0, limit);
 }
 
-const POST_HREF = /href="(?:https?:\/\/[^/"]+)?\/(?:blog|bai-viet)\/([^"#?/]+)/gi;
+const POST_HREF = /href="(?:https?:\/\/[^/"]+)?\/(?:(?:en|sr)\/)?(?:blog|bai-viet)\/([^"#?/]+)/gi;
 
 /** Slug các bài mà bài này đã link tới, để không gợi ý lại. */
 export function linkedSlugs(html: string): string[] {

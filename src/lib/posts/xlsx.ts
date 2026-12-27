@@ -3,6 +3,8 @@
  * có cùng tiêu đề cột với file mẫu nên có thể sửa rồi nhập lại thành bài mới.
  */
 
+import { ADMIN_EN } from "@/lib/admin/i18n/en";
+import { ADMIN_SR } from "@/lib/admin/i18n/sr";
 import type { PostContentBlock } from "./types";
 
 export type PostSheetKey =
@@ -22,6 +24,7 @@ export type PostSheetKey =
 
 type PostSheetColumn = {
   key: PostSheetKey;
+  /** Khoá dịch của tên cột; file dùng bản dịch theo ngôn ngữ quản trị, khi nhập nhận mọi ngôn ngữ. */
   header: string;
   /** Các tên cột khác vẫn được nhận khi nhập (so sánh không dấu, không phân biệt hoa thường). */
   aliases: string[];
@@ -31,7 +34,7 @@ type PostSheetColumn = {
 };
 
 export const POST_SHEET_COLUMNS: PostSheetColumn[] = [
-  { key: "title", header: "Tiêu đề", aliases: ["title", "ten bai viet"], width: 40, note: "Bắt buộc. Tối đa 300 ký tự." },
+  { key: "title", header: "Tiêu đề", aliases: ["title", "title en", "ten bai viet"], width: 40, note: "Bắt buộc. Tối đa 300 ký tự." },
   {
     key: "slug",
     header: "Slug",
@@ -41,8 +44,8 @@ export const POST_SHEET_COLUMNS: PostSheetColumn[] = [
   },
   {
     key: "category",
-    header: "Chuyên mục",
-    aliases: ["category", "danh muc"],
+    header: "Chuyên mục của bài",
+    aliases: ["chuyen muc", "categories", "danh muc"],
     width: 20,
     note: "Tên hoặc slug của chuyên mục đã có. Không khớp thì bài không có chuyên mục.",
   },
@@ -67,11 +70,11 @@ export const POST_SHEET_COLUMNS: PostSheetColumn[] = [
     width: 20,
     note: "Tên tài khoản quản trị. Bỏ trống thì hiện tên thương hiệu.",
   },
-  { key: "excerpt", header: "Mô tả ngắn", aliases: ["excerpt", "tom tat", "mo ta"], width: 40, note: "Tối đa 1000 ký tự." },
+  { key: "excerpt", header: "Mô tả ngắn", aliases: ["excerpt en", "tom tat", "mo ta"], width: 40, note: "Tối đa 1000 ký tự." },
   {
     key: "content",
     header: "Nội dung",
-    aliases: ["content", "than bai", "noi dung bai viet"],
+    aliases: ["content en", "than bai", "noi dung bai viet"],
     width: 60,
     note: "Văn bản thường (mỗi dòng trống tách một đoạn) hoặc HTML: p, h2, h3, ul, ol, li, strong, em, a, img.",
   },
@@ -86,22 +89,21 @@ export const POST_SHEET_COLUMNS: PostSheetColumn[] = [
   {
     key: "titleSr",
     header: "Tiêu đề (SR)",
-    // Tên cột "(EN)" của file mẫu cũ vẫn được nhận, để file đã tải về trước đây nhập lại được
-    aliases: ["title sr", "tieu de tieng serbia", "tieu de en", "title en", "tieu de tieng anh"],
+    aliases: ["tieu de tieng serbia"],
     width: 40,
     note: "Bản tiếng Anh, không bắt buộc.",
   },
   {
     key: "excerptSr",
     header: "Mô tả ngắn (SR)",
-    aliases: ["excerpt sr", "mo ta ngan tieng serbia", "mo ta ngan en", "excerpt en", "mo ta ngan tieng anh"],
+    aliases: ["mo ta ngan tieng serbia"],
     width: 40,
     note: "Bản tiếng Anh, không bắt buộc.",
   },
   {
     key: "contentSr",
     header: "Nội dung (SR)",
-    aliases: ["content sr", "noi dung tieng serbia", "noi dung en", "content en", "noi dung tieng anh"],
+    aliases: ["noi dung tieng serbia"],
     width: 60,
     note: "Bản tiếng Anh, cùng định dạng với cột Nội dung.",
   },
@@ -131,7 +133,7 @@ const normalize = (value: string) =>
 
 const HEADER_LOOKUP = new Map<string, PostSheetKey>(
   POST_SHEET_COLUMNS.flatMap((column) =>
-    [column.header, ...column.aliases].map((name) => [normalize(name), column.key] as const),
+    [column.header, ADMIN_EN[column.header], ADMIN_SR[column.header], ...column.aliases].filter(Boolean).map((name) => [normalize(name), column.key] as const),
   ),
 );
 

@@ -15,7 +15,7 @@ export async function generateMetadata(): Promise<Metadata> {
 export default async function NotFound() {
   const [{ t, href }, { chatLogo }] = await Promise.all([getI18n(), getSiteContent("general")]);
   const suggestions = [
-    { href: href("/#diem-den"), label: t.notFound.exploreDestinations },
+    { href: href("/#destinations"), label: t.notFound.exploreDestinations },
     { href: href("/blog"), label: t.notFound.latestPosts },
     { href: href("/contact"), label: t.notFound.support },
   ];

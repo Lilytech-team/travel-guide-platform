@@ -87,7 +87,7 @@ const en: Record<string, string> = {
   "Mới": "New",
   "Chưa có yêu cầu tư vấn": "No inquiries yet",
   "Đi {date}": "Travelling {date}",
-  "{n} người": "{n} people",
+  "{n} người": "Group size: {n}",
   "Chưa ghi ngày đi": "No travel date given",
 };
 

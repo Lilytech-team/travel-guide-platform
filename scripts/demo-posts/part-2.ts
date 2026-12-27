@@ -94,7 +94,7 @@ export const PART_2: DemoPost[] = [
           "Kirov Square and the old churches",
         ]),
         sec("Midday: the city centre", [
-          "Kirov Square is the administrative heart of the city, surrounded by old churches and small parks. The pedestrian streets Karl Marx and Uritskogo have plenty of cafés, shops and 19th-century architecture.",
+          "Kirov Square is the administrative heart of the city, surrounded by old churches and small parks. Karl Marx Street and the pedestrian Uritskogo Street have plenty of cafés, shops and 19th-century architecture.",
           "This is a good moment for lunch with Russian dishes such as borscht, pelmeni or meat pies. If it is cold, a hot cup of tea with berry jam will help you recover.",
         ]),
         sec("Afternoon: the icebreaker and the 130th Quarter", [
@@ -125,12 +125,12 @@ export const PART_2: DemoPost[] = [
           "Trg Kirova i stare crkve",
         ]),
         sec("Podne: centar grada", [
-          "Trg Kirova je administrativno srce grada, okružen starim crkvama i malim parkovima. U pešačkim ulicama Karla Marksa i Urickog ima mnogo kafića, prodavnica i zdanja iz 19. veka.",
+          "Trg Kirova je administrativno srce grada, okružen starim crkvama i malim parkovima. U Ulici Karla Marksa i pešačkoj Ulici Urickog ima mnogo kafića, prodavnica i zdanja iz 19. veka.",
           "Ovo je pravi trenutak za ručak uz ruska jela kao što su boršč, pelmeni ili pite sa mesom. Ako je hladno, okrepiće vas šolja toplog čaja sa džemom od bobičastog voća.",
         ]),
         sec("Popodne: ledolomac i 130. kvart", [
           "Ledolomac „Angara” je istorijski brod koji je nekada plovio Bajkalskim jezerom, a danas je muzej. Saznaćete kako su transsibirski vozovi prevoženi preko jezera pre nego što je izgrađena pruga duž obale.",
-          "Na kraju dana svratite u 130. kvart da vidite osvetljene drvene kuće i večerate. To je prijatan završetak dana pre nego što sutra ujutru krenete na Bajkal.",
+          "Na kraju dana svratite u 130. kvart da vidite osvetljene drvene kuće i večerate. To je prijatan završetak dana pre nego što sutradan ujutru krenete na Bajkal.",
         ], [
           "Muzej na ledolomcu „Angara”",
           "130. kvart u sumrak",
@@ -348,7 +348,7 @@ export const PART_2: DemoPost[] = [
           "Stenoviti rtovi sa panoramskim pogledom",
         ]),
         sec("Gde odsesti i šta raditi", [
-          "U selima Artibaš i Iogač, na severnom kraju jezera, ima mnogo brvnara i malih pansiona. Uveče možete da uživate u banji, posmatrate zvezde i slušate tihe talase.",
+          "U selima Artibaš i Iogač, na severnom kraju jezera, ima mnogo brvnara i malih pansiona. Uveče možete da uživate u ruskoj banji (parnom kupatilu), posmatrate zvezde i slušate tihe talase.",
           "Leto je idealno za pešačenje, pecanje i vožnju brodom, dok jesen donosi prelepe boje šume. Zima je tiha i snežna, ali mnogi objekti tada mogu biti zatvoreni.",
         ], [
           "Odsednite u brvnari uz jezero",
@@ -640,7 +640,7 @@ export const PART_2: DemoPost[] = [
           "Neka ranac bude lagan: kabanica, topao sloj odeće, voda, užina i osnovni pribor za prvu pomoć. Ne zaboravite kremu za sunčanje i repelent protiv insekata.",
         ], [
           "Dobro razgažene planinarske cipele",
-          "Kabanica i termo-sloj",
+          "Kabanica i termo-veš",
           "Voda i visokoenergetska užina",
           "Osnovni pribor za prvu pomoć",
         ]),

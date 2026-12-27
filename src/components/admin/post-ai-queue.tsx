@@ -4,7 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Select } from "@/components/ui/select";
-import type { AdminT } from "@/lib/admin/i18n";
+import { adminMessage, type AdminT } from "@/lib/admin/i18n";
 import { formatCost } from "@/lib/ai/pricing";
 import {
   AI_JOB_STATUS_LABEL,
@@ -617,7 +617,7 @@ export function PostAiQueue({
                           </div>
                         </th>
                         <th className={th}>{t("Tiêu đề")}</th>
-                        <th className={`${th} w-[160px]`}>{t("Chuyên mục")}</th>
+                        <th className={`${th} w-[160px]`}>{t("Chuyên mục của bài")}</th>
                         <th className={`${th} w-[240px]`}>{t("Kiểm tra")}</th>
                       </tr>
                     </thead>
@@ -729,7 +729,7 @@ export function PostAiQueue({
                 onChange={(v) => set("images", v)}
                 options={Array.from(
                   { length: MAX_ILLUSTRATIONS + 1 },
-                  (_, n) => ({ value: n, label: n ? String(n) : t("Không") }),
+                  (_, n) => ({ value: n, label: n ? String(n) : t("Không vẽ ảnh") }),
                 )}
               />
             </OptionRow>
@@ -944,7 +944,7 @@ export function PostAiQueue({
                         />
                       </th>
                       <th className={th}>{t("Bài viết")}</th>
-                      <th className={`${th} w-[150px]`}>{t("Chuyên mục")}</th>
+                      <th className={`${th} w-[150px]`}>{t("Chuyên mục của bài")}</th>
                       <th className={`${th} w-[230px]`}>{t("Trạng thái")}</th>
                       <th className={`${th} w-[130px]`}>{t("Chi phí")}</th>
                       <th className={`${th} w-[120px]`}>
@@ -1000,12 +1000,12 @@ export function PostAiQueue({
                             </p>
                             {job.error && (
                               <p className="mt-1 text-xs leading-[17px] text-[#8e0b21]">
-                                ● {job.error}
+                                ● {adminMessage(t, job.error)}
                               </p>
                             )}
                             {job.warning && (
-                              <p className="mt-1 text-xs leading-[17px] text-[#8a6116]">
-                                ▲ {job.warning}
+                              <p className="mt-1 text-xs leading-[17px] whitespace-pre-line text-[#8a6116]">
+                                ▲ {adminMessage(t, job.warning)}
                               </p>
                             )}
                             {job.status === "done" && !job.postId && (
@@ -1024,7 +1024,7 @@ export function PostAiQueue({
                               <JobBadge status={job.status} />
                               {job.status === "running" && (
                                 <span className="text-xs leading-[17px] text-[#616161]">
-                                  {t(job.step || "Bắt đầu")}…{" "}
+                                  {adminMessage(t, job.step || "Bắt đầu")}…{" "}
                                   {started > 0 && clock(now - started)}
                                 </span>
                               )}

@@ -3,11 +3,10 @@
 import Image from "next/image";
 import { useRouter } from "next/navigation";
 import { useId, useState } from "react";
-import type { AdminT } from "@/lib/admin/i18n";
 import type { Locale } from "@/lib/i18n/config";
 import { footerLogoClass, headerLogoClass } from "@/lib/site/logo-size";
 import { isTranslatable, type SiteField, type SiteKey, type SitePage, type SiteValues } from "@/lib/site/types";
-import { fieldError, HEX_COLOR_RE, siteFields } from "@/lib/site/validate";
+import { fieldLabel, HEX_COLOR_RE, localFieldError, siteFields } from "@/lib/site/validate";
 import { AdminButton, AdminHeader } from "./admin-header";
 import { useAdminT } from "./admin-locale";
 import { Card, Field, fieldClass, SearchInput, Switch } from "./admin-ui";
@@ -34,24 +33,9 @@ const LOGO_MAX_BYTES = 2 * 1024 * 1024;
 const SAVE_BUTTON_MOBILE =
   "max-lg:h-auto max-lg:bg-transparent max-lg:px-1 max-lg:text-[#005bd3] max-lg:hover:bg-transparent max-lg:[&>img]:hidden";
 
-/** Nhãn của ô: khoá dịch, hoặc chính chữ của website khi `literal`. */
-const fieldLabel = (field: SiteField, t: AdminT) => (field.literal ? field.label : t(field.label));
-
 /** Bỏ dấu, chữ thường để tìm "lien he" vẫn ra "Liên hệ". */
 const fold = (text: string) =>
   text.normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/đ/gi, "d").toLowerCase();
-
-/**
- * Lỗi của ô theo ngôn ngữ quản trị. `fieldError` (dùng chung với API) trả câu tiếng Việt
- * đã ghép nhãn; gọi nó với nhãn `{label}` để lấy mẫu câu làm khoá dịch rồi điền nhãn đã dịch.
- */
-function localFieldError(field: SiteField, value: unknown, t: AdminT) {
-  const template = fieldError({ ...field, label: "{label}" }, value);
-  if (!template) return null;
-  const key = field.max ? template.replace(` ${field.max} `, " {max} ") : template;
-  const label = fieldLabel(field, t);
-  return t(key, { label: key.startsWith("Hãy nhập") ? label.toLowerCase() : label, max: field.max ?? "" });
-}
 
 /**
  * Form của một trang "Cấu hình trang"; các ô nhập sinh từ `page.sections`.

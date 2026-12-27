@@ -87,7 +87,7 @@ export const NAV_GROUPS: NavGroup[] = [
       {
         label: "Hướng dẫn Chat AI",
         icon: "info",
-        href: "/admin/chat-ai/huong-dan",
+        href: "/admin/chat-ai/instructions",
         access: "chat.guide",
       },
     ],
@@ -241,7 +241,7 @@ export function useAdminNav() {
     items: group.items.filter(allowed).map((item) => ({ ...item, label: t(item.label) })),
   })).filter((group) => group.items.length > 0);
 
-  // Mục khớp dài nhất được chọn, để /admin/chat-ai/huong-dan không bật cả "Hội thoại"
+  // Mục khớp dài nhất được chọn, để /admin/chat-ai/instructions không bật cả "Hội thoại"
   const activeHref = NAV_GROUPS.flatMap((group) => group.items)
     .map((item) => item.href)
     .filter((href) => pathname === href || (href !== "/admin" && pathname.startsWith(`${href}/`)))

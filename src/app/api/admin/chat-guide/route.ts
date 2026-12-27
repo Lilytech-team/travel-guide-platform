@@ -24,6 +24,6 @@ export async function PUT(request: Request) {
     return fail(t("Câu trả lời khi ngoài phạm vi tối đa {n} ký tự.", { n: MAX_CHAT_FALLBACK }));
 
   await saveChatGuide({ guide, fallback }, guard.session.user.id);
-  revalidatePath("/admin/chat-ai/huong-dan");
+  revalidatePath("/admin/chat-ai/instructions");
   return NextResponse.json({ ok: true });
 }

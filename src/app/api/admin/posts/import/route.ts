@@ -24,7 +24,7 @@ export async function POST(request: Request) {
     return NextResponse.json({ error: t("Mỗi lần nhập tối đa {n} bài.", { n: MAX_IMPORT_ROWS }) }, { status: 400 });
   }
 
-  const ctx = await importContext(sessionCan(guard.session, "post.publish"));
+  const ctx = await importContext(sessionCan(guard.session, "post.publish"), t);
   const previews: PostImportPreview[] = [];
   const created: PostImportCreated[] = [];
   const create = body?.mode === "create";

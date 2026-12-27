@@ -79,7 +79,7 @@ export const PART_4: DemoPost[] = [
   },
   {
     slug: "booking-a-private-guide-in-siberia",
-    photoKey: "dat-huong-dan-vien-noi-tieng-viet-tai-siberia",
+    photoKey: "booking-a-private-guide-in-siberia",
     category: "travel-tips",
     daysAgo: 132,
     status: "published",
@@ -144,7 +144,7 @@ export const PART_4: DemoPost[] = [
           "Datumi puta i željena odredišta",
           "Željeni jezik vodiča: engleski ili ruski",
           "Interesovanja: fotografija, hrana, planinarenje",
-          "Posebne zdravstvene potrebe ili ishrana",
+          "Posebne potrebe u vezi sa zdravljem ili ishranom",
         ]),
         sec("Kombinacija samostalnog puta i puta s vodičem", [
           "Vodič vam nije potreban tokom celog putovanja. Mnogi putnici sami obilaze gradove, a vodiča rezervišu samo za zahtevnije delove, kao što su Oljhon u sezoni leda ili Altaj.",
@@ -408,7 +408,7 @@ export const PART_4: DemoPost[] = [
     },
     sr: {
       title: "Bajkal i Altaj za 10 dana: dva dragulja Sibira",
-      excerpt: "Deset dana koji spajaju Bajkalsko jezero i planine Altaja, dva najlepša kraja Sibira. Plan za leto i jesen, s letom avionom između njih.",
+      excerpt: "Deset dana koji spajaju Bajkalsko jezero i planine Altaja, dva najlepša kraja Sibira. Plan za leto i jesen, s avionskim letom između ta dva kraja.",
       coverAlt: "Dolina na Altaju s krivudavom rekom i snežnim vrhovima u daljini",
       sections: [
         sec("Od 1. do 4. dana: Irkutsk i Bajkalsko jezero", [
@@ -577,7 +577,7 @@ export const PART_4: DemoPost[] = [
           "Putno osiguranje koje pokriva lečenje",
         ]),
         sec("Zašto se privatni vodič isplati", [
-          "Kada putuje više generacija, tempo mora da bude fleksibilniji nego na uobičajenoj grupnoj turi. Privatni vodič koji govori vaš jezik može da prilagodi plan zdravlju svakog člana porodice.",
+          "Kada putuje više generacija, tempo mora da bude fleksibilniji nego na uobičajenoj grupnoj turi. Privatni vodič koji govori engleski ili ruski može da prilagodi plan zdravlju svakog člana porodice.",
           "Može i da pomogne u izboru jela za decu i starije, pronađe toalet i priskoči u pomoć ako vam zatreba lekar. Tako cela porodica uživa u putovanju bez brige.",
         ]),
       ],
@@ -640,7 +640,7 @@ export const PART_4: DemoPost[] = [
           "Riblja čorba skuvana na otvorenom",
         ]),
         sec("4. i 5. dan: vožnja brodom i lagani ritam", [
-          "S broda na jezeru Oljhon izgleda sasvim drugačije, a vožnja može da obuhvati i pristajanje na ostrvcima oko moreuza Malo more. Ostatak vremena je za šetnje, čitanje pored jezera ili banju.",
+          "Oljhon s broda na jezeru izgleda sasvim drugačije, a vožnja može da obuhvati i pristajanje na ostrvcima oko moreuza Malo more. Ostatak vremena je za šetnje, čitanje pored jezera ili banju.",
           "Ovo su dani bez čvrstog rasporeda, zato se prepustite sporom ritmu ostrva. Ako je lepo vreme, ne propustite veoma vedro noćno nebo puno zvezda.",
         ], [
           "Vožnja brodom oko moreuza Malo more",

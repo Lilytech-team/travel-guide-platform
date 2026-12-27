@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { authorize } from "@/lib/admin/auth";
+import { adminMessage } from "@/lib/admin/i18n";
 import { getAdminT } from "@/lib/admin/i18n/server";
 import { addCost, NO_COST, type Cost, type Usage } from "@/lib/ai/pricing";
 import { runPostLinks } from "@/lib/internal-links/engine";
@@ -21,7 +22,7 @@ export async function POST(request: Request) {
   const meter = { add: (u: Usage) => (cost = addCost(cost, u)) };
   try {
     const result = await runPostLinks({ postId, meter, userId: guard.session.user.id });
-    return NextResponse.json({ ...result, cost });
+    return NextResponse.json({ ...result, warnings: result.warnings.map((w) => adminMessage(t, w)), cost });
   } catch (e) {
     const message = e instanceof Error ? t(e.message) : t("AI đang bận, vui lòng thử lại.");
     return NextResponse.json({ error: message }, { status: 502 });

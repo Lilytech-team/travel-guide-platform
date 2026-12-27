@@ -256,7 +256,7 @@ function ChatCard({ session, busy, canHandle, canDelete, onHandle, onDelete }: C
               </div>
             ) : (
               <div key={i} className="flex flex-col gap-1 rounded-lg bg-[#f1f1f1] p-4">
-                <span className="text-xs leading-4 text-[#616161]">Chat AI • {when(turn.at)}</span>
+                <span className="text-xs leading-4 text-[#616161]">{t("Chat AI")} • {when(turn.at)}</span>
                 <p className="text-sm leading-5 whitespace-pre-line text-[#303030]">{plain(turn.content)}</p>
               </div>
             ),

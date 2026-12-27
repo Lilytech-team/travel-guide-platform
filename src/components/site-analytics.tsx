@@ -12,7 +12,7 @@ type SiteAnalyticsProps = { gaId: string; gtmId: string };
  */
 export function SiteAnalytics({ gaId, gtmId }: SiteAnalyticsProps) {
   const pathname = usePathname();
-  if (pathname.startsWith("/admin") || pathname.startsWith("/xem-truoc")) return null;
+  if (pathname.startsWith("/admin") || /^\/(?:sr\/)?preview(?:\/|$)/.test(pathname)) return null;
 
   return (
     <>

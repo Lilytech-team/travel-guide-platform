@@ -173,12 +173,12 @@ const sr: Record<string, string> = {
   "Sửa thẻ SEO, Google Analytics, Tag Manager và mã xác minh": "Izmena SEO oznaka, Google Analytics, Tag Manager i verifikacionih kodova",
   "Chat AI": "AI ćaskanje",
   "Xem hội thoại": "Pregled razgovora",
-  "Xem khách đã chat với AI và nội dung hội thoại": "Uvid u to koji su posetioci ćaskali sa AI i šta je napisano",
+  "Xem khách đã chat với AI và nội dung hội thoại": "Uvid u to koji su posetioci ćaskali sa AI-jem i šta je napisano",
   "Đánh dấu xử lý": "Označavanje kao obrađeno",
   "Đánh dấu hội thoại đã xử lý hoặc chưa xử lý": "Označavanje razgovora kao obrađenih ili neobrađenih",
   "Xóa hội thoại": "Brisanje razgovora",
   "Xóa hẳn một hội thoại": "Trajno brisanje razgovora",
-  "Sửa hướng dẫn Chat AI": "Izmena uputstva za AI ćaskanje",
+  "Sửa hướng dẫn Chat AI": "Izmena uputstava za AI ćaskanje",
   "Sửa nội dung AI dùng để trả lời khách": "Izmena sadržaja na osnovu kog AI odgovara posetiocima",
   "Yêu cầu tư vấn": "Upiti",
   "Xem yêu cầu tư vấn": "Pregled upita",
@@ -247,7 +247,7 @@ const sr: Record<string, string> = {
   "Đã xử lý": "Obrađeno",
   "Xóa yêu cầu này?": "Obrisati ovaj upit?",
   "Yêu cầu của {name} sẽ bị xóa. Thao tác này không thể hoàn tác.":
-    "Upit koji šalje {name} biće obrisan. Ova radnja ne može da se opozove.",
+    "Upit posetioca {name} biće obrisan. Ova radnja ne može da se opozove.",
   "Không xóa được yêu cầu. Vui lòng thử lại.": "Brisanje upita nije uspelo. Pokušajte ponovo.",
   "Khách gửi từ trang Liên hệ. {n} yêu cầu chưa xử lý.": "Poslato sa stranice Kontakt. Neobrađenih upita: {n}.",
   "Tìm yêu cầu": "Pretraži upite",
@@ -259,6 +259,7 @@ const sr: Record<string, string> = {
   "Chưa có yêu cầu nào": "Još nema upita",
   "Không có yêu cầu phù hợp": "Nema upita koji odgovaraju pretrazi",
   "Phân trang yêu cầu": "Stranice sa upitima",
+  "Tạo và soạn bài viết mới": "Kreiranje i pisanje novih članaka",
 };
 
 export default sr;

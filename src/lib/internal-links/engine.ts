@@ -191,7 +191,7 @@ async function planReverse(
 }
 
 /** Chỉ link tới trang chủ hoặc một bài viết; anchor phải là chữ thường, không có thẻ. */
-const SAFE_HREF = /^\/(?:bai-viet\/[a-z0-9-]+)?$/;
+const SAFE_HREF = /^\/(?:blog\/[a-z0-9-]+)?$/;
 
 /**
  * Chèn các link đã duyệt vào bài nguồn. Bỏ link không hợp lệ, link tới bài không

@@ -4,6 +4,8 @@
  * Tiêu đề cột của file mẫu theo ngôn ngữ quản trị; khi đọc nhận cả khoá tiếng Việt gốc lẫn tên tiếng Anh, tiếng Serbia.
  */
 import type { AdminT } from "@/lib/admin/i18n";
+import { ADMIN_EN } from "@/lib/admin/i18n/en";
+import { ADMIN_SR } from "@/lib/admin/i18n/sr";
 import type { AiSheetRow } from "@/lib/posts/ai-queue-types";
 
 type Key = "title" | "category" | "keyword" | "note";
@@ -21,8 +23,8 @@ const COLUMNS: { key: Key; header: string; aliases: string[]; width: number; exa
   },
   {
     key: "category",
-    header: "Chuyên mục",
-    aliases: ["category", "danh muc", "categories", "kategorija", "kategorije"],
+    header: "Chuyên mục của bài",
+    aliases: ["chuyen muc", "category", "danh muc", "categories", "kategorija", "kategorije"],
     width: 24,
     example: ["Siberia travel tips", "Sample itineraries"],
   },
@@ -52,7 +54,7 @@ const normalize = (value: string) =>
     .toLowerCase();
 
 const LOOKUP = new Map<string, Key>(
-  COLUMNS.flatMap((column) => [column.header, ...column.aliases].map((name) => [normalize(name), column.key] as const)),
+  COLUMNS.flatMap((column) => [column.header, ADMIN_EN[column.header], ADMIN_SR[column.header], ...column.aliases].map((name) => [normalize(name), column.key] as const)),
 );
 
 const text = (value: unknown) => (value === null || value === undefined ? "" : String(value).trim());
@@ -94,7 +96,7 @@ export async function downloadAiTemplate(t: AdminT) {
   const url = URL.createObjectURL(blob);
   const link = document.createElement("a");
   link.href = url;
-  link.download = "mau-viet-bai-ai.xlsx";
+  link.download = "ai-posts-template.xlsx";
   document.body.append(link);
   link.click();
   link.remove();

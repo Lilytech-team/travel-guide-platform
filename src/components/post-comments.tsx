@@ -62,7 +62,7 @@ export function PostComments({ postSlug, comments }: { postSlug: string; comment
 
 /** Chỉ người dùng đã đăng nhập (vai trò "user") mới bình luận được; bình luận chờ duyệt mới hiện. */
 function CommentBox({ postSlug }: { postSlug: string }) {
-  const { t } = useI18n();
+  const { t, locale } = useI18n();
   const { data: session, isPending } = authClient.useSession();
   const [loginOpen, setLoginOpen] = useState(false);
   const closeLogin = useCallback(() => setLoginOpen(false), []);
@@ -114,7 +114,7 @@ function CommentBox({ postSlug }: { postSlug: string }) {
     const response = await fetch("/api/comments", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ post: postSlug, content: text }),
+      body: JSON.stringify({ post: postSlug, content: text, locale }),
     }).catch(() => null);
     const result = (await response?.json().catch(() => null)) as { error?: string } | null;
     setBusy(false);

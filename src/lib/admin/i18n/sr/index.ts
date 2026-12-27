@@ -3,6 +3,7 @@ import api from "./api";
 import common from "./common";
 import content from "./content";
 import guides from "./guides";
+import messages from "./messages";
 import nav from "./nav";
 import people from "./people";
 import posts from "./posts";
@@ -19,6 +20,7 @@ export const ADMIN_SR: Record<string, string> = {
   ...people,
   ...guides,
   ...api,
+  ...messages,
   // Menu cuối cùng: nhãn menu là chỗ dễ thấy nhất nên thắng khi trùng khoá
   ...nav,
 };

@@ -42,7 +42,7 @@ export const htmlOf = (content: PostContentBlock[]) =>
 
 const ANCHOR = /<a\b([^>]*)>([\s\S]*?)<\/a\s*>/gi;
 const HREF = /\bhref\s*=\s*"([^"]*)"/i;
-const POST_PATH = /^\/(?:(?:vi|en)\/)?(?:bai-viet|blog)\/([^/?#]+)\/?$/i;
+const POST_PATH = /^\/(?:(?:vi|en|ru|sr)\/)?(?:bai-viet|blog)\/([^/?#]+)\/?$/i;
 
 const decode = (text: string) =>
   text

@@ -1,5 +1,6 @@
 import { ADMIN_EN } from "./en";
 import { ADMIN_SR } from "./sr";
+import MESSAGES from "./en/messages";
 
 /*
  * Giao diện quản trị tiếng Anh / tiếng Serbia. Chuỗi tiếng Việt trong code chỉ là
@@ -31,4 +32,38 @@ function fill(text: string, params?: AdminParams) {
 export function adminTranslator(locale: AdminLocale): AdminT {
   if (locale === "sr") return (vi, params) => fill(ADMIN_SR[vi] ?? ADMIN_EN[vi] ?? vi, params);
   return (vi, params) => fill(ADMIN_EN[vi] ?? vi, params);
+}
+
+/** Mẫu của các câu có biến, câu nhiều chữ cố định xét trước để không bị mẫu ngắn nhận nhầm. */
+const PATTERNS = Object.keys(MESSAGES)
+  .filter((key) => /\{\w+\}/.test(key))
+  .sort((a, b) => b.replace(/\{\w+\}/g, "").length - a.replace(/\{\w+\}/g, "").length)
+  .map((key) => ({
+    key,
+    names: [...key.matchAll(/\{(\w+)\}/g)].map((match) => match[1]),
+    regex: new RegExp(
+      `^${key
+        .split(/\{(\w+)\}/)
+        .map((part, i) => (i % 2 ? (part === "n" || part === "max" ? "(\\d+)" : "(.+)") : part.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")))
+        .join("")}$`,
+    ),
+  }));
+
+/**
+ * Dịch câu tiếng Việt đã ghép sẵn biến do máy chủ trả về hoặc đã lưu trong DB
+ * (vd. cảnh báo của hàng đợi AI, chạy nền nên không biết ngôn ngữ người xem).
+ * Mỗi dòng một câu; câu không có mẫu thì giữ nguyên.
+ */
+export function adminMessage(t: AdminT, message: string): string {
+  return message
+    .split("\n")
+    .map((line) => {
+      if (line in ADMIN_EN) return t(line);
+      for (const { key, names, regex } of PATTERNS) {
+        const match = regex.exec(line);
+        if (match) return t(key, Object.fromEntries(names.map((name, i) => [name, adminMessage(t, match[i + 1])])));
+      }
+      return line;
+    })
+    .join("\n");
 }

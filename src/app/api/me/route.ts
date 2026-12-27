@@ -8,9 +8,14 @@ import { auth } from "@/lib/auth";
 import { getViewer } from "@/lib/auth/viewer";
 import { COMMENTS_TAG } from "@/lib/comments/public";
 import { db, schema } from "@/lib/db";
+import { format, isLocale } from "@/lib/i18n/config";
+import { getTexts } from "@/lib/i18n/server";
 import { saveUpload } from "@/lib/storage";
 
 const fail = (message: string, status = 400) => NextResponse.json({ error: message }, { status });
+
+/** Lỗi hiện thẳng trên trang hồ sơ nên trả theo ngôn ngữ khách đang xem. */
+const textsOf = (locale: unknown) => getTexts(isLocale(locale) ? locale : "en");
 
 const MAX_AVATAR_BYTES = 5 * 1024 * 1024;
 
@@ -28,28 +33,28 @@ const AVATAR_TYPES: Record<string, string> = {
  * hoặc `removeAvatar=1` để bỏ ảnh. Ảnh chỉ tải lên khi bấm lưu.
  */
 export async function PUT(request: Request) {
-  const session = await getViewer();
-  if (!session) return fail("Please sign in.", 401);
-
   const form = await request.formData().catch(() => null);
-  if (!form) return fail("Invalid data.");
+  const t = await textsOf(form?.get("locale"));
+  const session = await getViewer();
+  if (!session) return fail(t.profile.loginPrompt, 401);
+  if (!form) return fail(t.profile.saveFailed);
   const name = String(form.get("name") ?? "").trim();
   const country = String(form.get("country") ?? "");
-  if (!name) return fail("Please enter your full name.");
-  if (name.length > 80) return fail("Full name can be at most 80 characters.");
-  if (!COUNTRIES.includes(country)) return fail("Please choose a country.");
+  if (!name) return fail(t.common.nameRequired);
+  if (name.length > 80) return fail(format(t.chat.nameTooLong, { max: 80 }));
+  if (!COUNTRIES.includes(country)) return fail(t.common.countryRequired);
 
   let image = form.get("removeAvatar") === "1" ? null : session.user.image;
   const file = form.get("avatar");
   if (file instanceof File && file.size > 0) {
     const extension = AVATAR_TYPES[file.type];
-    if (!extension) return fail(`Unsupported image format: ${file.type || "unknown"}.`, 415);
-    if (file.size > MAX_AVATAR_BYTES) return fail("Image is too large (max 5 MB).", 413);
+    if (!extension) return fail(t.profile.imageType, 415);
+    if (file.size > MAX_AVATAR_BYTES) return fail(t.profile.imageSize, 413);
     try {
       image = await saveUpload(`${randomUUID()}${extension}`, await file.arrayBuffer(), file.type);
     } catch (error) {
       console.error(error);
-      return fail("Could not save the image. Please try again.", 502);
+      return fail(t.profile.saveFailed, 502);
     }
   }
 
@@ -61,11 +66,12 @@ export async function PUT(request: Request) {
 }
 
 /** Người dùng tự xóa tài khoản; đánh giá của họ bị xóa theo. Nhân viên không tự xóa được. */
-export async function DELETE() {
+export async function DELETE(request: Request) {
+  const { profile: t } = await textsOf(new URL(request.url).searchParams.get("locale"));
   const session = await getViewer();
-  if (!session) return fail("Please sign in.", 401);
+  if (!session) return fail(t.loginPrompt, 401);
   if (session.user.role !== "user") {
-    return fail("Staff accounts can only be deleted by an administrator.", 403);
+    return fail(t.staffDelete, 403);
   }
 
   // Đăng xuất trước để xóa cookie phiên, rồi mới xóa tài khoản (phiên, đánh giá xóa theo)

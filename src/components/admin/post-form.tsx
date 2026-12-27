@@ -113,7 +113,7 @@ type PostFormProps = ({ mode: "create"; initial?: undefined } | { mode: "edit"; 
 /**
  * Form tạo và sửa bài viết. Viết bằng AI, vẽ ảnh và gợi ý internal link gọi API AI;
  * Lưu bản nháp, Xuất bản (hoặc Gửi duyệt khi không có quyền xuất bản), Duyệt/Từ chối,
- * Xóa gọi API bài viết rồi quay về danh sách; Xem trước mở tab /xem-truoc với nội dung đang soạn.
+ * Xóa gọi API bài viết rồi quay về danh sách; Xem trước mở tab /preview với nội dung đang soạn.
  */
 export function PostForm({ mode, initial, categories, people, currentUserId, canDelete }: PostFormProps) {
   const t = useAdminT();
@@ -230,7 +230,7 @@ export function PostForm({ mode, initial, categories, people, currentUserId, can
           title: t("Từ chối bài viết?"),
           label: t("Lý do từ chối"),
           message: t("Tác giả sẽ thấy lý do này."),
-          placeholder: t("Ví dụ: Thiếu nguồn số liệu, cần bổ sung phần so sánh lãi suất…"),
+          placeholder: t("Ví dụ: Thiếu nguồn tham khảo, cần bổ sung giá vé và giờ tàu…"),
           multiline: true,
           confirmLabel: t("Từ chối"),
           danger: true,
@@ -273,7 +273,7 @@ export function PostForm({ mode, initial, categories, people, currentUserId, can
     const input = collect(formRef.current);
     const post: PostPreview = {
       slug: toSlug(slug || title),
-      title: title.trim() || "(Chưa có tiêu đề)",
+      title: title.trim() || t("(Chưa có tiêu đề)"),
       image: cover || site.defaultCover,
       coverAlt: coverAlt || title,
       category: input.categoryId ? { slug: "", name: labelOf(categories, input.categoryId) ?? "" } : null,
@@ -720,7 +720,7 @@ export function PostForm({ mode, initial, categories, people, currentUserId, can
                             ? t("AI đang viết bài… (khoảng 30 giây)")
                             : busy === "images"
                               ? progress || t("Đang tạo ảnh…")
-                              : t("Tạo bài viết")}
+                              : t("Tạo bài bằng AI")}
                         </AdminButton>
                         {drafted && <p className="text-right text-xs leading-[17px] text-[#616161]">{drafted}</p>}
                       </div>
@@ -775,7 +775,7 @@ export function PostForm({ mode, initial, categories, people, currentUserId, can
             <div className={`flex flex-col gap-4 rounded-xl shadow-card p-4 ${english ? "hidden" : ""}`}>
               <div className="flex items-start justify-between gap-4">
                 <div className="flex flex-col gap-1">
-                  <h3 className="text-base leading-6 font-bold text-[#303030]">Internal link</h3>
+                  <h3 className="text-base leading-6 font-bold text-[#303030]">{t("Internal link")}</h3>
                   <p className="text-sm leading-5 text-[#616161]">
                     {t("AI tìm bài đã đăng liên quan và gắn link vào đúng cụm từ trong bài")}
                   </p>
@@ -853,11 +853,11 @@ export function PostForm({ mode, initial, categories, people, currentUserId, can
         <div className="flex min-w-0 flex-col gap-4 xl:col-span-4">
           <Card dense title={t("Thông tin xuất bản")}>
             <Field
-              label={t("Chuyên mục")}
+              label={t("Chuyên mục của bài")}
               hint={
                 <>
                   {t("Thêm hoặc đổi tên ở trang")}{" "}
-                  <HintLink href="/admin/post-categories">{t("Chuyên mục")}</HintLink>
+                  <HintLink href="/admin/post-categories">{t("Quản lý chuyên mục")}</HintLink>
                 </>
               }
             >
@@ -940,7 +940,7 @@ export function PostForm({ mode, initial, categories, people, currentUserId, can
                 id="post-cover-prompt"
                 value={prompt}
                 onChange={(e) => setPrompt(e.target.value)}
-                placeholder={t("VD: nhân viên văn phòng dùng phần mềm erp trên laptop trong văn phòng, ánh sáng vàng dịu nhẹ")}
+                placeholder={t("VD: hồ Baikal đóng băng lúc bình minh, một người đi bộ trên mặt băng xanh, ánh sáng vàng dịu nhẹ")}
                 className={textareaClass}
               />
             </Field>

@@ -160,7 +160,7 @@ export function LoginModal({ open, onClose }: LoginModalProps) {
 
               {tab === "login" ? (
                 <form className="flex flex-col gap-6" onSubmit={submit}>
-                  <Field label="Email" name="email" type="email" autoComplete="email" />
+                  <Field label={t.contact.email} name="email" type="email" autoComplete="email" />
                   <Field label={t.common.password} name="password" type="password" autoComplete="current-password" />
                   <FormError message={error} />
                   <div className="flex flex-col gap-4">
@@ -187,7 +187,7 @@ export function LoginModal({ open, onClose }: LoginModalProps) {
               ) : (
                 <form className="flex flex-col gap-6" onSubmit={submit}>
                   <Field label={t.common.fullName} name="name" type="text" autoComplete="name" maxLength={80} />
-                  <Field label="Email" name="email" type="email" autoComplete="email" />
+                  <Field label={t.contact.email} name="email" type="email" autoComplete="email" />
                   <Field
                     label={t.common.password}
                     name="password"

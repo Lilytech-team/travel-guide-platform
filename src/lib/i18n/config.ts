@@ -25,10 +25,12 @@ export function localePath(locale: Locale, path: string): string {
   return path === "/" ? `/${locale}` : `/${locale}${path}`;
 }
 
-/** Tách tiền tố ngôn ngữ khỏi pathname trên trình duyệt. */
+/**
+ * Tách tiền tố ngôn ngữ khỏi pathname. Trên trình duyệt trang tiếng Anh không có tiền tố,
+ * nhưng khi dựng HTML ở máy chủ `usePathname` trả địa chỉ sau rewrite (/en/...), nên bỏ cả /en.
+ */
 export function splitLocale(pathname: string): { locale: Locale; path: string } {
   for (const locale of LOCALES) {
-    if (locale === DEFAULT_LOCALE) continue;
     if (pathname === `/${locale}`) return { locale, path: "/" };
     if (pathname.startsWith(`/${locale}/`)) return { locale, path: pathname.slice(locale.length + 1) };
   }

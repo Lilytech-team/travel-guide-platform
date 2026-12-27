@@ -296,7 +296,7 @@ export function PostImport() {
                         </div>
                       </th>
                       <th className={th}>{t("Bài viết")}</th>
-                      <th className={`${th} w-[150px]`}>{t("Chuyên mục")}</th>
+                      <th className={`${th} w-[150px]`}>{t("Chuyên mục của bài")}</th>
                       <th className={`${th} w-[140px]`}>{t("Trạng thái")}</th>
                       <th className={`${th} w-[120px]`}>{t("Ngày đăng")}</th>
                       <th className={`${th} w-[300px]`}>{t("Kiểm tra")}</th>

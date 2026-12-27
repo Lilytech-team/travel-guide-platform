@@ -25,7 +25,7 @@ const inputClass =
 /** Ảnh mới chỉ tải lên khi bấm "Lưu thông tin". */
 export function ProfileForm({ user, canDelete }: ProfileFormProps) {
   const router = useRouter();
-  const { t } = useI18n();
+  const { t, locale } = useI18n();
   const { refetch } = authClient.useSession();
   const inputRef = useRef<HTMLInputElement>(null);
   const [file, setFile] = useState<File | null>(null);
@@ -70,6 +70,7 @@ export function ProfileForm({ user, canDelete }: ProfileFormProps) {
     const body = new FormData();
     body.set("name", String(data.get("name")));
     body.set("country", String(data.get("country")));
+    body.set("locale", locale);
     if (file) body.set("avatar", file);
     else if (!preview) body.set("removeAvatar", "1");
 
@@ -153,7 +154,7 @@ export function ProfileForm({ user, canDelete }: ProfileFormProps) {
           </div>
 
           <label className="flex flex-col gap-1">
-            <span className="text-base leading-6 text-ink">Email</span>
+            <span className="text-base leading-6 text-ink">{t.contact.email}</span>
             <input value={user.email} disabled className={`${inputClass} bg-ink/4 text-ink/60`} />
           </label>
           <label className="flex flex-col gap-1">
@@ -221,7 +222,7 @@ export function ProfileForm({ user, canDelete }: ProfileFormProps) {
 
 function DeleteAccountModal({ onClose }: { onClose: () => void }) {
   const router = useRouter();
-  const { t, href } = useI18n();
+  const { t, href, locale } = useI18n();
   const { refetch } = authClient.useSession();
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
@@ -237,7 +238,7 @@ function DeleteAccountModal({ onClose }: { onClose: () => void }) {
     if (busy) return;
     setBusy(true);
     setError("");
-    const response = await fetch("/api/me", { method: "DELETE" }).catch(() => null);
+    const response = await fetch(`/api/me?locale=${locale}`, { method: "DELETE" }).catch(() => null);
     if (!response?.ok) {
       const result = (await response?.json().catch(() => null)) as { error?: string } | null;
       setBusy(false);

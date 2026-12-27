@@ -204,7 +204,7 @@ export function PostTable({ posts, categoryCount, canDelete, canImport }: PostTa
                     </div>
                   </th>
                   <th className={th}>{t("Tên bài viết")}</th>
-                  <th className={`${th} w-[180px]`}>{t("Chuyên mục")}</th>
+                  <th className={`${th} w-[180px]`}>{t("Chuyên mục của bài")}</th>
                   <th className={`${th} w-[160px]`}>{t("Trạng thái")}</th>
                   <th className={`${th} w-[180px]`}>{t("Ngày cập nhật")}</th>
                   <th className={`${th} w-[100px]`}>
