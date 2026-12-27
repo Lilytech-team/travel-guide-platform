@@ -14,6 +14,13 @@ main() {
   [ "$(id -u)" = 0 ] || { echo "Cần chạy bằng root" >&2; exit 1; }
   cd "$(dirname "${BASH_SOURCE[0]}")/.."
   [ -e .git ] || { echo "Thư mục này không phải git clone: chạy lại ./install.sh ở máy cá nhân" >&2; exit 1; }
+  # Kiểm tra trước khi kéo code: kéo rồi mới dừng thì lần chạy sau sẽ báo nhầm "Đã là bản mới nhất".
+  # shellcheck source=/dev/null
+  . deploy/app.conf
+  if [ -e "/var/www/$APP_NAME/.git" ]; then
+    echo "Server này đang chạy bằng pm2, cập nhật bằng: cd /var/www/$APP_NAME && bash deploy/deploy.sh" >&2
+    exit 1
+  fi
   if [ -n "$(git status --porcelain --untracked-files=no)" ]; then
     echo "Có file bị sửa tay trên server, xử lý trước rồi chạy lại:" >&2
     git status --short --untracked-files=no >&2

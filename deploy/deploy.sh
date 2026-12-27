@@ -29,8 +29,9 @@ fail() { printf '\n\033[1;31m✗ %s\033[0m\n' "$*" >&2; exit 1; }
 [ -f deploy/app.conf ] || fail "Thiếu deploy/app.conf"
 # shellcheck source=/dev/null
 . deploy/app.conf
-# Server cài bằng deploy/install.sh bản mới (systemd) thì cập nhật bằng update.sh.
-if [ -f "/etc/$APP_NAME.env" ]; then exec bash deploy/update.sh; fi
+# Server cài bằng deploy/install.sh bản mới (systemd) thì cập nhật bằng update.sh. Còn .git trong /var/www/$APP_NAME
+# nghĩa là vẫn chạy pm2, dù đã có file env mới (vd. chuyển từ pm2 đang làm dở).
+if [ -f "/etc/$APP_NAME.env" ] && [ ! -e "/var/www/$APP_NAME/.git" ]; then exec bash deploy/update.sh; fi
 INSTALL_CMD="${INSTALL_CMD:-npm install --no-audit --no-fund}"
 BUILD_CMD="${BUILD_CMD:-npm run build}"
 HEALTH_PATH="${HEALTH_PATH:-/}"

@@ -59,7 +59,9 @@ KEEP=5
 [ "$(id -u)" = 0 ] || fail "Cần chạy bằng root"
 command -v apt-get >/dev/null && [ -d /run/systemd/system ] || fail "Chỉ hỗ trợ Ubuntu / Debian chạy systemd"
 [ ! -d /www/server/panel ] || fail "Server này dùng aaPanel, script không hỗ trợ"
-[ ! -e "$APP_DIR/.git" ] || fail "$APP_DIR đang là bản cài kiểu cũ (pm2). Xem DEPLOY.md, mục \"Chuyển từ bản cài pm2\""
+[ ! -e "$APP_DIR/.git" ] || fail "$APP_DIR đang là bản cài kiểu cũ (pm2).
+  - Chỉ cập nhật code: cd $APP_DIR && bash deploy/deploy.sh
+  - Chuyển sang kiểu cài mới: xem DEPLOY.md, mục \"Chuyển từ bản cài pm2\""
 case "$(uname -m)" in
   x86_64) NODE_ARCH=x64 ;;
   aarch64) NODE_ARCH=arm64 ;;
